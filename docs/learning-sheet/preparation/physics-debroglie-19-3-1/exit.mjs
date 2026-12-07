@@ -2,32 +2,34 @@ import {constants, electronPanels, fieldDiagram} from './classroom.mjs';
 const r = String.raw;
 
 export function reading(kit) {
-  const {t, notes, p, group, slot} = kit;
+  const {t, notes, p, group, slot, math} = kit;
   const wordList = t(['พลังงานจลน์','แถบสลับเข้ม–จาง','ขนาดโมเมนตัม','จุดเดียว','วงโคจร'],
     ['kinetic energy','alternating dense and sparse bands','momentum magnitude','a single dot','an orbit']);
   const sentences = t([
-    'บางบริเวณตรวจพบอิเล็กตรอนบ่อยกว่าบริเวณข้างเคียงตามลายแทรกสอด',
-    'ลูกบอลที่กำลังเคลื่อนที่มีความยาวคลื่นเดอบรอยล์ แต่ผลการเลี้ยวเบนสังเกตได้ยากในชีวิตประจำวัน',
+    'ลายแถบที่เกิดขึ้นเป็นหลักฐานว่าอิเล็กตรอนแสดงสมบัติคลื่นได้',
+    'เราจึงสังเกตการเลี้ยวเบนของลูกบอลได้ยากในชีวิตประจำวัน',
     'อิเล็กตรอนแต่ละตัวตกบนฉากเป็นแถบสว่างหนึ่งแถบ',
   ],[
-    'Electrons are detected more often in some regions than in their neighbours, forming the interference pattern.',
-    'A moving ball has a de Broglie wavelength, but its diffraction is hard to observe in everyday life.',
+    'The fringes are evidence that electrons can show wave behaviour.',
+    'This makes diffraction of a ball hard to observe in everyday life.',
     'Each electron reaches the screen as one bright band.',
   ]);
   const gap = id => `<span class="gap" aria-label="${t('ช่อง','Blank')} ${id}">(${id}) _________</span>`;
   const sentenceGap = id => `<span class="gap gap-wide" aria-label="${t('ช่อง','Blank')} ${id}">(${id})</span>`;
   const passage = fills => (
-    p(t('ในการทดลองสลิตคู่ เครื่องตรวจจับบันทึกอิเล็กตรอนหนึ่งตัวเป็น ' + fills.W1 + ' บนฉาก เมื่อส่งอิเล็กตรอนผ่านเครื่องทีละตัวและสะสมผลมากขึ้น การกระจายของจุดเผยลาย ' + fills.W2 + ' จากการกระจายของจุดจึงอธิบายได้ว่า ' + fills.S1,
-      'In the double-slit experiment, the detector records each electron as ' + fills.W1 + ' on the screen. As more events accumulate, the detections form ' + fills.W2 + '. The pattern shows that ' + fills.S1)) +
-    p(t('เดอบรอยล์เชื่อมความยาวคลื่นของอนุภาคเข้ากับ ' + fills.W3 + ' ของอนุภาคนั้น ความยาวคลื่นเดอบรอยล์ของลูกบอลในตัวอย่างสั้นมากเมื่อเทียบกับสิ่งกีดขวางทั่วไป จึงสรุปได้ว่า ' + fills.S2,
-      'De Broglie relates the particle wavelength to its ' + fills.W3 + '. The ball’s wavelength is extremely small compared with everyday obstacles. We can conclude that ' + fills.S2))
+    p(t('ในการทดลองคอมป์ตัน โฟตอนชนและส่งโมเมนตัมให้อิเล็กตรอน จึงเห็นสมบัติอนุภาคของแสง แล้วอิเล็กตรอนแสดงสมบัติคลื่นได้ไหม?',
+      'In Compton scattering, a photon transfers momentum to an electron in a collision, showing the particle behaviour of light. Can electrons show wave behaviour?')) +
+    p(t('เมื่อยิงอิเล็กตรอนผ่านสลิตคู่ทีละตัว ฉากบันทึก ' + fills.W1 + ' ต่อการตรวจพบหนึ่งครั้ง เมื่อสะสมหลายจุดจะเห็น ' + fills.W2 + ' ' + fills.S1,
+      'Send electrons through a double slit one at a time. The screen records ' + fills.W1 + ' per detection. Many detections form ' + fills.W2 + '. ' + fills.S1)) +
+    p(t('เดอบรอยล์ให้ ' + math(r`\lambda=h/p`) + ' โดย ' + math('p') + ' คือ ' + fills.W3 + ' อนุภาคที่มีโมเมนตัมมากมีความยาวคลื่นสั้น ลูกบอลมีความยาวคลื่นสั้นมากเมื่อเทียบกับช่องเปิดทั่วไป ' + fills.S2,
+      'De Broglie gives ' + math(r`\lambda=h/p`) + ', where ' + math('p') + ' is the ' + fills.W3 + '. Greater momentum gives a shorter wavelength. A ball’s wavelength is tiny compared with everyday openings. ' + fills.S2))
   );
   const filled = passage({W1: '<strong>' + wordList[3] + '</strong>', W2: '<strong>' + wordList[1] + '</strong>',
     W3: '<strong>' + wordList[2] + '</strong>', S1: '<strong>' + sentences[0] + '</strong>',
     S2: '<strong>' + sentences[1] + '</strong>'});
   const blank = passage({W1:gap('W1'), W2:gap('W2'), W3:gap('W3'), S1:sentenceGap('S1'), S2:sentenceGap('S2')});
   const list = choices => '<ol>' + choices.map(item => '<li>' + item + '</li>').join('') + '</ol>';
-  return group('reading',t('บทความเติมคำ · จากจุดบนฉากสู่ลายแทรกสอด','Reading · From individual hits to interference'),
+  return group('reading',t('สรุปเติมคำ · จากภาพทดลองสู่สมการเดอบรอยล์','Review · From experiments to the de Broglie equation'),
     electronPanels(kit) +
     p(t('ใช้คำใน Word Bank เติม W1–W3 และใช้ประโยคใน Sentence Bank เติม S1–S2 แต่ละช่องใช้คำหรือประโยคที่เหมาะสมที่สุดหนึ่งรายการ',
       'Use the Word Bank for W1–W3 and the Sentence Bank for S1–S2. Choose the best item for each blank.')) +

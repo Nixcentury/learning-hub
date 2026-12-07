@@ -121,6 +121,24 @@ Ask short questions that students can answer from memory. For example, ask what 
 | Graphs and tables | Label axes, units and the range of values. Use solid and dashed lines as well as colour. Keep labels clear of curves and inside the figure in both languages and grayscale. |
 | Sources | Give the document or creator, page or section, and a direct link. Identify lab photos, model graphs and exam graphs in captions. See the [lab image source notes](../../public/content/chemistry/ipst/acid-base/assets/lab-guide/SOURCES.md). |
 
+### Writing worked calculations
+
+1. Briefly name the principle or equation and explain why it applies. Cite its equation number when available.
+2. Write the symbolic equation first. Rearrange it, substitute values with units, show unit cancellation where needed, and evaluate. Use **one step and at most one `=` per line**. Start a new line for `\approx` as well. Align the relation signs with `aligned`. Write the variable on the left when switching to a new quantity.
+3. Keep the calculation steps together and state the final answer with units below them. State any condition needed to choose the equation before the calculation.
+
+For example, use `p=mv` to find momentum from mass and speed.
+
+$$
+\begin{aligned}
+p &= mv \\
+  &= (0.300\,\mathrm{kg})(12.0\,\mathrm{m/s}) \\
+  &= 3.60\,\mathrm{kg\,m/s}
+\end{aligned}
+$$
+
+The ball’s momentum has a magnitude of `3.60 kg·m/s`.
+
 In a titration calculation, subtract the initial burette reading from the final reading. Multiply delivered volume in mL by concentration in mmol/mL to get mmol of HCl, then use the balanced equation. When working out pH from excess reagent, name the volume you divide by and explain why it is the right volume.
 
 ## 8. Screen layout and A4 printing

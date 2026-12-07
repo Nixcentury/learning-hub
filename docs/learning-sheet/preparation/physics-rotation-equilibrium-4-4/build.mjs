@@ -16,11 +16,12 @@ main{box-sizing:border-box;width:min(210mm,calc(100% - 16px));margin:8px auto;pa
 [data-content-lang="en"]{display:none}
 html[lang="en"] [data-content-lang="th"]{display:none}
 html[lang="en"] [data-content-lang="en"]{display:block}
-h1,h2,h3{color:#193f55;font-size:11pt;margin:0 0 .3em}
+h1,h2,h3{color:#123f59;font-size:11pt;line-height:1.35;margin:0 0 1.4mm}
 p{margin:.3em 0 .6em}
 .lesson,.opening{margin:0 0 4mm}
 .heading,.identity{display:flex;gap:1em;flex-wrap:wrap;font-size:8pt;margin-bottom:2mm}
-.heading{justify-content:space-between;border-bottom:.4pt solid #8296a5}
+.heading{justify-content:space-between;border-bottom:.65pt solid #6b8798;padding-bottom:2mm;margin-bottom:3mm}
+.document-type{margin-top:1mm;font-weight:700;color:#345a6d}
 .identity span{display:inline-block;border-bottom:.4pt solid #8296a5;width:min(42vw,90mm)}
 .identity span:last-child{width:20mm}
 a{color:#204f75}
@@ -33,9 +34,27 @@ svg text{font:13px Arial,sans-serif;fill:#172b3c}
 table{border-collapse:collapse;width:100%;margin:2mm 0}
 td,th{padding:1mm;border:1px solid #b5c2cc;text-align:left}
 th{background:#edf2f6}
-.banks{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
-.banks ul{margin-top:0;padding-inline-start:1.5em}
-.blank{display:inline-block;min-width:24mm;border-bottom:.5pt solid #8296a5}
+.observation tbody th{font-weight:400;width:46%;background:white}
+.observation [data-sheet-slot]{margin:0}
+.observation-line{display:block;min-height:1.3em;border-bottom:.55pt solid #8296a5}
+.cloze h3{margin-top:1.3mm;margin-bottom:.8mm}
+.cloze p{margin-top:2mm}
+.cloze-bank{display:grid;gap:.72mm 1.4mm;margin:0 0 1.4mm;padding:0;list-style:none}
+.cloze-words{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cloze-sentences{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cloze-bank li{border:.45pt solid #b4c4ce;padding:.6mm 1.3mm;overflow-wrap:anywhere}
+.cloze-code,.cloze-gap small{font-size:7.5pt;color:#527083;margin-inline-end:1mm}
+.cloze-gap{display:inline-block;min-width:23mm;max-width:100%;box-sizing:border-box;padding:0 1mm;border-bottom:.65pt solid #6c8899;margin:0 .4mm;vertical-align:baseline}
+.cloze-gap-wide{display:block;min-height:7mm}
+.cloze-blank{display:none}
+html[data-hub-sheet-ready] .cloze-reveal:has([data-hub-sheet-open="false"]) .cloze-blank,
+html[data-sheet-print-edition="blank"] .cloze-blank{display:block}
+.cloze-reveal [data-hub-sheet-open="false"] > [data-sheet-answer],
+html[data-sheet-print-edition="blank"] .cloze-reveal > [data-sheet-slot]{display:none}
+.cloze-reveal [data-sheet-slot]{margin:0}
+html[data-hub-sheet-ready] .cloze-reveal [data-sheet-slot]{grid-template-columns:minmax(0,1fr);grid-template-areas:"answer" "toggle"}
+.cloze-reveal [data-hub-sheet-control]{justify-self:end}
+.cloze-reveal [data-sheet-answer] > p:first-child{margin-top:2mm}
 .choices{margin:.25em 0 .6em;padding-inline-start:2em}
 .check{color:#364e5e;display:none}
 html[data-hub-print-snapshot] .check{display:block}
@@ -46,7 +65,11 @@ html[data-hub-print-snapshot] .check{display:block}
 .proof-step figure{max-width:65mm}
 .proof-step{margin:2mm 0 3mm}
 .formula span{display:inline-block;margin-inline-start:.4em}
-@media(max-width:560px){main{padding:4mm}.banks{grid-template-columns:1fr}}
+@media(max-width:560px){
+  main{padding:4mm}
+  html:not([data-hub-print-snapshot]) .cloze-words{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html:not([data-hub-print-snapshot]) .cloze-sentences{grid-template-columns:minmax(0,1fr)}
+}
 html[data-hub-print-snapshot] body{background:white}
 html[data-hub-print-snapshot] main{width:auto;margin:0;padding:0}
 html[data-hub-print-snapshot] .heading{display:none}
@@ -54,16 +77,19 @@ html[data-hub-print-snapshot] .heading{display:none}
 
 const figures = {
   arm: `<path d="M32 106H192" fill="none" stroke="#516778" stroke-width="2"/>
+<path d="M192 106H246" fill="none" stroke="#516778" stroke-dasharray="3 3"/>
 <path d="M192 106L249 73M192 106L57 184" fill="none" stroke="#235c83" stroke-width="2" stroke-dasharray="4 3"/>
-<path d="M32 106L72 175" fill="none" stroke="#9a5a24" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M32 106L72 175M67 166L76 161L81 170" fill="none" stroke="#9a5a24" stroke-width="1.5"/>
+<path d="M218 106A26 26 0 0 0 214.5 93" fill="none" stroke="#9a5a24" stroke-width="1.5"/>
 <path d="M192 106L240 78M240 78L228 80M240 78L232 87" fill="none" stroke="#235c83" stroke-width="2"/>
 <circle cx="32" cy="106" r="4" fill="#172b3c"/><text x="22" y="98">O</text><text x="185" y="124">P</text>
-<text x="247" y="77">F</text><text x="221" y="103">30°</text>`,
+<text x="107" y="99">r</text><text x="41" y="148">ℓ</text>
+<text x="246" y="76">F</text><text x="222" y="98">θ = 30°</text>`,
   couple: `<path d="M54 100H276M54 36V156M276 36V156" fill="none" stroke="#667d90" stroke-width="1.5"/>
 <path d="M54 100V42L48 51M54 42L60 51M276 100V150L270 141M276 150L282 141" fill="none" stroke="#235c83" stroke-width="2"/>
-<path d="M54 76H276" fill="none" stroke="#667d90" stroke-dasharray="4 3"/>
+<path d="M54 76H276M54 72V80M135 72V80M276 72V80M54 166H276M54 162V170M276 162V170" fill="none" stroke="#667d90"/>
 <circle cx="135" cy="100" r="3" fill="#172b3c"/><text x="47" y="116">A</text><text x="128" y="116">O</text><text x="269" y="116">B</text>
-<text x="40" y="31">F</text><text x="285" y="147">F</text><text x="88" y="71">ℓ₁</text><text x="191" y="71">ℓ₂</text>`,
+<text x="40" y="31">F</text><text x="285" y="147">F</text><text x="88" y="71">ℓ₁</text><text x="191" y="71">ℓ₂</text><text x="163" y="184">d</text>`,
   'couple-outside': `<path d="M35 104H268M106 37V142M268 37V142" fill="none" stroke="#667d90" stroke-width="1.5"/>
 <path d="M106 104V46L100 54M106 46L112 54M268 104V151L262 143M268 151L274 143" fill="none" stroke="#235c83" stroke-width="2"/>
 <path d="M35 24H106M106 24H268M35 20V28M106 20V28M268 20V28" fill="none" stroke="#667d90"/>
@@ -87,12 +113,46 @@ const formula = (tex, number) => `<p class="formula">\\(${tex}\\) <span>(${numbe
 const source = (url, label) => `<p class="source"><a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a></p>`;
 const choices = entries => `<ol class="choices">${entries.map(x => `<li>${x}</li>`).join('')}</ol>`;
 
+function observations(t, worked) {
+  const rows = [
+    ['door-position',
+      ['ผลักใกล้หรือไกลบานพับแล้วประตูเริ่มหมุนง่ายกว่า? ให้แรงตั้งฉากกับบานทั้งสองครั้ง',
+        'Which makes the door start turning more easily, a push near or far from the hinge? Push perpendicular to the door in both cases.'],
+      ['ผลักไกลบานพับแล้วประตูเริ่มหมุนง่ายกว่า', 'A push farther from the hinge makes the door start turning more easily.']],
+    ['door-direction',
+      ['ที่จุดเดิม ผลักตั้งฉากกับบานหรือผลักเอียงแล้วประตูเริ่มหมุนง่ายกว่า? ใช้แรงขนาดใกล้เคียงกัน',
+        'At the same point and with similar force, does a perpendicular or angled push start the door turning more easily?'],
+      ['ผลักตั้งฉากกับบานแล้วประตูเริ่มหมุนง่ายกว่า', 'The perpendicular push makes the door start turning more easily.']],
+    ['beam-weight',
+      ['เมื่อเพิ่มน้ำหนักตุ้มขวา ต้องเลื่อนตุ้มขวาเข้าหาหรือออกจากจุดรองรับเพื่อให้คานกลับมาอยู่ระดับ?',
+        'After increasing the right-hand weight, must it move toward or away from the support to level the beam again?'],
+      ['เลื่อนตุ้มขวาเข้าหาจุดรองรับ', 'Move the right-hand weight toward the support.']],
+  ];
+  const body = rows.map(([id, question, answer]) => {
+    const expected = `<strong>${t(...answer)}</strong>`;
+    const response = worked ? expected : slot(`observation-${id}`, expected, 10, '<span class="observation-line"></span>');
+    return `<tr><th scope="row">${t(...question)}</th><td>${response}</td></tr>`;
+  }).join('');
+  return paragraph(t('ทดลองทีละแถว แล้วเขียนสิ่งที่สังเกตได้หนึ่งประโยคในช่องด้านขวา',
+    'Try each row in turn and write one sentence about what you observe in the right-hand cell.'))
+    + `<table class="observation"><thead><tr><th scope="col">${t('สิ่งที่ทดลองเปรียบเทียบ', 'What to compare')}</th><th scope="col">${t('ผลที่สังเกตได้', 'What you observe')}</th></tr></thead><tbody>${body}</tbody></table>`;
+}
+
 function classroom(t, worked) {
+  const examples = ['arm', 'balance', 'two-couples', 'supports'];
   return notes.map(([id, th, en, contextTh, contextEn, promptTh, promptEn, answerTh, answerEn], i) => {
+    const example = examples.indexOf(id) + 1;
+    const definition = {
+      arm: t('O คือจุดหมุน P คือจุดออกแรง และ F คือขนาดของแรง ระยะ r วัดจาก O ถึง P ส่วนแขนโมเมนต์ ℓ วัดตั้งฉากจาก O ถึงแนวแรง มุม θ วัดจากทิศ O ไป P ถึงทิศของแรง',
+        'O is the pivot, P is the point of application and F is the force magnitude. The distance r is measured from O to P. The moment arm ℓ is the perpendicular distance from O to the line of action. The angle θ is measured between the direction from O to P and the force direction.'),
+      couple: t('ในรูป F คือขนาดของแรงแต่ละแรง ℓ₁ และ ℓ₂ คือระยะตั้งฉากจาก O ถึงแนวแรงที่ A และ B ตามลำดับ ส่วน d คือระยะตั้งฉากระหว่างแนวแรงทั้งสอง',
+        'In the diagram, F is the magnitude of each force. The distances ℓ₁ and ℓ₂ are the perpendicular distances from O to the force lines at A and B, respectively. The distance d is the perpendicular separation between the force lines.'),
+    }[id];
+
     const result = classroomSolutions[id] && id !== 'couple'
       ? workedSolution(t, classroomSolutions[id])
       : paragraph(t(answerTh, answerEn));
-    const table = id === 'door' ? `<table><thead><tr><th>${t('สิ่งที่เปลี่ยน', 'Change')}</th><th>${t('สิ่งที่เห็น', 'Observation')}</th></tr></thead><tbody><tr><td>${t('ตำแหน่งและทิศที่ผลักประตู', 'Door push position and direction')}</td><td><span class="blank"></span></td></tr><tr><td>${t('ตำแหน่งตุ้มขวาก่อน–หลังเพิ่มน้ำหนัก', 'Right weight position before and after adding weight')}</td><td><span class="blank"></span></td></tr></tbody></table>` : '';
+    const table = id === 'door' ? observations(t, worked) : '';
     const diagram = id === 'arm' ? figure('arm', t('แรงเอียงที่จุด P', 'An oblique force at P'))
       : id === 'couple' ? figure('couple', t('แรงคู่ควบรอบจุด O', 'A couple about O')) : '';
     const equations = {
@@ -104,7 +164,9 @@ function classroom(t, worked) {
     const answer = id === 'couple'
       ? coupleProof(t, worked, equations)
       : worked ? result + equations : slot(id, result + equations, 25);
-    return heading(`${i + 1}. ${t(th, en)}`, paragraph(t(contextTh, contextEn)) + diagram + table + paragraph(t(promptTh, promptEn)) + answer, id === 'couple');
+    const content = (definition ? paragraph(definition) : '') + paragraph(t(contextTh, contextEn))
+      + diagram + table + paragraph(t(promptTh, promptEn)) + answer;
+    return heading(example ? `${i + 1}. ${t('ตัวอย่างพาทำ', 'Worked example')} ${example} · ${t(th, en)}` : `${i + 1}. ${t(th, en)}`, content, id === 'couple');
   }).join('') + source(book, t('อ่านต่อ · สสวท. ฟิสิกส์ ม.4 เล่ม 2 หัวข้อ 4.4 หน้า 25–40', 'IPST Physics Book 2, section 4.4, printed pp. 25–40'));
 }
 
@@ -124,28 +186,41 @@ function coupleProof(t, worked, summary) {
 
 function reading(t) {
   const words = [
-    t('จุดหมุน','pivot'), t('แนวแรง','line of action'),
-    t('ระยะตั้งฉาก','perpendicular distance'), t('โมเมนต์ของแรง','moment of a force'),
-    t('แรงคู่ควบ','couple'), t('แรงลัพธ์','resultant force'),
-    t('มวลรวม','total mass'), t('ระยะตามแนวแรง','distance along the line of action'),
+    t('แรงลัพธ์', 'resultant force'), t('แนวแรง', 'line of action'),
+    t('มวลรวม', 'total mass'), t('ระยะตั้งฉาก', 'perpendicular distance'),
+    t('แรงคู่ควบ', 'couple'), t('ระยะตามแนวแรง', 'distance along the line of action'),
+    t('จุดหมุน', 'pivot'), t('โมเมนต์ของแรง', 'moment of a force'),
   ];
   const sentences = [
-    t('โมเมนต์ตามเข็มและทวนเข็มมีขนาดเท่ากัน','Clockwise and anticlockwise moments have equal magnitudes.'),
-    t('แรงลัพธ์เป็นศูนย์ แต่โมเมนต์รวมมีค่า','The resultant force is zero, while the net moment is nonzero.'),
-    t('แรงยิ่งใกล้จุดหมุนยิ่งสร้างโมเมนต์มากขึ้นเสมอ','Moving a force towards the pivot always increases its moment.'),
+    t('แรงลัพธ์เป็นศูนย์ แต่โมเมนต์รวมมีค่า', 'The resultant force is zero, while the net moment is nonzero.'),
+    t('แรงทั้งสองข้างของคานต้องมีขนาดเท่ากัน', 'The forces on both sides of the beam must have equal magnitudes.'),
+    t('โมเมนต์ตามเข็มและทวนเข็มมีขนาดเท่ากัน', 'Clockwise and anticlockwise moments have equal magnitudes.'),
+    t('โมเมนต์ของแรงแต่ละแรงเป็นศูนย์', 'The moment of each force is zero.'),
   ];
-  const gaps = [words[0], words[2], words[1], words[3], sentences[0], words[4], sentences[1]];
-  const story = t(
-    'เมื่อผลักประตู ประตูเคลื่อนรอบบานพับซึ่งทำหน้าที่เป็น {1} ถ้าเปลี่ยนตำแหน่งผลัก ให้เปรียบเทียบ {2} จากบานพับไปถึง {3} ผลของแรงที่บอกแนวโน้มการหมุนเรียกว่า {4} เมื่อใช้น้ำหนักถ่วงสองข้างของคานจนคานกลับมาอยู่ระดับ สรุปว่า {5} หากใช้มือทั้งสองออกแรงขนาดเท่ากันในทิศตรงข้ามบนพวงมาลัย โดยแนวแรงขนานกันและแยกจากกัน แรงสองแรงนี้เรียกว่า {6} เมื่อพิจารณาแรงสองแรงนี้เพียงคู่เดียว จะพบว่า {7}',
-    'When you push a door, the hinge acts as the {1}. When the position of the push changes, compare the {2} from the hinge to the {3}. The turning effect is called the {4}. When weights balance a beam, we conclude that {5} If both hands exert equal and opposite forces on a steering wheel along distinct parallel lines, the forces form a {6}. Considering only these two forces, we find that {7}'
-  );
-  const bank = (label, code, items) => `<div><h3>${label}</h3><ul>${items.map((item, i) => `<li>${code}${i + 1} ${item}</li>`).join('')}</ul></div>`;
-  const blank = story.replace(/\{(\d)\}/g, (_, n) => `<span class="blank">(${n})</span>`);
-  const filled = story.replace(/\{(\d)\}/g, (_, n) => `<strong>${gaps[Number(n) - 1]}</strong>`);
-  return heading(t('บทความเติมคำ · ประตู คาน และพวงมาลัย', 'Cloze passage · Door, beam and steering wheel'),
-    paragraph(t('เลือกคำหรือประโยคจากคลังมาเติม มีตัวลวง', 'Fill the gaps with words or sentences from the banks. Some choices are distractors.'))
-    + `<div class="banks">${bank('Word Bank', 'W', words)}${bank('Sentence Bank', 'S', sentences)}</div>`
-    + paragraph(blank) + slot('cloze', paragraph(filled), 7));
+  const answers = ['W07', 'W04', 'W02', 'W08', 'S03', 'W05', 'S01'];
+  const story = [
+    t('เมื่อผลักประตู บานพับทำหน้าที่เป็น {1} ถ้าเปลี่ยนตำแหน่งหรือทิศที่ผลัก ให้เปรียบเทียบ {2} จากจุดนั้นไปถึง {3} ผลของแรงที่บอกแนวโน้มการหมุนเรียกว่า {4}',
+      'When you push a door, the hinge acts as the {1}. If you change where or in which direction you push, compare the {2} from the hinge to the {3}. The turning effect of the force is called the {4}.'),
+    t('ในกิจกรรมคาน เมื่อแขวนตุ้มสองข้างแล้วเลื่อนตุ้มขวาจนคานกลับมาอยู่ระดับ โมเมนต์รอบจุดรองรับสัมพันธ์กันอย่างไร? {5}',
+      'In the beam activity, weights hang on both sides and the beam returns to level after the right-hand weight is moved. How do the moments about the support compare? {5}'),
+    t('เมื่อใช้สองมือออกแรงขนาดเท่ากันในทิศตรงข้ามบนพวงมาลัย โดยแนวแรงขนานและแยกจากกัน แรงสองแรงนี้เรียกว่า {6} เมื่อพิจารณาแรงสองแรงนี้ แรงลัพธ์และโมเมนต์รวมเป็นอย่างไร? {7}',
+      'If both hands exert equal and opposite forces on a steering wheel along distinct parallel lines, the two forces form a {6}. Considering these two forces, what are their resultant force and net moment? {7}'),
+  ];
+  const code = (prefix, i) => prefix + String(i + 1).padStart(2, '0');
+  const bank = (label, prefix, className, items) => `<h3>${label}</h3><ul class="cloze-bank ${className}">${items.map((item, i) => `<li><span class="cloze-code">${code(prefix, i)}</span>${item}</li>`).join('')}</ul>`;
+  const passage = revealed => story.map(line => paragraph(line.replace(/\{(\d+)\}/g, (_, number) => {
+    const key = answers[Number(number) - 1];
+    const sentence = key.startsWith('S');
+    const answer = (sentence ? sentences : words)[Number(key.slice(1)) - 1];
+    const label = t(`ช่องเติมคำ A${number}`, `Blank A${number}`);
+    return `<span class="cloze-gap${sentence ? ' cloze-gap-wide' : ''}" aria-label="${label}"><small>A${number}</small>${revealed ? `<strong>${answer}</strong>` : ''}</span>`;
+  }))).join('');
+  return `<section class="lesson cloze" data-print-keep-blank><h2>${t('บทความเติมคำ A · ประตู คาน และพวงมาลัย', 'Cloze passage A · Door, beam and steering wheel')}</h2>`
+    + paragraph(t('เลือกคำหรือประโยคจากคลังด้านบน เติมให้บทความสมบูรณ์ มีตัวลวง',
+      'Choose a word or sentence from the banks above to complete each blank. Some choices are distractors.'))
+    + bank('Word Bank', 'W', 'cloze-words', words)
+    + bank('Sentence Bank', 'S', 'cloze-sentences', sentences)
+    + `<div class="cloze-reveal"><div class="cloze-blank">${passage(false)}</div>${slot('cloze', passage(true), 7)}</div></section>`;
 }
 
 function exercises(t) {
@@ -207,7 +282,7 @@ function document(kind) {
   const body = ['th', 'en'].map((lang, index) => {
     const t = (th, en) => index === 0 ? th : en;
     const zone = (id, role, body) => `<div id="${lang}-${id}" data-print-zone="${role}">${body}</div>`;
-    const header = `<header class="opening"><div class="heading" data-no-print><span>${t('ฟิสิกส์ ม.4','Grade 10 Physics')} · 4.4</span><span>${label}</span></div><h1>${label} · 4.4 ${name[index]}</h1><p class="identity">${t('ชื่อ','Name')} <span></span> ${t('ห้อง','Class')} <span></span></p><nav data-no-print><a href="${bank + other}">${otherLabel}</a>${isExit ? ` · <a href="#${lang}-revision">Revision Notes</a> · <a href="#${lang}-recall">Knowledge Recall</a>` : ''}</nav></header>`;
+    const header = `<header class="opening"><div class="heading" data-no-print><span>${t('ฟิสิกส์ ม.4','Grade 10 Physics')} · 4.4</span><span>${label}</span></div><h1>4.4 ${name[index]}</h1><p class="identity">${t('ชื่อ','Name')} <span></span> ${t('ห้อง','Class')} <span></span></p><p class="document-type">${label}</p><nav data-no-print><a href="${bank + other}">${otherLabel}</a>${isExit ? ` · <a href="#${lang}-revision">Revision Notes</a> · <a href="#${lang}-recall">Knowledge Recall</a>` : ''}</nav></header>`;
     const sections = isExit ? zone('practice', 'problem', reading(t) + exercises(t) + exams(t))
       + zone('revision', 'learning', '<h2>Revision Notes</h2>' + classroom(t, true))
       + zone('recall', 'recall', '<h2>Knowledge Recall</h2>' + recall.map(([th, en, answerTh, answerEn], i) =>

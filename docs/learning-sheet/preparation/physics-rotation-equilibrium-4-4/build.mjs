@@ -43,7 +43,8 @@ html[data-hub-print-snapshot] .check{display:block}
 .solution p{margin:.4em 0}
 .worked-equations{overflow-x:auto;margin:1mm 0 2mm}
 .worked-equations [data-hub-math="display"]{text-align:left;margin:.2em 0;padding:.1em 0}
-.solution figure{max-width:65mm}
+.proof-step figure{max-width:65mm}
+.proof-step{margin:2mm 0 3mm}
 .formula span{display:inline-block;margin-inline-start:.4em}
 @media(max-width:560px){main{padding:4mm}.banks{grid-template-columns:1fr}}
 html[data-hub-print-snapshot] body{background:white}
@@ -77,10 +78,10 @@ const figures = {
 
 const figure = (key, caption) => `<figure><svg viewBox="0 0 330 192" role="img" aria-label="${caption}">${figures[key]}</svg><figcaption>${caption}</figcaption></figure>`;
 const paragraph = value => `<p>${value}</p>`;
-function workedSolution(t, steps, diagrams = {}) {
-  return steps.map(([intro, rows, conclusion], index) => `<div class="solution" data-print-keep>${paragraph(t(...intro))}${diagrams[index] ?? ''}${alignedMath(rows)}${conclusion ? paragraph(t(...conclusion)) : ''}</div>`).join('');
+function workedSolution(t, steps) {
+  return steps.map(([intro, rows, conclusion]) => `<div class="solution" data-print-keep>${paragraph(t(...intro))}${alignedMath(rows)}${conclusion ? paragraph(t(...conclusion)) : ''}</div>`).join('');
 }
-const heading = (title, body) => `<section class="lesson" data-print-keep><h2>${title}</h2>${body}</section>`;
+const heading = (title, body, split = false) => `<section class="lesson"${split ? '' : ' data-print-keep-blank'}><h2>${title}</h2>${body}</section>`;
 const slot = (id, answer, height = 22, placeholder = '') => `<div data-sheet-slot="${id}" data-sheet-size="small" data-sheet-layout="block" data-sheet-label-th="เปิดเฉลย" data-sheet-label-en="Reveal answer" style="--sheet-print-height:${height}mm"><div data-sheet-answer>${answer}</div>${placeholder ? `<div data-sheet-placeholder>${placeholder}</div>` : ''}</div>`;
 const formula = (tex, number) => `<p class="formula">\\(${tex}\\) <span>(${number})</span></p>`;
 const source = (url, label) => `<p class="source"><a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a></p>`;
@@ -88,11 +89,8 @@ const choices = entries => `<ol class="choices">${entries.map(x => `<li>${x}</li
 
 function classroom(t, worked) {
   return notes.map(([id, th, en, contextTh, contextEn, promptTh, promptEn, answerTh, answerEn], i) => {
-    const diagrams = id === 'couple'
-      ? {2: figure('couple-outside', t('จุดอ้างอิง P อยู่ทางซ้ายของแนวแรงทั้งสอง', 'Reference point P lies to the left of both force lines'))}
-      : {};
-    const result = classroomSolutions[id]
-      ? workedSolution(t, classroomSolutions[id], diagrams)
+    const result = classroomSolutions[id] && id !== 'couple'
+      ? workedSolution(t, classroomSolutions[id])
       : paragraph(t(answerTh, answerEn));
     const table = id === 'door' ? `<table><thead><tr><th>${t('สิ่งที่เปลี่ยน', 'Change')}</th><th>${t('สิ่งที่เห็น', 'Observation')}</th></tr></thead><tbody><tr><td>${t('ตำแหน่งและทิศที่ผลักประตู', 'Door push position and direction')}</td><td><span class="blank"></span></td></tr><tr><td>${t('ตำแหน่งตุ้มขวาก่อน–หลังเพิ่มน้ำหนัก', 'Right weight position before and after adding weight')}</td><td><span class="blank"></span></td></tr></tbody></table>` : '';
     const diagram = id === 'arm' ? figure('arm', t('แรงเอียงที่จุด P', 'An oblique force at P'))
@@ -103,9 +101,25 @@ function classroom(t, worked) {
       couple: formula('M_c=Fd', 4),
       supports: formula('\\sum F_y=0', 5),
     }[id] ?? '';
-    const answer = worked ? result + equations : slot(id, result + equations, id === 'couple' ? 37 : 25);
-    return heading(`${i + 1}. ${t(th, en)}`, paragraph(t(contextTh, contextEn)) + diagram + table + paragraph(t(promptTh, promptEn)) + answer);
+    const answer = id === 'couple'
+      ? coupleProof(t, worked, equations)
+      : worked ? result + equations : slot(id, result + equations, 25);
+    return heading(`${i + 1}. ${t(th, en)}`, paragraph(t(contextTh, contextEn)) + diagram + table + paragraph(t(promptTh, promptEn)) + answer, id === 'couple');
   }).join('') + source(book, t('อ่านต่อ · สสวท. ฟิสิกส์ ม.4 เล่ม 2 หัวข้อ 4.4 หน้า 25–40', 'IPST Physics Book 2, section 4.4, printed pp. 25–40'));
+}
+
+function coupleProof(t, worked, summary) {
+  const labels = [
+    t('รอบ O · จุดอยู่ระหว่างแนวแรง', 'About O · between the lines of action'),
+    t('รอบ A · จุดอยู่บนแนวแรง', 'About A · on one line of action'),
+    t('รอบ P · จุดอยู่นอกแนวแรงทั้งสอง', 'About P · outside both lines of action'),
+  ];
+  return classroomSolutions.couple.map((step, index) => {
+    const last = index === 2;
+    const diagram = last ? figure('couple-outside', t('จุดอ้างอิง P อยู่ทางซ้ายของแนวแรงทั้งสอง', 'Reference point P lies to the left of both force lines')) : '';
+    const result = workedSolution(t, [step]) + (last ? summary : '');
+    return `<div class="proof-step" data-print-keep><h3>${labels[index]}</h3>${diagram}${worked ? result : slot(`couple-${index + 1}`, result, index === 1 ? 16 : 26)}</div>`;
+  }).join('');
 }
 
 function reading(t) {

@@ -48,13 +48,14 @@ export function practice(kit) {
         'An insect flies at 0.360 km/h. Its modelled de Broglie wavelength is 2.00 × 10⁻²⁷ m. Find the insect’s mass in milligrams.'),
       worked(t('แปลงอัตราเร็วเป็น m/s ก่อน แล้วจัดสมการ (1) ร่วมกับ p = mv ให้เหลือมวล',
         'Convert the speed to m/s. Rearrange equation (1) using p = mv to isolate the mass.'),[
-        r`v&=(0.360\,\mathrm{km/h})\frac{1000\,\mathrm m}{1\,\mathrm{km}}
-              \frac{1\,\mathrm h}{3600\,\mathrm s}=0.100\,\mathrm{m/s}`,
-        r`\lambda&=\frac{h}{mv}\ \Longrightarrow\ m=\frac{h}{\lambda v}`,
-        r`m&=\frac{6.626\times10^{-34}\,\mathrm{J\,s}}{(2.00\times10^{-27}\,\mathrm m)(0.100\,\mathrm{m/s})}
-          =3.31\times10^{-6}\,\mathrm{kg}`,
-        r`m&=(3.31\times10^{-6}\,\mathrm{kg})\frac{10^6\,\mathrm{mg}}{1\,\mathrm{kg}}
-          =3.31\,\mathrm{mg}`,
+        r`v&=(0.360\,\mathrm{km/h})\frac{1000\,\mathrm m}{1\,\mathrm{km}}\frac{1\,\mathrm h}{3600\,\mathrm s}`,
+        r`&=0.100\,\mathrm{m/s}`,
+        r`\lambda&=\frac{h}{mv}`,
+        r`m&=\frac{h}{\lambda v}`,
+        r`&=\frac{6.626\times10^{-34}\,\mathrm{J\,s}}{(2.00\times10^{-27}\,\mathrm m)(0.100\,\mathrm{m/s})}`,
+        r`&\approx3.31\times10^{-6}\,\mathrm{kg}`,
+        r`&\approx(3.31\times10^{-6}\,\mathrm{kg})\frac{10^6\,\mathrm{mg}}{1\,\mathrm{kg}}`,
+        r`&\approx3.31\,\mathrm{mg}`,
       ],t('แมลงมีมวล 3.31 มิลลิกรัม','The insect has a mass of 3.31 mg.')),
       {height:22, check:'3.31 mg',extra:reference('อิงแบบฝึกหัด 19.3 ข้อ 3 · หน้า 103','Based on Exercise 19.3, Q3 · p. 103')}) +
     task('practice-2',t('ข้อ 2 · ทิศสนามและอัตราส่วน','Question 2 · Field direction and wavelength ratio'),
@@ -63,9 +64,13 @@ export function practice(kit) {
       worked(t('แรงชี้ซ้ายเพราะอิเล็กตรอนมีประจุลบ ขณะที่ยังเคลื่อนไปขวา แรงจึงสวนการเคลื่อนที่และลดพลังงานจลน์',
         'The force points left because the electron has negative charge. While the electron still moves right, the force opposes its motion and reduces its kinetic energy.'),[
         r`\vec F &= -e\vec E`,
-        r`\frac{p_f}{p_i}&=\frac{\sqrt{2m_eK_f}}{\sqrt{2m_eK_i}}
-         =\sqrt{\frac{K_f}{K_i}}=\sqrt{\frac14}=\frac12`,
-        r`\frac{\lambda_f}{\lambda_i}&=\frac{h/p_f}{h/p_i}=\frac{p_i}{p_f}=2`,
+        r`\frac{p_f}{p_i}&=\frac{\sqrt{2m_eK_f}}{\sqrt{2m_eK_i}}`,
+        r`&=\sqrt{\frac{K_f}{K_i}}`,
+        r`&=\sqrt{\frac14}`,
+        r`&=\frac12`,
+        r`\frac{\lambda_f}{\lambda_i}&=\frac{h/p_f}{h/p_i}`,
+        r`&=\frac{p_i}{p_f}`,
+        r`&=2`,
       ],t('โมเมนตัมลดลงครึ่งหนึ่ง ความยาวคลื่นจึงเพิ่มเป็น 2 เท่า',
         'The momentum magnitude halves, so the wavelength doubles.')),
       {height:24, check:t('2 เท่าของค่าเริ่มต้น','2 times the initial value'),
@@ -75,15 +80,20 @@ export function practice(kit) {
         'A photon beam and an electron beam have the same wavelength, 0.300 nm. Find their momentum magnitudes, then the photon energy and the electron kinetic energy.'),
       worked(t('ความยาวคลื่นเท่ากันให้ p เท่ากัน จากนั้นใช้ความสัมพันธ์พลังงานของแต่ละชนิด',
         'Equal wavelengths give equal momentum magnitudes. Then apply the energy relation for each particle.'),[
-        r`p_\gamma=p_e&=\frac{h}{\lambda}=\frac{6.626\times10^{-34}\,\mathrm{J\,s}}{0.300\times10^{-9}\,\mathrm m}
-             \approx2.21\times10^{-24}\,\mathrm{kg\,m/s}`,
-        r`E_\gamma&=pc\approx(2.21\times10^{-24})(2.998\times10^8)\,\mathrm J\approx6.62\times10^{-16}\,\mathrm J`,
-        r`E_\gamma&\approx\frac{6.62\times10^{-16}}{1.602\times10^{-19}}\,\mathrm{eV}
-             =4.13\times10^3\,\mathrm{eV}`,
-        r`K_e&=\frac{p^2}{2m_e}\approx\frac{(2.21\times10^{-24})^2}{2(9.11\times10^{-31})}\,\mathrm J
-          =2.68\times10^{-18}\,\mathrm J`,
-        r`K_e&\approx\frac{2.68\times10^{-18}}{1.602\times10^{-19}}\,\mathrm{eV}
-          =16.7\,\mathrm{eV}`,
+        r`p&=\frac{h}{\lambda}`,
+        r`&=\frac{6.626\times10^{-34}\,\mathrm{J\,s}}{0.300\times10^{-9}\,\mathrm m}`,
+        r`&\approx2.21\times10^{-24}\,\mathrm{kg\,m/s}`,
+        r`E_\gamma&=pc`,
+        r`&=\frac{hc}{\lambda}`,
+        r`&=\frac{(6.626\times10^{-34}\,\mathrm{J\,s})(2.998\times10^8\,\mathrm{m/s})}{0.300\times10^{-9}\,\mathrm m}`,
+        r`&\approx6.62\times10^{-16}\,\mathrm J`,
+        r`&\approx\frac{6.62\times10^{-16}}{1.602\times10^{-19}}\,\mathrm{eV}`,
+        r`&\approx4.13\times10^3\,\mathrm{eV}`,
+        r`K_e&=\frac{p^2}{2m_e}`,
+        r`&\approx\frac{(2.21\times10^{-24})^2}{2(9.11\times10^{-31})}\,\mathrm J`,
+        r`&\approx2.68\times10^{-18}\,\mathrm J`,
+        r`&\approx\frac{2.68\times10^{-18}}{1.602\times10^{-19}}\,\mathrm{eV}`,
+        r`&\approx16.7\,\mathrm{eV}`,
       ],t('โฟตอนมีพลังงาน 4.13 keV และอิเล็กตรอนมีพลังงานจลน์ 16.7 eV',
         'The photon energy is 4.13 keV and the electron kinetic energy is 16.7 eV.')),
       {height:25, check:'2.21 × 10⁻²⁴ kg·m/s · 4.13 keV · 16.7 eV',
@@ -93,11 +103,13 @@ export function practice(kit) {
         'In separate tubes, a student accelerates an electron from rest through 100 V and a proton from rest through 200 V. Which particle has greater kinetic energy? Find the electron-to-proton de Broglie wavelength ratio.'),
       worked(t('ทั้งสองมีขนาดประจุเดียวกัน ใช้ K = eU และคำนวณอัตราส่วนโดยใช้สมการ (1) และ (2)',
         'Both charge magnitudes equal e. Use K = eU, then take the ratio using equations (1) and (2).'),[
-        r`K_e &=100\,\mathrm{eV},\qquad K_p=200\,\mathrm{eV}`,
-        r`\frac{\lambda_e}{\lambda_p} &=\frac{p_p}{p_e}
-          =\sqrt{\frac{2m_pK_p}{2m_eK_e}}`,
+        r`K_e&=100\,\mathrm{eV}`,
+        r`K_p&=200\,\mathrm{eV}`,
+        r`\frac{\lambda_e}{\lambda_p}&=\frac{p_p}{p_e}`,
+        r`&=\sqrt{\frac{2m_pK_p}{2m_eK_e}}`,
         r`&=\sqrt{\frac{(1.67\times10^{-27}\,\mathrm{kg})(200\,\mathrm{eV})}
-          {(9.11\times10^{-31}\,\mathrm{kg})(100\,\mathrm{eV})}}\approx60.55`,
+          {(9.11\times10^{-31}\,\mathrm{kg})(100\,\mathrm{eV})}}`,
+        r`&\approx60.55`,
       ],t('โปรตอนมีพลังงานจลน์สูงกว่า ส่วนความยาวคลื่นของอิเล็กตรอนเป็นประมาณ 60.55 เท่าของโปรตอน',
         'The proton has greater kinetic energy. The electron wavelength is about 60.55 times the proton wavelength.')),
       {height:23, check:t('โปรตอน · อัตราส่วนประมาณ 60.55','Proton · ratio ≈ 60.55'),

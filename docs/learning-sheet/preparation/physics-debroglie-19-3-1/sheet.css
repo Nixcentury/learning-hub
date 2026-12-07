@@ -18,6 +18,7 @@ p { margin:.35em 0 .6em; } a { color:#204f75; }
 figure { margin:1.5mm 0 2.5mm; } figure img { display:block; max-width:100%; height:auto; margin-inline:auto; } figcaption { font-size:.88em; margin-top:.3em; }
 .optical-photos img { width:auto; max-height:34mm; object-fit:contain; }
 .panels img { width:min(100%,146mm); }
+.diffraction-comparison img { width:min(100%,136mm); }
 table { border-collapse:collapse; width:100%; margin:.4em 0 .65em; }
 td,th { border-bottom:.45pt solid #aebbc5; text-align:left; padding:1mm 1.5mm; overflow-wrap:anywhere; } thead th { background:#edf2f6; }
 .banks { border-block:.45pt solid #8296a5; margin:2mm 0; padding:1.5mm 0; } .banks ol { padding-inline-start:1.8em; margin:.3em 0; }
@@ -34,5 +35,4 @@ html[data-hub-print-snapshot] h1,html[data-hub-print-snapshot] h2,html[data-hub-
 html[data-hub-print-snapshot] .opening .running-head { display:none; }
 html[data-hub-print-snapshot] .banks,html[data-hub-print-snapshot] .figure-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
 html[data-hub-print-snapshot] .collision-setup { grid-template-columns:minmax(0,2fr) minmax(0,3fr); }
-html[data-hub-print-snapshot] .nickel-figures img { max-height:56mm; object-fit:contain; }
 html[data-hub-print-snapshot] .self-check { display:block; font-size:.88em; }

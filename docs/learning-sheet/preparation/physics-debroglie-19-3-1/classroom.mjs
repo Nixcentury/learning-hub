@@ -61,17 +61,19 @@ export function classroom(kit) {
       t('จุดเดียวบอกตำแหน่งที่ตรวจพบอิเล็กตรอนหนึ่งตัว ลายแถบจากหลายจุดแสดงการแทรกสอดซึ่งเป็นสมบัติคลื่น',
         'A single dot marks where one electron was detected. The pattern from many dots shows interference, a wave property.')));
 
-  const nickel = group('nickel-and-scale',t('เดวิสสัน–เจอร์เมอร์ · อิเล็กตรอนเลี้ยวเบนจากผลึก','Davisson–Germer · electrons diffract from a crystal'),
-    p(t('คลินตัน โจเซฟ เดวิสสัน และเลสเตอร์ ฮัลเบิร์ต เจอร์เมอร์ ยิงอิเล็กตรอนใส่ผลึกนิกเกิล แล้วเลื่อนตัวตรวจจับเพื่อวัดว่ากระเจิงไปทางไหนมาก',
-      'Clinton Joseph Davisson and Lester Halbert Germer fired electrons at a nickel crystal and moved a detector to see where scattering was strongest.')) +
-    '<div data-print-keep><div class="figure-grid nickel-figures">' +
-    figure('davisson-germer-apparatus.png',t('ลำอิเล็กตรอน → ผลึกนิกเกิล → ตัวตรวจจับ','Electron beam → nickel crystal → detector'),link(openstax + '6-5-de-broglies-matter-waves','OpenStax, Fig. 6.19')) +
-    figure('davisson-germer-intensity.png',t('กราฟที่แรงดันเร่ง 54 V · ยอดใกล้ 50°','Scattered intensity at 54 V · peak near 50°'),link(openstax + '6-5-de-broglies-matter-waves','OpenStax, Fig. 6.20')) +
-    '</div>' +
-    p(t('อะตอมที่เรียงเป็นระเบียบทำให้คลื่นที่กระเจิงมาเสริมกันในบางทิศ คล้ายแสงที่แทรกสอดกัน ยอดใกล้ 50° ในกราฟคือทิศที่ตรวจพบอิเล็กตรอนมากกว่ามุมข้างเคียง',
-        'The regularly spaced atoms make the scattered waves reinforce each other in particular directions, as in light interference. The peak near 50° marks a direction with more detections than neighbouring angles.')) +
-    p(t('ผลการเลี้ยวเบนให้ความยาวคลื่นประมาณ 0.164 nm ใกล้กับ 0.167 nm ที่ตัวอย่าง 3 จะพาคำนวณ',
-        'The diffraction result gives a wavelength of about 0.164 nm, close to the 0.167 nm calculated in Example 3.')) +
+  const nickel = group('nickel-and-scale',t('เดวิสสัน–เจอร์เมอร์ · อิเล็กตรอนเลี้ยวเบนได้','Davisson–Germer · electrons diffract'),
+    '<div class="diffraction-comparison" data-print-keep>' +
+    p(t('<strong>การทดลอง</strong> ยิงลำอิเล็กตรอนใส่ผลึกนิกเกิล แล้ววัดจำนวนอิเล็กตรอนที่กระเจิงออกไปในแต่ละทิศ',
+        '<strong>Experiment</strong> They fired a beam of electrons at a nickel crystal and measured how many electrons scattered in each direction.')) +
+    p(t('<strong>ผล</strong> ตรวจพบอิเล็กตรอนมากเป็นพิเศษในบางทิศ เป็นหลักฐานว่าอิเล็กตรอนเลี้ยวเบนได้เหมือนแสง',
+        '<strong>Result</strong> More electrons reached the detector in certain directions, showing that electrons diffract like light.')) +
+    figure('ipst-electron-light-diffraction.jpg',
+      t('ภาพเปรียบเทียบวงเลี้ยวเบน · ซ้าย อิเล็กตรอน · ขวา แสง',
+        'Diffraction rings · electrons on the left and light on the right'),
+      link('https://www.scimath.org/ebook-physics/item/11559-6-6',
+        t('สสวท. ฟิสิกส์ เล่ม 6 รูป 19.20','IPST Physics, Book 6, Fig. 19.20')),
+      t('ลายวงสว่างสลับมืดจากการเลี้ยวเบนของอิเล็กตรอนทางซ้ายและของแสงทางขวา',
+        'Alternating bright and dark diffraction rings from electrons on the left and light on the right')) +
     '</div>');
 
   const hypothesis = group('derive-wavelength',t('สมการเดอบรอยล์','The de Broglie equation'),

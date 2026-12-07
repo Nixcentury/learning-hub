@@ -22,10 +22,6 @@ export const commonExams = [
       ['นาย B ขยับออกจากกล่องอีก 0.3 เมตร', 'B moves 0.3 m away from the box.'],
       ['นาย B ขยับออกจากกล่องอีก 0.4 เมตร', 'B moves 0.4 m away from the box.'],
     ],
-    answer: [
-      'ตัวเลือก 4 · จากสมดุลแรงในแนวดิ่ง แต่ละคนออกแรงขึ้น (150 + 50) ÷ 2 = 100 N คิดโมเมนต์รอบตำแหน่งนาย A น้ำหนักท่อนไม้มีแขน 1.0 m และน้ำหนักกล่องมีแขน 1.2 m จึงได้ (100 N)d = (50 N)(1.0 m) + (150 N)(1.2 m) ทำให้ d = 2.30 m เดิมทั้งสองคนห่างกัน 2.00 m ดังนั้นนาย B ขยับออกจากกล่อง 0.30 m',
-      'Option 4 · Vertical equilibrium gives each person an upward force of (150 + 50) ÷ 2 = 100 N. About A, the beam weight has a 1.0 m arm and the box has a 1.2 m arm. Thus (100 N)d = (50 N)(1.0 m) + (150 N)(1.2 m), giving d = 2.30 m. The original separation was 2.00 m, so B moves 0.30 m away from the box.',
-    ],
   },
   {
     key: '61-6',
@@ -39,9 +35,5 @@ export const commonExams = [
       '6. In the diagram, CB = BA and the light rigid bar AB can rotate to reach equilibrium. What is the value of θ at equilibrium?',
     ],
     choices: [['15°','15°'], ['30°','30°'], ['45°','45°'], ['60°','60°'], ['75°','75°']],
-    answer: [
-      'ตัวเลือก 4 · แรงตึงเชือกทั้งสองส่วนมีขนาดเท่ากัน T = Mg จากสามเหลี่ยมหน้าจั่ว ABC มุมระหว่าง AB กับ AC ที่ A เท่ากับ θ/2 คิดรอบ B แล้วแรงที่ B มีโมเมนต์เป็นศูนย์ แรงตึงตาม AC ให้โมเมนต์ทวนเข็ม TL sin(θ/2) ส่วนแรงตึงแนวดิ่งให้โมเมนต์ตามเข็ม TL cos θ โดย L = AB เมื่อโมเมนต์หักล้างกัน sin(θ/2) = cos θ = sin(90° − θ) จึงได้ θ = 60°',
-      'Option 4 · The two sections of string have the same tension T = Mg. In isosceles triangle ABC, the angle between AB and AC at A is θ/2. About B, the pivot force has zero moment. The tension along AC gives an anticlockwise moment TL sin(θ/2), while the vertical tension gives a clockwise moment TL cos θ, where L = AB. Equating these gives sin(θ/2) = cos θ = sin(90° − θ), so θ = 60°.',
-    ],
   },
 ];

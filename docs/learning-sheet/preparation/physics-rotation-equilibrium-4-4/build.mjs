@@ -1,6 +1,8 @@
 import { writeFileSync } from 'node:fs';
+import { alignedMath } from '../aligned-math.mjs';
 import { notes, practice, recall } from './content.mjs';
 import { commonExams } from './common-exams.mjs';
+import { classroomSolutions, practiceSolutions, examSolutions } from './solutions.mjs';
 
 const folder = new URL('../../../../public/content/physics/ipst/equilibrium/', import.meta.url);
 const book = 'https://drive.google.com/file/d/1uuLqtGLGlKg3mS82C_H32HzJZreBFcRb/view?usp=drivesdk';
@@ -35,7 +37,14 @@ th{background:#edf2f6}
 .banks ul{margin-top:0;padding-inline-start:1.5em}
 .blank{display:inline-block;min-width:24mm;border-bottom:.5pt solid #8296a5}
 .choices{margin:.25em 0 .6em;padding-inline-start:2em}
-.check{color:#364e5e}
+.check{color:#364e5e;display:none}
+html[data-hub-print-snapshot] .check{display:block}
+.solution{margin:2mm 0}
+.solution p{margin:.4em 0}
+.worked-equations{overflow-x:auto;margin:1mm 0 2mm}
+.worked-equations [data-hub-math="display"]{text-align:left;margin:.2em 0;padding:.1em 0}
+.solution figure{max-width:65mm}
+.formula span{display:inline-block;margin-inline-start:.4em}
 @media(max-width:560px){main{padding:4mm}.banks{grid-template-columns:1fr}}
 html[data-hub-print-snapshot] body{background:white}
 html[data-hub-print-snapshot] main{width:auto;margin:0;padding:0}
@@ -54,6 +63,11 @@ const figures = {
 <path d="M54 76H276" fill="none" stroke="#667d90" stroke-dasharray="4 3"/>
 <circle cx="135" cy="100" r="3" fill="#172b3c"/><text x="47" y="116">A</text><text x="128" y="116">O</text><text x="269" y="116">B</text>
 <text x="40" y="31">F</text><text x="285" y="147">F</text><text x="88" y="71">ℓ₁</text><text x="191" y="71">ℓ₂</text>`,
+  'couple-outside': `<path d="M35 104H268M106 37V142M268 37V142" fill="none" stroke="#667d90" stroke-width="1.5"/>
+<path d="M106 104V46L100 54M106 46L112 54M268 104V151L262 143M268 151L274 143" fill="none" stroke="#235c83" stroke-width="2"/>
+<path d="M35 24H106M106 24H268M35 20V28M106 20V28M268 20V28" fill="none" stroke="#667d90"/>
+<circle cx="35" cy="104" r="3" fill="#172b3c"/><text x="30" y="122">P</text><text x="101" y="122">A</text><text x="257" y="122">B</text>
+<text x="67" y="19">s</text><text x="180" y="19">d</text><text x="116" y="55">F</text><text x="278" y="148">F</text>`,
   beam: `<path d="M35 96H291M99 98L87 120H111Z" stroke="#667d90" fill="none" stroke-width="2"/>
 <path d="M35 43V91L30 82M35 91L40 82M99 43V91L94 82M99 91L104 82M291 43V91L286 82M291 91L296 82" stroke="#235c83" fill="none" stroke-width="2"/>
 <text x="23" y="33">14 N</text><text x="87" y="33">25 N</text><text x="280" y="33">8 N</text>
@@ -63,23 +77,31 @@ const figures = {
 
 const figure = (key, caption) => `<figure><svg viewBox="0 0 330 192" role="img" aria-label="${caption}">${figures[key]}</svg><figcaption>${caption}</figcaption></figure>`;
 const paragraph = value => `<p>${value}</p>`;
+function workedSolution(t, steps, diagrams = {}) {
+  return steps.map(([intro, rows, conclusion], index) => `<div class="solution" data-print-keep>${paragraph(t(...intro))}${diagrams[index] ?? ''}${alignedMath(rows)}${conclusion ? paragraph(t(...conclusion)) : ''}</div>`).join('');
+}
 const heading = (title, body) => `<section class="lesson" data-print-keep><h2>${title}</h2>${body}</section>`;
-const slot = (id, answer, height = 22) => `<div data-sheet-slot="${id}" data-sheet-size="small" data-sheet-layout="block" data-sheet-label-th="เปิดเฉลย" data-sheet-label-en="Reveal answer" style="--sheet-print-height:${height}mm"><div data-sheet-answer>${answer}</div></div>`;
+const slot = (id, answer, height = 22, placeholder = '') => `<div data-sheet-slot="${id}" data-sheet-size="small" data-sheet-layout="block" data-sheet-label-th="เปิดเฉลย" data-sheet-label-en="Reveal answer" style="--sheet-print-height:${height}mm"><div data-sheet-answer>${answer}</div>${placeholder ? `<div data-sheet-placeholder>${placeholder}</div>` : ''}</div>`;
 const formula = (tex, number) => `<p class="formula">\\(${tex}\\) <span>(${number})</span></p>`;
 const source = (url, label) => `<p class="source"><a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a></p>`;
 const choices = entries => `<ol class="choices">${entries.map(x => `<li>${x}</li>`).join('')}</ol>`;
 
 function classroom(t, worked) {
   return notes.map(([id, th, en, contextTh, contextEn, promptTh, promptEn, answerTh, answerEn], i) => {
-    const result = paragraph(t(answerTh, answerEn));
+    const diagrams = id === 'couple'
+      ? {2: figure('couple-outside', t('จุดอ้างอิง P อยู่ทางซ้ายของแนวแรงทั้งสอง', 'Reference point P lies to the left of both force lines'))}
+      : {};
+    const result = classroomSolutions[id]
+      ? workedSolution(t, classroomSolutions[id], diagrams)
+      : paragraph(t(answerTh, answerEn));
     const table = id === 'door' ? `<table><thead><tr><th>${t('สิ่งที่เปลี่ยน', 'Change')}</th><th>${t('สิ่งที่เห็น', 'Observation')}</th></tr></thead><tbody><tr><td>${t('ตำแหน่งและทิศที่ผลักประตู', 'Door push position and direction')}</td><td><span class="blank"></span></td></tr><tr><td>${t('ตำแหน่งตุ้มขวาก่อน–หลังเพิ่มน้ำหนัก', 'Right weight position before and after adding weight')}</td><td><span class="blank"></span></td></tr></tbody></table>` : '';
     const diagram = id === 'arm' ? figure('arm', t('แรงเอียงที่จุด P', 'An oblique force at P'))
       : id === 'couple' ? figure('couple', t('แรงคู่ควบรอบจุด O', 'A couple about O')) : '';
     const equations = {
-      arm: formula('M=F\\ell', 1) + formula('\\ell=r\\sin\\theta,\\quad M=Fr\\sin\\theta', 2),
+      arm: formula('M=F\\ell', 1) + formula('M=Fr\\sin\\theta', 2),
       balance: formula('\\sum M=0', 3),
-      couple: formula('M_c=F(\\ell_1+\\ell_2)=Fd', 4),
-      supports: formula('\\sum F_y=0,\\quad \\sum M=0', 5),
+      couple: formula('M_c=Fd', 4),
+      supports: formula('\\sum F_y=0', 5),
     }[id] ?? '';
     const answer = worked ? result + equations : slot(id, result + equations, id === 'couple' ? 37 : 25);
     return heading(`${i + 1}. ${t(th, en)}`, paragraph(t(contextTh, contextEn)) + diagram + table + paragraph(t(promptTh, promptEn)) + answer);
@@ -113,12 +135,16 @@ function reading(t) {
 }
 
 function exercises(t) {
-  return practice.map(([th, en, checkTh, checkEn, answerTh, answerEn], i) => {
+  return practice.map(([th, en, checkTh, checkEn], i) => {
     const diagram = i === 2 ? figure('beam', t('แท่ง P–O–Q', 'Bar P–O–Q'))
       : i === 5 ? figure('couple', t('แรงคู่ควบ A–O–B', 'Couple A–O–B')) : '';
+    const id = `practice-${i + 1}`;
+    const check = t('ตรวจคำตอบ', 'Check Answer');
+    const shortAnswer = t(checkTh, checkEn);
+    const checkOnScreen = `<div data-no-print>${slot(`check-${id}`, paragraph(shortAnswer), 5, check)}</div>`;
     return heading(t(`ข้อฝึก ${i + 1}`, `Practice ${i + 1}`),
-      paragraph(t(th, en)) + diagram + `<p class="check">Check Answer · ${t(checkTh, checkEn)}</p>`
-      + slot(`practice-${i + 1}`, paragraph(t(answerTh, answerEn)), 24));
+      paragraph(t(th, en)) + diagram + checkOnScreen + `<p class="check">${check} · ${shortAnswer}</p>`
+      + slot(id, workedSolution(t, practiceSolutions[i]), 24));
   }).join('');
 }
 
@@ -127,8 +153,7 @@ function exams(t) {
     paragraph(t('9. แท่งไม้ยาว 20 cm วางตามแนวระดับ เชือกผูกกึ่งกลางไม้ที่ระยะ x = 10 cm แล้วแขวนกับเพดาน เมื่อออกแรงลง 5 N ที่ x = 0 cm ออกแรงลง 3 N ที่ x = 4 cm ต้องออกแรง 8 N ที่ตำแหน่ง x เท่ากับเท่าใดแท่งไม้จึงไม่หมุน (A-Level#67)',
       '9. A 20 cm wooden bar is horizontal and is suspended from the ceiling by a string tied to its midpoint at x = 10 cm. Downward forces of 5 N and 3 N act at x = 0 cm and x = 4 cm. At what position x must an 8 N force act so that the bar does not rotate? (A-Level#67)'))
     + choices(['8.5 cm', '12.5 cm', '15.0 cm', '18.5 cm', '20.0 cm'])
-    + slot('exam-67-9', paragraph(t('ตัวเลือก 4 ในฉบับนี้ · ให้แรง 8 N กดลงทางขวาตามภาพฉบับฟิสิกส์ฟาร์ม ตั้งโมเมนต์รอบขีด 10 cm ได้ (5)(10) + (3)(6) = 8(x − 10) จึงได้ x = 18.5 cm หรือห่างจุดแขวน 8.5 cm',
-      'Option 4 in this copy · Use a downward 8 N force on the right as shown in the Physics Farm diagram. About the 10 cm mark, (5)(10) + (3)(6) = 8(x − 10), so x = 18.5 cm, or 8.5 cm from the suspension point.')), 24)
+    + slot('exam-67-9', workedSolution(t, examSolutions['67-9']), 24)
     + source('https://drive.google.com/file/d/15--h0epmi6Xpz-OndCPlf6sTXAIBjH5e/view', t('ฉบับรวบรวมที่ครูส่ง · PDF หน้า 10', 'Teacher-supplied reconstruction, PDF p. 10'))
     + source('https://www.physicsfarm.org/wp-content/uploads/2025/09/A-level-67-part-1-2.pdf#page=5', t('ภาพทิศแรงจากฟิสิกส์ฟาร์ม · ลำดับตัวเลือกต่างกัน', 'Physics Farm diagram for force direction, with different choice order')));
   const item68 = heading(t('A-Level 2568 · ชุด 1 ข้อ 5', 'A-Level 2568 · Set 1, Question 5'),
@@ -137,8 +162,7 @@ function exams(t) {
     + paragraph(t('<strong>คำถาม</strong> ถ้าไม่ต้องการให้ไม้เมตรนี้หมุน จะต้องแขวนวัตถุมวลกี่กิโลกรัม ที่ตำแหน่ง 20 เซนติเมตร ของไม้เมตร',
       '<strong>Question</strong> What mass in kilograms must be hung at the 20 cm mark so that the rule does not rotate?'))
     + choices(['0.30', '0.40', '0.50', '0.60', '0.70'])
-    + slot('exam-68-5', paragraph(t('ตัวเลือก 5 · คิดรอบขีด 40 cm น้ำหนักไม้เมตรที่ขีด 50 cm มีแขน 10 cm และมวล 0.30 kg มีแขน 40 cm เมื่อใช้แขนของมวลซ้าย 20 cm ได้ 20mg = 10(0.20g) + 40(0.30g) จึงได้ m = 0.70 kg',
-      'Option 5 · Take moments about 40 cm. The rule’s weight acts at 50 cm with a 10 cm arm. The 0.30 kg mass has a 40 cm arm. The left-hand arm is 20 cm, so 20mg = 10(0.20g) + 40(0.30g), giving m = 0.70 kg.')), 24)
+    + slot('exam-68-5', workedSolution(t, examSolutions['68-5']), 24)
     + source('https://assets.mytcas.com/68/answer/tcas68-phy-a-level.pdf#page=6', t('ข้อสอบ ทปอ. หน้า 6', 'Official question, p. 6'))
     + source('https://assets.mytcas.com/68/alevel/alevel-answers.pdf#page=4', t('เฉลย ทปอ. หน้า 4', 'Official key, p. 4')));
   const item66 = `<section class="lesson" data-print-keep><h2>${t('A-Level 2566 · ข้อ 4 · เสถียรภาพ (ต่อยอด)', 'A-Level 2566 · Question 4 · Stability (extension)')}</h2>`
@@ -156,7 +180,7 @@ function exams(t) {
       + `<figure class="exam"><img src="assets/4-4/${item.file}" alt="${t(...item.caption)}"><figcaption>${t(...item.caption)}</figcaption></figure>`
       + (item.afterFigure ? paragraph(t(...item.afterFigure)) : '')
       + choices(item.choices.map(choice => t(...choice)))
-      + slot('exam-common-' + item.key, paragraph(t(...item.answer)), 28)
+      + slot('exam-common-' + item.key, workedSolution(t, examSolutions[item.key]), 28)
       + source(item.url, t('ข้อสอบต้นฉบับ · หน้าพิมพ์ ' + item.page, 'Original scan, printed p. ' + item.page))));
   return item67 + item68 + common.join('') + item66;
 }

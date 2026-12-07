@@ -1,5 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { notes, practice, recall } from './content.mjs';
+import { commonExams } from './common-exams.mjs';
 
 const folder = new URL('../../../../public/content/physics/ipst/equilibrium/', import.meta.url);
 const book = 'https://drive.google.com/file/d/1uuLqtGLGlKg3mS82C_H32HzJZreBFcRb/view?usp=drivesdk';
@@ -150,7 +151,14 @@ function exams(t) {
     + `<figure class="exam"><img src="assets/4-4/alevel-2566-q04-figures.jpg" alt="${t('ตัวเลือกภาพ 1–5 จากข้อสอบต้นฉบับ', 'Five original answer diagrams, labelled 1 to 5')}" width="1200" height="973">${t('<figcaption>ภาพตัวเลือกจากข้อสอบต้นฉบับ</figcaption>', '<figcaption>Original answer diagrams. The Thai labels indicate direction of rotation.</figcaption>')}</figure></section>`
     + `<div class="lesson" data-print-keep>${slot('exam-66-4', paragraph(t('ตัวเลือก 1 · B น้ำสูงและฐานแคบจึงล้มก่อน A กับ C มีระดับน้ำเท่ากัน แต่ C ฐานกว้างกว่า จึงล้มหลัง A',
       'Option 1 · B has a higher water level and a narrow base, so it topples first. A and C have equal water levels, but C has the wider base and topples after A.')), 14)}${source('https://drive.google.com/file/d/1klOoO0dTF6VVRrIFvI5816PB-SR99GwE/view', t('ต้นฉบับในแฟ้ม · หน้าพิมพ์ 10', 'Teacher-supplied original scan, printed p. 10'))}</div>`;
-  return item67 + item68 + item66;
+  const common = commonExams.map(item =>
+    heading(t(...item.title), paragraph(t(...item.beforeFigure))
+      + `<figure class="exam"><img src="assets/4-4/${item.file}" alt="${t(...item.caption)}"><figcaption>${t(...item.caption)}</figcaption></figure>`
+      + (item.afterFigure ? paragraph(t(...item.afterFigure)) : '')
+      + choices(item.choices.map(choice => t(...choice)))
+      + slot('exam-common-' + item.key, paragraph(t(...item.answer)), 28)
+      + source(item.url, t('ข้อสอบต้นฉบับ · หน้าพิมพ์ ' + item.page, 'Original scan, printed p. ' + item.page))));
+  return item67 + item68 + common.join('') + item66;
 }
 
 function document(kind) {

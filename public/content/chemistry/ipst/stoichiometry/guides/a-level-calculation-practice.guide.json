@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "chemistry-a-level-calculation-practice",
+    "revision": "2026-12-11-1",
+    "sha256": "b3fdee5c8f150198fcf61084bfe73fadeac92c49ca3c6d1e81ac5e6dd4267357"
+  },
+  "title": {
+    "th": "ฝึกคำนวณเคมี A-Level (บูรณาการบทอื่น)",
+    "en": "A-Level Chemistry Calculations (Cross-Topic Practice)"
+  },
+  "prerequisites": {
+    "th": "ดุลสมการและแปลงกรัม ปริมาตร หรือความเข้มข้นเป็นโมลได้",
+    "en": "Balance equations and convert mass, volume or concentration to moles."
+  },
+  "goal": {
+    "th": "เลือก ICF หรือ ICE ตามปฏิกิริยา แล้วใช้แถวสุดท้ายคำนวณปริมาณที่โจทย์ถาม",
+    "en": "Choose ICF or ICE based on the reaction and use the final row to find the requested quantity."
+  },
+  "steps": [
+    {
+      "id": "stoichiometry",
+      "title": {
+        "th": "ปริมาณสัมพันธ์",
+        "en": "Stoichiometry"
+      },
+      "summary": {
+        "th": "ใน ICF ใช้ mol และเขียนแถว C ตามสัมประสิทธิ์สมการดุล\nสำหรับปฏิกิริยาต่อเนื่อง ให้นำเฉพาะปริมาณที่ส่งจริงจาก F ของขั้นแรกไปลง I ของขั้นที่สอง",
+        "en": "Use mol in ICF and follow the balanced coefficients in C.\nFor sequential reactions, carry only the transferred amount from F into the next I row."
+      },
+      "story": {
+        "th": "เทียบข้อ 1 ที่อ่านจากแถว F กับข้อ 5 ที่ใช้ผลวัดย้อนหาแถว I",
+        "en": "Compare reading F in Question 1 with using a measurement to work backwards in Question 5."
+      },
+      "action": {
+        "th": "ทำข้อ 1, 2 และ 4 โดยบอกสารกำหนดปริมาณและหน่วยก่อนคำนวณ",
+        "en": "Do Questions 1, 2 and 4. Identify the limiting reactant and table unit before calculating."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "moles-to-atoms"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "precipitation-remainder"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "two-stage-transfer"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "two-gas-measurements"
+          },
+          "label": {
+            "th": "ข้อ 5",
+            "en": "Question 5"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้าส่งต่อ CaO เพียงบางส่วน ต้องใช้ค่าจากตารางแรกอย่างไร",
+          "en": "If only part of the CaO is transferred, how should you use the first table?"
+        },
+        "answer": {
+          "th": "คูณ F ของ CaO ด้วยสัดส่วนที่ส่ง แล้วลงผลใน I ของขั้นที่สอง",
+          "en": "Multiply the CaO amount in F by the transfer fraction before entering it in the second I row."
+        }
+      },
+      "after": {
+        "th": "ย้อนหาปริมาณเดิมจากแก๊สสองช่วงในข้อ 5",
+        "en": "Recover the original amounts from both gas measurements in Question 5."
+      }
+    },
+    {
+      "id": "chemical-formulas",
+      "title": {
+        "th": "ย้อนหาสูตรเคมี",
+        "en": "Determining chemical formulas"
+      },
+      "summary": {
+        "th": "โมล C มาจาก CO₂ และโมล H เป็นสองเท่าของโมล H₂O\nสูตรอย่างง่ายมาจากอัตราส่วนอะตอม ส่วนสูตรโมเลกุลต้องใช้มวลต่อโมลเพิ่ม",
+        "en": "CO₂ gives the amount of C atoms and H₂O gives twice its amount of H atoms.\nAn atomic ratio gives the empirical formula. Molar mass then fixes the molecular formula."
+      },
+      "story": {
+        "th": "ถามว่าการนับโมลโมเลกุลกับการนับโมลอะตอมต่างกันอย่างไร",
+        "en": "Ask how counting moles of molecules differs from counting moles of atoms."
+      },
+      "action": {
+        "th": "ทำข้อ 6 แล้วเทียบฐานคำนวณต่อ mol ของ P ในข้อ 7",
+        "en": "Do Question 6 and compare masses per mole of P in Question 7."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "combustion-formula"
+          },
+          "label": {
+            "th": "ข้อ 6",
+            "en": "Question 6"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "salt-identification"
+          },
+          "label": {
+            "th": "ข้อ 7",
+            "en": "Question 7"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้าสูตรอย่างง่ายคือ CH₂O และมวลต่อโมลจริงเป็นสองเท่า สูตรโมเลกุลคืออะไร",
+          "en": "If the empirical formula is CH₂O and the molar mass is twice its formula mass, what is the molecular formula?"
+        },
+        "answer": {
+          "th": "C₂H₄O₂ เพราะคูณเลขห้อยทุกธาตุด้วยสอง",
+          "en": "C₂H₄O₂. Multiply every subscript by two."
+        }
+      },
+      "after": {
+        "th": "ในข้อ 7 ตรวจจำนวน P ต่อหน่วยสูตรก่อนเทียบตัวเลือก",
+        "en": "In Question 7, check the number of P atoms per formula unit before comparing options."
+      }
+    },
+    {
+      "id": "chemical-equilibrium",
+      "title": {
+        "th": "สมดุลเคมี",
+        "en": "Chemical equilibrium"
+      },
+      "summary": {
+        "th": "รวมโมลแล้วหารด้วยปริมาตรรวมเพื่อกรอกแถว I ใน ICE\nใช้ Qc เทียบ Kc เพื่อเลือกทิศ และใช้แถว E ตั้งนิพจน์ Kc",
+        "en": "Combine amounts, then divide by the total volume for I in ICE.\nCompare Qc with Kc for direction. Substitute E into the Kc expression."
+      },
+      "story": {
+        "th": "เทียบข้อ 8 ที่ให้ Kc กับข้อ 9 ที่ให้ผลวัดที่สมดุล",
+        "en": "Compare Question 8, which gives Kc, with Question 9, which gives an equilibrium measurement."
+      },
+      "action": {
+        "th": "ทำข้อ 8 และ 9 แล้วแก้ข้อ 10 โดยนับเฉพาะอะตอมใน NO₂",
+        "en": "Do Questions 8 and 9, then count only the atoms in NO₂ in Question 10."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "equilibrium-already-present"
+          },
+          "label": {
+            "th": "ข้อ 8",
+            "en": "Question 8"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "measured-equilibrium"
+          },
+          "label": {
+            "th": "ข้อ 9",
+            "en": "Question 9"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "equilibrium-oxygen-atoms"
+          },
+          "label": {
+            "th": "ข้อ 10",
+            "en": "Question 10"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้า Qc น้อยกว่า Kc ปฏิกิริยาสุทธิไปทางใด",
+          "en": "If Qc is smaller than Kc, which way does the reaction proceed overall?"
+        },
+        "answer": {
+          "th": "ไปข้างหน้า ตามสมการที่เขียน",
+          "en": "Forward for the equation as written."
+        }
+      },
+      "after": {
+        "th": "ตรวจเครื่องหมายและสัมประสิทธิ์ของแถว C ในข้อ 10",
+        "en": "Check the signs and coefficients in the C row in Question 10."
+      }
+    },
+    {
+      "id": "acid-base",
+      "title": {
+        "th": "สมดุลกรด–เบส",
+        "en": "Acid–base equilibrium"
+      },
+      "summary": {
+        "th": "ใช้ ICF หน่วย mol สำหรับสะเทิน แล้วแปลง F เป็น mol/L ก่อนตั้ง ICE\nก่อนสมมูลอาจมีบัฟเฟอร์ ส่วนที่สมมูลของกรดอ่อนกับเบสแก่ต้องพิจารณาไฮโดรลิซิส",
+        "en": "Use ICF in mol for neutralisation. Convert F to mol/L before setting up ICE.\nA buffer can form before equivalence. Weak acid–strong base equivalence requires a hydrolysis calculation."
+      },
+      "story": {
+        "th": "เทียบสารที่เหลือหลังสะเทินในข้อ 13 กับข้อ 14",
+        "en": "Compare the species left after neutralisation in Questions 13 and 14."
+      },
+      "action": {
+        "th": "ทำข้อ 11 และ 12 แล้วเลือกสมการสมดุลจากแถว F ในข้อ 13 และ 14",
+        "en": "Do Questions 11 and 12. Choose the equilibrium reaction using F in Questions 13 and 14."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "titration-after-dilution"
+          },
+          "label": {
+            "th": "ข้อ 11",
+            "en": "Question 11"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "ka-from-ph"
+          },
+          "label": {
+            "th": "ข้อ 12",
+            "en": "Question 12"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "buffer-formation"
+          },
+          "label": {
+            "th": "ข้อ 13",
+            "en": "Question 13"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "equivalence-hydrolysis"
+          },
+          "label": {
+            "th": "ข้อ 14",
+            "en": "Question 14"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เมื่อเหลือ A⁻ ที่จุดสมมูล ตาราง ICE ต้องติดตามการเกิดไอออนใด",
+          "en": "When A⁻ remains at equivalence, which ion does the ICE table track forming?"
+        },
+        "answer": {
+          "th": "OH⁻ จากปฏิกิริยาไฮโดรลิซิสของ A⁻ กับน้ำ",
+          "en": "OH⁻ from hydrolysis of A⁻ with water."
+        }
+      },
+      "after": {
+        "th": "ตรวจเงื่อนไขค่าประมาณก่อนสรุป pH",
+        "en": "Check the approximation before reporting pH."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ใช้โมลเชื่อมสมการปฏิกิริยา สูตรเคมี และสมดุล โดยแยกแถวสุดท้ายให้ตรงกับสิ่งที่ถาม",
+    "en": "Use moles to connect reaction equations, formulas and equilibria. Read the final row that matches the quantity asked for."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "เมื่อต้องต่อ ICF ไป ICE ควรคัดค่าใดและต้องแปลงอย่างไร",
+      "en": "When moving from ICF to ICE, what do you carry forward and how do you convert it?"
+    },
+    "answer": {
+      "th": "ใช้โมลของสารที่ยังเกี่ยวข้องจากแถว F หารด้วยปริมาตรรวม แล้วกรอกแถว I ของ ICE",
+      "en": "Take the relevant moles from F, divide by the total volume, and enter the result in I of ICE."
+    }
+  }
+}

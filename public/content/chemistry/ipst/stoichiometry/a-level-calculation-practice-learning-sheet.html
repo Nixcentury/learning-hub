@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="th" data-learning-html data-learning-sheet="1"
-  data-sheet-guide="guides/a-level-calculation-practice.guide.json" data-sheet-revision="2026-12-11-2"
+  data-sheet-guide="guides/a-level-calculation-practice.guide.json" data-sheet-revision="2026-12-11-3"
   data-print-blank-sizing="preset"
   data-print-subject-th="เคมี" data-print-subject-en="Chemistry"
   data-print-chapter-th="ปริมาณสัมพันธ์" data-print-chapter-en="Stoichiometry"
@@ -43,7 +43,6 @@
   .practice [data-hub-math] mjx-container > svg { max-width: 100% !important; height: auto !important; }
   .practice [data-sheet-slot] { --sheet-width: 100%; --sheet-print-height: 19mm; margin-top: 7px; }
   .practice [data-sheet-slot].long-work { --sheet-print-height: 23mm; }
-  .practice [data-sheet-slot].with-template { --sheet-print-height: 11mm; }
   .practice [data-sheet-answer] { padding: 2px 2px 4px; min-width: 0; }
   .practice .method { color: #154b48; font-weight: 650; }
   .table-note { font-weight: 650; color: #154b48; }
@@ -52,10 +51,6 @@
   .practice thead { background: #eaf3f1; }
   .practice tbody tr.change { font-weight: 650; background: #f1f6f5; }
   .practice .reaction-table th:first-child { width: 13%; }
-  .practice .teacher-template { margin: 8px 0 3px; }
-  .practice .teacher-template td { height: 23px; }
-  html[data-sheet-print-edition="answers"] .practice .teacher-template,
-  html:has([data-hub-sheet-open="true"].with-template) .practice .teacher-template { display: none; }
   @media (max-width: 550px) {
     .practice { padding: 9px 8px 20px; }
     .practice-banner, .practice-problem { padding: 11px 10px; }
@@ -75,7 +70,8 @@
   html[data-hub-print-snapshot] .practice .reference-panel { margin: 3px 0 7px; padding: 5px 7px; }
   html[data-hub-print-snapshot] .practice-problem { border: 0; border-top: 1px solid #cbd0cc; border-radius: 0; padding: 6px 0 1px; margin: 3px 0; }
   html[data-hub-print-snapshot] .practice th, html[data-hub-print-snapshot] .practice td { padding: 2px 4px; }
-  html[data-hub-print-snapshot] .practice .teacher-template td { height: 17px; }
+  html[data-sheet-print-edition="blank"] .practice [data-sheet-slot] { --sheet-print-height: 48mm; }
+  html[data-sheet-print-edition="blank"] .practice [data-sheet-slot].long-work { --sheet-print-height: 55mm; }
   html[data-hub-print-snapshot] .practice :is(h1, h2, h3, .practice-note, .method, .table-note, .part-label, .choice-list strong) { color: inherit; }
   html[data-hub-print-snapshot] .practice .reference-panel { background: transparent; border-color: #59615d; }
   html[data-hub-print-snapshot] .practice :is(thead, tbody tr.change) { background: transparent; }
@@ -95,10 +91,9 @@
 </header>
 <section class="reference-panel" data-guide-anchor="reference-equations"><h2>สมการอ้างอิง</h2><dl><dt>(1) \(n=\frac{m}{M},\quad n=cV,\quad n=\frac{V_{\mathrm{gas}}}{V_\mathrm m}\)</dt><dd>แปลงปริมาณเป็นโมลก่อนกรอกแถว I</dd><dt>(2) \(N=nN_\mathrm A\)</dt><dd>นับจำนวนอะตอมต่อโมเลกุลหรือหน่วยสูตรก่อนใช้ค่าคงที่อาโวกาโดร</dd><dt>(3) \(\mathrm{\%\,yield}=\frac{m_\mathrm{actual}}{m_\mathrm{theoretical}}\times100\%\)</dt><dd>เทียบมวลจริงกับมวลตามทฤษฎีของผลิตภัณฑ์ชนิดเดียวกัน</dd><dt>(4) \(Q_\mathrm c=\frac{[\mathrm{C}]^c}{[\mathrm{A}]^a[\mathrm{B}]^b}\)</dt><dd>สำหรับ \(a\mathrm{A}+b\mathrm{B}\rightleftharpoons c\mathrm{C}\) อัตราส่วนนี้เท่ากับ \(K_\mathrm c\) ที่สมดุล ใช้สัมประสิทธิ์จากสมการดุล</dd><dt>(5) \(\mathrm{pH}=-\log[\ce{H3O+}],\quad \mathrm{pOH}=-\log[\ce{OH-}],\quad K_\mathrm aK_\mathrm b=K_\mathrm w\)</dt><dd>ใช้ความเข้มข้นที่สมดุลในหน่วย mol/L ความสัมพันธ์ระหว่างค่าคงที่ใช้กับคู่กรด–เบส</dd></dl></section>
 <section class="practice-section" data-guide-anchor="stoichiometry"><h2>ปริมาณสัมพันธ์</h2>
-<article class="practice-problem" data-problem="1">
+<article class="practice-problem" data-problem="1" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>1. จากโมลสู่จำนวนอะตอม</h3><p>อะลูมิเนียมมวล 5.40 g ทำปฏิกิริยากับแก๊สออกซิเจน 0.180 mol จนสารกำหนดปริมาณหมด กำหนด M(Al) = 27.0 g/mol</p><div class="prompt-reaction"><div class="mathline">\[\ce{4Al(s) + 3O2(g) -&gt; 2Al2O3(s)}\]</div></div><ol type="a"><li><span class="part-label">ก.</span> หาโมลเริ่มต้นของ Al และระบุสารกำหนดปริมาณ</li><li><span class="part-label">ข.</span> เหลือ O₂ และเกิด Al₂O₃ อย่างละกี่โมล</li><li><span class="part-label">ค.</span> ใน Al₂O₃ ที่เกิดขึ้นมีอะตอมออกซิเจนกี่อะตอม</li></ol></div>
-<div class="teacher-template" data-print-keep><p class="table-note">ICF (mol)</p><table class="reaction-table" data-print-keep><thead><tr><th scope="col"></th><th scope="col">\(\ce{Al}\)</th><th scope="col">\(\ce{O2}\)</th><th scope="col">\(\ce{Al2O3}\)</th></tr></thead><tbody><tr><th scope="row">I</th><td></td><td></td><td></td></tr><tr class="change"><th scope="row">C</th><td></td><td></td><td></td></tr><tr><th scope="row">F</th><td></td><td></td><td></td></tr></tbody></table></div>
-<div class="with-template" data-sheet-slot="moles-to-atoms" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 1 From moles to atoms" data-sheet-label-th="ข้อ 1 จากโมลสู่จำนวนอะตอม">
+<div class="regular-work" data-sheet-slot="moles-to-atoms" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 1 From moles to atoms" data-sheet-label-th="ข้อ 1 จากโมลสู่จำนวนอะตอม">
 <div data-sheet-answer>
 <p class="method">ใช้สมการ (1), (2)</p>
 <p>(ก) แปลงมวล Al เป็นโมล แล้วหารโมลเริ่มต้นด้วยสัมประสิทธิ์ของสารนั้น ค่าของ Al น้อยกว่า จึงเป็นสารกำหนดปริมาณ</p>
@@ -111,7 +106,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="2">
+<article class="practice-problem" data-problem="2" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>2. ไอออนที่เหลือหลังตกตะกอน</h3><p>ผสมแคลเซียมคลอไรด์ 0.200 mol/L ปริมาตร 150.0 mL กับโซเดียมคาร์บอเนต 0.400 mol/L ปริมาตร 100.0 mL ให้เกลือที่ละลายน้ำแตกตัวสมบูรณ์ ตกตะกอนจนไอออนที่เป็นสารกำหนดปริมาณหมด และถือว่าปริมาตรสารละลายบวกกันได้ ให้ละเลยไฮโดรลิซิสของคาร์บอเนต กำหนด M(CaCO₃) = 100 g/mol</p><ol type="a"><li><span class="part-label">ก.</span> เขียนสมการไอออนิกสุทธิ และหาโมลเริ่มต้นของ Ca²⁺ และ CO₃²⁻</li><li><span class="part-label">ข.</span> หามวลแคลเซียมคาร์บอเนตที่ตกตะกอน</li><li><span class="part-label">ค.</span> เลือกความเข้มข้นของคาร์บอเนตไอออนที่เหลือในสารละลาย</li></ol><ul class="choice-list"><li><strong>A.</strong>0.0100 mol/L</li><li><strong>B.</strong>0.0250 mol/L</li><li><strong>C.</strong>0.0400 mol/L</li><li><strong>D.</strong>0.100 mol/L</li><li><strong>E.</strong>0.160 mol/L</li></ul></div>
 
 <div class="regular-work" data-sheet-slot="precipitation-remainder" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 2 Ions left after precipitation" data-sheet-label-th="ข้อ 2 ไอออนที่เหลือหลังตกตะกอน">
@@ -128,7 +123,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="3">
+<article class="practice-problem" data-problem="3" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>3. ความบริสุทธิ์และผลได้ร้อยละ</h3><p>แร่ตัวอย่างมวล 10.5 g มีแมกนีเซียมคาร์บอเนตร้อยละ 80.0 โดยมวล สิ่งเจือปนไม่ทำปฏิกิริยา หลังให้ความร้อนแยกแมกนีเซียมออกไซด์บริสุทธิ์ได้ 3.00 g กำหนด M(MgCO₃) = 84.0 g/mol และ M(MgO) = 40.0 g/mol</p><div class="prompt-reaction"><div class="mathline">\[\ce{MgCO3(s) -&gt; MgO(s) + CO2(g)}\]</div></div><ol type="a"><li><span class="part-label">ก.</span> หามวลและโมลของ MgCO₃ ในแร่ตัวอย่าง</li><li><span class="part-label">ข.</span> หามวลตามทฤษฎีของ MgO เมื่อ MgCO₃ สลายตัวหมด</li><li><span class="part-label">ค.</span> เลือกผลได้ร้อยละของ MgO</li></ol><ul class="choice-list"><li><strong>A.</strong>75.0%</li><li><strong>B.</strong>28.6%</li><li><strong>C.</strong>60.0%</li><li><strong>D.</strong>71.4%</li><li><strong>E.</strong>93.8%</li></ul></div>
 
 <div class="regular-work" data-sheet-slot="purity-yield" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 3 Purity and percentage yield" data-sheet-label-th="ข้อ 3 ความบริสุทธิ์และผลได้ร้อยละ">
@@ -145,7 +140,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="4">
+<article class="practice-problem" data-problem="4" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>4. ส่งต่อผลิตภัณฑ์ข้ามสองปฏิกิริยา</h3><p>แคลเซียมคาร์บอเนตบริสุทธิ์มวล 20.0 g สลายตัวหมด นำแคลเซียมออกไซด์ที่เกิดขึ้นเพียงร้อยละ 75.0 ไปยังภาชนะที่สอง จากนั้นให้ทำปฏิกิริยากับกรดไฮโดรคลอริก 1.00 mol/L ปริมาตร 250.0 mL จนสารกำหนดปริมาณหมด ให้ปริมาตรสารละลายสุดท้ายเท่ากับ 250.0 mL กำหนด M(CaCO₃) = 100 g/mol</p><div class="prompt-reaction"><p class="practice-note">ขั้นที่ 1</p><div class="mathline">\[\ce{CaCO3(s) -&gt; CaO(s) + CO2(g)}\]</div></div>
 <div class="prompt-reaction"><p class="practice-note">ขั้นที่ 2</p><div class="mathline">\[\ce{CaO(s) + 2HCl(aq) -&gt; CaCl2(aq) + H2O(l)}\]</div></div><ol type="a"><li><span class="part-label">ก.</span> หาโมล CaO ที่เกิดในขั้นที่ 1 และโมลที่ส่งไปขั้นที่ 2</li><li><span class="part-label">ข.</span> ระบุสารกำหนดปริมาณในขั้นที่ 2 และหาโมล CaO ที่เหลือ</li><li><span class="part-label">ค.</span> ตอบความเข้มข้นของแคลเซียมคลอไรด์ที่เกิดขึ้นในหน่วย mol/L เป็นทศนิยมสองตำแหน่ง</li></ol></div>
 
@@ -166,7 +161,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="5">
+<article class="practice-problem" data-problem="5" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>5. ย้อนหาสารตั้งต้นจากแก๊สสองช่วง</h3><p>ของผสมแห้งมีเพียงโพแทสเซียมไฮโดรเจนคาร์บอเนตและโพแทสเซียมคาร์บอเนต เมื่อให้ความร้อนจนไฮโดรเจนคาร์บอเนตสลายตัวหมด ได้แก๊สคาร์บอนไดออกไซด์ 1.12 L นำของแข็งที่เหลือหลังเย็นลงไปทำปฏิกิริยากับกรดไฮโดรคลอริกเกินพอ ได้แก๊สคาร์บอนไดออกไซด์เพิ่มอีก 3.36 L ปริมาตรแก๊สทั้งสองวัดที่ STP กำหนด M(K₂CO₃) = 138 g/mol</p><div class="prompt-reaction"><div class="mathline">\[\ce{2KHCO3(s) -&gt; K2CO3(s) + CO2(g) + H2O(g)}\]</div></div>
 <div class="prompt-reaction"><div class="mathline">\[\ce{K2CO3(s) + 2HCl(aq) -&gt; 2KCl(aq) + CO2(g) + H2O(l)}\]</div></div><ol type="a"><li><span class="part-label">ก.</span> หาโมล CO₂ ที่เกิดในแต่ละขั้น</li><li><span class="part-label">ข.</span> หาโมลเริ่มต้นของ KHCO₃ และ K₂CO₃ ในของผสมแห้ง</li><li><span class="part-label">ค.</span> ตอบมวล K₂CO₃ ในของผสมเดิมเป็นกรัม โดยเขียนทศนิยมสองตำแหน่ง</li></ol></div>
 
@@ -188,7 +183,7 @@
 </article>
 </section>
 <section class="practice-section" data-guide-anchor="chemical-formulas"><h2>ย้อนหาสูตรเคมี</h2>
-<article class="practice-problem" data-problem="6">
+<article class="practice-problem" data-problem="6" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>6. จากผลเผาไหม้สู่สูตรโมเลกุล</h3><p>สารบริสุทธิ์ชนิดหนึ่งประกอบด้วยคาร์บอน ไฮโดรเจน และออกซิเจนเท่านั้น เมื่อเผาไหม้อย่างสมบูรณ์ สารตัวอย่างมวล 0.900 g ให้ CO₂ 1.32 g และ H₂O 0.540 g ที่อุณหภูมิและความดันเดียวกัน ไอของสารมีความหนาแน่นเป็น 15.0 เท่าของฮีเลียม ให้แก๊สทั้งคู่มีพฤติกรรมแบบแก๊สอุดมคติ และใช้มวลต่อโมลหน่วย g/mol ของ C 12.0, H 1.00, O 16.0 และ He 4.00</p><ol type="a"><li><span class="part-label">ก.</span> หาโมลอะตอมของคาร์บอน ไฮโดรเจน และออกซิเจนที่มีอยู่เดิมในตัวอย่าง</li><li><span class="part-label">ข.</span> หาสูตรอย่างง่ายหรือสูตรเอมพิริคัล</li><li><span class="part-label">ค.</span> หามวลต่อโมลและเลือกสูตรโมเลกุล</li></ol><ul class="choice-list"><li><strong>A.</strong>CH₂O</li><li><strong>B.</strong>C₂H₄O₂</li><li><strong>C.</strong>C₂H₂O₂</li><li><strong>D.</strong>C₂H₄O</li><li><strong>E.</strong>C₃H₆O₃</li></ul></div>
 
 <div class="long-work" data-sheet-slot="combustion-formula" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 6 From combustion data to a molecular formula" data-sheet-label-th="ข้อ 6 จากผลเผาไหม้สู่สูตรโมเลกุล">
@@ -202,7 +197,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="7">
+<article class="practice-problem" data-problem="7" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>7. ระบุสูตรของเกลือจากของผสม</h3><p>ของผสมแห้งมวล 12.60 g มีเพียง K₂SO₄ และเกลือโพแทสเซียมฟอสเฟตหนึ่งชนิดจากตัวเลือก ละลายของผสมทั้งหมดจนได้สารละลาย 250.0 mL ผลวิเคราะห์ธาตุรวมพบอะตอม S 0.100 mol และอะตอม P 0.200 mol ต่อสารละลายหนึ่งลิตร กำหนดมวลต่อโมลของอะตอมหน่วย g/mol ของ K 39.0, S 32.0, P 31.0, O 16.0 และ H 1.00</p><ol type="a"><li><span class="part-label">ก.</span> หาโมลและมวลของ K₂SO₄ ในของผสมเดิม</li><li><span class="part-label">ข.</span> หามวลของเกลือที่ไม่ทราบชนิดและโมลอะตอม P ในเกลือนั้น</li><li><span class="part-label">ค.</span> เลือกสูตรหน่วยของเกลือที่ไม่ทราบชนิด</li></ol><ul class="choice-list"><li><strong>A.</strong>KH₂PO₄</li><li><strong>B.</strong>K₂HPO₄</li><li><strong>C.</strong>K₃PO₄</li><li><strong>D.</strong>K₅P₃O₁₀</li><li><strong>E.</strong>K₄P₂O₇</li></ul></div>
 
 <div class="regular-work" data-sheet-slot="salt-identification" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 7 Identifying a salt in a mixture" data-sheet-label-th="ข้อ 7 ระบุสูตรของเกลือจากของผสม">
@@ -221,7 +216,7 @@
 </article>
 </section>
 <section class="practice-section" data-guide-anchor="chemical-equilibrium"><h2>สมดุลเคมี</h2>
-<article class="practice-problem" data-problem="8">
+<article class="practice-problem" data-problem="8" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>8. สมดุลเมื่อมีผลิตภัณฑ์ตั้งแต่ต้น</h3><p>ภาชนะปริมาตรคงที่ 2.00 L มี A 1.00 mol, B 1.00 mol และ C 0.400 mol ตั้งแต่ต้น ที่อุณหภูมินี้ ปฏิกิริยาของแก๊สด้านล่างมี Kc เท่ากับ 4.00 ให้ x ในหน่วย mol/L แทนความเข้มข้นของ A ที่ลดลงเมื่อปฏิกิริยาไปข้างหน้า</p><div class="prompt-reaction"><div class="mathline">\[\ce{A(g) + B(g) &lt;=&gt; 2C(g)}\]</div></div><ol type="a"><li><span class="part-label">ก.</span> หาความเข้มข้นเริ่มต้นทั้งสามชนิด และเปรียบเทียบ Qc กับ Kc</li><li><span class="part-label">ข.</span> เขียนตาราง ICE และคำนวณ x</li><li><span class="part-label">ค.</span> เลือกความเข้มข้นของ C ที่สมดุล</li></ol><ul class="choice-list"><li><strong>A.</strong>0.200 mol/L</li><li><strong>B.</strong>0.300 mol/L</li><li><strong>C.</strong>0.400 mol/L</li><li><strong>D.</strong>0.600 mol/L</li><li><strong>E.</strong>1.20 mol/L</li></ul></div>
 
 <div class="regular-work" data-sheet-slot="equilibrium-already-present" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 8 Equilibrium with product already present" data-sheet-label-th="ข้อ 8 สมดุลเมื่อมีผลิตภัณฑ์ตั้งแต่ต้น">
@@ -238,7 +233,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="9">
+<article class="practice-problem" data-problem="9" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>9. ใช้ผลวัดย้อนหา Kc</h3><p>มอนอเมอร์ R รวมตัวเป็นไดเมอร์ R₂ ในสถานะแก๊ส ทันทีหลังผสมแก๊ส ความเข้มข้นของ R และ R₂ เท่ากับ 0.100 mol/L และ 0.200 mol/L ตามลำดับ เมื่อระบบเข้าสู่สมดุลที่อุณหภูมิและปริมาตรคงที่ วัด [R] ได้ 0.250 mol/L</p><div class="prompt-reaction"><div class="mathline">\[\ce{2R(g) &lt;=&gt; R2(g)}\]</div></div><ol type="a"><li><span class="part-label">ก.</span> ระบุทิศทางการเปลี่ยนแปลงสุทธิและอธิบายว่าทราบจากผลวัดอย่างไร</li><li><span class="part-label">ข.</span> ใช้ตาราง ICE หาความเข้มข้นของ R₂ ที่สมดุล</li><li><span class="part-label">ค.</span> หาค่าตัวเลขของ Kc เป็นทศนิยมสองตำแหน่ง</li></ol></div>
 
 <div class="regular-work" data-sheet-slot="measured-equilibrium" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 9 Using a measurement to find Kc" data-sheet-label-th="ข้อ 9 ใช้ผลวัดย้อนหา Kc">
@@ -254,7 +249,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="10">
+<article class="practice-problem" data-problem="10" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>10. รวมแก๊สสองภาชนะแล้วนับอะตอมออกซิเจน</h3><p>ภาชนะสองใบต่อกันด้วยวาล์วที่ปิดอยู่ ใบแรกมี N₂O₄ 0.200 mol และ NO₂ 0.200 mol ใบที่สองมีเพียง N₂O₄ 0.400 mol หลังเปิดวาล์ว แก๊สมีปริมาตรรวม 2.00 L ที่อุณหภูมิคงที่นี้ ปฏิกิริยาด้านล่างมี Kc เท่ากับ 0.160</p><div class="prompt-reaction"><div class="mathline">\[\ce{N2O4(g) &lt;=&gt; 2NO2(g)}\]</div></div><ol type="a"><li><span class="part-label">ก.</span> หาความเข้มข้นของแก๊สทั้งสองทันทีหลังผสมก่อนเกิดปฏิกิริยา และระบุทิศทางการเปลี่ยนแปลงสุทธิ</li><li><span class="part-label">ข.</span> ใช้ตาราง ICE หาความเข้มข้นของ NO₂ ที่สมดุล</li><li><span class="part-label">ค.</span> ที่สมดุล เฉพาะในโมเลกุล NO₂ มีอะตอมออกซิเจนกี่อะตอม</li></ol></div>
 
 <div class="long-work" data-sheet-slot="equilibrium-oxygen-atoms" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 10 Two vessels and oxygen atom counting" data-sheet-label-th="ข้อ 10 รวมแก๊สสองภาชนะแล้วนับอะตอมออกซิเจน">
@@ -273,7 +268,7 @@
 </article>
 </section>
 <section class="practice-section" data-guide-anchor="acid-base"><h2>สมดุลกรด–เบส</h2>
-<article class="practice-problem" data-problem="11">
+<article class="practice-problem" data-problem="11" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>11. เจือจางก่อนไทเทรตกรดแก่–เบสแก่</h3><p>นำกรดไฮโดรคลอริกตัวอย่างปริมาตร 20.0 mL มาเติมน้ำ 30.0 mL เมื่อนำสารละลายที่เจือจางทั้งหมดไปไทเทรตจนถึงจุดสมมูล ใช้โซเดียมไฮดรอกไซด์ 0.120 mol/L ปริมาตร 25.0 mL ให้สารแตกตัวสมบูรณ์และปริมาตรบวกกันได้ที่ 25 °C กำหนด log 6 = 0.78</p><ol type="a"><li><span class="part-label">ก.</span> ใช้ข้อมูลจุดสมมูลหาโมลของกรดในตัวอย่าง</li><li><span class="part-label">ข.</span> เลือกความเข้มข้นของกรดไฮโดรคลอริกก่อนเติมน้ำ</li><li><span class="part-label">ค.</span> หา pH หลังเติมน้ำเจือจางและก่อนเติมโซเดียมไฮดรอกไซด์</li></ol><ul class="choice-list"><li><strong>A.</strong>0.150 mol/L</li><li><strong>B.</strong>0.0600 mol/L</li><li><strong>C.</strong>0.100 mol/L</li><li><strong>D.</strong>0.120 mol/L</li><li><strong>E.</strong>0.300 mol/L</li></ul></div>
 
 <div class="regular-work" data-sheet-slot="titration-after-dilution" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 11 Dilution before a strong acid–base titration" data-sheet-label-th="ข้อ 11 เจือจางก่อนไทเทรตกรดแก่–เบสแก่">
@@ -291,7 +286,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="12">
+<article class="practice-problem" data-problem="12" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>12. ใช้ pH ที่วัดได้หา Ka</h3><p>สารละลายกรดอ่อนโมโนโปรติก HA มีความเข้มข้นตั้งต้น 0.0410 mol/L และวัด pH ได้ 3.00 ที่ 25 °C ให้ละเลยผลจากการแตกตัวของน้ำ</p><div class="prompt-reaction"><div class="mathline">\[\ce{HA(aq) + H2O(l) &lt;=&gt; H3O+(aq) + A-(aq)}\]</div></div><ol type="a"><li><span class="part-label">ก.</span> หา [H₃O⁺] ที่สมดุลจาก pH ที่วัดได้</li><li><span class="part-label">ข.</span> ใช้ตาราง ICE หา [HA] และ [A⁻] ที่สมดุล</li><li><span class="part-label">ค.</span> เลือกค่าคงที่การแตกตัวของกรด Ka</li></ol><ul class="choice-list"><li><strong>A.</strong>1.00 × 10⁻⁶</li><li><strong>B.</strong>2.50 × 10⁻⁶</li><li><strong>C.</strong>2.50 × 10⁻⁵</li><li><strong>D.</strong>4.00 × 10⁻⁵</li><li><strong>E.</strong>2.50 × 10⁻⁴</li></ul></div>
 
 <div class="regular-work" data-sheet-slot="ka-from-ph" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 12 Finding Ka from a measured pH" data-sheet-label-th="ข้อ 12 ใช้ pH ที่วัดได้หา Ka">
@@ -307,7 +302,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="13">
+<article class="practice-problem" data-problem="13" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>13. เกิดบัฟเฟอร์ก่อนจุดสมมูล</h3><p>ผสมกรดอ่อนโมโนโปรติก HA 0.100 mol/L ปริมาตร 60.0 mL กับโซเดียมไฮดรอกไซด์ 0.100 mol/L ปริมาตร 20.0 mL ที่ 25 °C ให้ปริมาตรบวกกันได้ กรด HA มี Ka เท่ากับ 1.00 × 10⁻⁵ กำหนด log 2 = 0.30</p><ol type="a"><li><span class="part-label">ก.</span> หาโมล HA ที่เหลือและ A⁻ ที่เกิดหลังสะเทิน</li><li><span class="part-label">ข.</span> หาความเข้มข้นของสารทั้งสองสำหรับแถวเริ่มต้นของตารางสมดุลกรด</li><li><span class="part-label">ค.</span> ใช้ตาราง ICE แล้วเลือก pH ของสารละลายผสม</li></ol><ul class="choice-list"><li><strong>A.</strong>4.00</li><li><strong>B.</strong>4.70</li><li><strong>C.</strong>5.00</li><li><strong>D.</strong>5.30</li><li><strong>E.</strong>9.30</li></ul></div>
 
 <div class="long-work" data-sheet-slot="buffer-formation" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 13 Buffer formation before equivalence" data-sheet-label-th="ข้อ 13 เกิดบัฟเฟอร์ก่อนจุดสมมูล">
@@ -327,7 +322,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="14">
+<article class="practice-problem" data-problem="14" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>14. ไฮโดรลิซิสของเกลือที่จุดสมมูล</h3><p>ที่ 25 °C ผสมกรดอ่อนโมโนโปรติก HA 0.100 mol/L ปริมาตร 40.0 mL กับโซเดียมไฮดรอกไซด์ 0.100 mol/L ปริมาตร 40.0 mL ให้ปริมาตรบวกกันได้ กรด HA มี Ka เท่ากับ 2.00 × 10⁻⁵ กำหนด Kw = 1.00 × 10⁻¹⁴ และ log 5 = 0.70</p><ol type="a"><li><span class="part-label">ก.</span> แสดงว่าปริมาณสารถึงจุดสมมูล แล้วหาโมล A⁻ ที่เกิดจากการสะเทิน</li><li><span class="part-label">ข.</span> เขียนสมดุลไฮโดรลิซิส หา [A⁻] ตั้งต้นและ Kb ของ A⁻</li><li><span class="part-label">ค.</span> ใช้ตาราง ICE หา pH เป็นทศนิยมสองตำแหน่ง</li></ol></div>
 
 <div class="long-work" data-sheet-slot="equivalence-hydrolysis" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 14 Salt hydrolysis at equivalence" data-sheet-label-th="ข้อ 14 ไฮโดรลิซิสของเกลือที่จุดสมมูล">
@@ -359,10 +354,9 @@
 </header>
 <section class="reference-panel" data-guide-anchor="reference-equations"><h2>Reference equations</h2><dl><dt>(1) \(n=\frac{m}{M},\quad n=cV,\quad n=\frac{V_{\mathrm{gas}}}{V_\mathrm m}\)</dt><dd>Convert to moles before entering I.</dd><dt>(2) \(N=nN_\mathrm A\)</dt><dd>Count atoms per molecule or formula unit before using the Avogadro constant.</dd><dt>(3) \(\mathrm{\%\,yield}=\frac{m_\mathrm{actual}}{m_\mathrm{theoretical}}\times100\%\)</dt><dd>Compare the actual and theoretical masses of the same product.</dd><dt>(4) \(Q_\mathrm c=\frac{[\mathrm{C}]^c}{[\mathrm{A}]^a[\mathrm{B}]^b}\)</dt><dd>For \(a\mathrm{A}+b\mathrm{B}\rightleftharpoons c\mathrm{C}\), the ratio equals \(K_\mathrm c\) at equilibrium. Use the balanced equation.</dd><dt>(5) \(\mathrm{pH}=-\log[\ce{H3O+}],\quad \mathrm{pOH}=-\log[\ce{OH-}],\quad K_\mathrm aK_\mathrm b=K_\mathrm w\)</dt><dd>Use equilibrium concentrations in mol/L. The constant relation is for a conjugate pair.</dd></dl></section>
 <section class="practice-section" data-guide-anchor="stoichiometry"><h2>Stoichiometry</h2>
-<article class="practice-problem" data-problem="1">
+<article class="practice-problem" data-problem="1" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>1. From moles to atoms</h3><p>A sample of aluminium weighing 5.40 g reacts with 0.180 mol of oxygen gas until the limiting reactant is consumed. Use M(Al) = 27.0 g/mol.</p><div class="prompt-reaction"><div class="mathline">\[\ce{4Al(s) + 3O2(g) -&gt; 2Al2O3(s)}\]</div></div><ol type="a"><li><span class="part-label">a.</span> Calculate the initial amount of Al in moles and identify the limiting reactant.</li><li><span class="part-label">b.</span> How many moles of O₂ remain, and how many moles of Al₂O₃ form?</li><li><span class="part-label">c.</span> How many oxygen atoms are present in the Al₂O₃ formed?</li></ol></div>
-<div class="teacher-template" data-print-keep><p class="table-note">ICF (mol)</p><table class="reaction-table" data-print-keep><thead><tr><th scope="col"></th><th scope="col">\(\ce{Al}\)</th><th scope="col">\(\ce{O2}\)</th><th scope="col">\(\ce{Al2O3}\)</th></tr></thead><tbody><tr><th scope="row">I</th><td></td><td></td><td></td></tr><tr class="change"><th scope="row">C</th><td></td><td></td><td></td></tr><tr><th scope="row">F</th><td></td><td></td><td></td></tr></tbody></table></div>
-<div class="with-template" data-sheet-slot="moles-to-atoms" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 1 From moles to atoms" data-sheet-label-th="ข้อ 1 จากโมลสู่จำนวนอะตอม">
+<div class="regular-work" data-sheet-slot="moles-to-atoms" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 1 From moles to atoms" data-sheet-label-th="ข้อ 1 จากโมลสู่จำนวนอะตอม">
 <div data-sheet-answer>
 <p class="method">Use Eq. (1), (2)</p>
 <p>(a) Convert Al mass to moles. Divide each initial amount by its coefficient. The smaller quotient belongs to Al.</p>
@@ -375,7 +369,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="2">
+<article class="practice-problem" data-problem="2" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>2. Ions left after precipitation</h3><p>Mix 150.0 mL of 0.200 mol/L calcium chloride with 100.0 mL of 0.400 mol/L sodium carbonate. Assume full dissociation of the soluble salts, complete precipitation until the limiting ion is consumed, and additive solution volumes. Ignore carbonate hydrolysis. Use M(CaCO₃) = 100 g/mol.</p><ol type="a"><li><span class="part-label">a.</span> Write the net ionic equation and calculate the initial moles of Ca²⁺ and CO₃²⁻.</li><li><span class="part-label">b.</span> Calculate the mass of calcium carbonate precipitated.</li><li><span class="part-label">c.</span> Choose the concentration of carbonate ions remaining in solution.</li></ol><ul class="choice-list"><li><strong>A.</strong>0.0100 mol/L</li><li><strong>B.</strong>0.0250 mol/L</li><li><strong>C.</strong>0.0400 mol/L</li><li><strong>D.</strong>0.100 mol/L</li><li><strong>E.</strong>0.160 mol/L</li></ul></div>
 
 <div class="regular-work" data-sheet-slot="precipitation-remainder" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 2 Ions left after precipitation" data-sheet-label-th="ข้อ 2 ไอออนที่เหลือหลังตกตะกอน">
@@ -392,7 +386,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="3">
+<article class="practice-problem" data-problem="3" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>3. Purity and percentage yield</h3><p>A 10.5 g mineral sample contains 80.0% magnesium carbonate by mass. The impurities are inert. After heating, 3.00 g of pure magnesium oxide is recovered. Use M(MgCO₃) = 84.0 g/mol and M(MgO) = 40.0 g/mol.</p><div class="prompt-reaction"><div class="mathline">\[\ce{MgCO3(s) -&gt; MgO(s) + CO2(g)}\]</div></div><ol type="a"><li><span class="part-label">a.</span> Calculate the mass and amount in moles of MgCO₃ in the sample.</li><li><span class="part-label">b.</span> Calculate the theoretical mass of MgO for complete decomposition.</li><li><span class="part-label">c.</span> Choose the percentage yield of MgO.</li></ol><ul class="choice-list"><li><strong>A.</strong>75.0%</li><li><strong>B.</strong>28.6%</li><li><strong>C.</strong>60.0%</li><li><strong>D.</strong>71.4%</li><li><strong>E.</strong>93.8%</li></ul></div>
 
 <div class="regular-work" data-sheet-slot="purity-yield" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 3 Purity and percentage yield" data-sheet-label-th="ข้อ 3 ความบริสุทธิ์และผลได้ร้อยละ">
@@ -409,7 +403,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="4">
+<article class="practice-problem" data-problem="4" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>4. One product, two reactions</h3><p>A 20.0 g sample of pure calcium carbonate decomposes completely. Only 75.0% of the calcium oxide formed is transferred to a second vessel. It reacts with 250.0 mL of 1.00 mol/L hydrochloric acid until the limiting reactant is consumed. Take the final solution volume as 250.0 mL. Use M(CaCO₃) = 100 g/mol.</p><div class="prompt-reaction"><p class="practice-note">Stage 1</p><div class="mathline">\[\ce{CaCO3(s) -&gt; CaO(s) + CO2(g)}\]</div></div>
 <div class="prompt-reaction"><p class="practice-note">Stage 2</p><div class="mathline">\[\ce{CaO(s) + 2HCl(aq) -&gt; CaCl2(aq) + H2O(l)}\]</div></div><ol type="a"><li><span class="part-label">a.</span> Calculate the moles of CaO formed in stage 1 and the moles transferred to stage 2.</li><li><span class="part-label">b.</span> Identify the limiting reactant in stage 2 and calculate the moles of unreacted CaO.</li><li><span class="part-label">c.</span> Report the concentration of calcium chloride formed in mol/L to two decimal places.</li></ol></div>
 
@@ -430,7 +424,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="5">
+<article class="practice-problem" data-problem="5" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>5. Working backwards from two gas measurements</h3><p>A dry mixture contains only potassium hydrogen carbonate and potassium carbonate. Heating decomposes all the hydrogen carbonate and releases 1.12 L of carbon dioxide. The cooled residue reacts with excess hydrochloric acid and releases a further 3.36 L of carbon dioxide. Both gas volumes are measured at STP. Use M(K₂CO₃) = 138 g/mol.</p><div class="prompt-reaction"><div class="mathline">\[\ce{2KHCO3(s) -&gt; K2CO3(s) + CO2(g) + H2O(g)}\]</div></div>
 <div class="prompt-reaction"><div class="mathline">\[\ce{K2CO3(s) + 2HCl(aq) -&gt; 2KCl(aq) + CO2(g) + H2O(l)}\]</div></div><ol type="a"><li><span class="part-label">a.</span> Calculate the moles of CO₂ released in each stage.</li><li><span class="part-label">b.</span> Calculate the initial moles of KHCO₃ and of K₂CO₃ in the dry mixture.</li><li><span class="part-label">c.</span> Report the mass of K₂CO₃ in the original mixture in grams to two decimal places.</li></ol></div>
 
@@ -452,7 +446,7 @@
 </article>
 </section>
 <section class="practice-section" data-guide-anchor="chemical-formulas"><h2>Determining chemical formulas</h2>
-<article class="practice-problem" data-problem="6">
+<article class="practice-problem" data-problem="6" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>6. From combustion data to a molecular formula</h3><p>A pure compound contains only carbon, hydrogen and oxygen. Complete combustion of a 0.900 g sample produces 1.32 g of CO₂ and 0.540 g of H₂O. At the same temperature and pressure its vapour is 15.0 times as dense as helium. Assume ideal gas behaviour. Use molar masses in g/mol of C 12.0, H 1.00, O 16.0 and He 4.00.</p><ol type="a"><li><span class="part-label">a.</span> Calculate the moles of carbon, hydrogen and oxygen atoms originally present in the sample.</li><li><span class="part-label">b.</span> Determine the empirical formula.</li><li><span class="part-label">c.</span> Find the molar mass and choose the molecular formula.</li></ol><ul class="choice-list"><li><strong>A.</strong>CH₂O</li><li><strong>B.</strong>C₂H₄O₂</li><li><strong>C.</strong>C₂H₂O₂</li><li><strong>D.</strong>C₂H₄O</li><li><strong>E.</strong>C₃H₆O₃</li></ul></div>
 
 <div class="long-work" data-sheet-slot="combustion-formula" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 6 From combustion data to a molecular formula" data-sheet-label-th="ข้อ 6 จากผลเผาไหม้สู่สูตรโมเลกุล">
@@ -466,7 +460,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="7">
+<article class="practice-problem" data-problem="7" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>7. Identifying a salt in a mixture</h3><p>A 12.60 g dry mixture contains only K₂SO₄ and one of the potassium phosphates listed below. The entire mixture is dissolved to make 250.0 mL of solution. Total elemental analysis gives 0.100 mol of S atoms and 0.200 mol of P atoms per litre of solution. Use atomic molar masses in g/mol of K 39.0, S 32.0, P 31.0, O 16.0 and H 1.00.</p><ol type="a"><li><span class="part-label">a.</span> Calculate the moles and mass of K₂SO₄ in the original mixture.</li><li><span class="part-label">b.</span> Calculate the mass of the unknown salt and the moles of P atoms in it.</li><li><span class="part-label">c.</span> Choose the formula of the unknown salt.</li></ol><ul class="choice-list"><li><strong>A.</strong>KH₂PO₄</li><li><strong>B.</strong>K₂HPO₄</li><li><strong>C.</strong>K₃PO₄</li><li><strong>D.</strong>K₅P₃O₁₀</li><li><strong>E.</strong>K₄P₂O₇</li></ul></div>
 
 <div class="regular-work" data-sheet-slot="salt-identification" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 7 Identifying a salt in a mixture" data-sheet-label-th="ข้อ 7 ระบุสูตรของเกลือจากของผสม">
@@ -485,7 +479,7 @@
 </article>
 </section>
 <section class="practice-section" data-guide-anchor="chemical-equilibrium"><h2>Chemical equilibrium</h2>
-<article class="practice-problem" data-problem="8">
+<article class="practice-problem" data-problem="8" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>8. Equilibrium with product already present</h3><p>A rigid 2.00 L vessel initially contains 1.00 mol of A, 1.00 mol of B and 0.400 mol of C. At the stated temperature, Kc is 4.00 for the gas reaction below. Use x in mol/L to represent the forward decrease in A.</p><div class="prompt-reaction"><div class="mathline">\[\ce{A(g) + B(g) &lt;=&gt; 2C(g)}\]</div></div><ol type="a"><li><span class="part-label">a.</span> Calculate the three initial concentrations and compare Qc with Kc.</li><li><span class="part-label">b.</span> Write an ICE table and solve for x.</li><li><span class="part-label">c.</span> Choose the equilibrium concentration of C.</li></ol><ul class="choice-list"><li><strong>A.</strong>0.200 mol/L</li><li><strong>B.</strong>0.300 mol/L</li><li><strong>C.</strong>0.400 mol/L</li><li><strong>D.</strong>0.600 mol/L</li><li><strong>E.</strong>1.20 mol/L</li></ul></div>
 
 <div class="regular-work" data-sheet-slot="equilibrium-already-present" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 8 Equilibrium with product already present" data-sheet-label-th="ข้อ 8 สมดุลเมื่อมีผลิตภัณฑ์ตั้งแต่ต้น">
@@ -502,7 +496,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="9">
+<article class="practice-problem" data-problem="9" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>9. Using a measurement to find Kc</h3><p>The monomer R forms a gaseous dimer R₂. Immediately after the gases are mixed, the concentrations of R and R₂ are 0.100 mol/L and 0.200 mol/L, respectively. When equilibrium is reached at a fixed temperature and volume, [R] is 0.250 mol/L.</p><div class="prompt-reaction"><div class="mathline">\[\ce{2R(g) &lt;=&gt; R2(g)}\]</div></div><ol type="a"><li><span class="part-label">a.</span> State the net direction of change and explain how the measurement reveals it.</li><li><span class="part-label">b.</span> Use an ICE table to calculate the equilibrium concentration of R₂.</li><li><span class="part-label">c.</span> Find the numerical value of Kc to two decimal places.</li></ol></div>
 
 <div class="regular-work" data-sheet-slot="measured-equilibrium" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 9 Using a measurement to find Kc" data-sheet-label-th="ข้อ 9 ใช้ผลวัดย้อนหา Kc">
@@ -518,7 +512,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="10">
+<article class="practice-problem" data-problem="10" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>10. Two vessels and oxygen atom counting</h3><p>Two vessels are connected by a closed valve. The first contains 0.200 mol of N₂O₄ and 0.200 mol of NO₂. The second contains 0.400 mol of N₂O₄ only. After the valve opens, the gas occupies 2.00 L. At the fixed temperature, Kc is 0.160 for the reaction below.</p><div class="prompt-reaction"><div class="mathline">\[\ce{N2O4(g) &lt;=&gt; 2NO2(g)}\]</div></div><ol type="a"><li><span class="part-label">a.</span> Calculate both concentrations just after mixing, before reaction. Determine the net direction.</li><li><span class="part-label">b.</span> Use an ICE table to calculate the equilibrium concentration of NO₂.</li><li><span class="part-label">c.</span> How many oxygen atoms are contained in the NO₂ at equilibrium?</li></ol></div>
 
 <div class="long-work" data-sheet-slot="equilibrium-oxygen-atoms" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 10 Two vessels and oxygen atom counting" data-sheet-label-th="ข้อ 10 รวมแก๊สสองภาชนะแล้วนับอะตอมออกซิเจน">
@@ -537,7 +531,7 @@
 </article>
 </section>
 <section class="practice-section" data-guide-anchor="acid-base"><h2>Acid–base equilibrium</h2>
-<article class="practice-problem" data-problem="11">
+<article class="practice-problem" data-problem="11" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>11. Dilution before a strong acid–base titration</h3><p>A 20.0 mL sample of hydrochloric acid is diluted with 30.0 mL of water. Titrating all of the diluted solution to the equivalence point requires 25.0 mL of 0.120 mol/L sodium hydroxide. Assume complete dissociation and additive volumes at 25 °C. Use log 6 = 0.78.</p><ol type="a"><li><span class="part-label">a.</span> Use the equivalence point to determine the moles of acid in the sample.</li><li><span class="part-label">b.</span> Choose the concentration of hydrochloric acid before adding water.</li><li><span class="part-label">c.</span> Find the pH after dilution with water and before adding any sodium hydroxide.</li></ol><ul class="choice-list"><li><strong>A.</strong>0.150 mol/L</li><li><strong>B.</strong>0.0600 mol/L</li><li><strong>C.</strong>0.100 mol/L</li><li><strong>D.</strong>0.120 mol/L</li><li><strong>E.</strong>0.300 mol/L</li></ul></div>
 
 <div class="regular-work" data-sheet-slot="titration-after-dilution" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 11 Dilution before a strong acid–base titration" data-sheet-label-th="ข้อ 11 เจือจางก่อนไทเทรตกรดแก่–เบสแก่">
@@ -555,7 +549,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="12">
+<article class="practice-problem" data-problem="12" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>12. Finding Ka from a measured pH</h3><p>An aqueous solution contains 0.0410 mol/L of a monoprotic weak acid HA and has a measured pH of 3.00 at 25 °C. Neglect the contribution from water autoionisation.</p><div class="prompt-reaction"><div class="mathline">\[\ce{HA(aq) + H2O(l) &lt;=&gt; H3O+(aq) + A-(aq)}\]</div></div><ol type="a"><li><span class="part-label">a.</span> Find [H₃O⁺] at equilibrium from the measured pH.</li><li><span class="part-label">b.</span> Use an ICE table to find [HA] and [A⁻] at equilibrium.</li><li><span class="part-label">c.</span> Choose the acid dissociation constant Ka.</li></ol><ul class="choice-list"><li><strong>A.</strong>1.00 × 10⁻⁶</li><li><strong>B.</strong>2.50 × 10⁻⁶</li><li><strong>C.</strong>2.50 × 10⁻⁵</li><li><strong>D.</strong>4.00 × 10⁻⁵</li><li><strong>E.</strong>2.50 × 10⁻⁴</li></ul></div>
 
 <div class="regular-work" data-sheet-slot="ka-from-ph" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 12 Finding Ka from a measured pH" data-sheet-label-th="ข้อ 12 ใช้ pH ที่วัดได้หา Ka">
@@ -571,7 +565,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="13">
+<article class="practice-problem" data-problem="13" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>13. Buffer formation before equivalence</h3><p>Mix 60.0 mL of 0.100 mol/L monoprotic weak acid HA with 20.0 mL of 0.100 mol/L sodium hydroxide at 25 °C. Assume additive volumes. For HA, Ka is 1.00 × 10⁻⁵. Use log 2 = 0.30.</p><ol type="a"><li><span class="part-label">a.</span> Calculate the moles of HA and A⁻ after neutralisation.</li><li><span class="part-label">b.</span> Calculate their concentrations for the initial row of the acid equilibrium table.</li><li><span class="part-label">c.</span> Use ICE to choose the pH of the resulting mixture.</li></ol><ul class="choice-list"><li><strong>A.</strong>4.00</li><li><strong>B.</strong>4.70</li><li><strong>C.</strong>5.00</li><li><strong>D.</strong>5.30</li><li><strong>E.</strong>9.30</li></ul></div>
 
 <div class="long-work" data-sheet-slot="buffer-formation" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 13 Buffer formation before equivalence" data-sheet-label-th="ข้อ 13 เกิดบัฟเฟอร์ก่อนจุดสมมูล">
@@ -591,7 +585,7 @@
 </div>
 </div>
 </article>
-<article class="practice-problem" data-problem="14">
+<article class="practice-problem" data-problem="14" data-print-keep-blank>
 <div class="practice-prompt" data-print-keep><h3>14. Salt hydrolysis at equivalence</h3><p>At 25 °C, mix 40.0 mL of 0.100 mol/L monoprotic weak acid HA with 40.0 mL of 0.100 mol/L sodium hydroxide. Assume additive volumes. For HA, Ka is 2.00 × 10⁻⁵. Use Kw = 1.00 × 10⁻¹⁴ and log 5 = 0.70.</p><ol type="a"><li><span class="part-label">a.</span> Show that the amounts reach equivalence. Calculate the moles of A⁻ formed by neutralisation.</li><li><span class="part-label">b.</span> Write the hydrolysis equilibrium and find the initial concentration of A⁻ and its Kb.</li><li><span class="part-label">c.</span> Use ICE to find the pH to two decimal places.</li></ol></div>
 
 <div class="long-work" data-sheet-slot="equivalence-hydrolysis" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-en="Question 14 Salt hydrolysis at equivalence" data-sheet-label-th="ข้อ 14 ไฮโดรลิซิสของเกลือที่จุดสมมูล">

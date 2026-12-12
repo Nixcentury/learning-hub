@@ -132,7 +132,7 @@ function document(kind) {
   const tags = {
     lang:'th','data-learning-html':'','data-exit-ticket-revision':'1','data-exit-ticket-editions':'1',
     'data-exit-ticket-ranges': classroom?'all quiz review':'all quiz review recall bank',
-    'data-revision-topic':'10.2–10.4','data-content-revision':classroom?'1.2':'1.3','data-shared-notes-sha256':revisionHash,
+    'data-revision-topic':'10.2–10.4','data-content-revision':classroom?'1.2':'1.4','data-shared-notes-sha256':revisionHash,
     ...(classroom?{}:{'data-revision-print-default':'quiz','data-revision-shared-ranges':'quiz review bank'}),
     'data-revision-student-default':'1','data-revision-label-th':label,'data-revision-label-en':label,
     'data-revision-quiz-th':classroom?'เฉพาะตัวอย่างพาทำ':'ชุดนักเรียน · บทความ โจทย์ และ Knowledge Recall',
@@ -168,7 +168,7 @@ function document(kind) {
           lang, filled, equations, authoredPage,
         });
         const recall = compactRecall(lang, filled, equations, authoredPage);
-        const review = compactRevision(notes);
+        const review = compactRevision(notes, lang, equations);
         ranges = wrap([...quiz, ...recall, ...bank, ...review], 'all', lang, filled) +
           wrap(recall, 'recall', lang, filled, 'Knowledge Recall');
       }

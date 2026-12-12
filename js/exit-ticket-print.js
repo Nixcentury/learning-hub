@@ -1,4 +1,5 @@
 import { exitTicketPages, exitTicketRanges, exitTicketPrintLabels, prepareExitTicketPrint } from './exit-ticket-revision.js';
+import { renderHtmlMath } from './html-math.js';
 import { readPrintMetadata, buildPrintFilename, createPrintTitleSession } from './print-metadata.js';
 
 let active = null;
@@ -54,7 +55,7 @@ export function openExitTicketPrint({ frame, title, language, opener, context,
   preview.title = title;
   const titles = createPrintTitleSession(window);
   let revision = 0, filename = '';
-  const snapshot = buildSnapshot(source, title);
+  let snapshot;
   const fit = () => preview.contentDocument?.documentElement.style.setProperty('--revision-print-scale',
     String(Math.min(1, Math.max(.2, (preview.clientWidth - 16) / (210 * 96 / 25.4)))));
   const observer = new ResizeObserver(fit);
@@ -66,6 +67,11 @@ export function openExitTicketPrint({ frame, title, language, opener, context,
     status.textContent = text('กำลังตรวจรูปและหน้ากระดาษ…','Checking images and pages…');
     let timer, onLoad;
     try {
+      if (!snapshot) {
+        await renderHtmlMath(source, { isCurrent: () => alive() && frame.contentDocument === source });
+        if (!alive() || token !== revision) return;
+        snapshot = buildSnapshot(source, title);
+      }
       const doc = new DOMParser().parseFromString(snapshot, 'text/html');
       const count = prepareExitTicketPrint(doc, { range:range.value, answers:edition.value === 'answers' });
       const labels = readPrintMetadata(source, language);

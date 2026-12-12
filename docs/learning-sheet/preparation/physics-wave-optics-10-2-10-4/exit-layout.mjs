@@ -1,6 +1,7 @@
 import {parseHTML} from 'linkedom';
 import {eq, formulaGroups} from './lessons.mjs';
 import {recallPages} from './practice.mjs';
+import {workedSolution} from './solutions.mjs';
 
 const languageIndex = lang => lang === 'th' ? 0 : 1;
 
@@ -19,16 +20,6 @@ const classroomExampleRefs = {
   'grating-laser': [[18,19,5,20],[14,5,18,19]],
   'grating-spectrum': [[18,20,19,5,14],[19]],
 };
-const exitSolutionRefs = {
-  'five-fringes': [14,13], 'single-data': [17], 'single-width': [16,17],
-  'match-minima': [3,4,16], 'grating-scale': [14,5,18,19],
-  'grating-count': [19,20], spectrum: [18,20,19],
-  'practice-ipst-10-2-2c': [9], 'a-level-2566-11': [2,7,9], 'a-level-2568-9': [15,11],
-  'common-2564-11': [3,4,16], 'alevel-2568-8': [18,19,20],
-  'alevel-2569-27': [18,19,5,14], 'common-2556-14': [18,20],
-  'alevel-2567-11': [18,20], 'common-2565-13-archive': [14,5,19],
-};
-
 function start(numbers, equations, lang) {
   const refs = numbers.map(n => {
     if (!equations.get(n)) throw Error('Unknown Classroom Note equation ' + n);
@@ -67,12 +58,22 @@ function pack(items, combinations, group) {
   return pages;
 }
 
-export function compactRevision(notes) {
-  const sections = notes.filter(item => !item.key.startsWith('formula-summary-'));
+export function compactRevision(notes, lang, equations) {
+  const sections = notes.filter(item => !item.key.startsWith('formula-summary-')).map(item => {
+    if (item.kind !== 'examples') return item;
+    const {document} = parseHTML(item.body);
+    for (const [i, example] of [...document.querySelectorAll('.example')].entries()) {
+      const key = example.dataset.exampleNumber
+        ? 'example-' + example.dataset.exampleNumber
+        : item.key + '-' + (i + 1);
+      const styled = workedSolution(key, lang, equations);
+      if (!styled) throw Error('Missing Revision Notes worked example ' + key);
+      example.querySelector('.note-answer').innerHTML = styled;
+    }
+    return {...item, body: document.documentElement.outerHTML};
+  });
   const joins = new Map([
     ['single-proof', 'single-higher'],
-    ['single-examples', 'single-width-example'],
-    ['grating-laser', 'grating-spectrum'],
   ]);
   const moved = new Set(joins.values());
   return sections.filter(item => !moved.has(item.key)).map(item => {
@@ -127,22 +128,31 @@ function labelQuestion(item, index, prefix) {
   return {...item, body:document.documentElement.outerHTML};
 }
 
+function styleQuestionSolution(item, lang, equations) {
+  const {document} = parseHTML(item.body);
+  const section = document.documentElement;
+  for (const part of section.querySelectorAll('[data-solution-key]')) {
+    const styled = workedSolution(part.dataset.solutionKey, lang, equations);
+    if (!styled) continue;
+    const label = part.firstElementChild.querySelector('b');
+    part.innerHTML = '<p class="worked-part-label">' + label.outerHTML + '</p>' + styled;
+  }
+  const styled = workedSolution(item.key, lang, equations);
+  if (styled) section.querySelector('.chapter-solution,.teacher-key').innerHTML = styled;
+  if (item.key === 'a-level-2568-9') {
+    const first = section.querySelector('.teacher-key p');
+    first.innerHTML = first.innerHTML.replace('สมการ (9)', 'สมการ (15)').replace('equation (9)', 'equation (15)');
+  }
+  return {...item, body:section.outerHTML};
+}
+
 export function compactQuiz({old, reading, practice, exams, lang, filled, equations, authoredPage}) {
   const authored = rows => rows.map(row => ({key:row[0], body:authoredPage(row,'quiz')}));
   const legacy = old.practice;
   const added = [...authored(reading),...authored(practice),...authored(exams),...old.exam];
-  const prepared = [...legacy,...added].map(item => {
-    const refs = exitSolutionRefs[item.key];
-    if (!filled || !refs) return item;
-    const {document} = parseHTML(item.body);
-    const solution = document.querySelector('.chapter-solution,.teacher-key');
-    if (item.key === 'a-level-2568-9') {
-      const first = solution.querySelector('p');
-      first.innerHTML = first.innerHTML.replace('สมการ (9)', 'สมการ (15)').replace('equation (9)', 'equation (15)');
-    }
-    solution.insertAdjacentHTML('afterbegin', start(refs,equations,lang));
-    return {...item, body:document.documentElement.outerHTML};
-  });
+  const prepared = [...legacy,...added].map(item => filled
+    ? styleQuestionSolution(item, lang, equations)
+    : item);
   const coreKeys = [...corePractice,...coreExams];
   const readingKeys = ['quiz-intro','cloze-A','cloze-B','single-cloze','grating-cloze'];
   const core = prepared.filter(item => [...readingKeys,...coreKeys].includes(item.key)).map(item => {

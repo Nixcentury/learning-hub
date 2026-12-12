@@ -7,7 +7,6 @@ const problems = [
     title: ['สลิตคู่ · นับช่วงจากไม้บรรทัด', 'Double slit · Count ruler intervals'],
     prompt: ['ภาพบันทึกจากซิมมีแถบสว่างเรียงติดกัน 5 แถบ กึ่งกลางแถบแรกตรง 1.2 cm และกึ่งกลางแถบสุดท้ายตรง 3.2 cm ให้ร่างขีดแสดงกึ่งกลางทั้งห้า ระยะห่างเฉลี่ยของแถบติดกันเท่าไร?', 'A simulation screenshot shows five consecutive bright fringes. The first centre is at 1.2 cm and the last at 3.2 cm. Draw a tick for each centre and find the mean spacing.'],
     answer: ['0.50 cm'],
-    working: [raw`ใช้ (14) วัดจากกึ่งกลางแถบแรกถึงกึ่งกลางแถบที่ห้าได้ \(3.2-1.2=2.0\ \mathrm{cm}\) ระหว่างห้าจุดมีสี่ช่วง ใช้ (13) ได้ \(\Delta x=2.0\ \mathrm{cm}/4=0.50\ \mathrm{cm}\)`, raw`From (14), the span of the five centres is \(3.2-1.2=2.0\ \mathrm{cm}\). Five marks delimit four intervals, so (13) gives \(\Delta x=2.0\ \mathrm{cm}/4=0.50\ \mathrm{cm}\).`],
   },
   {
     id: 'single-data',
@@ -15,42 +14,36 @@ const problems = [
     prompt: ['ดูภาพ สสวท. จากการทดลองใช้ช่องกว้าง 50, 100 และ 200 µm ประกอบคำตอบ เมื่อใช้เลเซอร์และระยะฉากเดิม รุ่นช่อง 100 µm ให้แถบสว่างกลางกว้าง 10.0 mm รุ่นช่อง 50 µm ควรกว้างประมาณเท่าไรในกรณีมุมเล็ก? บอกหลักฐานจากภาพและสมการที่ใช้', 'Use the IPST photograph of the 50, 100 and 200 µm slits. With the same laser and screen distance, the 100 µm slit gives a 10.0 mm central width. Predict the width for the 50 µm slit in the small-angle regime. Refer to both the image and an equation.'],
     figure: ['ipst-10-7-patterns', 'สสวท. รูป 10.7 ลายเลี้ยวเบนของสลิตเดี่ยว', 'IPST Figure 10.7. Single-slit diffraction patterns.'],
     answer: ['ประมาณ 20.0 mm', 'about 20.0 mm'],
-    working: [raw`ในภาพรุ่นช่อง 50 µm มีแถบกลางแผ่กว้างกว่ารุ่น 100 µm จาก (17) ที่ \(\lambda,L\) คงที่ จะได้ \(W_{0,50}/W_{0,100}\approx100/50=2\) จึงได้ \(W_{0,50}\approx20.0\ \mathrm{mm}\) ค่าตัวเลขมาจากข้อมูลในโจทย์ ส่วนภาพใช้ตรวจแนวโน้ม`, raw`The 50 µm pattern has a wider centre in the image. By (17) at fixed \(\lambda,L\), \(W_{0,50}/W_{0,100}\approx100/50=2\), so \(W_{0,50}\approx20.0\ \mathrm{mm}\). The numerical width comes from the given measurement; the image supports the trend.`],
   },
   {
     id: 'single-width',
     title: ['สลิตเดี่ยว · แยกระยะบนฉากกับมุม', 'Single slit · Separate screen width and angular width'],
     prompt: ['เลเซอร์ 500 nm ผ่านช่องกว้าง 125 µm ฉากห่าง 1.00 m จงหามุมมืดอันดับ 1 ความกว้างเชิงมุม และระยะระหว่างมืดอันดับ 1 สองด้านบนฉาก', 'A 500 nm laser passes through a 125 µm slit and the screen is 1.00 m away. Find the first dark angle, central angular width and separation of the two first minima on the screen.'],
     answer: ['0.229° · 0.458° · 8.00 mm'],
-    working: [raw`จาก (16) \(\sin\theta_1=(500\times10^{-9})/(125\times10^{-6})=0.00400\) จึงได้ \(\theta_1=0.229^\circ\) จาก (17) ความกว้างเชิงมุม \(2\theta_1=0.458^\circ\) และความกว้างบนฉาก \(W_0\approx2(1.00\ \mathrm m)(0.00400)=8.00\ \mathrm{mm}\)`, raw`Equation (16) gives \(\sin\theta_1=(500\times10^{-9})/(125\times10^{-6})=0.00400\), so \(\theta_1=0.229^\circ\). By (17), the angular width is \(2\theta_1=0.458^\circ\) and the screen width is \(W_0\approx2(1.00\ \mathrm m)(0.00400)=8.00\ \mathrm{mm}\).`],
   },
   {
     id: 'match-minima',
     title: ['สลิตคู่–สลิตเดี่ยว · มืดที่ตำแหน่งเดียวกัน', 'Double and single slit · Coincident minima'],
     prompt: ['ใช้เลเซอร์และฉากเดิม สลิตคู่ห่างกัน 180 µm ให้มืดอันดับ 2 ณ ตำแหน่งเดียวกับมืดอันดับ 1 ของสลิตเดี่ยว ช่องเดี่ยวกว้างเท่าไร? ระบุเงื่อนไขของแต่ละระบบ', 'With the same laser and screen, a double slit of separation 180 µm has its second minimum at the same position as the first minimum of a single slit. Find the single-slit width and state both conditions.'],
     answer: ['120 µm'],
-    working: [raw`ตำแหน่งเดียวกันและ \(L\) เดิมให้มุมเดียวกัน จาก (3) และ (4) สำหรับสลิตคู่ \(d\sin\theta=(2-\tfrac12)\lambda\) จาก (16) สำหรับสลิตเดี่ยว \(a\sin\theta=\lambda\) หารสมการจึงได้ \(a=180\ \mathrm{\mu m}/1.5=120\ \mathrm{\mu m}\)`, raw`The same position at the same \(L\) gives the same angle. By (3) and (4), the double slit gives \(d\sin\theta=(2-\tfrac12)\lambda\). By (16), the single slit gives \(a\sin\theta=\lambda\). Dividing the equations gives \(a=180\ \mathrm{\mu m}/1.5=120\ \mathrm{\mu m}\).`],
   },
   {
     id: 'grating-scale',
     title: ['เกรตติง · อ่านตำแหน่งสองด้านแล้วหาความยาวคลื่น', 'Grating · Read two positions to find the wavelength'],
     prompt: ['ฉากห่าง 1.20 m เกรตติงมี 400 ช่อง/mm อ่านแถบสว่างอันดับ 1 สองด้านได้ 23.0 และ 83.0 cm บนไม้เมตร หาแนวกลาง ระยะข้างเดียว และความยาวคลื่น โดยใช้ตรีโกณมิติ', 'A screen 1.20 m away is used with a 400 lines/mm grating. First-order maxima on opposite sides are at 23.0 and 83.0 cm on a ruler. Find the centre, the one-sided distance and the wavelength using trigonometry.'],
     answer: ['53.0 cm · 30.0 cm · 606 nm'],
-    working: [raw`จากสมมาตร พิกัดกลางคือ \((23.0+83.0)/2=53.0\ \mathrm{cm}\) ระยะข้างเดียวคือ \(30.0\ \mathrm{cm}\) จาก (5) \(\sin\theta=0.300/\sqrt{0.300^2+1.20^2}\approx0.2425\) ใช้ (18) ได้ \(d=2.50\ \mathrm{\mu m}\) ใช้ (19) ที่ \(m=1\) จึงได้ \(\lambda=d\sin\theta\approx606\ \mathrm{nm}\)`, raw`By symmetry the centre is \((23.0+83.0)/2=53.0\ \mathrm{cm}\), and the one-sided distance is \(30.0\ \mathrm{cm}\). By (5), \(\sin\theta=0.300/\sqrt{0.300^2+1.20^2}\approx0.2425\). By (18), \(d=2.50\ \mathrm{\mu m}\). Equation (19) with \(m=1\) gives \(\lambda=d\sin\theta\approx606\ \mathrm{nm}\).`],
   },
   {
     id: 'grating-count',
     title: ['เกรตติง · อันดับที่ขนานกับฉาก', 'Grating · An order parallel to the screen'],
     prompt: ['ใช้เกรตติง 500 ช่อง/mm กับแสงที่มีความยาวคลื่นเท่ากับหนึ่งในสามของระยะระหว่างช่อง บนฉากด้านหน้าที่วางตั้งฉากกับแนวกลางและกว้างพอ อันดับสูงสุดที่ตกบนฉากคือเท่าไร และเห็นแถบสว่างหลักกี่แถบ?', 'A 500 lines/mm grating is illuminated with a wavelength exactly one-third of the slit separation. On a sufficiently wide forward screen perpendicular to the central ray, find the largest order that hits the screen and the number of principal maxima.'],
     answer: ['อันดับ 2 · 5 แถบ', 'order 2 · 5 fringes'],
-    working: [raw`จาก (19) และ (20) อันดับ 3 ให้ \(\sin\theta=1\) คือแนวขนานกับฉาก จึงไม่นับบนฉากด้านหน้า นับ \(m=-2,-1,0,+1,+2\) ได้ 5 แถบ โดยเครื่องหมายใช้ระบุด้านบนฉาก`, raw`Equations (19) and (20) give \(\sin\theta=1\) for order 3. Those rays are parallel to the screen. Count \(m=-2,-1,0,+1,+2\), giving five principal maxima, with the signs indicating screen sides.`],
   },
   {
     id: 'spectrum',
     title: ['เกรตติง · เห็นครบช่วงและเส้นซ้อน', 'Grating · Complete spectra and coincident lines'],
     prompt: ['เกรตติง 500 ช่อง/mm รับแสงในช่วง 420–680 nm บนฉากกว้างพอ จงหาอันดับสูงสุดที่เห็นครบช่วง และหาว่าแสง 630 nm อันดับ 2 ซ้อนกับแสงใดในอันดับ 3', 'A 500 lines/mm grating receives 420–680 nm light and the screen is sufficiently wide. Find the highest complete order and the third-order wavelength that coincides with second-order 630 nm light.'],
     answer: ['อันดับ 2 · 420 nm', 'order 2 · 420 nm'],
-    working: [raw`จาก (18) ได้ \(d=2000\ \mathrm{nm}\) ตรวจปลายช่วงที่ \(\lambda_{\max}=680\ \mathrm{nm}\) ด้วย (20) จึงมี \(m<2000/680\approx2.94\) ครบถึงอันดับ 2 จาก (19) จุดเดียวกันมี \(d\sin\theta\) ค่าเดียว จึงได้ \(\lambda=2(630\ \mathrm{nm})/3=420\ \mathrm{nm}\)`, raw`Equation (18) gives \(d=2000\ \mathrm{nm}\). Test \(\lambda_{\max}=680\ \mathrm{nm}\) in (20): \(m<2000/680\approx2.94\), so order 2 is the last complete one. By (19), the same position gives the same \(d\sin\theta\), so \(\lambda=2(630\ \mathrm{nm})/3=420\ \mathrm{nm}\).`],
   },
 ];
 
@@ -95,7 +88,7 @@ export function practicePages(lang, filled) {
     (filled ? `<div class="chapter-solution"><p>${t('เฉลย', 'Answers')} · ${r.key}</p></div>` : '<div class="chapter-work"></div>')]);
   const practice = problems.map(r => [r.id, r.title[l],
     `<p>${r.prompt[l]}</p>${r.figure ? figure(r.figure[0], r.figure[l+1]) : ''}` +
-    (filled ? `<div class="chapter-solution"><p>${r.working[l]}</p><p><strong>${r.answer[l] ?? r.answer[0]}</strong></p></div>` :
+    (filled ? `<div class="chapter-solution"></div>` :
       `<p class="calculation-check"><strong>${check}</strong> ${r.answer[l] ?? r.answer[0]}</p><div class="chapter-work"></div>`)]);
   return {reading: sections, practice};
 }

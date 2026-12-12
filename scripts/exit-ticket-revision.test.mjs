@@ -876,6 +876,25 @@ test('wave optics 10.2–10.4 keeps equation recall in the compact student hando
         Array.from({length:count}, (_, i) => prefix + ' ' + (i+1)));
     }
     assert.ok(!reviews.querySelector('[data-note-key^="formula-summary-"]'));
+    assert.equal(student.querySelectorAll('.worked-solution').length, 0);
+    assert.equal(extra.querySelectorAll('.worked-solution').length, 0);
+    assert.equal(reviews.querySelectorAll('.example').length, 19);
+    assert.equal(reviews.querySelectorAll('.example .worked-math').length, 19);
+    for (const root of [worked, extraWorked, reviews]) {
+      const solutions = [...root.querySelectorAll('.worked-solution')];
+      assert.ok(solutions.length >= 12);
+      for (const solution of solutions) {
+        assert.deepEqual([...solution.querySelectorAll('p > strong')].map(el => el.textContent),
+          lang === 'th' ? ['หลักที่ใช้', 'สรุป'] : ['Principle', 'Conclusion']);
+        const working = solution.querySelector('.worked-math').textContent;
+        assert.ok(working.includes(String.raw`\begin{aligned}`));
+        const lines = working.split(String.raw`\\`);
+        assert.ok(lines.length > 1);
+        assert.ok(lines.every(line => (line.match(/=|\\approx/g) ?? []).length <= 1));
+        assert.ok([...solution.querySelectorAll('[data-equation-ref]')]
+          .every(ref => equationNumbers.has(ref.dataset.equationRef)));
+      }
+    }
     assert.ok([...worked.querySelectorAll('[data-equation-ref]')]
       .every(ref => equationNumbers.has(ref.dataset.equationRef)));
     const recall = student.querySelectorAll('[data-unit-key^="write-equations-"] .chapter-equation');

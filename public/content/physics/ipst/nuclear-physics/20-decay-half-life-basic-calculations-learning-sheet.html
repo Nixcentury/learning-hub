@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-answer-toolbar="window" data-print-blank-sizing="preset" data-print-page-style="paired-worksheet"
+      data-print-section="20" data-print-subject-th="ฟิสิกส์ Y13" data-print-subject-en="Y13 Physics"
+      data-print-chapter-th="ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค" data-print-chapter-en="Nuclear and Particle Physics"
+      data-print-topic-th="สมการการสลายและครึ่งชีวิต" data-print-topic-en="Decay Equations and Half-Life"
+      data-print-work-th="ใบฝึกคำนวณ" data-print-work-en="Calculation Practice">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ฝึกคำนวณ · สมการการสลายและครึ่งชีวิต | Calculation Practice · Decay Equations and Half-Life</title>
+  <link rel="stylesheet" href="../../../../shared/learning-sheet.css">
+  <style>
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:#23323b; font:17px/1.6 Tahoma,"Noto Sans Thai",sans-serif; }
+.calc-sheet { max-width:880px; margin:auto; padding:22px 26px 36px; }
+h1,h2,h3 { line-height:1.4; margin:0 0 .45em; color:#173f55; }
+h1 { font-size:23px; }
+h2 { font-size:19px; }
+h3 { font-size:17px; }
+p { margin:.32em 0 .55em; }
+.student-info { font-size:13px; display:flex; align-items:baseline; gap:.65em; margin-bottom:1em; }
+.student-info span { display:inline-block; width:min(42%,78mm); border-bottom:.55pt solid #536d7a; }
+.student-info span:last-child { width:min(15%,24mm); }
+.formula-box { border:1px solid #93a8b3; padding:.55em .75em; margin:0 0 .85em; }
+.formula-box table { width:100%; border-collapse:collapse; margin:.5em 0; }
+.formula-box th,.formula-box td { padding:.28em .45em; border-bottom:1px solid #c3cfd5; text-align:center; }
+.formula-box th:first-child { text-align:left; }
+.formula-box thead,.formula-box th[scope="row"] { background:#f0f5f7; }
+.formula-line { display:flex; flex-wrap:wrap; gap:.4em 1.6em; }
+.worked-example,.calc-problem { margin-bottom:1em; }
+.worked-example h3 { border-bottom:1px solid #c3cfd5; padding-bottom:.18em; }
+.worked-equations { overflow-x:auto; margin:.35em 0; }
+.worked-equations [data-hub-math="display"] { text-align:left; margin:.18em 0; }
+.statements { list-style-type:upper-alpha; margin:.35em 0 .55em; padding-inline-start:1.65em; }
+@counter-style thai-letters { system:fixed; symbols:"ก" "ข" "ค"; suffix:". "; }
+[lang="th"] .statements { list-style-type:thai-letters; }
+.print-check-answer { display:none; }
+html[data-hub-print-snapshot] .calc-sheet { max-width:none; margin:0; padding:0; font-size:10pt; line-height:1.45; }
+html[data-hub-print-snapshot] .calc-sheet :is(h1,h2,h3) { font-size:11pt; }
+html[data-hub-print-snapshot] .student-info { font-size:8pt; }
+html[data-hub-print-snapshot] .print-check-answer { display:block; }
+@media(max-width:600px) {
+  .calc-sheet { padding:14px; }
+  .formula-box { padding:.45em .55em; }
+  .formula-box th,.formula-box td { padding:.25em; }
+}
+@media print {
+  .calc-sheet { max-width:none; margin:0; padding:0; font-size:10pt; }
+  .calc-sheet :is(h1,h2,h3) { font-size:11pt; }
+  .student-info { font-size:8pt; }
+  .print-check-answer { display:block; }
+}
+</style>
+</head>
+<body>
+<main class="calc-sheet" lang="th" data-content-lang="th">
+<header data-print-keep>
+  <h1>ฝึกคำนวณ · สมการการสลายและครึ่งชีวิต</h1>
+  <p class="student-info">ชื่อ <span></span> ห้อง <span></span></p>
+</header>
+<h2>ใบสรุปสูตร</h2>
+<section class="formula-box" data-print-keep>
+  <h3>ทำไมนิวเคลียสจึงปล่อยรังสี?</h3>
+  <p>นิวเคลียสบางชนิดอยู่ในสภาพไม่เสถียร เมื่อสลายหรือเปลี่ยนไปอยู่ในสถานะพลังงานต่ำลง พลังงานส่วนต่างอาจออกมาเป็นพลังงานจลน์ของอนุภาคหรือพลังงานของโฟตอน</p>
+  <p>แอลฟาพาโปรตอน 2 ตัวและนิวตรอน 2 ตัวออกไป บีตาลบเกิดเมื่อนิวตรอนเปลี่ยนเป็นโปรตอนพร้อมปล่อยอิเล็กตรอนและแอนตินิวทริโน ส่วนแกมมาเป็นโฟตอนที่ปล่อยเมื่อนิวเคลียสลดระดับพลังงาน</p>
+  <table>
+    <thead><tr><th scope="col">รังสี</th><th scope="col">สัญลักษณ์</th><th scope="col">เลขมวลของนิวเคลียสลูก</th><th scope="col">เลขอะตอมของนิวเคลียสลูก</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">แอลฟา \(\alpha\)</th><td>\({}^{4}_{2}\mathrm{He}\)</td><td>ลดลง 4</td><td>ลดลง 2</td></tr>
+      <tr><th scope="row">บีตาลบ \(\beta^-\)</th><td>\({}^{0}_{-1}\mathrm{e}\)</td><td>คงเดิม</td><td>เพิ่มขึ้น 1</td></tr>
+      <tr><th scope="row">แกมมา \(\gamma\)</th><td>\({}^{0}_{0}\gamma\)</td><td>คงเดิม</td><td>คงเดิม</td></tr>
+    </tbody>
+  </table>
+  <p>ในสัญลักษณ์ \({}^{A}_{Z}\mathrm{X}\) เลขบน \(A\) คือจำนวนโปรตอนและนิวตรอนรวมกัน เลขล่าง \(Z\) คือจำนวนโปรตอน</p>
+  <p>เมื่อดุลสมการ ให้ผลรวมเลขบนเท่ากันทั้งสองข้าง แล้วตรวจผลรวมเลขล่างแยกอีกบรรทัด</p>
+</section>
+<section class="formula-box" data-print-keep>
+  <h3>ครึ่งชีวิต</h3>
+  <p>ครึ่งชีวิตคือช่วงเวลาที่ปริมาณนิวไคลด์แม่ที่ยังไม่สลายลดลงเหลือครึ่งหนึ่งของปริมาณที่มีตอนเริ่มช่วงนั้น</p>
+  <table>
+    <tbody>
+      <tr><th scope="row">จำนวนครึ่งชีวิตที่ผ่านไป</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+      <tr><th scope="row">สัดส่วนที่เหลือเทียบกับตอนเริ่มต้น</th><td>1</td><td>\(\frac12\)</td><td>\(\frac14\)</td><td>\(\frac18\)</td></tr>
+    </tbody>
+  </table>
+  <p class="formula-line"><span>\(t=nT_{1/2}\) &nbsp; (1)</span><span>\(m_{\mathrm{left}}=\frac{m_0}{2^n}\) &nbsp; (2)</span></p>
+  <p>\(t\): เวลาที่ผ่านไป · \(n\): จำนวนครึ่งชีวิต · \(T_{1/2}\): ระยะเวลาหนึ่งครึ่งชีวิต · \(m_0\): มวลเริ่มต้น · \(m_{\mathrm{left}}\): มวลของนิวไคลด์แม่ที่ยังไม่สลาย</p>
+  <p>เริ่มจากมวลตั้งต้นแล้วหารสองทีละรอบ ลูกศรหนึ่งครั้งเท่ากับหนึ่งครึ่งชีวิต</p>
+</section>
+<h2>ตัวอย่างพาทำ</h2>
+<section class="worked-example" data-print-keep>
+  <h3>ตัวอย่าง 1 · หานิวเคลียสลูก</h3>
+  <p>โพโลเนียม \({}^{218}_{84}\mathrm{Po}\) ปล่อยแอลฟาหนึ่งอนุภาค จงหาเลขมวลและเลขอะตอมของนิวเคลียสลูก</p>
+  <p>แทนเลขบนและเลขล่างของแอลฟา แล้วแยกดุลทีละบรรทัด</p>
+  <div class="worked-equations">\[\begin{aligned}218 &amp;= A+4 \\ A &amp;= 214 \\ 84 &amp;= Z+2 \\ Z &amp;= 82\end{aligned}\]</div>
+  <p>ตอบ นิวเคลียสลูกมี \(A=214\) และ \(Z=82\) คือ \({}^{214}_{82}\mathrm{Pb}\)</p>
+</section>
+<section class="worked-example" data-print-keep>
+  <h3>ตัวอย่าง 2 · หาเวลาที่ใช้</h3>
+  <p>นิวไคลด์ชนิดหนึ่งมีครึ่งชีวิต 3 ชั่วโมง เริ่มจาก 48 mg ต้องใช้เวลาเท่าใดจึงจะเหลือ 6 mg?</p>
+  <div class="worked-equations">\[\begin{aligned}48\longrightarrow24\longrightarrow12\longrightarrow6\;\mathrm{mg}\end{aligned}\]</div>
+  <p>นับได้ 3 ลูกศร จึงผ่านไป 3 ครึ่งชีวิต หาค่าเวลาที่ผ่านไปจากสมการ (1)</p>
+  <div class="worked-equations">\[\begin{aligned}t &amp;= nT_{1/2} \\ &amp;= 3(3\,\mathrm{h}) \\ &amp;= 9\,\mathrm{h}\end{aligned}\]</div>
+  <p>ตอบ ใช้เวลา 9 ชั่วโมง</p>
+</section>
+<h2>ฝึกดุลสมการและอ่านการเปลี่ยนแปลง</h2>
+<section class="calc-problem" data-print-keep>
+  <h3>ข้อ 1 · นิวเคลียสลูกจากแอลฟา</h3>
+  <p>เรดอน \({}^{222}_{86}\mathrm{Rn}\) สลายแบบแอลฟา จงหาเลขมวลและเลขอะตอมของนิวเคลียสลูก</p>
+
+  <p class="print-check-answer" data-print-check-answer="1"><strong>คำตอบตรวจตนเอง</strong> \(A=218,\quad Z=84\)</p>
+  <div data-sheet-slot="alpha-daughter" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 1 · นิวเคลียสลูกจากแอลฟา" data-sheet-label-en="Question 1 · Daughter nucleus after alpha decay"
+       style="--sheet-print-height:25mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>อนุภาคแอลฟานำเลขมวล 4 และเลขอะตอม 2 ออกไป ตั้งสมการดุลเลขบนและเลขล่างแยกกัน</p>
+      <div class="worked-equations">\[\begin{aligned}222 &amp;= A+4 \\ A &amp;= 218 \\ 86 &amp;= Z+2 \\ Z &amp;= 84\end{aligned}\]</div>
+      <p><strong>ตอบ</strong> \(A=218,\quad Z=84\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>ข้อ 2 · นิวเคลียสลูกจากบีตาลบ</h3>
+  <p>คาร์บอน \({}^{14}_{6}\mathrm{C}\) สลายแบบบีตาลบ จงหาเลขมวลและเลขอะตอมของนิวเคลียสลูก</p>
+
+  <p class="print-check-answer" data-print-check-answer="2"><strong>คำตอบตรวจตนเอง</strong> \(A=14,\quad Z=7\)</p>
+  <div data-sheet-slot="beta-daughter" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 2 · นิวเคลียสลูกจากบีตาลบ" data-sheet-label-en="Question 2 · Daughter nucleus after beta-minus decay"
+       style="--sheet-print-height:25mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>อิเล็กตรอนที่ปล่อยออกมามีเลขบน 0 และเลขล่าง −1 ส่วนแอนตินิวทริโนมีค่า 0 ทั้งสองตำแหน่ง</p>
+      <div class="worked-equations">\[\begin{aligned}14 &amp;= A+0 \\ A &amp;= 14 \\ 6 &amp;= Z-1 \\ Z &amp;= 7\end{aligned}\]</div>
+      <p><strong>ตอบ</strong> \(A=14,\quad Z=7\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>ข้อ 3 · นิวเคลียสหลังปล่อยแกมมา</h3>
+  <p>นิวเคลียสเทคนีเชียมมีเลขมวล 99 และเลขอะตอม 43 เมื่อปล่อยแกมมาหนึ่งโฟตอน เลขมวลและเลขอะตอมจะเป็นเท่าใด?</p>
+
+  <p class="print-check-answer" data-print-check-answer="3"><strong>คำตอบตรวจตนเอง</strong> \(A=99,\quad Z=43\)</p>
+  <div data-sheet-slot="gamma-daughter" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 3 · นิวเคลียสหลังปล่อยแกมมา" data-sheet-label-en="Question 3 · Nucleus after gamma emission"
+       style="--sheet-print-height:25mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>โฟตอนแกมมามีเลขบนและเลขล่างเป็น 0 นิวเคลียสจึงมีพลังงานลดลง โดยมีจำนวนโปรตอนและนิวตรอนเท่าเดิม</p>
+      <div class="worked-equations">\[\begin{aligned}99 &amp;= A+0 \\ A &amp;= 99 \\ 43 &amp;= Z+0 \\ Z &amp;= 43\end{aligned}\]</div>
+      <p><strong>ตอบ</strong> \(A=99,\quad Z=43\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>ข้อ 4 · หาอนุภาคที่ปล่อยออกมา</h3>
+  <p>จากสมการ \({}^{224}_{88}\mathrm{Ra}\longrightarrow {}^{220}_{86}\mathrm{Rn}+X\) จงเขียนสัญลักษณ์ของอนุภาค \(X\)</p>
+
+  <p class="print-check-answer" data-print-check-answer="4"><strong>คำตอบตรวจตนเอง</strong> \({}^{4}_{2}\mathrm{He}\) (แอลฟา)</p>
+  <div data-sheet-slot="missing-particle" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 4 · หาอนุภาคที่ปล่อยออกมา" data-sheet-label-en="Question 4 · Identify the emitted particle"
+       style="--sheet-print-height:25mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>หาผลต่างเลขบนก่อน แล้วหาผลต่างเลขล่างจากนิวเคลียสแม่และนิวเคลียสลูก</p>
+      <div class="worked-equations">\[\begin{aligned}A_X &amp;= 224-220 \\ A_X &amp;= 4 \\ Z_X &amp;= 88-86 \\ Z_X &amp;= 2\end{aligned}\]</div>
+      <p><strong>ตอบ</strong> \({}^{4}_{2}\mathrm{He}\) (แอลฟา)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>ข้อ 5 · ตรวจข้อความเรื่องการสลาย</h3>
+  <p>ตอบว่าใช่หรือไม่ในแต่ละข้อความ พร้อมเหตุผลสั้น ๆ</p>
+  <ol class="statements"><li>เมื่อปล่อยแอลฟา เลขอะตอมของนิวเคลียสลูกลดลง 2</li><li>เมื่อปล่อยบีตาลบ เลขอะตอมของนิวเคลียสลูกลดลง 1</li><li>เมื่อปล่อยแกมมา เลขมวลของนิวเคลียสคงเดิม</li></ol>
+  <p class="print-check-answer" data-print-check-answer="5"><strong>คำตอบตรวจตนเอง</strong> ก. ใช่ · ข. ไม่ใช่ · ค. ใช่</p>
+  <div data-sheet-slot="decay-statements" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 5 · ตรวจข้อความเรื่องการสลาย" data-sheet-label-en="Question 5 · Check the statements about decay"
+       style="--sheet-print-height:31mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>พิจารณาผลของการปล่อยรังสีต่อจำนวนโปรตอนหรือนิวคลีออนตามที่แต่ละข้อความถาม</p>
+      <ol class="statements"><li><strong>ใช่</strong> อนุภาคแอลฟามีโปรตอน 2 ตัว นิวเคลียสลูกจึงมีโปรตอนลดลง 2 ตัว</li><li><strong>ไม่ใช่</strong> นิวตรอนเปลี่ยนเป็นโปรตอน จึงทำให้เลขอะตอมเพิ่มขึ้น 1</li><li><strong>ใช่</strong> โฟตอนแกมมาไม่มีนิวคลีออนออกไปด้วย เลขมวลจึงคงเดิม</li></ol>
+      <p><strong>ตอบ</strong> ก. ใช่ · ข. ไม่ใช่ · ค. ใช่</p>
+    </div>
+  </div>
+</section>
+<h2>ฝึกคำนวณครึ่งชีวิต</h2>
+<section class="calc-problem" data-print-keep>
+  <h3>ข้อ 6 · หามวลที่เหลือ</h3>
+  <p>นิวไคลด์ชนิดหนึ่งเริ่มจาก 64 mg และมีครึ่งชีวิต 5 ชั่วโมง เมื่อผ่านไป 10 ชั่วโมง จะเหลือนิวไคลด์แม่กี่ mg?</p>
+
+  <p class="print-check-answer" data-print-check-answer="6"><strong>คำตอบตรวจตนเอง</strong> \(16\,\mathrm{mg}\)</p>
+  <div data-sheet-slot="remaining-two" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 6 · หามวลที่เหลือ" data-sheet-label-en="Question 6 · Find the remaining mass"
+       style="--sheet-print-height:31mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>จัดสมการ (1) เพื่อหาจำนวนครึ่งชีวิต แล้วหารมวลเริ่มต้นด้วย 2 ตามจำนวนรอบในสมการ (2)</p>
+      <div class="worked-equations">\[\begin{aligned}n &amp;= \frac{t}{T_{1/2}} \\ &amp;= \frac{10\,\mathrm{h}}{5\,\mathrm{h}} \\ &amp;= 2\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}64\longrightarrow 32\longrightarrow 16\;\mathrm{mg}\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}m_{\mathrm{left}} &amp;= \frac{m_0}{2^n} \\ &amp;= \frac{64\,\mathrm{mg}}{2^2} \\ &amp;= 16\,\mathrm{mg}\end{aligned}\]</div>
+      <p><strong>ตอบ</strong> \(16\,\mathrm{mg}\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>ข้อ 7 · หาเวลาที่ใช้</h3>
+  <p>นิวไคลด์ชนิดหนึ่งเริ่มจาก 96 mg และมีครึ่งชีวิต 4 ชั่วโมง ต้องใช้เวลาเท่าใดจึงจะเหลือนิวไคลด์แม่ 12 mg?</p>
+
+  <p class="print-check-answer" data-print-check-answer="7"><strong>คำตอบตรวจตนเอง</strong> \(12\,\mathrm{h}\)</p>
+  <div data-sheet-slot="time-three" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 7 · หาเวลาที่ใช้" data-sheet-label-en="Question 7 · Find the elapsed time"
+       style="--sheet-print-height:31mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>หารมวลสองไปเรื่อย ๆ จนถึงมวลที่โจทย์ถาม นับจำนวนลูกศร แล้วใช้สมการ (1) หาเวลา</p>
+      <div class="worked-equations">\[\begin{aligned}96\longrightarrow 48\longrightarrow 24\longrightarrow 12\;\mathrm{mg}\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}n &amp;= 3\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}t &amp;= nT_{1/2} \\ &amp;= 3(4\,\mathrm{h}) \\ &amp;= 12\,\mathrm{h}\end{aligned}\]</div>
+      <p><strong>ตอบ</strong> \(12\,\mathrm{h}\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>ข้อ 8 · หาครึ่งชีวิต</h3>
+  <p>มวลนิวไคลด์แม่ลดจาก 72 mg เหลือ 18 mg ในเวลา 10 ชั่วโมง จงหาครึ่งชีวิต</p>
+
+  <p class="print-check-answer" data-print-check-answer="8"><strong>คำตอบตรวจตนเอง</strong> \(5\,\mathrm{h}\)</p>
+  <div data-sheet-slot="find-half-life" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 8 · หาครึ่งชีวิต" data-sheet-label-en="Question 8 · Find the half-life"
+       style="--sheet-print-height:31mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>นับว่ามวลลดลงครึ่งหนึ่งกี่รอบ แล้วจัดสมการ (1) เพื่อหาระยะเวลาหนึ่งครึ่งชีวิต</p>
+      <div class="worked-equations">\[\begin{aligned}72\longrightarrow 36\longrightarrow 18\;\mathrm{mg}\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}n &amp;= 2\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}T_{1/2} &amp;= \frac{t}{n} \\ &amp;= \frac{10\,\mathrm{h}}{2} \\ &amp;= 5\,\mathrm{h}\end{aligned}\]</div>
+      <p><strong>ตอบ</strong> \(5\,\mathrm{h}\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>ข้อ 9 · หามวลที่เหลือ</h3>
+  <p>นิวไคลด์ชนิดหนึ่งเริ่มจาก 120 mg และมีครึ่งชีวิต 2 ชั่วโมง เมื่อผ่านไป 6 ชั่วโมง จะเหลือนิวไคลด์แม่กี่ mg?</p>
+
+  <p class="print-check-answer" data-print-check-answer="9"><strong>คำตอบตรวจตนเอง</strong> \(15\,\mathrm{mg}\)</p>
+  <div data-sheet-slot="remaining-three" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 9 · หามวลที่เหลือ" data-sheet-label-en="Question 9 · Find the remaining mass"
+       style="--sheet-print-height:31mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>จัดสมการ (1) เพื่อหาจำนวนครึ่งชีวิต แล้วหารมวลเริ่มต้นด้วย 2 ตามจำนวนรอบในสมการ (2)</p>
+      <div class="worked-equations">\[\begin{aligned}n &amp;= \frac{t}{T_{1/2}} \\ &amp;= \frac{6\,\mathrm{h}}{2\,\mathrm{h}} \\ &amp;= 3\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}120\longrightarrow 60\longrightarrow 30\longrightarrow 15\;\mathrm{mg}\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}m_{\mathrm{left}} &amp;= \frac{m_0}{2^n} \\ &amp;= \frac{120\,\mathrm{mg}}{2^3} \\ &amp;= 15\,\mathrm{mg}\end{aligned}\]</div>
+      <p><strong>ตอบ</strong> \(15\,\mathrm{mg}\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>ข้อ 10 · หาเวลาที่ใช้</h3>
+  <p>นิวไคลด์ชนิดหนึ่งเริ่มจาก 200 mg และมีครึ่งชีวิต 6 ชั่วโมง ต้องใช้เวลาเท่าใดจึงจะเหลือนิวไคลด์แม่ 25 mg?</p>
+
+  <p class="print-check-answer" data-print-check-answer="10"><strong>คำตอบตรวจตนเอง</strong> \(18\,\mathrm{h}\)</p>
+  <div data-sheet-slot="elapsed-time" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 10 · หาเวลาที่ใช้" data-sheet-label-en="Question 10 · Find the elapsed time"
+       style="--sheet-print-height:31mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>หารมวลสองไปเรื่อย ๆ จนถึงมวลที่โจทย์ถาม นับจำนวนลูกศร แล้วใช้สมการ (1) หาเวลา</p>
+      <div class="worked-equations">\[\begin{aligned}200\longrightarrow 100\longrightarrow 50\longrightarrow 25\;\mathrm{mg}\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}n &amp;= 3\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}t &amp;= nT_{1/2} \\ &amp;= 3(6\,\mathrm{h}) \\ &amp;= 18\,\mathrm{h}\end{aligned}\]</div>
+      <p><strong>ตอบ</strong> \(18\,\mathrm{h}\)</p>
+    </div>
+  </div>
+</section>
+</main>
+<main class="calc-sheet" lang="en" data-content-lang="en" hidden>
+<header data-print-keep>
+  <h1>Calculation Practice · Decay Equations and Half-Life</h1>
+  <p class="student-info">Name <span></span> Class <span></span></p>
+</header>
+<h2>Formula Summary</h2>
+<section class="formula-box" data-print-keep>
+  <h3>Why does a nucleus emit radiation?</h3>
+  <p>Some nuclei are unstable. When a nucleus decays or moves to a lower-energy state, the energy released can appear as particle kinetic energy or photon energy.</p>
+  <p>An alpha particle carries away two protons and two neutrons. In beta-minus decay, a neutron becomes a proton and emits an electron and an antineutrino. Gamma emission releases a photon as the nucleus drops to a lower energy level.</p>
+  <table>
+    <thead><tr><th scope="col">Radiation</th><th scope="col">Symbol</th><th scope="col">Daughter mass number</th><th scope="col">Daughter atomic number</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Alpha \(\alpha\)</th><td>\({}^{4}_{2}\mathrm{He}\)</td><td>Decreases by 4</td><td>Decreases by 2</td></tr>
+      <tr><th scope="row">Beta minus \(\beta^-\)</th><td>\({}^{0}_{-1}\mathrm{e}\)</td><td>Unchanged</td><td>Increases by 1</td></tr>
+      <tr><th scope="row">Gamma \(\gamma\)</th><td>\({}^{0}_{0}\gamma\)</td><td>Unchanged</td><td>Unchanged</td></tr>
+    </tbody>
+  </table>
+  <p>In \({}^{A}_{Z}\mathrm{X}\), the upper number \(A\) counts protons and neutrons together. The lower number \(Z\) counts protons.</p>
+  <p>Balance the sum of the upper numbers on both sides, then balance the sum of the lower numbers separately.</p>
+</section>
+<section class="formula-box" data-print-keep>
+  <h3>Half-life</h3>
+  <p>A half-life is the time for the amount of undecayed parent nuclide to fall to half the amount at the start of that interval.</p>
+  <table>
+    <tbody>
+      <tr><th scope="row">Number of half-lives elapsed</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+      <tr><th scope="row">Fraction of original amount remaining</th><td>1</td><td>\(\frac12\)</td><td>\(\frac14\)</td><td>\(\frac18\)</td></tr>
+    </tbody>
+  </table>
+  <p class="formula-line"><span>\(t=nT_{1/2}\) &nbsp; (1)</span><span>\(m_{\mathrm{left}}=\frac{m_0}{2^n}\) &nbsp; (2)</span></p>
+  <p>\(t\): elapsed time · \(n\): number of half-lives · \(T_{1/2}\): one half-life · \(m_0\): initial mass · \(m_{\mathrm{left}}\): mass of undecayed parent nuclide</p>
+  <p>Start with the initial mass and halve it one step at a time. Each arrow represents one half-life.</p>
+</section>
+<h2>Worked Examples</h2>
+<section class="worked-example" data-print-keep>
+  <h3>Example 1 · Find the daughter nucleus</h3>
+  <p>Polonium \({}^{218}_{84}\mathrm{Po}\) emits an alpha particle. Find the daughter’s mass number and atomic number.</p>
+  <p>Insert the alpha particle’s upper and lower numbers, then balance the two numbers separately.</p>
+  <div class="worked-equations">\[\begin{aligned}218 &amp;= A+4 \\ A &amp;= 214 \\ 84 &amp;= Z+2 \\ Z &amp;= 82\end{aligned}\]</div>
+  <p>Answer: the daughter has \(A=214\) and \(Z=82\). It is \({}^{214}_{82}\mathrm{Pb}\).</p>
+</section>
+<section class="worked-example" data-print-keep>
+  <h3>Example 2 · Find the elapsed time</h3>
+  <p>A nuclide has a half-life of 3 hours. Starting with 48 mg, how long does it take for 6 mg to remain?</p>
+  <div class="worked-equations">\[\begin{aligned}48\longrightarrow24\longrightarrow12\longrightarrow6\;\mathrm{mg}\end{aligned}\]</div>
+  <p>The three arrows represent three half-lives. Use equation (1) to find the elapsed time.</p>
+  <div class="worked-equations">\[\begin{aligned}t &amp;= nT_{1/2} \\ &amp;= 3(3\,\mathrm{h}) \\ &amp;= 9\,\mathrm{h}\end{aligned}\]</div>
+  <p>Answer: 9 hours.</p>
+</section>
+<h2>Decay Equations and Nuclear Changes</h2>
+<section class="calc-problem" data-print-keep>
+  <h3>Question 1 · Daughter nucleus after alpha decay</h3>
+  <p>Radon \({}^{222}_{86}\mathrm{Rn}\) undergoes alpha decay. Find the mass number and atomic number of the daughter nucleus.</p>
+
+  <p class="print-check-answer" data-print-check-answer="1"><strong>Check your answer</strong> \(A=218,\quad Z=84\)</p>
+  <div data-sheet-slot="alpha-daughter" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 1 · นิวเคลียสลูกจากแอลฟา" data-sheet-label-en="Question 1 · Daughter nucleus after alpha decay"
+       style="--sheet-print-height:25mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>An alpha particle carries mass number 4 and atomic number 2. Balance the upper and lower numbers separately.</p>
+      <div class="worked-equations">\[\begin{aligned}222 &amp;= A+4 \\ A &amp;= 218 \\ 86 &amp;= Z+2 \\ Z &amp;= 84\end{aligned}\]</div>
+      <p><strong>Answer</strong> \(A=218,\quad Z=84\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>Question 2 · Daughter nucleus after beta-minus decay</h3>
+  <p>Carbon \({}^{14}_{6}\mathrm{C}\) undergoes beta-minus decay. Find the mass number and atomic number of the daughter nucleus.</p>
+
+  <p class="print-check-answer" data-print-check-answer="2"><strong>Check your answer</strong> \(A=14,\quad Z=7\)</p>
+  <div data-sheet-slot="beta-daughter" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 2 · นิวเคลียสลูกจากบีตาลบ" data-sheet-label-en="Question 2 · Daughter nucleus after beta-minus decay"
+       style="--sheet-print-height:25mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>The emitted electron contributes 0 to the upper-number balance and −1 to the lower-number balance. The antineutrino contributes 0 to both.</p>
+      <div class="worked-equations">\[\begin{aligned}14 &amp;= A+0 \\ A &amp;= 14 \\ 6 &amp;= Z-1 \\ Z &amp;= 7\end{aligned}\]</div>
+      <p><strong>Answer</strong> \(A=14,\quad Z=7\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>Question 3 · Nucleus after gamma emission</h3>
+  <p>A technetium nucleus has mass number 99 and atomic number 43. What are its mass number and atomic number after it emits one gamma photon?</p>
+
+  <p class="print-check-answer" data-print-check-answer="3"><strong>Check your answer</strong> \(A=99,\quad Z=43\)</p>
+  <div data-sheet-slot="gamma-daughter" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 3 · นิวเคลียสหลังปล่อยแกมมา" data-sheet-label-en="Question 3 · Nucleus after gamma emission"
+       style="--sheet-print-height:25mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>A gamma photon contributes 0 to both balances. The nucleus loses energy and keeps the same numbers of protons and neutrons.</p>
+      <div class="worked-equations">\[\begin{aligned}99 &amp;= A+0 \\ A &amp;= 99 \\ 43 &amp;= Z+0 \\ Z &amp;= 43\end{aligned}\]</div>
+      <p><strong>Answer</strong> \(A=99,\quad Z=43\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>Question 4 · Identify the emitted particle</h3>
+  <p>In the equation \({}^{224}_{88}\mathrm{Ra}\longrightarrow {}^{220}_{86}\mathrm{Rn}+X\), write the nuclear symbol of particle \(X\).</p>
+
+  <p class="print-check-answer" data-print-check-answer="4"><strong>Check your answer</strong> \({}^{4}_{2}\mathrm{He}\) (alpha particle)</p>
+  <div data-sheet-slot="missing-particle" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 4 · หาอนุภาคที่ปล่อยออกมา" data-sheet-label-en="Question 4 · Identify the emitted particle"
+       style="--sheet-print-height:25mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>Subtract the daughter’s upper number from the parent’s upper number, then do the same for the lower numbers.</p>
+      <div class="worked-equations">\[\begin{aligned}A_X &amp;= 224-220 \\ A_X &amp;= 4 \\ Z_X &amp;= 88-86 \\ Z_X &amp;= 2\end{aligned}\]</div>
+      <p><strong>Answer</strong> \({}^{4}_{2}\mathrm{He}\) (alpha particle)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>Question 5 · Check the statements about decay</h3>
+  <p>Decide whether each statement is correct and give a brief reason.</p>
+  <ol class="statements"><li>Alpha emission reduces the daughter’s atomic number by 2.</li><li>Beta-minus emission reduces the daughter’s atomic number by 1.</li><li>Gamma emission leaves the mass number unchanged.</li></ol>
+  <p class="print-check-answer" data-print-check-answer="5"><strong>Check your answer</strong> A. Yes · B. No · C. Yes</p>
+  <div data-sheet-slot="decay-statements" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 5 · ตรวจข้อความเรื่องการสลาย" data-sheet-label-en="Question 5 · Check the statements about decay"
+       style="--sheet-print-height:31mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>For each statement, consider what the emitted radiation does to the proton or nucleon count.</p>
+      <ol class="statements"><li><strong>Yes.</strong> The alpha particle carries two protons, so the daughter has two fewer protons.</li><li><strong>No.</strong> A neutron becomes a proton, so the atomic number increases by 1.</li><li><strong>Yes.</strong> The gamma photon carries away no nucleons, so the mass number stays the same.</li></ol>
+      <p><strong>Answer</strong> A. Yes · B. No · C. Yes</p>
+    </div>
+  </div>
+</section>
+<h2>Half-Life Calculations</h2>
+<section class="calc-problem" data-print-keep>
+  <h3>Question 6 · Find the remaining mass</h3>
+  <p>A nuclide has an initial mass of 64 mg and a half-life of 5 hours. How many milligrams of the parent nuclide remain after 10 hours?</p>
+
+  <p class="print-check-answer" data-print-check-answer="6"><strong>Check your answer</strong> \(16\,\mathrm{mg}\)</p>
+  <div data-sheet-slot="remaining-two" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 6 · หามวลที่เหลือ" data-sheet-label-en="Question 6 · Find the remaining mass"
+       style="--sheet-print-height:31mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>Rearrange equation (1) to find the number of half-lives. Then use equation (2) to halve the starting mass that many times.</p>
+      <div class="worked-equations">\[\begin{aligned}n &amp;= \frac{t}{T_{1/2}} \\ &amp;= \frac{10\,\mathrm{h}}{5\,\mathrm{h}} \\ &amp;= 2\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}64\longrightarrow 32\longrightarrow 16\;\mathrm{mg}\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}m_{\mathrm{left}} &amp;= \frac{m_0}{2^n} \\ &amp;= \frac{64\,\mathrm{mg}}{2^2} \\ &amp;= 16\,\mathrm{mg}\end{aligned}\]</div>
+      <p><strong>Answer</strong> \(16\,\mathrm{mg}\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>Question 7 · Find the elapsed time</h3>
+  <p>A nuclide has an initial mass of 96 mg and a half-life of 4 hours. How long does it take for 12 mg of the parent nuclide to remain?</p>
+
+  <p class="print-check-answer" data-print-check-answer="7"><strong>Check your answer</strong> \(12\,\mathrm{h}\)</p>
+  <div data-sheet-slot="time-three" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 7 · หาเวลาที่ใช้" data-sheet-label-en="Question 7 · Find the elapsed time"
+       style="--sheet-print-height:31mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>Halve the mass until you reach the target. Count the arrows, then use equation (1) to find the time.</p>
+      <div class="worked-equations">\[\begin{aligned}96\longrightarrow 48\longrightarrow 24\longrightarrow 12\;\mathrm{mg}\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}n &amp;= 3\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}t &amp;= nT_{1/2} \\ &amp;= 3(4\,\mathrm{h}) \\ &amp;= 12\,\mathrm{h}\end{aligned}\]</div>
+      <p><strong>Answer</strong> \(12\,\mathrm{h}\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>Question 8 · Find the half-life</h3>
+  <p>The mass of a parent nuclide falls from 72 mg to 18 mg in 10 hours. Find its half-life.</p>
+
+  <p class="print-check-answer" data-print-check-answer="8"><strong>Check your answer</strong> \(5\,\mathrm{h}\)</p>
+  <div data-sheet-slot="find-half-life" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 8 · หาครึ่งชีวิต" data-sheet-label-en="Question 8 · Find the half-life"
+       style="--sheet-print-height:31mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>Count how many times the mass halves. Rearrange equation (1) to find the length of one half-life.</p>
+      <div class="worked-equations">\[\begin{aligned}72\longrightarrow 36\longrightarrow 18\;\mathrm{mg}\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}n &amp;= 2\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}T_{1/2} &amp;= \frac{t}{n} \\ &amp;= \frac{10\,\mathrm{h}}{2} \\ &amp;= 5\,\mathrm{h}\end{aligned}\]</div>
+      <p><strong>Answer</strong> \(5\,\mathrm{h}\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>Question 9 · Find the remaining mass</h3>
+  <p>A nuclide has an initial mass of 120 mg and a half-life of 2 hours. How many milligrams of the parent nuclide remain after 6 hours?</p>
+
+  <p class="print-check-answer" data-print-check-answer="9"><strong>Check your answer</strong> \(15\,\mathrm{mg}\)</p>
+  <div data-sheet-slot="remaining-three" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 9 · หามวลที่เหลือ" data-sheet-label-en="Question 9 · Find the remaining mass"
+       style="--sheet-print-height:31mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>Rearrange equation (1) to find the number of half-lives. Then use equation (2) to halve the starting mass that many times.</p>
+      <div class="worked-equations">\[\begin{aligned}n &amp;= \frac{t}{T_{1/2}} \\ &amp;= \frac{6\,\mathrm{h}}{2\,\mathrm{h}} \\ &amp;= 3\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}120\longrightarrow 60\longrightarrow 30\longrightarrow 15\;\mathrm{mg}\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}m_{\mathrm{left}} &amp;= \frac{m_0}{2^n} \\ &amp;= \frac{120\,\mathrm{mg}}{2^3} \\ &amp;= 15\,\mathrm{mg}\end{aligned}\]</div>
+      <p><strong>Answer</strong> \(15\,\mathrm{mg}\)</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>Question 10 · Find the elapsed time</h3>
+  <p>A nuclide has an initial mass of 200 mg and a half-life of 6 hours. How long does it take for 25 mg of the parent nuclide to remain?</p>
+
+  <p class="print-check-answer" data-print-check-answer="10"><strong>Check your answer</strong> \(18\,\mathrm{h}\)</p>
+  <div data-sheet-slot="elapsed-time" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 10 · หาเวลาที่ใช้" data-sheet-label-en="Question 10 · Find the elapsed time"
+       style="--sheet-print-height:31mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>Halve the mass until you reach the target. Count the arrows, then use equation (1) to find the time.</p>
+      <div class="worked-equations">\[\begin{aligned}200\longrightarrow 100\longrightarrow 50\longrightarrow 25\;\mathrm{mg}\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}n &amp;= 3\end{aligned}\]</div><div class="worked-equations">\[\begin{aligned}t &amp;= nT_{1/2} \\ &amp;= 3(6\,\mathrm{h}) \\ &amp;= 18\,\mathrm{h}\end{aligned}\]</div>
+      <p><strong>Answer</strong> \(18\,\mathrm{h}\)</p>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

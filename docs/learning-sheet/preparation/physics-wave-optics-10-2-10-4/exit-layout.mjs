@@ -58,6 +58,21 @@ function pack(items, combinations, group) {
   return pages;
 }
 
+function splitForPrint(item, selections, selectors, lang) {
+  return selections.map((indices, pageIndex) => {
+    const {document} = parseHTML(item.body);
+    for (const selector of selectors) {
+      [...document.querySelectorAll(selector)].forEach((node, i) => {
+        if (!indices.includes(i)) node.remove();
+      });
+    }
+    if (pageIndex) {
+      document.querySelector('h2').append(lang === 'th' ? ' (ต่อ)' : ' (continued)');
+    }
+    return {...item, body: document.documentElement.outerHTML};
+  });
+}
+
 export function compactRevision(notes, lang, equations) {
   const sections = notes.filter(item => !item.key.startsWith('formula-summary-')).map(item => {
     if (item.kind !== 'examples') return item;
@@ -76,7 +91,10 @@ export function compactRevision(notes, lang, equations) {
     ['single-proof', 'single-higher'],
   ]);
   const moved = new Set(joins.values());
-  return sections.filter(item => !moved.has(item.key)).map(item => {
+  return sections.filter(item => !moved.has(item.key)).flatMap(item => {
+    if (['double-examples-5', 'grating-spectrum'].includes(item.key)) {
+      return splitForPrint(item, [[0], [1]], ['.example'], lang).map(part => page([part], 'review'));
+    }
     const joined = sections.find(note => note.key === joins.get(item.key));
     return page(joined ? [item, joined] : [item], 'review');
   });
@@ -131,17 +149,27 @@ function labelQuestion(item, index, prefix) {
 function styleQuestionSolution(item, lang, equations) {
   const {document} = parseHTML(item.body);
   const section = document.documentElement;
-  for (const part of section.querySelectorAll('[data-solution-key]')) {
+  const tasks = [...section.querySelectorAll('.task-grid > .task')];
+  const parts = [...section.querySelectorAll('[data-solution-key]')];
+  let repeated = 0;
+  for (const [i, part] of parts.entries()) {
     const styled = workedSolution(part.dataset.solutionKey, lang, equations);
     if (!styled) continue;
-    const label = part.firstElementChild.querySelector('b');
-    part.innerHTML = '<p class="worked-part-label">' + label.outerHTML + '</p>' + styled;
+    const prompts = [...(tasks[i]?.querySelectorAll(':scope > p') ?? [part.firstElementChild])]
+      .map((source, index) => {
+        const prompt = source.cloneNode(true);
+        if (!index) prompt.classList.add('worked-part-prompt');
+        return prompt.outerHTML;
+      }).join('');
+    part.innerHTML = prompts + styled;
+    repeated++;
   }
+  if (repeated && repeated === tasks.length) section.dataset.workedPrompts = '';
   const styled = workedSolution(item.key, lang, equations);
-  if (styled) section.querySelector('.chapter-solution,.teacher-key').innerHTML = styled;
-  if (item.key === 'a-level-2568-9') {
-    const first = section.querySelector('.teacher-key p');
-    first.innerHTML = first.innerHTML.replace('สมการ (9)', 'สมการ (15)').replace('equation (9)', 'equation (15)');
+  if (styled) {
+    const answer = section.querySelector('.chapter-solution,.teacher-key');
+    const sourceLinks = [...answer.querySelectorAll('p:has(a)')].map(p => p.outerHTML).join('');
+    answer.innerHTML = styled + sourceLinks;
   }
   return {...item, body:section.outerHTML};
 }
@@ -168,8 +196,15 @@ export function compactQuiz({old, reading, practice, exams, lang, filled, equati
     const extracted = selectedParts[item.key] ? extractParts(item,lang,true) : item;
     return [labelQuestion(extracted,supplementOrder.indexOf(extracted.key),lang === 'th' ? 'ข้อเสริม ' : 'Supplementary question ')];
   });
+  const splitAnswer = (sheets, key, groups, group) => {
+    if (!filled) return sheets;
+    return sheets.flatMap(sheet => sheet.body.includes('data-unit-key="' + key + '"')
+      ? splitForPrint(sheet, groups, ['.task-grid > .task','[data-solution-key]'], lang)
+        .map(part => page([part], group))
+      : [sheet]);
+  };
   return {
-    quiz: pack(core, [
+    quiz: splitAnswer(pack(core, [
       ['quiz-intro','cloze-A','cloze-B'],
       ['single-cloze','grating-cloze'],
       ...(!filled ? [['problem-2','problem-3']] : [['problem-2'],['problem-3']]),
@@ -179,15 +214,17 @@ export function compactQuiz({old, reading, practice, exams, lang, filled, equati
       ] : [
         ['problem-9'],['problem-7'],
       ]),
-      ['single-width','spectrum'],
+      ...(!filled ? [['single-width','spectrum']] : [['single-width'],['spectrum']]),
       ['a-level-2566-11'],
-      ['a-level-2568-9','common-2564-11'],
+      ...(!filled ? [['a-level-2568-9','common-2564-11']] : [['a-level-2568-9'],['common-2564-11']]),
       ['alevel-2567-11','alevel-2568-8'],
       ['alevel-2569-27'],
-    ], 'quiz'),
-    bank: pack(supplement, filled
-      ? [...supplementPages.slice(0,-1),...supplementPages.at(-1).map(key => [key])]
-      : supplementPages, 'bank'),
+    ], 'quiz'), 'problem-7', [[0], [1]], 'quiz'),
+    bank: splitAnswer(pack(supplement, filled
+      ? supplementPages.flatMap(keys => ['problem-6', 'single-data', 'common-2556-14'].includes(keys[0])
+        ? keys.map(key => [key])
+        : [keys])
+      : supplementPages, 'bank'), 'problem-6', [[0,1], [2]], 'bank'),
   };
 }
 

@@ -27,8 +27,12 @@ m_{\mathrm B} &= \frac{1170\;\mathrm{nm}}{520\;\mathrm{nm}}
 \Delta r &= (m_{\mathrm D}-\tfrac12)\lambda
 m_{\mathrm D} &= \frac{1170\;\mathrm{nm}}{520\;\mathrm{nm}}+\frac12
  &= 2.75`, ['ทั้งสองค่าไม่เป็นจำนวนเต็ม จุดนี้จึงมีความเข้มระหว่างสว่างสุดกับมืดสนิท', 'Neither order is an integer. The intensity is between a maximum and a minimum.']],
-  'problem-3-1': [[9], ['โจทย์ให้ใช้มุมเล็ก ระยะหนึ่งช่วงบนฉากหาได้จากความยาวคลื่น ระยะฉาก และระยะห่างสลิต', 'For small angles, get the spacing from the wavelength, screen distance and slit separation.'], math`
-\Delta x &\approx \frac{\lambda L}{d}
+  'problem-3-1': [[7,9], ['โจทย์ให้ใช้มุมเล็ก ระยะหนึ่งช่วงคือพิกัดแถบสว่างสองอันดับติดกันทางด้านเดียวกันลบกัน', 'At small angles, subtract the positions of consecutive bright fringes on the same side.'], math`
+x_m &\approx \frac{m\lambda L}{d}
+x_{m+1} &\approx \frac{(m+1)\lambda L}{d}
+\Delta x &= x_{m+1}-x_m
+ &\approx \frac{(m+1)\lambda L}{d}-\frac{m\lambda L}{d}
+ &\approx \frac{\lambda L}{d}
  &\approx \frac{(600\times10^{-9}\;\mathrm m)(1.80\;\mathrm m)}{0.30\times10^{-3}\;\mathrm m}
  &\approx 3.60\times10^{-3}\;\mathrm m
  &\approx 3.60\;\mathrm{mm}`, ['แถบสว่างติดกันห่างประมาณ 3.60 mm', 'Adjacent bright fringes are approximately 3.60 mm apart.']],
@@ -69,27 +73,51 @@ d &\approx \frac{\lambda L}{\Delta x}
 W_0 &= 2|x_{\mathrm D,1}|
  &\approx 2\left(\frac{\Delta x}{2}\right)
  &\approx \Delta x`, ['ความกว้างแถบสว่างกลางและระยะห่างแถบสว่างติดกันจึงประมาณ 5.50 mm ทั้งคู่', 'The central bright fringe and the adjacent-fringe spacing are both about 5.50 mm.']],
-  'problem-6-1': [[10], ['คงระยะฉากและระยะห่างสลิตไว้ ระยะห่างแถบจึงแปรตามความยาวคลื่น', 'With the screen distance and slit separation fixed, fringe spacing is proportional to wavelength.'], math`
-\frac{\Delta x_2}{\Delta x_1} &\approx \frac{\lambda_2}{\lambda_1}
+  'problem-6-1': [[9], ['คงระยะฉากและระยะห่างสลิตไว้ ระยะห่างแถบจึงแปรตามความยาวคลื่น', 'With the screen distance and slit separation fixed, fringe spacing is proportional to wavelength.'], [math`
+\Delta x_1 &\approx \frac{\lambda_1L_1}{d_1}\quad(1)
+\Delta x_2 &\approx \frac{\lambda_2L_2}{d_2}\quad(2)`,
+['ให้ 1 เป็นกรณี 450 nm และ 2 เป็นกรณี 600 nm โจทย์ถามค่าใหม่ต่อค่าเดิม จึงหาร (2) ด้วย (1) ซึ่งระยะฉากและระยะห่างสลิตเท่าเดิม', 'Let 1 denote 450 nm and 2 denote 600 nm. Divide (2) by (1) for the new-to-old ratio. The screen distance and slit separation stay fixed.'],
+math`
+\frac{\Delta x_2}{\Delta x_1} &\approx \frac{\lambda_2L_2/d_2}{\lambda_1L_1/d_1}
+ &\approx \frac{\lambda_2}{\lambda_1}\frac{L_2}{L_1}\frac{d_1}{d_2}
+ &\approx \frac{\lambda_2}{\lambda_1}
  &\approx \frac{600\;\mathrm{nm}}{450\;\mathrm{nm}}
- &\approx \frac43`, ['ระยะห่างเพิ่มเป็นประมาณ 4/3 เท่าของเดิม', 'The fringe spacing becomes about four thirds of its original value.']],
-  'problem-6-2': [[10], ['คงสีแสงและระยะฉากไว้ ระยะห่างแถบแปรผกผันกับระยะห่างสลิต', 'With wavelength and screen distance fixed, fringe spacing is inversely proportional to slit separation.'], math`
-\frac{\Delta x_2}{\Delta x_1} &\approx \frac{d_1}{d_2}
+ &\approx \frac43`], ['ระยะห่างเพิ่มเป็นประมาณ 4/3 เท่าของเดิม', 'The fringe spacing becomes about four thirds of its original value.']],
+  'problem-6-2': [[9], ['คงสีแสงและระยะฉากไว้ ระยะห่างแถบแปรผกผันกับระยะห่างสลิต', 'With wavelength and screen distance fixed, fringe spacing is inversely proportional to slit separation.'], [math`
+\Delta x_1 &\approx \frac{\lambda_1L_1}{d_1}\quad(1)
+\Delta x_2 &\approx \frac{\lambda_2L_2}{d_2}\quad(2)`,
+['หาร (2) ด้วย (1) ให้ 1 เป็นชุดเดิม และ 2 เป็นชุดใหม่ อัตราส่วนความยาวคลื่นและระยะฉากเป็นหนึ่ง แล้วจึงแทนระยะห่างสลิตชุดใหม่เป็นสองเท่าของเดิม', 'Divide (2) by (1), taking 1 as the original setup and 2 as the new one. The wavelength and screen-distance ratios are one. Substitute twice the original slit separation for the new one.'],
+math`
+\frac{\Delta x_2}{\Delta x_1} &\approx \frac{\lambda_2L_2/d_2}{\lambda_1L_1/d_1}
+ &\approx \frac{\lambda_2}{\lambda_1}\frac{L_2}{L_1}\frac{d_1}{d_2}
+ &\approx \frac{d_1}{d_2}
  &\approx \frac{d_1}{2d_1}
- &\approx \frac12`, ['เพิ่มระยะห่างสลิตเป็นสองเท่า ระยะห่างแถบเหลือประมาณครึ่งหนึ่ง', 'Doubling the slit separation approximately halves the fringe spacing.']],
-  'problem-6-3': [[7,10], ['ใช้แถบอันดับเดิม สีเดิม และสลิตชุดเดิม ระยะจากกลางจึงแปรตามระยะฉากในกรณีมุมเล็ก', 'For the same order, wavelength and slits, the distance from the centre is proportional to the screen distance at small angles.'], math`
-\frac{|x_{\mathrm B,1}^{(2)}|}{|x_{\mathrm B,1}^{(1)}|} &\approx \frac{L_2}{L_1}
-L_1\frac{|x_{\mathrm B,1}^{(2)}|}{|x_{\mathrm B,1}^{(1)}|} &\approx L_2
-L_2 &\approx L_1\frac{6.0\;\mathrm{mm}}{4.0\;\mathrm{mm}}
- &\approx (0.80\;\mathrm m)(1.5)
- &\approx 1.2\;\mathrm m`, ['วางฉากห่างจากสลิตประมาณ 1.2 m', 'Place the screen about 1.2 m from the slits.']],
+ &\approx \frac12`], ['เพิ่มระยะห่างสลิตเป็นสองเท่า ระยะห่างแถบเหลือประมาณครึ่งหนึ่ง', 'Doubling the slit separation approximately halves the fringe spacing.']],
+  'problem-6-3': [[7], ['ใช้แถบอันดับเดิม สีเดิม และสลิตชุดเดิม ระยะจากกลางจึงแปรตามระยะฉากในกรณีมุมเล็ก', 'For the same order, wavelength and slits, the distance from the centre is proportional to the screen distance at small angles.'], [math`
+|x_1| &\approx \frac{\lambda_1 L_1}{d_1}\quad(1)
+|x_2| &\approx \frac{\lambda_2 L_2}{d_2}\quad(2)`,
+['ในข้อนี้ 1 และ 2 หมายถึงตำแหน่งฉากเดิมและใหม่ ทั้งคู่ดูแถบสว่างอันดับ 1 หาร (2) ด้วย (1) แล้วตัดอัตราส่วนความยาวคลื่นและระยะห่างสลิต เพราะใช้แสงและสลิตชุดเดิม', 'Here 1 and 2 label the old and new screen positions, both for the first bright fringe. Divide (2) by (1). Wavelength and slit separation cancel because the light and slits stay the same.'],
+math`
+\frac{|x_2|}{|x_1|} &\approx \frac{\lambda_2L_2/d_2}{\lambda_1L_1/d_1}
+ &\approx \frac{\lambda_2}{\lambda_1}\frac{L_2}{L_1}\frac{d_1}{d_2}
+ &\approx \frac{L_2}{L_1}
+L_2 &\approx L_1\frac{|x_2|}{|x_1|}
+ &\approx (0.80\;\mathrm m)\frac{6.0\;\mathrm{mm}}{4.0\;\mathrm{mm}}
+ &\approx 1.2\;\mathrm m`], ['วางฉากห่างจากสลิตประมาณ 1.2 m', 'Place the screen about 1.2 m from the slits.']],
   'problem-7-1': [[], [], '', ['กว้างขึ้น จาก 5.4 mm ที่ระยะฉาก 1.0 m เป็น 10.5 mm ที่ระยะฉาก 2.0 m', 'It widens from 5.4 mm at a screen distance of 1.0 m to 10.5 mm at 2.0 m.']],
-  'problem-7-2': [[10,15], ['แสงและสลิตเดิมทำให้ความกว้างแถบสว่างกลางแปรตามระยะฉากโดยประมาณ ใช้ 5.4 mm เป็นค่าตั้งต้น', 'With the same light and slits, the central width is approximately proportional to screen distance. Start with the measured 5.4 mm.'], math`
+  'problem-7-2': [[15], ['แสงและสลิตเดิมทำให้ความกว้างแถบสว่างกลางแปรตามระยะฉากโดยประมาณ ใช้ 5.4 mm เป็นค่าตั้งต้น', 'With the same light and slits, the central width is approximately proportional to screen distance. Start with the measured 5.4 mm.'], [math`
+W_{0,1} &\approx \frac{\lambda_1 L_1}{d_1}\quad(1)
+W_{0,2} &\approx \frac{\lambda_2 L_2}{d_2}\quad(2)`,
+['หาร (2) ด้วย (1) แสงเขียวและสลิตไม่เปลี่ยน อัตราส่วนความยาวคลื่นและระยะห่างสลิตจึงเป็นหนึ่ง ใช้ความกว้างที่วัดได้จากแถวแรกเพื่อทำนายแถวที่สอง', 'Divide (2) by (1). The ratios for wavelength and slit separation are one because the green light and the slits stay the same. Use the first measured width to predict the second.'],
+math`
+\frac{W_{0,2}}{W_{0,1}} &\approx \frac{\lambda_2L_2/d_2}{\lambda_1L_1/d_1}
+ &\approx \frac{\lambda_2}{\lambda_1}\frac{L_2}{L_1}\frac{d_1}{d_2}
+ &\approx \frac{L_2}{L_1}
 W_{0,2} &\approx W_{0,1}\frac{L_2}{L_1}
  &\approx (5.4\;\mathrm{mm})\frac{2.0\;\mathrm m}{1.0\;\mathrm m}
  &\approx 10.8\;\mathrm{mm}
 \Delta W &\approx (10.8-10.5)\;\mathrm{mm}
- &\approx 0.3\;\mathrm{mm}`, ['ทำนายได้ 10.8 mm สูงกว่าค่าที่วัด 0.3 mm', 'The prediction is 10.8 mm, 0.3 mm above the measurement.']],
+ &\approx 0.3\;\mathrm{mm}`], ['ทำนายได้ 10.8 mm สูงกว่าค่าที่วัด 0.3 mm', 'The prediction is 10.8 mm, 0.3 mm above the measurement.']],
   'problem-7-3': [[9,15], ['ใช้ความกว้างแถบสว่างกลางแทนระยะห่างแถบโดยประมาณ แล้วใช้ค่าจากแถวที่ฉากห่าง 2.0 m', 'Use the central width as an estimate of the fringe spacing and take the measurements from the 2.0 m row.'], math`
 W_0 &\approx \frac{\lambda L}{d}
 dW_0 &\approx \lambda L
@@ -146,13 +174,18 @@ D &= (3.2-1.2)\;\mathrm{cm}
  &= 2.0\;\mathrm{cm}
 \Delta x &= \frac{2.0\;\mathrm{cm}}{4}
  &= 0.50\;\mathrm{cm}`, ['ขีดอยู่ที่ 1.2, 1.7, 2.2, 2.7 และ 3.2 cm ระยะเฉลี่ยหนึ่งช่วงคือ 0.50 cm', 'The marks are at 1.2, 1.7, 2.2, 2.7 and 3.2 cm. The mean spacing is 0.50 cm.']],
-  'single-data': [[17], ['ภาพแสดงว่าแถบกลางของช่อง 50 µm กว้างกว่า เมื่อคงเลเซอร์กับระยะฉากไว้ ความกว้างแถบกลางแปรผกผันกับความกว้างช่องในกรณีมุมเล็ก', 'The photograph shows a wider central fringe for the 50 µm slit. With laser and screen distance fixed, the central width is inversely proportional to slit width at small angles.'], math`
-\frac{W_{0,50}}{W_{0,100}} &\approx \frac{a_{100}}{a_{50}}
- &\approx \frac{100\;\mu\mathrm m}{50\;\mu\mathrm m}
- &\approx 2
-W_{0,50} &\approx 2(10.0\;\mathrm{mm})
- &\approx 20.0\;\mathrm{mm}`, ['ช่อง 50 µm ให้แถบสว่างกลางกว้างประมาณ 20.0 mm ตามแนวโน้มที่เห็นในภาพ', 'The 50 µm slit gives a central width of about 20.0 mm, consistent with the photograph.']],
-  'single-width': [[16,17], ['หามุมของแถบมืดอันดับ 1 ก่อน ขอบแถบสว่างกลางอยู่สมมาตรสองข้าง จึงคิดมุมและระยะเต็มเป็นสองเท่าของค่าข้างเดียว', 'Find the first minimum. The two edges of the central maximum are symmetric, so double the one-sided angle and distance.'], math`
+  'single-data': [[17], ['ภาพแสดงว่าแถบกลางของช่อง 50 µm กว้างกว่า เมื่อคงเลเซอร์กับระยะฉากไว้ ความกว้างแถบกลางแปรผกผันกับความกว้างช่องในกรณีมุมเล็ก', 'The photograph shows a wider central fringe for the 50 µm slit. With laser and screen distance fixed, the central width is inversely proportional to slit width at small angles.'], [math`
+W_{0,1} &\approx \frac{2\lambda_1L_1}{a_1}\quad(1)
+W_{0,2} &\approx \frac{2\lambda_2L_2}{a_2}\quad(2)`,
+['ให้ 1 เป็นช่อง 100 µm และ 2 เป็นช่อง 50 µm หาร (2) ด้วย (1) แล้วตัด 2 ความยาวคลื่น และระยะฉาก เพราะทั้งสองชุดใช้แสงและฉากเดิม', 'Let 1 denote the 100 µm slit and 2 the 50 µm slit. Divide (2) by (1). The factor of two, wavelength and screen distance cancel.'],
+math`
+\frac{W_{0,2}}{W_{0,1}} &\approx \frac{2\lambda_2L_2/a_2}{2\lambda_1L_1/a_1}
+ &\approx \frac{\lambda_2}{\lambda_1}\frac{L_2}{L_1}\frac{a_1}{a_2}
+ &\approx \frac{a_1}{a_2}
+W_{0,2} &\approx W_{0,1}\frac{a_1}{a_2}
+ &\approx (10.0\;\mathrm{mm})\frac{100\;\mu\mathrm m}{50\;\mu\mathrm m}
+ &\approx 20.0\;\mathrm{mm}`], ['ช่อง 50 µm ให้แถบสว่างกลางกว้างประมาณ 20.0 mm ตามแนวโน้มที่เห็นในภาพ', 'The 50 µm slit gives a central width of about 20.0 mm, consistent with the photograph.']],
+  'single-width': [[5,16,17], ['หามุมของแถบมืดอันดับ 1 ก่อน ขอบแถบสว่างกลางอยู่สมมาตรสองข้าง จึงคิดมุมและระยะเต็มเป็นสองเท่าของค่าข้างเดียว', 'Find the first minimum. The two edges of the central maximum are symmetric, so double the one-sided angle and distance.'], math`
 a\sin\theta_1 &= \lambda
 \sin\theta_1 &= \frac{\lambda}{a}
  &= \frac{500\times10^{-9}\;\mathrm m}{125\times10^{-6}\;\mathrm m}
@@ -160,15 +193,23 @@ a\sin\theta_1 &= \lambda
 \theta_1 &\approx 0.229^\circ
 \Omega &= 2\theta_1
  &\approx 0.458^\circ
-W_0 &\approx \frac{2\lambda L}{a}
+a\frac{|x_1|}{L} &\approx \lambda
+a|x_1| &\approx \lambda L
+|x_1| &\approx \frac{\lambda L}{a}
+W_0 &= 2|x_1|
+ &\approx \frac{2\lambda L}{a}
  &\approx 2(1.00\;\mathrm m)(0.00400)
  &\approx 8.00\;\mathrm{mm}`, ['มุมมืดแรกประมาณ 0.229° ความกว้างเชิงมุมประมาณ 0.458° และความกว้างบนฉากประมาณ 8.00 mm', 'The first dark angle is about 0.229°, the angular width about 0.458°, and the screen width about 8.00 mm.']],
-  'match-minima': [[3,4,16], ['ตำแหน่งเดียวกันบนฉากเดิมให้มุมเดียวกัน เขียนเงื่อนไขมืดของแต่ละระบบ แล้วหารสมการเพื่อตัดไซน์และความยาวคลื่น', 'The same position on the same screen gives the same angle. Write each minimum condition, then divide to cancel the sine and wavelength.'], math`
-d\sin\theta &\approx (2-\tfrac12)\lambda
-a\sin\theta &= \lambda
+  'match-minima': [[3,4,16], ['ตำแหน่งเดียวกันบนฉากเดิมให้มุมเดียวกัน เขียนเงื่อนไขมืดของแต่ละระบบ แล้วหารสมการเพื่อตัดไซน์และความยาวคลื่น', 'The same position on the same screen gives the same angle. Write each minimum condition, then divide to cancel the sine and wavelength.'], [math`
+d\sin\theta &\approx (2-\tfrac12)\lambda\quad(1)
+a\sin\theta &= \lambda\quad(2)`,
+['หาร (1) ด้วย (2) โดยใช้ไซน์มุมเดียวกันเพราะแถบมืดซ้อนที่จุดเดียวกัน และใช้ความยาวคลื่นเดียวกันเพราะเป็นเลเซอร์เดิม', 'Divide (1) by (2). The same screen position gives the same sine, and the same laser gives the same wavelength.'],
+math`
+\frac{d\sin\theta}{a\sin\theta} &\approx \frac{(2-\tfrac12)\lambda}{\lambda}
 \frac{d}{a} &\approx \frac32
-a &\approx \frac{2(180\;\mu\mathrm m)}{3}
- &\approx 120\;\mu\mathrm m`, ['ช่องสลิตเดี่ยวกว้างประมาณ 120 µm', 'The single slit is about 120 µm wide.']],
+a &\approx \frac{2d}{3}
+ &\approx \frac{2(180\;\mu\mathrm m)}{3}
+ &\approx 120\;\mu\mathrm m`], ['ช่องสลิตเดี่ยวกว้างประมาณ 120 µm', 'The single slit is about 120 µm wide.']],
   'grating-scale': [[5,14,18,19], ['ใช้จุดกึ่งกลางระหว่างแถบคู่สมมาตรเป็นแนวกลาง หาไซน์จากสามเหลี่ยมจริง แล้วใช้ระยะห่างช่องกับแถบสว่างอันดับ 1', 'Locate the midpoint of the two symmetric fringes. Use the exact triangle for the sine, then use the grating spacing and first-order condition.'], math`
 x_{\mathrm{centre}} &= \frac{23.0+83.0}{2}\;\mathrm{cm}
  &= 53.0\;\mathrm{cm}
@@ -190,22 +231,57 @@ d\sin\theta_3 &= 3\lambda
 \theta_3 &= 90^\circ
 N_{\mathrm{bright}} &= 2+1+2
  &= 5`, ['อันดับ 3 วิ่งขนานฉาก อันดับสูงสุดที่ตกบนฉากคือ 2 รวมซ้าย กลาง และขวาได้ 5 แถบ', 'The third order runs parallel to the screen. Order 2 is the highest on the screen, with five fringes including the centre.']],
-  spectrum: [[18,19,20], ['หาค่า d ก่อน แสงที่มีความยาวคลื่นมากที่สุดถึงขีดจำกัดก่อน ส่วนสีที่ซ้อนกันใช้ค่า d และมุมเดียวกัน', 'Find the spacing first. The longest wavelength reaches the order limit first. Coincident colours have the same grating spacing and angle.'], math`
+  'a-level-2566-11': [[2,7], ['ข้อ ก. ผิด เพราะกึ่งกลางแถบสว่างอันดับ 1 เกิดจากการแทรกสอดแบบเสริมกัน สำหรับข้อ ข. ให้ 1 แทนแผ่น 100 µm และ 2 แทนแผ่น 250 µm เขียนระยะจากกลางถึงแถบสว่างอันดับ 1 ของแต่ละแผ่น', 'Statement A is false because the first bright fringe is a result of constructive interference. For B, let 1 denote the 100 µm plate and 2 the 250 µm plate. Write the first-order distance for each.'],
+[math`
+|x_1| &\approx \frac{\lambda_1L_1}{d_1}\quad(1)
+|x_2| &\approx \frac{\lambda_2L_2}{d_2}\quad(2)`,
+['ข้อ ข. ถามว่าแผ่นแรกให้ระยะมากกว่าหรือไม่ จึงหาร (1) ด้วย (2) ใช้แสงและระยะฉากเดิม อัตราส่วนความยาวคลื่นและระยะฉากจึงตัดกัน', 'Statement B asks whether the first plate gives a larger distance. Divide (1) by (2). Wavelength and screen distance cancel because the laser and screen stay the same.'],
+math`
+\frac{|x_1|}{|x_2|} &\approx \frac{\lambda_1L_1/d_1}{\lambda_2L_2/d_2}
+ &\approx \frac{d_2}{d_1}
+ &\approx \frac{250\;\mu\mathrm m}{100\;\mu\mathrm m}
+ &\approx 2.5`,
+['ข้อ ข. จึงถูก ส่วนข้อ ค. ถูกเพราะการเปลี่ยนระยะห่างสลิตและคงตัวแปรอื่นช่วยให้ทดสอบสมมติฐานได้ ผลที่วัดอาจสนับสนุนหรือหักล้างสมมติฐานนั้น', 'Statement B is true. C is also true. Changing slit separation while controlling the other variables allows the experiment to test the hypothesis. Its result can support or contradict the hypothesis.']],
+['ตอบตัวเลือก 5 (ข. และ ค.)', 'Choose option 5 (B and C).']],
+  'a-level-2568-9': [[11,15], ['ให้ 1 แทนการทดลองเดิม และ 2 แทนหลังปรับทีละตัวแปร เริ่มจากความกว้างของแถบสว่างกลางทั้งสองกรณี', 'Let 1 denote the original experiment and 2 the result of changing one variable. Start with the two expressions for the central bright width.'],
+[math`
+W_{0,1} &\approx \frac{\lambda_1L_1}{d_1}\quad(1)
+W_{0,2} &\approx \frac{\lambda_2L_2}{d_2}\quad(2)`,
+['หาร (2) ด้วย (1) แล้วตรวจทีละตัวเลือก ปริมาณที่คงเดิมมีอัตราส่วนเป็นหนึ่ง', 'Divide (2) by (1) and test each option. Any unchanged quantity gives a ratio of one.'],
+math`
+\frac{W_{0,2}}{W_{0,1}} &\approx \frac{\lambda_2L_2/d_2}{\lambda_1L_1/d_1}
+ &\approx \frac{\lambda_2}{\lambda_1}\frac{L_2}{L_1}\frac{d_1}{d_2}`,
+['(ก) ฉากไกลขึ้น เหลืออัตราส่วนระยะฉากซึ่งมากกว่าหนึ่ง แถบจึงกว้างขึ้น (ข) ระยะห่างสลิตเพิ่ม เหลือระยะเดิมหารระยะใหม่ซึ่งน้อยกว่าหนึ่ง (ค) ความถี่เพิ่ม อัตราเร็วแสงในตัวกลางเดิมคงที่ จากสมการคลื่นจึงได้ความยาวคลื่นลดลง แถบแคบลง', 'Moving the screen farther leaves a screen-distance ratio greater than one, so the central fringe widens. Increasing slit separation leaves the old separation divided by the new one, below one. A higher frequency at the same wave speed means a shorter wavelength, so the central fringe narrows.']],
+['ตอบตัวเลือก 1 เลื่อนฉากให้ห่างจากสลิตมากขึ้น', 'Choose option 1. Move the screen farther from the slits.']],
+  spectrum: [[18,19,20], ['หาค่า d ก่อน แสงที่มีความยาวคลื่นมากที่สุดถึงขีดจำกัดก่อน ส่วนสีที่ซ้อนกันใช้ค่า d และมุมเดียวกัน', 'Find the spacing first. The longest wavelength reaches the order limit first. Coincident colours have the same grating spacing and angle.'], [math`
 d &= \frac{1\;\mathrm{mm}}{500}
  &= 2000\;\mathrm{nm}
 m &< \frac{2000\;\mathrm{nm}}{680\;\mathrm{nm}}
-\frac{2000}{680} &\approx 2.94
-3\lambda &= 2(630\;\mathrm{nm})
-\lambda &= \frac{2(630\;\mathrm{nm})}{3}
- &= 420\;\mathrm{nm}`, ['เห็นครบช่วงถึงอันดับ 2 และแสง 630 nm อันดับ 2 ซ้อนกับแสง 420 nm อันดับ 3', 'The full spectrum appears through order 2. The 630 nm second order overlaps the 420 nm third order.']],
+\frac{2000}{680} &\approx 2.94`,
+['จึงเห็นครบช่วงถึงอันดับ 2 ต่อไปให้ 1 แทนแสง 630 nm อันดับ 2 และ 2 แทนแสงอีกสีในอันดับ 3', 'The full range appears through order 2. Next let 1 denote 630 nm at order 2 and 2 denote the unknown wavelength at order 3.'],
+
+math`
+d\sin\theta_1 &= m_1\lambda_1\quad(1)
+d\sin\theta_2 &= m_2\lambda_2\quad(2)`,
+['หาร (2) ด้วย (1) ระยะห่างช่องและไซน์ของมุมตัดกัน เพราะใช้เกรตติงเดิมและแถบซ้อนกันที่ตำแหน่งเดียว', 'Divide (2) by (1). The slit separation and the sine cancel because the grating and fringe position are the same.'],
+math`
+\frac{d\sin\theta_2}{d\sin\theta_1} &= \frac{m_2\lambda_2}{m_1\lambda_1}
+1 &= \frac{m_2\lambda_2}{m_1\lambda_1}
+\lambda_2 &= \frac{m_1\lambda_1}{m_2}
+ &= \frac{2(630\;\mathrm{nm})}{3}
+ &= 420\;\mathrm{nm}`], ['เห็นครบช่วงถึงอันดับ 2 และแสง 630 nm อันดับ 2 ซ้อนกับแสง 420 nm อันดับ 3', 'The full spectrum appears through order 2. The 630 nm second order overlaps the 420 nm third order.']],
   'practice-ipst-10-2-2c': [[], [], '', ['ตามสมการ (9) ระยะห่างเท่าเดิม เพราะความยาวคลื่น ระยะฉาก และระยะห่างสลิตคงเดิม แถบสว่างขึ้น แต่ตำแหน่งกึ่งกลางยังเท่าเดิม', 'Equation (9) gives the same spacing because wavelength, screen distance and slit separation stay fixed. The fringes brighten and their centres stay in place.']],
-  'common-2564-11': [[3,4,16], ['แถบมืดแรกอยู่ที่ตำแหน่งเดียวกันบนฉากเดิม จึงใช้มุมเดียวกัน เขียนเงื่อนไขมืดของสลิตคู่และสลิตเดี่ยวแยกกัน แล้วหารสมการ', 'The first minima occur at the same position on the same screen, so the angles match. Write each minimum condition and divide.'], math`
-d\sin\theta &\approx \frac{\lambda}{2}
-a\sin\theta &= \lambda
+  'common-2564-11': [[3,4,16], ['แถบมืดแรกอยู่ที่ตำแหน่งเดียวกันบนฉากเดิม จึงใช้มุมเดียวกัน เขียนเงื่อนไขมืดของสลิตคู่และสลิตเดี่ยวแยกกัน แล้วหารสมการ', 'The first minima occur at the same position on the same screen, so the angles match. Write each minimum condition and divide.'], [math`
+d\sin\theta &\approx \frac{\lambda}{2}\quad(1)
+a\sin\theta &= \lambda\quad(2)`,
+['หาร (2) ด้วย (1) ไซน์เท่ากันเพราะแถบมืดอยู่ที่พิกัดเดียวกัน และความยาวคลื่นเท่ากันเพราะใช้แสงเดิม', 'Divide (2) by (1). The sines are the same because the minima share a position. The wavelength is the same because the light is unchanged.'],
+math`
+\frac{a\sin\theta}{d\sin\theta} &\approx \frac{\lambda}{\lambda/2}
 \frac{a}{d} &\approx 2
-a &\approx 2(0.050\;\mathrm{mm})
+a &\approx 2d
+ &\approx 2(0.050\;\mathrm{mm})
  &\approx 0.100\;\mathrm{mm}
- &\approx 1.0\times10^{-4}\;\mathrm m`, ['สลิตเดี่ยวกว้างประมาณ 1.0 × 10⁻⁴ m ตอบตัวเลือก 1', 'The single slit is about 1.0 × 10⁻⁴ m wide. Choose option 1.']],
+ &\approx 1.0\times10^{-4}\;\mathrm m`], ['สลิตเดี่ยวกว้างประมาณ 1.0 × 10⁻⁴ m ตอบตัวเลือก 1', 'The single slit is about 1.0 × 10⁻⁴ m wide. Choose option 1.']],
   'alevel-2567-11': [[18,19,20], ['เปลี่ยนจำนวนช่องต่อเซนติเมตรเป็นระยะห่างช่อง แล้วหาอันดับเต็มสูงสุดที่มุมยังน้อยกว่า 90°', 'Find the slit separation. The highest order has an angle below 90°.'], math`
 d &= \frac{1\;\mathrm{cm}}{4000}
  &= 2.50\;\mu\mathrm m
@@ -303,19 +379,37 @@ d\Delta x &\approx \lambda L
 d &\approx \frac{\Delta rL}{|x|}
  &\approx \frac{(1.10\times10^{-6}\;\mathrm m)(1.0\;\mathrm m)}{1.1\times10^{-2}\;\mathrm m}
  &\approx 0.10\;\mathrm{mm}`, ['สลิตห่างกันประมาณ 0.10 mm', 'The slits are approximately 0.10 mm apart.']],
-  'example-8': [[12], ['ในตัวกลางเดิม ความถี่เพิ่มขึ้นทำให้ความยาวคลื่นลดลง จึงใช้ทั้งตัวคูณระยะฉาก ตัวหารระยะสลิต และตัวหารความถี่', 'In the same medium, increasing frequency reduces wavelength. Include the screen-distance factor and divide by the slit-separation and frequency factors.'], math`
-\frac{\Delta x_2}{\Delta x_1} &\approx \frac{f_1}{f_2}\frac{L_2}{L_1}\frac{d_1}{d_2}
- &\approx \frac{1.5}{(1.2)(1.25)}
- &\approx 1`, ['ระยะห่างแถบคงเดิมตามแบบจำลองมุมเล็ก', 'The fringe spacing stays the same in the small-angle model.']],
-  'example-9': [[10], ['คงระยะห่างสลิตไว้ กำหนดให้อัตราส่วนระยะห่างแถบใหม่ต่อเดิมเป็น 2 แล้วแก้หาอัตราส่วนระยะฉาก', 'Keep slit spacing fixed. Set the new-to-old fringe-spacing ratio to two and solve for the screen-distance ratio.'], math`
-\frac{\Delta x_2}{\Delta x_1} &\approx \frac{\lambda_2}{\lambda_1}\frac{L_2}{L_1}
-2 &\approx (0.80)\frac{L_2}{L_1}
-\frac{L_2}{L_1} &\approx \frac{2}{0.80}
- &\approx 2.5`, ['เพิ่มระยะฉากเป็นประมาณ 2.5 เท่าของเดิม', 'Increase the screen distance to about 2.5 times its original value.']],
-  'example-10': [[2,3,4], ['สองแถบซ้อนกันที่พิกัดเดียวกัน จึงใช้ผลต่างทางเดินเท่ากัน เขียนเงื่อนไขมืดอันดับ 3 ของสีแรกและสว่างอันดับ 2 ของสีที่สอง', 'Coincident fringes have the same path difference. Set the third-minimum condition for the first colour equal to the second-maximum condition for the second.'], math`
-(3-\tfrac12)\lambda_1 &= 2\lambda_2
+  'example-8': [[9,11], ['ในตัวกลางเดิม ความถี่เพิ่มขึ้นทำให้ความยาวคลื่นลดลง จึงใช้ทั้งตัวคูณระยะฉาก ตัวหารระยะสลิต และตัวหารความถี่', 'In the same medium, increasing frequency reduces wavelength. Include the screen-distance factor and divide by the slit-separation and frequency factors.'], [math`
+\Delta x_1 &\approx \frac{\lambda_1 L_1}{d_1}\quad(1)
+\Delta x_2 &\approx \frac{\lambda_2 L_2}{d_2}\quad(2)
+\lambda_1 &= \frac{v}{f_1}
+\lambda_2 &= \frac{v}{f_2}`,
+['หาร (2) ด้วย (1) แล้วแทนความยาวคลื่นด้วยอัตราเร็วหารความถี่ อัตราเร็วตัดกันเพราะใช้ตัวกลางเดิม', 'Divide (2) by (1), then substitute speed divided by frequency for each wavelength. The speed cancels because the medium is the same.'],
+math`
+\frac{\Delta x_2}{\Delta x_1} &\approx \frac{(v/f_2)L_2/d_2}{(v/f_1)L_1/d_1}
+ &\approx \frac{f_1}{f_2}\frac{L_2}{L_1}\frac{d_1}{d_2}
+ &\approx \frac{1}{1.25}(1.5)\frac{1}{1.2}
+ &\approx 1`], ['ระยะห่างแถบคงเดิมตามแบบจำลองมุมเล็ก', 'The fringe spacing stays the same in the small-angle model.']],
+  'example-9': [[9], ['คงระยะห่างสลิตไว้ กำหนดให้อัตราส่วนระยะห่างแถบใหม่ต่อเดิมเป็น 2 แล้วแก้หาอัตราส่วนระยะฉาก', 'Keep slit spacing fixed. Set the new-to-old fringe-spacing ratio to two and solve for the screen-distance ratio.'], [math`
+\Delta x_1 &\approx \frac{\lambda_1 L_1}{d_1}\quad(1)
+\Delta x_2 &\approx \frac{\lambda_2 L_2}{d_2}\quad(2)`,
+['หาร (2) ด้วย (1) แล้วตัดระยะห่างสลิตที่คงเดิม จัดรูปหาอัตราส่วนระยะฉากก่อนแทนตัวคูณที่โจทย์ให้', 'Divide (2) by (1) and cancel the unchanged slit separation. Isolate the ratio of screen distances before substituting the given factors.'],
+math`
+\frac{\Delta x_2}{\Delta x_1} &\approx \frac{\lambda_2L_2/d_2}{\lambda_1L_1/d_1}
+ &\approx \frac{\lambda_2}{\lambda_1}\frac{L_2}{L_1}\frac{d_1}{d_2}
+ &\approx \frac{\lambda_2}{\lambda_1}\frac{L_2}{L_1}
+\frac{L_2}{L_1} &\approx \frac{\Delta x_2/\Delta x_1}{\lambda_2/\lambda_1}
+ &\approx \frac{2}{0.80}
+ &\approx 2.5`], ['เพิ่มระยะฉากเป็นประมาณ 2.5 เท่าของเดิม', 'Increase the screen distance to about 2.5 times its original value.']],
+  'example-10': [[2,3,4], ['สองแถบซ้อนกันที่พิกัดเดียวกัน จึงใช้ผลต่างทางเดินเท่ากัน เขียนเงื่อนไขมืดอันดับ 3 ของสีแรกและสว่างอันดับ 2 ของสีที่สอง', 'Coincident fringes have the same path difference. Set the third-minimum condition for the first colour equal to the second-maximum condition for the second.'], [math`
+\Delta r_1 &= (3-\tfrac12)\lambda_1\quad(1)
+\Delta r_2 &= 2\lambda_2\quad(2)`,
+['หาร (1) ด้วย (2) เพื่อหาอัตราส่วนสีแรกต่อสีที่สอง แถบอยู่จุดเดียวกันและคู่สลิตเดิม ผลต่างทางเดินทั้งสองจึงเท่ากัน', 'Divide (1) by (2) for the first-to-second wavelength ratio. The path differences match because the point and the slit pair are the same.'],
+math`
+\frac{\Delta r_1}{\Delta r_2} &= \frac{(3-\tfrac12)\lambda_1}{2\lambda_2}
+1 &= \frac{2.5\lambda_1}{2\lambda_2}
 \frac{\lambda_1}{\lambda_2} &= \frac{2}{2.5}
- &= \frac45`, ['ความยาวคลื่นสีแรกต่อสีที่สองเป็น 4 ต่อ 5', 'The first-to-second wavelength ratio is 4 to 5.']],
+ &= \frac45`], ['ความยาวคลื่นสีแรกต่อสีที่สองเป็น 4 ต่อ 5', 'The first-to-second wavelength ratio is 4 to 5.']],
   'example-11': [[7,8,14], ['กำหนดแนวกลางเป็นศูนย์ ขวาเป็นบวก ซ้ายเป็นลบ แล้วใช้ค่าสัมบูรณ์ของผลต่างพิกัด ระยะข้างเดียวของสว่างอันดับ 1 มืดอันดับ 2 และสว่างอันดับ 3 คือ 4.0, 6.0 และ 12 mm ตามลำดับ', 'Set the centre to zero, right to positive and left to negative. Use the absolute difference between positions. The first bright, second dark and third bright fringes are 4.0, 6.0 and 12 mm from the centre.'], math`
 D &= |x_2-x_1|
 D_1 &= |6.0-4.0|\;\mathrm{mm}
@@ -351,14 +445,18 @@ a\frac{|x_1|}{L} &\approx \lambda
 a &\approx \frac{\lambda L}{|x_1|}
  &\approx \frac{(500\times10^{-9}\;\mathrm m)(1.50\;\mathrm m)}{6.00\times10^{-3}\;\mathrm m}
  &\approx 125\;\mu\mathrm m`, ['ช่องสลิตกว้างประมาณ 125 µm', 'The slit is approximately 125 µm wide.']],
-  'single-width-example-1': [[16,17], ['แถบสว่างกลางมีแถบมืดอันดับ 1 เป็นขอบทั้งสองข้าง จึงเริ่มจากหา θ₁', 'The first minima bound the central maximum on both sides. Begin by finding their angle.'], math`
+  'single-width-example-1': [[5,16,17], ['แถบสว่างกลางมีแถบมืดอันดับ 1 เป็นขอบทั้งสองข้าง จึงเริ่มจากหา θ₁', 'The first minima bound the central maximum on both sides. Begin by finding their angle.'], math`
 a\sin\theta_1 &= \lambda
 \sin\theta_1 &= \frac{500\times10^{-9}\;\mathrm m}{5.00\times10^{-6}\;\mathrm m}
  &= 0.100
 \theta_1 &\approx 5.74^\circ
 \Omega &= 2\theta_1
  &\approx 11.5^\circ
-W_0 &\approx 2(0.80\;\mathrm m)(0.100)
+a\frac{|x_1|}{L} &\approx \lambda
+a|x_1| &\approx \lambda L
+|x_1| &\approx \frac{\lambda L}{a}
+W_0 &= 2|x_1|
+ &\approx 2(0.80\;\mathrm m)(0.100)
  &\approx 0.16\;\mathrm m`, ['ความกว้างเชิงมุมประมาณ 11.5° และความกว้างบนฉากประมาณ 0.16 m', 'The angular width is about 11.5°, and the screen width about 0.16 m.']],
   'grating-laser-1': [[5,18,19,20], ['แปลงจำนวนช่องต่อมิลลิเมตรเป็น d จากนั้นหามุมและตำแหน่งอันดับ 1 อันดับที่จะตกบนฉากต้องมีไซน์ต่ำกว่า 1', 'Convert lines per millimetre to slit spacing, then find the first-order angle and position. An order reaching the screen must have a sine below 1.'], math`
 d &= \frac{1\;\mathrm{mm}}{500}
@@ -394,10 +492,17 @@ m &< \frac{2000\;\mathrm{nm}}{700\;\mathrm{nm}}
  &\approx 37.4\;\mathrm{cm}
 D &\approx (37.4-20.4)\;\mathrm{cm}
  &\approx 17.0\;\mathrm{cm}`, ['เห็นครบช่วงถึงอันดับ 2 สเปกตรัมอันดับ 1 ด้านเดียวกว้างประมาณ 17.0 cm', 'The full spectrum appears through order 2. The first-order spectrum is about 17.0 cm wide on one side.']],
-  'grating-spectrum-2': [[19], ['ตำแหน่งเดียวกันบนฉากใช้มุมเดียวกัน และเป็นเกรตติงแผ่นเดิม จึงเทียบผลคูณอันดับกับความยาวคลื่นของทั้งสองสี', 'The fringes share the same angle and grating, so equate each order times its wavelength.'], math`
-3\lambda &= 2(600\;\mathrm{nm})
-\lambda &= \frac{2(600\;\mathrm{nm})}{3}
- &= 400\;\mathrm{nm}`, ['แสงที่ซ้อนกันในอันดับ 3 มีความยาวคลื่น 400 nm', 'The overlapping third-order light has a wavelength of 400 nm.']],
+  'grating-spectrum-2': [[19], ['ตำแหน่งเดียวกันบนฉากใช้มุมเดียวกัน และเป็นเกรตติงแผ่นเดิม จึงเทียบผลคูณอันดับกับความยาวคลื่นของทั้งสองสี', 'The fringes share the same angle and grating, so equate each order times its wavelength.'], [
+math`
+d\sin\theta_1 &= m_1\lambda_1\quad(1)
+d\sin\theta_2 &= m_2\lambda_2\quad(2)`,
+['หาร (2) ด้วย (1) ระยะห่างช่องและไซน์ของมุมตัดกัน เพราะใช้เกรตติงเดิมและแถบซ้อนกันที่ตำแหน่งเดียว', 'Divide (2) by (1). The slit separation and the sine cancel because the grating and fringe position are the same.'],
+math`
+\frac{d\sin\theta_2}{d\sin\theta_1} &= \frac{m_2\lambda_2}{m_1\lambda_1}
+1 &= \frac{m_2\lambda_2}{m_1\lambda_1}
+\lambda_2 &= \frac{m_1\lambda_1}{m_2}
+ &= \frac{2(600\;\mathrm{nm})}{3}
+ &= 400\;\mathrm{nm}`], ['แสงที่ซ้อนกันในอันดับ 3 มีความยาวคลื่น 400 nm', 'The overlapping third-order light has a wavelength of 400 nm.']],
 };
 
 export function workedSolution(key, lang, equations) {
@@ -410,16 +515,19 @@ export function workedSolution(key, lang, equations) {
     if (!equations.has(n)) throw Error('Unknown Classroom Note equation ' + n);
     return '<span data-equation-ref="' + n + '">(' + n + ')</span>';
   }).join(', ');
-  const lines = steps.trim().split('\n').map(line => line.trim());
-  if (lines.some(line => (line.match(/=|\\approx/g) ?? []).length > 1)) {
-    throw Error('Use one equation step per line in ' + key);
-  }
-  // Keep the work left aligned and join each symbolic, substituted and evaluated line.
-  const derivation = math`\(\displaystyle\begin{aligned}` +
-    lines.join(math`\\`) + math`\end{aligned}\)`;
+  const sections = (Array.isArray(steps) ? steps : [steps]).map(section => {
+    if (Array.isArray(section)) return '<p class="worked-transition">' + section[l] + '</p>';
+    const lines = section.trim().split('\n').map(line => line.trim());
+    if (lines.some(line => (line.match(/=|\\approx/g) ?? []).length > 1)) {
+      throw Error('Use one equation step per line in ' + key);
+    }
+    const derivation = math`\(\displaystyle\begin{aligned}` +
+      lines.join(math`\\`) + math`\end{aligned}\)`;
+    return '<div class="worked-math">' + derivation.replaceAll('<', '&lt;') + '</div>';
+  }).join('');
   return '<div class="worked-solution">' +
     '<p><strong>' + (l ? 'Principle' : 'หลักที่ใช้') + '</strong> ' + principle[l] +
     (evidence ? ' <span class="worked-refs">' + (l ? 'Eq. ' : 'สมการ ') + evidence + '</span>' : '') + '</p>' +
-    '<div class="worked-math">' + derivation.replaceAll('<', '&lt;') + '</div>' +
+    sections +
     '<p><strong>' + (l ? 'Conclusion' : 'สรุป') + '</strong> ' + summary[l] + '</p></div>';
 }

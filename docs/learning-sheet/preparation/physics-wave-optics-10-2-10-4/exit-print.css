@@ -99,7 +99,7 @@ body:not(.answers-on) .exit-page.quiz .page-body:lang(en):has(> [data-unit-key="
 .exit-page .worked-solution > p + p { margin-top: 1mm; }
 .exit-page .worked-refs { font-size: .9em; white-space: nowrap; }
 .exit-page .worked-math { margin: 1.1mm 0 1.6mm; padding-inline-start: 3mm; }
-.exit-page .worked-part-label { margin: 0 0 .6mm; }
+.exit-page .worked-part-prompt { font-weight: 600; margin: 0 0 1mm; }
 .exit-page .teacher-key:has(.worked-solution) .key-grid { gap: 1.5mm 3mm; }
 .exit-page .worked-math mjx-container { margin: 0; }
 
@@ -107,3 +107,6 @@ body:not(.answers-on) .exit-page.quiz .page-body:lang(en):has(> [data-unit-key="
 .exit-page .worked-math > [data-hub-math] { display: block; }
 .answers-on .exit-page.quiz .chapter-options li { margin-block: .5mm; }
 .exit-page.review [data-note-key="double-examples-6"] .worked-math { margin-block: .5mm .7mm; }
+.answers-on .exit-page [data-worked-prompts] .task-grid { display: none; }
+.answers-on .exit-page.bank [data-unit-key="problem-6"] .key-grid { display: block; }
+.answers-on .exit-page.bank [data-unit-key="problem-6"] .solution-part + .solution-part { margin-top: 3mm; }

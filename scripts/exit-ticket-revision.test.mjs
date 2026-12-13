@@ -879,20 +879,44 @@ test('wave optics 10.2–10.4 keeps equation recall in the compact student hando
     assert.equal(student.querySelectorAll('.worked-solution').length, 0);
     assert.equal(extra.querySelectorAll('.worked-solution').length, 0);
     assert.equal(reviews.querySelectorAll('.example').length, 19);
-    assert.equal(reviews.querySelectorAll('.example .worked-math').length, 19);
+    assert.equal(reviews.querySelectorAll('.example:has(.worked-math)').length, 19);
     for (const root of [worked, extraWorked, reviews]) {
       const solutions = [...root.querySelectorAll('.worked-solution')];
       assert.ok(solutions.length >= 12);
       for (const solution of solutions) {
         assert.deepEqual([...solution.querySelectorAll('p > strong')].map(el => el.textContent),
           lang === 'th' ? ['หลักที่ใช้', 'สรุป'] : ['Principle', 'Conclusion']);
-        const working = solution.querySelector('.worked-math').textContent;
-        assert.ok(working.includes(String.raw`\begin{aligned}`));
-        const lines = working.split(String.raw`\\`);
-        assert.ok(lines.length > 1);
-        assert.ok(lines.every(line => (line.match(/=|\\approx/g) ?? []).length <= 1));
+        for (const equation of solution.querySelectorAll('.worked-math')) {
+          const working = equation.textContent;
+          assert.ok(working.includes(String.raw`\begin{aligned}`));
+          const lines = working.split(String.raw`\\`);
+          assert.ok(lines.length > 1);
+          assert.ok(lines.every(line => (line.match(/=|\\approx/g) ?? []).length <= 1));
+        }
         assert.ok([...solution.querySelectorAll('[data-equation-ref]')]
           .every(ref => equationNumbers.has(ref.dataset.equationRef)));
+      }
+    }
+    for (const [root, selectors] of [
+      [worked, ['[data-solution-key="problem-7-2"]', '[data-unit-key="a-level-2566-11"]', '[data-unit-key="a-level-2568-9"]', '[data-unit-key="spectrum"]']],
+      [extraWorked, ['[data-solution-key="problem-6-1"]', '[data-solution-key="problem-6-2"]', '[data-solution-key="problem-6-3"]', '[data-unit-key="single-data"]']],
+      [reviews, ['[data-example-number="8"]', '[data-example-number="9"]', '[data-example-number="10"]']],
+    ]) {
+      for (const selector of selectors) {
+        const solution = root.querySelector(selector)?.querySelector('.worked-solution');
+        assert.ok(solution, selector);
+        const working = [...solution.querySelectorAll('.worked-math')];
+        const start = working.findIndex(block => block.textContent.includes(String.raw`\quad(1)`));
+        assert.ok(start >= 0 && working[start].textContent.includes(String.raw`\quad(2)`), selector);
+        assert.ok(working[start].nextElementSibling.matches('.worked-transition'), selector);
+        assert.ok(working[start + 1].textContent.includes(String.raw`\frac`), selector);
+      }
+    }
+    for (const root of [worked, extraWorked]) {
+      for (const unit of root.querySelectorAll('[data-unit-key]:has(.worked-part-prompt)')) {
+        const prompts = [...unit.querySelectorAll('.task-grid > .task p:first-child')].map(p => p.textContent);
+        const keyPrompts = [...unit.querySelectorAll('.worked-part-prompt')].map(p => p.textContent);
+        assert.deepEqual(keyPrompts, prompts, unit.dataset.unitKey);
       }
     }
     assert.ok([...worked.querySelectorAll('[data-equation-ref]')]

@@ -27,8 +27,7 @@ p { margin:.32em 0 .55em; }
 .formula-box th:first-child { text-align:left; }
 .formula-box thead,.formula-box th[scope="row"] { background:#f0f5f7; }
 .formula-line { display:flex; flex-wrap:wrap; gap:.4em 1.6em; }
-.worked-example,.calc-problem { margin-bottom:1em; }
-.worked-example h3 { border-bottom:1px solid #c3cfd5; padding-bottom:.18em; }
+.calc-problem { margin-bottom:1em; }
 .worked-equations { overflow-x:auto; margin:.35em 0; }
 .worked-equations [data-hub-math="display"] { text-align:left; margin:.18em 0; }
 .statements { list-style-type:upper-alpha; margin:.35em 0 .55em; padding-inline-start:1.65em; }
@@ -71,7 +70,7 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
       <tr><th scope="row">แกมมา \(\gamma\)</th><td>\({}^{0}_{0}\gamma\)</td><td>คงเดิม</td><td>คงเดิม</td></tr>
     </tbody>
   </table>
-  <p>ในสัญลักษณ์ \({}^{A}_{Z}\mathrm{X}\) เลขบน \(A\) คือจำนวนโปรตอนและนิวตรอนรวมกัน เลขล่าง \(Z\) คือจำนวนโปรตอน</p>
+  <p>ในสัญลักษณ์ \({}^{A}_{Z}\mathrm{X}\) เลขบน \(A\) คือจำนวนโปรตอนและนิวตรอนรวมกัน เลขล่าง \(Z\) คือจำนวนโปรตอน และจำนวนนิวตรอนหาได้จาก \(N=A-Z\)</p>
   <p>เมื่อดุลสมการ ให้ผลรวมเลขบนเท่ากันทั้งสองข้าง แล้วตรวจผลรวมเลขล่างแยกอีกบรรทัด</p>
 </section>
 <section class="formula-box" data-print-keep>
@@ -86,22 +85,6 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
   <p class="formula-line"><span>\(t=nT_{1/2}\) &nbsp; (1)</span><span>\(m_{\mathrm{left}}=\frac{m_0}{2^n}\) &nbsp; (2)</span></p>
   <p>\(t\): เวลาที่ผ่านไป · \(n\): จำนวนครึ่งชีวิต · \(T_{1/2}\): ระยะเวลาหนึ่งครึ่งชีวิต · \(m_0\): มวลเริ่มต้น · \(m_{\mathrm{left}}\): มวลของนิวไคลด์แม่ที่ยังไม่สลาย</p>
   <p>เริ่มจากมวลตั้งต้นแล้วหารสองทีละรอบ ลูกศรหนึ่งครั้งเท่ากับหนึ่งครึ่งชีวิต</p>
-</section>
-<h2>ตัวอย่างพาทำ</h2>
-<section class="worked-example" data-print-keep>
-  <h3>ตัวอย่าง 1 · หานิวเคลียสลูก</h3>
-  <p>โพโลเนียม \({}^{218}_{84}\mathrm{Po}\) ปล่อยแอลฟาหนึ่งอนุภาค จงหาเลขมวลและเลขอะตอมของนิวเคลียสลูก</p>
-  <p>แทนเลขบนและเลขล่างของแอลฟา แล้วแยกดุลทีละบรรทัด</p>
-  <div class="worked-equations">\[\begin{aligned}218 &amp;= A+4 \\ A &amp;= 214 \\ 84 &amp;= Z+2 \\ Z &amp;= 82\end{aligned}\]</div>
-  <p>ตอบ นิวเคลียสลูกมี \(A=214\) และ \(Z=82\) คือ \({}^{214}_{82}\mathrm{Pb}\)</p>
-</section>
-<section class="worked-example" data-print-keep>
-  <h3>ตัวอย่าง 2 · หาเวลาที่ใช้</h3>
-  <p>นิวไคลด์ชนิดหนึ่งมีครึ่งชีวิต 3 ชั่วโมง เริ่มจาก 48 mg ต้องใช้เวลาเท่าใดจึงจะเหลือ 6 mg?</p>
-  <div class="worked-equations">\[\begin{aligned}48\longrightarrow24\longrightarrow12\longrightarrow6\;\mathrm{mg}\end{aligned}\]</div>
-  <p>นับได้ 3 ลูกศร จึงผ่านไป 3 ครึ่งชีวิต หาค่าเวลาที่ผ่านไปจากสมการ (1)</p>
-  <div class="worked-equations">\[\begin{aligned}t &amp;= nT_{1/2} \\ &amp;= 3(3\,\mathrm{h}) \\ &amp;= 9\,\mathrm{h}\end{aligned}\]</div>
-  <p>ตอบ ใช้เวลา 9 ชั่วโมง</p>
 </section>
 <h2>ฝึกดุลสมการและอ่านการเปลี่ยนแปลง</h2>
 <section class="calc-problem" data-print-keep>
@@ -179,14 +162,55 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
     </div>
   </div>
 </section>
+<h2>ฝึกการสลายต่อเนื่อง</h2>
+<section class="calc-problem" data-print-keep>
+  <h3>ข้อ 6 · การสลายต่อเนื่อง · ดุลเลขมวลและเลขอะตอม</h3>
+  <p>นิวเคลียสยูเรเนียม \({}^{238}_{92}\mathrm{U}\) สลายต่อเนื่องจนได้ตะกั่ว \({}^{206}_{82}\mathrm{Pb}\) โดยการเปลี่ยนแปลงเลขมวลและเลขอะตอมเกิดจากการสลายแบบแอลฟาและบีตาลบ จงตั้งสมการสองสมการแล้วหาว่าเกิดการสลายแต่ละแบบกี่ครั้ง</p>
+  <p class="print-check-answer" data-print-check-answer="6"><strong>คำตอบตรวจตนเอง</strong> แอลฟา 8 ครั้ง และบีตาลบ 6 ครั้ง</p>
+  <div data-sheet-slot="decay-chain-mass-and-charge" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 6 · การสลายต่อเนื่อง · ดุลเลขมวลและเลขอะตอม" data-sheet-label-en="Question 6 · Decay chain · Mass and atomic numbers"
+       style="--sheet-print-height:44mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>ให้ \(x\) เป็นจำนวนครั้งที่สลายแบบแอลฟา และ \(y\) เป็นจำนวนครั้งที่สลายแบบบีตาลบ</p>
+      <p>การสลายแบบแอลฟาแต่ละครั้งทำให้ \(A\) ลด 4 และ \(Z\) ลด 2 ส่วนบีตาลบทำให้ \(Z\) เพิ่ม 1</p>
+      <div class="worked-equations">\[\begin{aligned}238-4x &amp;= 206 \qquad\text{(1)} \\ 92-2x+y &amp;= 82 \qquad\text{(2)}\end{aligned}\]</div>
+      <p>จัดรูปสมการ (1) เพื่อหาจำนวนครั้งที่สลายแบบแอลฟา</p>
+      <div class="worked-equations">\[\begin{aligned}4x &amp;= 238-206 \\ 4x &amp;= 32 \\ x &amp;= 8\end{aligned}\]</div>
+      <p>แทน \(x=8\) ในสมการ (2) เพื่อหาจำนวนครั้งที่สลายแบบบีตาลบ</p>
+      <div class="worked-equations">\[\begin{aligned}92-2(8)+y &amp;= 82 \\ 76+y &amp;= 82 \\ y &amp;= 6\end{aligned}\]</div>
+      <p><strong>ตอบ</strong> แอลฟา 8 ครั้ง และบีตาลบ 6 ครั้ง</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>ข้อ 7 · การสลายต่อเนื่อง · ใช้จำนวนนิวตรอน</h3>
+  <p>นิวเคลียสทอเรียม \({}^{232}_{90}\mathrm{Th}\) สลายต่อเนื่องจนได้นิวเคลียสสุดท้ายที่มีเลขมวล 208 และมีนิวตรอน 126 ตัว โดยการเปลี่ยนแปลงเกิดจากการสลายแบบแอลฟาและบีตาลบ จงตั้งสมการสองสมการแล้วหาว่าเกิดการสลายแต่ละแบบกี่ครั้ง</p>
+  <p class="print-check-answer" data-print-check-answer="7"><strong>คำตอบตรวจตนเอง</strong> แอลฟา 6 ครั้ง และบีตาลบ 4 ครั้ง</p>
+  <div data-sheet-slot="decay-chain-mass-and-neutrons" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 7 · การสลายต่อเนื่อง · ใช้จำนวนนิวตรอน" data-sheet-label-en="Question 7 · Decay chain · Use the neutron count"
+       style="--sheet-print-height:44mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>ให้ \(x\) เป็นจำนวนครั้งที่สลายแบบแอลฟา และ \(y\) เป็นจำนวนครั้งที่สลายแบบบีตาลบ</p>
+      <p>หาจำนวนนิวตรอนเริ่มต้นจาก \(N=A-Z\) แอลฟาพานิวตรอนออกไป 2 ตัวต่อครั้ง ส่วนบีตาลบเปลี่ยนนิวตรอนเป็นโปรตอน 1 ตัวต่อครั้ง</p>
+      <div class="worked-equations">\[\begin{aligned}N &amp;= 232-90 \\ N &amp;= 142\end{aligned}\]</div>
+      <p>ตั้งสมการจากเลขมวลและจากจำนวนนิวตรอน</p>
+      <div class="worked-equations">\[\begin{aligned}232-4x &amp;= 208 \qquad\text{(1)} \\ 142-2x-y &amp;= 126 \qquad\text{(2)}\end{aligned}\]</div>
+      <p>จัดรูปสมการ (1) เพื่อหาจำนวนครั้งที่สลายแบบแอลฟา</p>
+      <div class="worked-equations">\[\begin{aligned}4x &amp;= 232-208 \\ 4x &amp;= 24 \\ x &amp;= 6\end{aligned}\]</div>
+      <p>แทน \(x=6\) ในสมการ (2) เพื่อหาจำนวนครั้งที่สลายแบบบีตาลบ</p>
+      <div class="worked-equations">\[\begin{aligned}142-2(6)-y &amp;= 126 \\ 130-y &amp;= 126 \\ y &amp;= 4\end{aligned}\]</div>
+      <p><strong>ตอบ</strong> แอลฟา 6 ครั้ง และบีตาลบ 4 ครั้ง</p>
+    </div>
+  </div>
+</section>
 <h2>ฝึกคำนวณครึ่งชีวิต</h2>
 <section class="calc-problem" data-print-keep>
-  <h3>ข้อ 6 · หามวลที่เหลือ</h3>
+  <h3>ข้อ 8 · หามวลที่เหลือ</h3>
   <p>นิวไคลด์ชนิดหนึ่งเริ่มจาก 64 mg และมีครึ่งชีวิต 5 ชั่วโมง เมื่อผ่านไป 10 ชั่วโมง จะเหลือนิวไคลด์แม่กี่ mg?</p>
 
-  <p class="print-check-answer" data-print-check-answer="6"><strong>คำตอบตรวจตนเอง</strong> \(16\,\mathrm{mg}\)</p>
+  <p class="print-check-answer" data-print-check-answer="8"><strong>คำตอบตรวจตนเอง</strong> \(16\,\mathrm{mg}\)</p>
   <div data-sheet-slot="remaining-two" data-sheet-size="large" data-sheet-layout="block"
-       data-sheet-label-th="ข้อ 6 · หามวลที่เหลือ" data-sheet-label-en="Question 6 · Find the remaining mass"
+       data-sheet-label-th="ข้อ 8 · หามวลที่เหลือ" data-sheet-label-en="Question 8 · Find the remaining mass"
        style="--sheet-print-height:31mm">
     <div data-sheet-answer class="calc-solution">
       <p>จัดสมการ (1) เพื่อหาจำนวนครึ่งชีวิต แล้วหารมวลเริ่มต้นด้วย 2 ตามจำนวนรอบในสมการ (2)</p>
@@ -196,12 +220,12 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
   </div>
 </section>
 <section class="calc-problem" data-print-keep>
-  <h3>ข้อ 7 · หาเวลาที่ใช้</h3>
+  <h3>ข้อ 9 · หาเวลาที่ใช้</h3>
   <p>นิวไคลด์ชนิดหนึ่งเริ่มจาก 96 mg และมีครึ่งชีวิต 4 ชั่วโมง ต้องใช้เวลาเท่าใดจึงจะเหลือนิวไคลด์แม่ 12 mg?</p>
 
-  <p class="print-check-answer" data-print-check-answer="7"><strong>คำตอบตรวจตนเอง</strong> \(12\,\mathrm{h}\)</p>
+  <p class="print-check-answer" data-print-check-answer="9"><strong>คำตอบตรวจตนเอง</strong> \(12\,\mathrm{h}\)</p>
   <div data-sheet-slot="time-three" data-sheet-size="large" data-sheet-layout="block"
-       data-sheet-label-th="ข้อ 7 · หาเวลาที่ใช้" data-sheet-label-en="Question 7 · Find the elapsed time"
+       data-sheet-label-th="ข้อ 9 · หาเวลาที่ใช้" data-sheet-label-en="Question 9 · Find the elapsed time"
        style="--sheet-print-height:31mm">
     <div data-sheet-answer class="calc-solution">
       <p>หารมวลสองไปเรื่อย ๆ จนถึงมวลที่โจทย์ถาม นับจำนวนลูกศร แล้วใช้สมการ (1) หาเวลา</p>
@@ -211,12 +235,12 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
   </div>
 </section>
 <section class="calc-problem" data-print-keep>
-  <h3>ข้อ 8 · หาครึ่งชีวิต</h3>
+  <h3>ข้อ 10 · หาครึ่งชีวิต</h3>
   <p>มวลนิวไคลด์แม่ลดจาก 72 mg เหลือ 18 mg ในเวลา 10 ชั่วโมง จงหาครึ่งชีวิต</p>
 
-  <p class="print-check-answer" data-print-check-answer="8"><strong>คำตอบตรวจตนเอง</strong> \(5\,\mathrm{h}\)</p>
+  <p class="print-check-answer" data-print-check-answer="10"><strong>คำตอบตรวจตนเอง</strong> \(5\,\mathrm{h}\)</p>
   <div data-sheet-slot="find-half-life" data-sheet-size="large" data-sheet-layout="block"
-       data-sheet-label-th="ข้อ 8 · หาครึ่งชีวิต" data-sheet-label-en="Question 8 · Find the half-life"
+       data-sheet-label-th="ข้อ 10 · หาครึ่งชีวิต" data-sheet-label-en="Question 10 · Find the half-life"
        style="--sheet-print-height:31mm">
     <div data-sheet-answer class="calc-solution">
       <p>นับว่ามวลลดลงครึ่งหนึ่งกี่รอบ แล้วจัดสมการ (1) เพื่อหาระยะเวลาหนึ่งครึ่งชีวิต</p>
@@ -226,12 +250,12 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
   </div>
 </section>
 <section class="calc-problem" data-print-keep>
-  <h3>ข้อ 9 · หามวลที่เหลือ</h3>
+  <h3>ข้อ 11 · หามวลที่เหลือ</h3>
   <p>นิวไคลด์ชนิดหนึ่งเริ่มจาก 120 mg และมีครึ่งชีวิต 2 ชั่วโมง เมื่อผ่านไป 6 ชั่วโมง จะเหลือนิวไคลด์แม่กี่ mg?</p>
 
-  <p class="print-check-answer" data-print-check-answer="9"><strong>คำตอบตรวจตนเอง</strong> \(15\,\mathrm{mg}\)</p>
+  <p class="print-check-answer" data-print-check-answer="11"><strong>คำตอบตรวจตนเอง</strong> \(15\,\mathrm{mg}\)</p>
   <div data-sheet-slot="remaining-three" data-sheet-size="large" data-sheet-layout="block"
-       data-sheet-label-th="ข้อ 9 · หามวลที่เหลือ" data-sheet-label-en="Question 9 · Find the remaining mass"
+       data-sheet-label-th="ข้อ 11 · หามวลที่เหลือ" data-sheet-label-en="Question 11 · Find the remaining mass"
        style="--sheet-print-height:31mm">
     <div data-sheet-answer class="calc-solution">
       <p>จัดสมการ (1) เพื่อหาจำนวนครึ่งชีวิต แล้วหารมวลเริ่มต้นด้วย 2 ตามจำนวนรอบในสมการ (2)</p>
@@ -241,12 +265,12 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
   </div>
 </section>
 <section class="calc-problem" data-print-keep>
-  <h3>ข้อ 10 · หาเวลาที่ใช้</h3>
+  <h3>ข้อ 12 · หาเวลาที่ใช้</h3>
   <p>นิวไคลด์ชนิดหนึ่งเริ่มจาก 200 mg และมีครึ่งชีวิต 6 ชั่วโมง ต้องใช้เวลาเท่าใดจึงจะเหลือนิวไคลด์แม่ 25 mg?</p>
 
-  <p class="print-check-answer" data-print-check-answer="10"><strong>คำตอบตรวจตนเอง</strong> \(18\,\mathrm{h}\)</p>
+  <p class="print-check-answer" data-print-check-answer="12"><strong>คำตอบตรวจตนเอง</strong> \(18\,\mathrm{h}\)</p>
   <div data-sheet-slot="elapsed-time" data-sheet-size="large" data-sheet-layout="block"
-       data-sheet-label-th="ข้อ 10 · หาเวลาที่ใช้" data-sheet-label-en="Question 10 · Find the elapsed time"
+       data-sheet-label-th="ข้อ 12 · หาเวลาที่ใช้" data-sheet-label-en="Question 12 · Find the elapsed time"
        style="--sheet-print-height:31mm">
     <div data-sheet-answer class="calc-solution">
       <p>หารมวลสองไปเรื่อย ๆ จนถึงมวลที่โจทย์ถาม นับจำนวนลูกศร แล้วใช้สมการ (1) หาเวลา</p>
@@ -274,7 +298,7 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
       <tr><th scope="row">Gamma \(\gamma\)</th><td>\({}^{0}_{0}\gamma\)</td><td>Unchanged</td><td>Unchanged</td></tr>
     </tbody>
   </table>
-  <p>In \({}^{A}_{Z}\mathrm{X}\), the upper number \(A\) counts protons and neutrons together. The lower number \(Z\) counts protons.</p>
+  <p>In \({}^{A}_{Z}\mathrm{X}\), the upper number \(A\) counts protons and neutrons together. The lower number \(Z\) counts protons. The number of neutrons is \(N=A-Z\).</p>
   <p>Balance the sum of the upper numbers on both sides, then balance the sum of the lower numbers separately.</p>
 </section>
 <section class="formula-box" data-print-keep>
@@ -289,22 +313,6 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
   <p class="formula-line"><span>\(t=nT_{1/2}\) &nbsp; (1)</span><span>\(m_{\mathrm{left}}=\frac{m_0}{2^n}\) &nbsp; (2)</span></p>
   <p>\(t\): elapsed time · \(n\): number of half-lives · \(T_{1/2}\): one half-life · \(m_0\): initial mass · \(m_{\mathrm{left}}\): mass of undecayed parent nuclide</p>
   <p>Start with the initial mass and halve it one step at a time. Each arrow represents one half-life.</p>
-</section>
-<h2>Worked Examples</h2>
-<section class="worked-example" data-print-keep>
-  <h3>Example 1 · Find the daughter nucleus</h3>
-  <p>Polonium \({}^{218}_{84}\mathrm{Po}\) emits an alpha particle. Find the daughter’s mass number and atomic number.</p>
-  <p>Insert the alpha particle’s upper and lower numbers, then balance the two numbers separately.</p>
-  <div class="worked-equations">\[\begin{aligned}218 &amp;= A+4 \\ A &amp;= 214 \\ 84 &amp;= Z+2 \\ Z &amp;= 82\end{aligned}\]</div>
-  <p>Answer: the daughter has \(A=214\) and \(Z=82\). It is \({}^{214}_{82}\mathrm{Pb}\).</p>
-</section>
-<section class="worked-example" data-print-keep>
-  <h3>Example 2 · Find the elapsed time</h3>
-  <p>A nuclide has a half-life of 3 hours. Starting with 48 mg, how long does it take for 6 mg to remain?</p>
-  <div class="worked-equations">\[\begin{aligned}48\longrightarrow24\longrightarrow12\longrightarrow6\;\mathrm{mg}\end{aligned}\]</div>
-  <p>The three arrows represent three half-lives. Use equation (1) to find the elapsed time.</p>
-  <div class="worked-equations">\[\begin{aligned}t &amp;= nT_{1/2} \\ &amp;= 3(3\,\mathrm{h}) \\ &amp;= 9\,\mathrm{h}\end{aligned}\]</div>
-  <p>Answer: 9 hours.</p>
 </section>
 <h2>Decay Equations and Nuclear Changes</h2>
 <section class="calc-problem" data-print-keep>
@@ -382,14 +390,55 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
     </div>
   </div>
 </section>
+<h2>Decay Chain Practice</h2>
+<section class="calc-problem" data-print-keep>
+  <h3>Question 6 · Decay chain · Mass and atomic numbers</h3>
+  <p>A uranium nucleus \({}^{238}_{92}\mathrm{U}\) decays through a series of steps to lead \({}^{206}_{82}\mathrm{Pb}\). All changes in mass number and atomic number are due to alpha and beta-minus decay. Write two equations and find the number of decays of each type.</p>
+  <p class="print-check-answer" data-print-check-answer="6"><strong>Check your answer</strong> 8 alpha decays and 6 beta-minus decays</p>
+  <div data-sheet-slot="decay-chain-mass-and-charge" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 6 · การสลายต่อเนื่อง · ดุลเลขมวลและเลขอะตอม" data-sheet-label-en="Question 6 · Decay chain · Mass and atomic numbers"
+       style="--sheet-print-height:44mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>Let \(x\) be the number of alpha decays and \(y\) the number of beta-minus decays.</p>
+      <p>Each alpha decay decreases \(A\) by 4 and \(Z\) by 2. Each beta-minus decay increases \(Z\) by 1.</p>
+      <div class="worked-equations">\[\begin{aligned}238-4x &amp;= 206 \qquad\text{(1)} \\ 92-2x+y &amp;= 82 \qquad\text{(2)}\end{aligned}\]</div>
+      <p>Rearrange equation (1) to find the number of alpha decays.</p>
+      <div class="worked-equations">\[\begin{aligned}4x &amp;= 238-206 \\ 4x &amp;= 32 \\ x &amp;= 8\end{aligned}\]</div>
+      <p>Substitute \(x=8\) into equation (2) to find the number of beta-minus decays.</p>
+      <div class="worked-equations">\[\begin{aligned}92-2(8)+y &amp;= 82 \\ 76+y &amp;= 82 \\ y &amp;= 6\end{aligned}\]</div>
+      <p><strong>Answer</strong> 8 alpha decays and 6 beta-minus decays</p>
+    </div>
+  </div>
+</section>
+<section class="calc-problem" data-print-keep>
+  <h3>Question 7 · Decay chain · Use the neutron count</h3>
+  <p>A thorium nucleus \({}^{232}_{90}\mathrm{Th}\) decays through a series of steps. The final nucleus has a mass number of 208 and contains 126 neutrons. All changes in nucleon counts are due to alpha and beta-minus decay. Write two equations and find the number of decays of each type.</p>
+  <p class="print-check-answer" data-print-check-answer="7"><strong>Check your answer</strong> 6 alpha decays and 4 beta-minus decays</p>
+  <div data-sheet-slot="decay-chain-mass-and-neutrons" data-sheet-size="large" data-sheet-layout="block"
+       data-sheet-label-th="ข้อ 7 · การสลายต่อเนื่อง · ใช้จำนวนนิวตรอน" data-sheet-label-en="Question 7 · Decay chain · Use the neutron count"
+       style="--sheet-print-height:44mm">
+    <div data-sheet-answer class="calc-solution">
+      <p>Let \(x\) be the number of alpha decays and \(y\) the number of beta-minus decays.</p>
+      <p>Find the starting neutron count using \(N=A-Z\). Each alpha decay removes two neutrons. Each beta-minus decay converts one neutron into a proton.</p>
+      <div class="worked-equations">\[\begin{aligned}N &amp;= 232-90 \\ N &amp;= 142\end{aligned}\]</div>
+      <p>Set up one equation for the mass number and one for the neutron count.</p>
+      <div class="worked-equations">\[\begin{aligned}232-4x &amp;= 208 \qquad\text{(1)} \\ 142-2x-y &amp;= 126 \qquad\text{(2)}\end{aligned}\]</div>
+      <p>Rearrange equation (1) to find the number of alpha decays.</p>
+      <div class="worked-equations">\[\begin{aligned}4x &amp;= 232-208 \\ 4x &amp;= 24 \\ x &amp;= 6\end{aligned}\]</div>
+      <p>Substitute \(x=6\) into equation (2) to find the number of beta-minus decays.</p>
+      <div class="worked-equations">\[\begin{aligned}142-2(6)-y &amp;= 126 \\ 130-y &amp;= 126 \\ y &amp;= 4\end{aligned}\]</div>
+      <p><strong>Answer</strong> 6 alpha decays and 4 beta-minus decays</p>
+    </div>
+  </div>
+</section>
 <h2>Half-Life Calculations</h2>
 <section class="calc-problem" data-print-keep>
-  <h3>Question 6 · Find the remaining mass</h3>
+  <h3>Question 8 · Find the remaining mass</h3>
   <p>A nuclide has an initial mass of 64 mg and a half-life of 5 hours. How many milligrams of the parent nuclide remain after 10 hours?</p>
 
-  <p class="print-check-answer" data-print-check-answer="6"><strong>Check your answer</strong> \(16\,\mathrm{mg}\)</p>
+  <p class="print-check-answer" data-print-check-answer="8"><strong>Check your answer</strong> \(16\,\mathrm{mg}\)</p>
   <div data-sheet-slot="remaining-two" data-sheet-size="large" data-sheet-layout="block"
-       data-sheet-label-th="ข้อ 6 · หามวลที่เหลือ" data-sheet-label-en="Question 6 · Find the remaining mass"
+       data-sheet-label-th="ข้อ 8 · หามวลที่เหลือ" data-sheet-label-en="Question 8 · Find the remaining mass"
        style="--sheet-print-height:31mm">
     <div data-sheet-answer class="calc-solution">
       <p>Rearrange equation (1) to find the number of half-lives. Then use equation (2) to halve the starting mass that many times.</p>
@@ -399,12 +448,12 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
   </div>
 </section>
 <section class="calc-problem" data-print-keep>
-  <h3>Question 7 · Find the elapsed time</h3>
+  <h3>Question 9 · Find the elapsed time</h3>
   <p>A nuclide has an initial mass of 96 mg and a half-life of 4 hours. How long does it take for 12 mg of the parent nuclide to remain?</p>
 
-  <p class="print-check-answer" data-print-check-answer="7"><strong>Check your answer</strong> \(12\,\mathrm{h}\)</p>
+  <p class="print-check-answer" data-print-check-answer="9"><strong>Check your answer</strong> \(12\,\mathrm{h}\)</p>
   <div data-sheet-slot="time-three" data-sheet-size="large" data-sheet-layout="block"
-       data-sheet-label-th="ข้อ 7 · หาเวลาที่ใช้" data-sheet-label-en="Question 7 · Find the elapsed time"
+       data-sheet-label-th="ข้อ 9 · หาเวลาที่ใช้" data-sheet-label-en="Question 9 · Find the elapsed time"
        style="--sheet-print-height:31mm">
     <div data-sheet-answer class="calc-solution">
       <p>Halve the mass until you reach the target. Count the arrows, then use equation (1) to find the time.</p>
@@ -414,12 +463,12 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
   </div>
 </section>
 <section class="calc-problem" data-print-keep>
-  <h3>Question 8 · Find the half-life</h3>
+  <h3>Question 10 · Find the half-life</h3>
   <p>The mass of a parent nuclide falls from 72 mg to 18 mg in 10 hours. Find its half-life.</p>
 
-  <p class="print-check-answer" data-print-check-answer="8"><strong>Check your answer</strong> \(5\,\mathrm{h}\)</p>
+  <p class="print-check-answer" data-print-check-answer="10"><strong>Check your answer</strong> \(5\,\mathrm{h}\)</p>
   <div data-sheet-slot="find-half-life" data-sheet-size="large" data-sheet-layout="block"
-       data-sheet-label-th="ข้อ 8 · หาครึ่งชีวิต" data-sheet-label-en="Question 8 · Find the half-life"
+       data-sheet-label-th="ข้อ 10 · หาครึ่งชีวิต" data-sheet-label-en="Question 10 · Find the half-life"
        style="--sheet-print-height:31mm">
     <div data-sheet-answer class="calc-solution">
       <p>Count how many times the mass halves. Rearrange equation (1) to find the length of one half-life.</p>
@@ -429,12 +478,12 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
   </div>
 </section>
 <section class="calc-problem" data-print-keep>
-  <h3>Question 9 · Find the remaining mass</h3>
+  <h3>Question 11 · Find the remaining mass</h3>
   <p>A nuclide has an initial mass of 120 mg and a half-life of 2 hours. How many milligrams of the parent nuclide remain after 6 hours?</p>
 
-  <p class="print-check-answer" data-print-check-answer="9"><strong>Check your answer</strong> \(15\,\mathrm{mg}\)</p>
+  <p class="print-check-answer" data-print-check-answer="11"><strong>Check your answer</strong> \(15\,\mathrm{mg}\)</p>
   <div data-sheet-slot="remaining-three" data-sheet-size="large" data-sheet-layout="block"
-       data-sheet-label-th="ข้อ 9 · หามวลที่เหลือ" data-sheet-label-en="Question 9 · Find the remaining mass"
+       data-sheet-label-th="ข้อ 11 · หามวลที่เหลือ" data-sheet-label-en="Question 11 · Find the remaining mass"
        style="--sheet-print-height:31mm">
     <div data-sheet-answer class="calc-solution">
       <p>Rearrange equation (1) to find the number of half-lives. Then use equation (2) to halve the starting mass that many times.</p>
@@ -444,12 +493,12 @@ html[data-hub-print-snapshot] .print-check-answer { display:block; }
   </div>
 </section>
 <section class="calc-problem" data-print-keep>
-  <h3>Question 10 · Find the elapsed time</h3>
+  <h3>Question 12 · Find the elapsed time</h3>
   <p>A nuclide has an initial mass of 200 mg and a half-life of 6 hours. How long does it take for 25 mg of the parent nuclide to remain?</p>
 
-  <p class="print-check-answer" data-print-check-answer="10"><strong>Check your answer</strong> \(18\,\mathrm{h}\)</p>
+  <p class="print-check-answer" data-print-check-answer="12"><strong>Check your answer</strong> \(18\,\mathrm{h}\)</p>
   <div data-sheet-slot="elapsed-time" data-sheet-size="large" data-sheet-layout="block"
-       data-sheet-label-th="ข้อ 10 · หาเวลาที่ใช้" data-sheet-label-en="Question 10 · Find the elapsed time"
+       data-sheet-label-th="ข้อ 12 · หาเวลาที่ใช้" data-sheet-label-en="Question 12 · Find the elapsed time"
        style="--sheet-print-height:31mm">
     <div data-sheet-answer class="calc-solution">
       <p>Halve the mass until you reach the target. Count the arrows, then use equation (1) to find the time.</p>

@@ -36,15 +36,20 @@ export function routeForSelection(catalog, selection) {
   if (selection.bank === true) {
     const parts = [selection.subjectId, 'bank'];
     if (selection.bankChapterId != null) {
-      if (typeof selection.bankChapterId !== 'string' || selection.bankKey || selection.toolKey) return null;
+      if (typeof selection.bankChapterId !== 'string' || selection.bankKey) return null;
       parts.push('chapter', selection.bankChapterId);
     }
     if (selection.bankKey) parts.push(selection.bankKey);
-    if (selection.toolKey) { if (!selection.bankKey) return null; parts.push(selection.toolKey); }
+    if (selection.toolKey) {
+      if (!selection.bankKey && !selection.bankChapterId) return null;
+      parts.push(selection.toolKey);
+    }
     const route = resolveHubRoute(catalog, '#' + parts.join('/')).route;
-    return ['bank', 'bank-tool'].includes(route?.kind) ||
-      (route && route.bankKey === selection.bankKey && ['content', 'content-placeholder'].includes(route.kind))
-      ? route : null;
+    if (['bank', 'bank-tool'].includes(route?.kind)) return route;
+    if (!route || !['content', 'content-placeholder'].includes(route.kind)) return null;
+    const matchesScope = selection.bankChapterId
+      ? route.bankChapterId === selection.bankChapterId : route.bankKey === selection.bankKey;
+    return matchesScope ? route : null;
   }
   const { subjectId, chapterId = null, topicId = null } = selection;
   if (topicId && !chapterId) return null;

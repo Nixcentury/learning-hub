@@ -13,7 +13,9 @@ export function parseHubRoute(hash) {
   if (typeof hash !== 'string' || !hash.startsWith('#') || hash.length > 520) return null;
   const path = hash.slice(1).replace(/\/$/, '');
   const segments = path.split('/');
-  if (segments.length > 4 || segments.some(part => !routeSegmentPattern.test(part))) return null;
+  const chapterTool = segments.length === 5 && segments[1] === 'bank' && segments[2] === 'chapter' &&
+    /^c-[a-f0-9]{24}$/.test(segments[3]);
+  if ((segments.length > 4 && !chapterTool) || segments.some(part => !routeSegmentPattern.test(part))) return null;
   if (['content', 'tool'].includes(segments[0]) && segments.length !== 2) return null;
   return { hash: '#' + segments.join('/'), segments };
 }

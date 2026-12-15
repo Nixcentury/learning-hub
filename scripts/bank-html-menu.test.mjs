@@ -149,6 +149,37 @@ test('optional empty, absent, explicit draft and blank-PDF entries never remove 
     bankContentId('physics', key));
 });
 
+test('authored chapter PDFs stay in the chapter menu from draft through publication', async () => {
+  const files = fixture();
+  const bankChapterId = 'c-' + 'a'.repeat(24);
+  const chapterMenu = `content/bank/physics/${bankChapterId}.html`;
+  const chapterHash = `#physics/bank/chapter/${bankChapterId}`;
+  const selection = { subjectId: 'physics', bank: true, bankChapterId, toolKey: 'review-exercises' };
+  const pdf = 'https://drive.google.com/file/d/0123456789ABCDEF/view';
+  for (const draft of [true, false]) {
+    const body = link(selection.toolKey, 'phys-ipst-chapter-review', 'pdf',
+      `data-pdf-common="${draft ? '' : pdf}"${draft ? ' data-status="draft"' : ''}`);
+    files.set(chapterMenu, menu(body).replace(key, bankChapterId));
+    const catalog = await make(files, { menus: [chapterMenu] });
+    const route = routeForSelection(catalog, selection);
+    assert.equal(route.hash, chapterHash + '/review-exercises');
+    assert.equal(menuForRoute(catalog, route).hash, chapterHash);
+    assert.equal(resolveHubRoute(catalog, chapterHash + '/quiz').status, 'not-found');
+    assert.equal(authoredBankTools(catalog, 'physics', key).length, 0);
+    const [tool] = authoredBankTools(catalog, 'physics', bankChapterId);
+    assert.equal(tool.toolKind, 'pdf');
+    assert.equal(tool.status, draft ? 'preparing' : 'ready');
+    if (draft) {
+      assert.equal(resolveNavigation(catalog, route.hash).route.hash, chapterHash);
+      assert.equal(resolveNavigation(catalog, route.hash).notice, 'preparing');
+    } else {
+      const activity = activityForRoute(catalog, route, hub);
+      assert.equal(activity.tool.context.toolKind, 'pdf');
+      assert.equal(activity.tool.context.topicId, bankChapterId);
+    }
+  }
+});
+
 test('same content can be reused from an outside lesson and bank without duplicate identities/files', async () => {
   const files = fixture();
   files.set('pages/physics.html', '<main data-subject-page data-subject-id="physics"></main><template id="subject-chapters"><article data-chapter="1" data-chapter-src="../content/physics/chapter.html"><h2 data-chapter-title>Chapter</h2></article></template>');

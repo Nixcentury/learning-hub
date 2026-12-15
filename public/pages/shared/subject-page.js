@@ -8,7 +8,7 @@
 const subjectRoot = document.querySelector("[data-subject-page]");
 const chapterTemplate = document.querySelector("#subject-chapters");
 const contentNavigationUrl = new URL("subject-content-nav.js", document.currentScript.src).href;
-const bankNavigationUrl = new URL("subject-bank-nav.js?v=science-bank-20261107", document.currentScript.src).href;
+const bankNavigationUrl = new URL("subject-bank-nav.js?v=bank-chapter-tools-20261215", document.currentScript.src).href;
 
 function setLocalizedText(element, thai, english) {
   element.dataset.th = thai;
@@ -219,7 +219,8 @@ function buildSubjectPage() {
           if (selection.bank && !selection.toolKey) { void showBank(selection); return true; }
           if (parent === window) {
             const url = new URL('../../', location.href);
-            url.hash = [subject.id, selection.review ? 'review' : 'bank', selection.bankKey, selection.toolKey].filter(Boolean).join('/');
+            const scope = selection.bankChapterId ? ['chapter', selection.bankChapterId] : [selection.bankKey];
+            url.hash = [subject.id, selection.review ? 'review' : 'bank', ...scope, selection.toolKey].filter(Boolean).join('/');
             location.assign(url.href); return true;
           }
           return false;

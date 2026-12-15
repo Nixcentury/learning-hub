@@ -88,6 +88,15 @@ HTML ไม่ใช้สร้างสารบัญ 213 หัวข้อ�
    ของ branch งาน ไม่ต้องแก้ questionBankTools หรือ route-catalog ด้วยมือ
    build จะค้นเมนูใน content/bank/ และสร้างทะเบียนเดียวให้การ์ด/ลิงก์ตรง
 
+ปุ่มที่หน้ารวมบทในคลัง
+-----------------------
+คัดลอก ID c-... จาก URL #<subjectId>/bank/chapter/c-... มาใช้เป็นชื่อไฟล์
+public/content/bank/<subjectId>/c-....html และเป็นค่า data-topic-id ใน nav
+ใช้ data-menu-kind="tools" และ data-chapter-id="bank" เหมือนเมนูหัวข้อ
+ปุ่มของบทอยู่ต่อท้ายรายการหัวข้อของบทนั้น
+เมื่อ PDF พร้อม ให้เติม data-pdf-common หรือ data-pdf-th / data-pdf-en
+และนำ data-status="draft" ออก โดยใช้ data-content-id เดิม
+
 กติกา ID และลิงก์สวย
 ---------------------
 - bankKey, legacyId, contentId ของ Quiz คลัง และ questionId เดิมห้ามเปลี่ยน

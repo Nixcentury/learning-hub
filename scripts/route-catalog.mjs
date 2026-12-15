@@ -163,12 +163,14 @@ export async function buildRouteCatalog({ read, legacyCatalog = toolCatalog, ban
       const isContent = kind === 'tools' || ['html', 'pdf', 'video'].includes(entry['data-tool-kind']);
       const key = id(entry[isContent ? 'data-content-id' : 'data-topic-id'], file);
       const title = labels(node, 'data-', key);
-      const bank = Boolean(parent.bankKey);
+      const bankScope = parent.bankKey ? { bankKey: parent.bankKey }
+        : parent.bankChapterId ? { bankChapterId: parent.bankChapterId } : null;
+      const bank = Boolean(bankScope);
       const toolKey = bank ? entry['data-tool-key'] || key : key;
       if (bank && (!/^[a-z][a-z0-9-]{0,63}$/.test(toolKey) || ['quiz', 'notebook'].includes(toolKey)))
         fail(file, 'Bank tools need a unique data-tool-key (not quiz or notebook)', node);
       const placement = { ...childPath(parent, node, toolKey, file),
-        ...(bank ? { bankKey: parent.bankKey, toolKey, bankOrder: bankOrder++,
+        ...(bank ? { ...bankScope, toolKey, bankOrder: bankOrder++, toolKind: entry['data-tool-kind'],
           descriptionTh: entry['data-description-th']?.trim() || '',
           descriptionEn: entry['data-description-en']?.trim() || '' } : {}) };
       const href = entry.href?.trim();
@@ -258,11 +260,17 @@ export async function buildRouteCatalog({ read, legacyCatalog = toolCatalog, ban
   // Optional, filesystem-discovered tool menus augment the live Sheet hierarchy.
   // They never enumerate/publish sets or modify their question/snapshot identity.
   for (const file of [...new Set(bankMenus)].sort(compare)) {
-    const match = /^content\/bank\/([a-z][a-z0-9-]*)\/(b-[a-f0-9]{24})\.html$/.exec(file);
-    if (!match) fail(file, 'Bank menu path must be content/bank/<subject>/<bankKey>.html');
+    const match = /^content\/bank\/([a-z][a-z0-9-]*)\/([bc]-[a-f0-9]{24})\.html$/.exec(file);
+    if (!match) fail(file, 'Bank menu path must be content/bank/<subject>/<set or chapter ID>.html');
     const [, subjectId, bankKey] = match;
     const section = routes.find(route => route.kind === 'section' && route.subjectId === subjectId);
     if (!section || !Object.hasOwn(bankSubjects, subjectId)) fail(file, 'Bank subject is not a declared Hub subject');
+    if (bankKey.startsWith('c-')) {
+      // The chapter itself still comes from the live bank. Only index its authored tools.
+      await menu(file, { hash: `#${subjectId}/bank/chapter/${bankKey}`, aliases: [],
+        subjectId, chapterId: 'bank', topicId: bankKey, bankChapterId: bankKey }, 'tools');
+      continue;
+    }
     const doc = await load(file);
     const root = unique(doc, 'data-learning-menu', file);
     // Reject another hash-shaped ID used as a friendly alias: it could hijack

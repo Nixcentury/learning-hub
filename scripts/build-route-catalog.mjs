@@ -20,8 +20,8 @@ export async function discoverBankMenus(publicRoot) {
       throw Error('Bank menus must be under content/bank/<registered-subject>');
     for (const file of await entries(resolve(folder, subject.name))) {
       if (file.isFile() && !file.name.endsWith('.html')) continue;
-      if (!file.isFile() || !/^b-[a-f0-9]{24}\.html$/.test(file.name))
-        throw Error('Bank menu filename must be <bankKey>.html (no nested folders or symlinks)');
+      if (!file.isFile() || !/^[bc]-[a-f0-9]{24}\.html$/.test(file.name))
+        throw Error('Bank menu filename must be a bank set or chapter ID followed by .html (no nested folders or symlinks)');
       files.push(`content/bank/${subject.name}/${file.name}`);
     }
   }

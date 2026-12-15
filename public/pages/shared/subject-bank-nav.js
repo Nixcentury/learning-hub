@@ -1,7 +1,7 @@
 import { bankClient } from '../../shared/question-bank-client.js';
 import { bankSubjects } from '../../shared/question-bank-model.js';
 import { questionBankTools } from '../../shared/question-bank-config.js';
-import { authoredBankTools } from '../../shared/question-bank-authored.js?v=bank-html-20261021';
+import { authoredBankTools } from '../../shared/question-bank-authored.js?v=bank-chapter-tools-20261215';
 import { readMenuCatalog } from './menu-availability.js';
 import { BANK_ALL_CHAPTERS, BANK_OTHER_CHAPTER, bankChapterKey, bankChapterLinks, filterBankSets, bankTitlePair } from '../../shared/question-bank-menu.js?v=bank-chapter-links-20261027';
 
@@ -104,6 +104,18 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     localize(node.querySelector('strong'), ...title); localize(node.querySelector('.activity-copy > span'), ...detail);
     node.onclick = action; cards.append(node);
   }
+  function renderAuthoredTools(scopeId, open) {
+    for (const tool of authoredBankTools(toolsCatalog, subject.id, scopeId)) {
+      const preparing = tool.status !== 'ready';
+      const pendingLabel = tool.toolKind === 'pdf'
+        ? ['กำลังเตรียมเอกสาร', 'Document in preparation'] : ['กำลังเตรียมเนื้อหา', 'Content in preparation'];
+      card({ title: [tool.titleTh || tool.key, tool.titleEn || tool.titleTh || tool.key],
+        detail: preparing ? pendingLabel :
+          [tool.descriptionTh || 'เปิดเครื่องมือ', tool.descriptionEn || tool.descriptionTh || 'Open tool'],
+        icon: tool.toolKind === 'video' ? '▶' : tool.toolKind === 'quiz' ? '✓' : tool.toolKind === 'simulation' ? '◉' : '▤',
+        disabled: preparing, action: () => open(tool.key) });
+    }
+  }
   function render() {
     updateReviewLink();
     cards.replaceChildren();
@@ -137,14 +149,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
         if (!/^[a-z][a-z0-9-]{0,63}$/.test(tool.key || '') || ['quiz', 'notebook'].includes(tool.key)) continue;
         card({ title: [tool.titleTh || tool.key, tool.titleEn || tool.titleTh || tool.key], detail: ['เปิดเครื่องมือ', 'Open tool'], action: () => open(tool.key) });
       }
-      for (const tool of authoredBankTools(toolsCatalog, subject.id, set.bankKey)) {
-        const preparing = tool.status !== 'ready';
-        card({ title: [tool.titleTh || tool.key, tool.titleEn || tool.titleTh || tool.key],
-          detail: preparing ? ['กำลังเตรียมเนื้อหา', 'Content in preparation'] :
-            [tool.descriptionTh || 'เปิดเครื่องมือ', tool.descriptionEn || tool.descriptionTh || 'Open tool'],
-          icon: tool.toolKind === 'video' ? '▶' : tool.toolKind === 'quiz' ? '✓' : tool.toolKind === 'simulation' ? '◉' : '▤',
-          disabled: preparing, action: () => open(tool.key) });
-      }
+      renderAuthoredTools(set.bankKey, open);
       status(toolsState === 'unavailable'
         ? 'งานที่เซฟไว้จะเปิดพร้อมโจทย์รุ่นเดิม · โหลดรายการสื่อเสริมไม่ได้ ลองรีเฟรชคลัง'
         : toolsState === 'loading' ? 'งานที่เซฟไว้จะเปิดพร้อมโจทย์รุ่นเดิม · กำลังโหลดสื่อเสริม…'
@@ -169,6 +174,10 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
           : ['ยังไม่มีข้อสอบ · เปิดเครื่องมือ', 'No questions yet · Open tools'];
         card({ title: bankTitlePair(entry.title), detail: detail.map((text, index) => allChapters ? `${chapterTitle[index]} · ${text}` : text),
           action: () => requestNavigation({ bank: true, bankKey: entry.bankKey }) });
+      }
+      if (selected) {
+        renderAuthoredTools(selected.routeId, toolKey =>
+          requestNavigation({ bank: true, bankChapterId: selected.routeId, toolKey }));
       }
       if (!catalog.sets.length) status('ยังไม่มีชุดข้อสอบที่เปิดให้ใช้งาน', 'No published sets yet.');
       else if (!selectedChapter) status(`เลือกบทเพื่อดูหัวข้อ · ${chapters.length} บท · ${catalog.sets.length} หัวข้อ`, `Choose a chapter · ${chapters.length} chapters · ${catalog.sets.length} topics`);

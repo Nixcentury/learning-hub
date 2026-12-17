@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 163" width="460" height="163">
+<g font-family="Arial,sans-serif" font-size="14" fill="#182f45">
+<path d="M54 155 V13 m-4 7 l4 -8 4 8 M49 110 H415 l-8 -4 m8 4 l-8 4" stroke="#182f45" fill="none" stroke-width="1.5"/>
+<text x="10" y="15">F (N)</text><text x="422" y="115">t (s)</text><text x="39" y="115">0</text>
+<path d="M54 30 H139 V110" stroke="#768694" stroke-dasharray="4 3" fill="none"/>
+<path d="M54 134 H224 V110" stroke="#768694" stroke-dasharray="4 3" fill="none"/>
+<path d="M54 134 H394 V110" stroke="#768694" stroke-dasharray="4 3" fill="none"/>
+<text x="45" y="35" text-anchor="end">50</text>
+<text x="45" y="139" text-anchor="end">−15</text>
+<path d="M139.0 107 v6" stroke="#182f45"/><text x="139.0" y="101" text-anchor="middle">0.20</text>
+<path d="M224.0 107 v6" stroke="#182f45"/><text x="224.0" y="101" text-anchor="middle">0.40</text>
+<path d="M309.0 107 v6" stroke="#182f45"/><text x="309.0" y="101" text-anchor="middle">0.60</text>
+<path d="M394.0 107 v6" stroke="#182f45"/><text x="394.0" y="101" text-anchor="middle">0.80</text>
+<path d="M54 110 L139 30 L224 110 M224 134 H394" fill="none" stroke="#123f59" stroke-width="3" stroke-linejoin="round"/></g></svg>

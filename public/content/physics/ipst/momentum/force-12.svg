@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 163" width="460" height="163">
+<g font-family="Arial,sans-serif" font-size="14" fill="#182f45">
+<path d="M54 155 V13 m-4 7 l4 -8 4 8 M49 70 H415 l-8 -4 m8 4 l-8 4" stroke="#182f45" fill="none" stroke-width="1.5"/>
+<text x="10" y="15">F (N)</text><text x="422" y="75">t (s)</text><text x="39" y="75">0</text>
+<path d="M54 30 H167.33 V70" stroke="#768694" stroke-dasharray="4 3" fill="none"/>
+<path d="M54 146 H280.67 V70" stroke="#768694" stroke-dasharray="4 3" fill="none"/>
+<text x="45" y="35" text-anchor="end">20</text>
+<text x="45" y="151" text-anchor="end">−F₀</text>
+<path d="M167.33333333333331 67 v6" stroke="#182f45"/><text x="167.33333333333331" y="61" text-anchor="middle">0.20</text>
+<path d="M280.66666666666663 67 v6" stroke="#182f45"/><text x="280.66666666666663" y="61" text-anchor="middle">0.40</text>
+<path d="M394.0 67 v6" stroke="#182f45"/><text x="394.0" y="61" text-anchor="middle">0.60</text>
+<path d="M54 30 H167.33 M167.33 70 L280.67 146 L394 70" fill="none" stroke="#123f59" stroke-width="3" stroke-linejoin="round"/></g></svg>

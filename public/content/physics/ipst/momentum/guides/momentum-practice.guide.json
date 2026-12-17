@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-momentum-practice",
+    "revision": "2026-12-17-1",
+    "sha256": "19c264d46228482d9872d4be34a0609019f575494c777293cbaf32ce3c656d71"
+  },
+  "title": {
+    "th": "ฝึกคำนวณโมเมนตัม การดล และแรงดล",
+    "en": "Momentum, Impulse and Average Force"
+  },
+  "prerequisites": {
+    "th": "แปลงหน่วย SI และหาพื้นที่สามเหลี่ยมกับสี่เหลี่ยมผืนผ้า",
+    "en": "Convert SI units and find areas of triangles and rectangles."
+  },
+  "goal": {
+    "th": "หาแรงเฉลี่ยและการดลจากความเร็วหรือกราฟแรงกับเวลา",
+    "en": "Determine average force and impulse from velocities or a force–time graph."
+  },
+  "steps": [
+    {
+      "id": "momentum-1",
+      "title": {
+        "th": "โมเมนตัม",
+        "en": "Momentum"
+      },
+      "summary": {
+        "th": "แปลงมวลเป็น kg และความเร็วเป็น m/s ก่อนคูณกัน\nรวมโมเมนตัมโดยใช้เครื่องหมายแทนทิศ",
+        "en": "Convert mass to kg and speed to m/s before multiplying.\nAdd momenta with signs for direction."
+      },
+      "story": {
+        "th": "เปรียบเทียบรถสองคันที่มีโมเมนตัมเท่ากัน",
+        "en": "Compare two vehicles with equal momentum."
+      },
+      "action": {
+        "th": "หาความเร็วที่ทำให้โมเมนตัมรวมหายไป",
+        "en": "Find the velocity that gives zero total momentum."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        }
+      ],
+      "after": {
+        "th": "ตรวจทิศของผลรวม",
+        "en": "Check the resultant direction."
+      },
+      "check": {
+        "question": {
+          "th": "โมเมนตัมเท่ากันแปลว่าความเร็วเท่ากันหรือไม่",
+          "en": "Does equal momentum imply equal velocity?"
+        },
+        "answer": {
+          "th": "ไม่ หากมวลต่างกัน ความเร็วจะต่างกัน",
+          "en": "No. Different masses require different velocities."
+        }
+      }
+    },
+    {
+      "id": "momentum-4",
+      "title": {
+        "th": "การเปลี่ยนโมเมนตัม",
+        "en": "Change in momentum"
+      },
+      "summary": {
+        "th": "ใช้โมเมนตัมปลายลบต้นเสมอ\nตรวจเครื่องหมายก่อนลบเมื่อวัตถุกระดอน",
+        "en": "Always subtract initial momentum from final momentum.\nCheck both signs before subtracting in a rebound."
+      },
+      "story": {
+        "th": "เปรียบเทียบการหยุดกับการกลับทิศ",
+        "en": "Compare stopping with reversing."
+      },
+      "action": {
+        "th": "เขียนความเร็วต้นและปลายพร้อมเครื่องหมาย",
+        "en": "Write both velocities with their signs."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-5"
+          },
+          "label": {
+            "th": "ข้อ 5",
+            "en": "Question 5"
+          }
+        }
+      ],
+      "after": {
+        "th": "เทียบคำตอบกรณีหยุดกับกระดอน",
+        "en": "Compare stopping and rebounding."
+      },
+      "check": {
+        "question": {
+          "th": "ถ้ากลับทิศด้วยอัตราเร็วเดิม ขนาดการเปลี่ยนโมเมนตัมเป็นเท่าใด",
+          "en": "What is the magnitude of the momentum change for an equal-speed reversal?"
+        },
+        "answer": {
+          "th": "สองเท่าของขนาดโมเมนตัมเดิม",
+          "en": "Twice the initial momentum magnitude."
+        }
+      }
+    },
+    {
+      "id": "momentum-6",
+      "title": {
+        "th": "การดลและแรงดลเฉลี่ย",
+        "en": "Impulse and average force"
+      },
+      "summary": {
+        "th": "การดลเท่ากับการเปลี่ยนโมเมนตัม\nหารการดลด้วยช่วงเวลาเพื่อหาแรงลัพธ์เฉลี่ย",
+        "en": "Impulse equals momentum change.\nDivide impulse by duration for average net force."
+      },
+      "story": {
+        "th": "ผ่อนมือรับบอลช่วยลดแรงได้อย่างไร",
+        "en": "How does moving the hands back reduce force?"
+      },
+      "action": {
+        "th": "เทียบเวลาหยุดสองกรณี แล้วหาเวลาที่กล่องกลับทิศ",
+        "en": "Compare catching times and find when the box reverses."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-6"
+          },
+          "label": {
+            "th": "ข้อ 6",
+            "en": "Question 6"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-7"
+          },
+          "label": {
+            "th": "ข้อ 7",
+            "en": "Question 7"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-8"
+          },
+          "label": {
+            "th": "ข้อ 8",
+            "en": "Question 8"
+          }
+        }
+      ],
+      "after": {
+        "th": "ตรวจว่าเวลาสัมผัสเป็นบวก",
+        "en": "Check that contact time is positive."
+      },
+      "check": {
+        "question": {
+          "th": "เมื่อการดลเท่าเดิม ถ้าเวลาเพิ่มสองเท่าแรงเฉลี่ยเปลี่ยนอย่างไร",
+          "en": "For the same impulse, what if the time doubles?"
+        },
+        "answer": {
+          "th": "ขนาดแรงเฉลี่ยเหลือครึ่งหนึ่ง",
+          "en": "The average force magnitude halves."
+        }
+      }
+    },
+    {
+      "id": "momentum-9",
+      "title": {
+        "th": "กราฟแรงลัพธ์กับเวลา",
+        "en": "Net force versus time"
+      },
+      "summary": {
+        "th": "แบ่งกราฟเป็นรูปเรขาคณิตตามช่วงเวลา\nคิดพื้นที่ด้านล่างแกนเวลาเป็นลบ",
+        "en": "Split the graph into simple shapes.\nCount regions below the time axis as negative."
+      },
+      "story": {
+        "th": "แรงอาจเปลี่ยนทิศก่อนความเร็ว",
+        "en": "Force can reverse before velocity does."
+      },
+      "action": {
+        "th": "รวมการดลแต่ละช่วง แล้วย้อนหาขนาดแรงในข้อ 12",
+        "en": "Add the signed impulses and work back to the peak in Q12."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-9"
+          },
+          "label": {
+            "th": "ข้อ 9",
+            "en": "Question 9"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-10"
+          },
+          "label": {
+            "th": "ข้อ 10",
+            "en": "Question 10"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-11"
+          },
+          "label": {
+            "th": "ข้อ 11",
+            "en": "Question 11"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-12"
+          },
+          "label": {
+            "th": "ข้อ 12",
+            "en": "Question 12"
+          }
+        }
+      ],
+      "after": {
+        "th": "ตรวจเครื่องหมายก่อนหาขนาด",
+        "en": "Check the sign before reporting magnitude."
+      },
+      "check": {
+        "question": {
+          "th": "พื้นที่เหนือและใต้แกนเท่ากันบอกอะไร",
+          "en": "What if the areas above and below the axis are equal?"
+        },
+        "answer": {
+          "th": "การดลสุทธิเป็นศูนย์ โมเมนตัมปลายเท่ากับต้น",
+          "en": "Net impulse is zero and final momentum equals initial momentum."
+        }
+      }
+    }
+  ],
+  "exitCheck": {
+    "question": {
+      "th": "แรงลัพธ์ติดลบหมายถึงวัตถุไปทางซ้ายเสมอหรือไม่",
+      "en": "Does negative net force always mean leftward motion?"
+    },
+    "answer": {
+      "th": "ไม่ เช่น ข้อ 11 แรงไปทางซ้ายแต่โมเมนตัมสุดท้ายยังเป็นบวก",
+      "en": "No. In Q11 the force ends up pointing left while the final momentum is positive."
+    }
+  },
+  "finish": {
+    "th": "ตรวจขนาด ทิศ และหน่วยทุกคำตอบ โดยเฉพาะเมื่อแรงเปลี่ยนทิศ",
+    "en": "Check magnitudes, directions and units, especially when force reverses."
+  }
+}

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/momentum-practice.guide.json" data-sheet-revision="2026-12-17-1"
+ data-print-blank-sizing="preset" data-print-subject-th="ฟิสิกส์" data-print-subject-en="Physics"
+ data-print-chapter-th="โมเมนตัมและการชน" data-print-chapter-en="Momentum and Collisions"
+ data-print-topic-th="โมเมนตัมและการดล" data-print-topic-en="Momentum and Impulse"
+ data-print-work-th="ฝึกคำนวณ" data-print-work-en="Calculation Practice">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ฝึกคำนวณโมเมนตัม การดล และแรงดล / Momentum, Impulse and Average Force</title>
+<link rel="stylesheet" href="../../../../shared/learning-sheet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f5f4; color: #26363a; font: 16px/1.62 "Noto Sans Thai", "Noto Sans", Tahoma, sans-serif; }
+  .practice { width: min(100%, 800px); margin: 0 auto; padding: 20px 22px 36px; }
+  .practice-banner { border-top: 5px solid #17665f; background: #fff; padding: 16px 21px 18px; }
+  .practice h1, .practice h2, .practice h3 { margin: 0; line-height: 1.35; color: #154b48; }
+  .practice h1 { font-size: clamp(21px, 5vw, 31px); }
+  .practice h2 { margin: 25px 0 10px; font-size: 21px; }
+  .practice h3 { margin-bottom: 6px; font-size: 17px; }
+  .practice p { margin: 5px 0; overflow-wrap: anywhere; }
+  .practice .student-fields { font-size: 13px; display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .student-fields span { flex: 1; }
+  .student-fields span + span { flex: 0 1 33%; }
+  .student-fields b { display: inline-block; min-width: 60%; margin-inline-start: 5px; border-bottom: 1px solid #829995; }
+  .practice-note { color: #405854; font-size: 0.94em; }
+  .reference-panel { padding: 11px 16px 13px; margin: 14px 0 20px; border: 1px solid #a9c3be; background: #f8fcf9; }
+  .reference-panel h2 { font-size: 17px; margin: 0 0 6px; }
+  .reference-panel mjx-container { white-space: normal !important; }
+  .practice-problem { background: #fff; padding: 15px 18px 18px; margin-block: 10px 13px; border: 1px solid #d3dfdd; border-radius: 9px; min-width: 0; }
+  .practice-prompt > ol { margin: 5px 0 5px; padding-inline-start: 24px; }
+  .practice-prompt > ol > li { padding-inline-start: 2px; margin: 2px 0; }
+  .practice .mathline { margin: 5px 0; min-width: 0; }
+  .mathline mjx-container[display="true"] { text-align: left !important; margin: .25em 0 !important; }
+  .practice [data-hub-math] mjx-container > svg { max-width: 100% !important; height: auto !important; }
+  .practice [data-sheet-slot] { --sheet-width: 100%; --sheet-print-height: 19mm; margin-top: 7px; }
+  .practice [data-sheet-slot].long-work { --sheet-print-height: 23mm; }
+  .practice [data-sheet-answer] { padding: 2px 2px 4px; min-width: 0; }
+  .practice .method { color: #154b48; font-weight: 650; }
+  @media (max-width: 550px) {
+    .practice { padding: 9px 8px 20px; }
+    .practice-banner, .practice-problem { padding: 11px 10px; }
+    .practice { font-size: 15px; }
+    .reference-panel { padding-inline: 9px; }
+      }
+  html[data-hub-print-snapshot] body { background: #fff; }
+  html[data-hub-print-snapshot] .practice { width: auto; padding: 0; font-size: 10pt; line-height: 1.42; }
+  html[data-hub-print-snapshot] .practice-banner { padding: 0 0 5px; border: 0; }
+  html[data-hub-print-snapshot] .practice h1,
+  html[data-hub-print-snapshot] .practice h2,
+  html[data-hub-print-snapshot] .practice h3 { font-size: 11pt; }
+  html[data-hub-print-snapshot] .practice h2 { margin: 9px 0 4px; }
+  html[data-hub-print-snapshot] .practice .student-fields { font-size: 8pt; }
+  html[data-hub-print-snapshot] .practice .reference-panel { margin: 3px 0 7px; padding: 5px 7px; }
+  html[data-hub-print-snapshot] .practice-problem { border: 0; border-top: 1px solid #cbd0cc; border-radius: 0; padding: 6px 0 1px; margin: 3px 0; }
+  html[data-hub-print-snapshot] .practice th, html[data-hub-print-snapshot] .practice td { padding: 2px 4px; }
+  html[data-sheet-print-edition="blank"] .practice [data-sheet-slot] { --sheet-print-height: 48mm; }
+  html[data-sheet-print-edition="blank"] .practice [data-sheet-slot].long-work { --sheet-print-height: 55mm; }
+  html[data-hub-print-snapshot] .practice :is(h1, h2, h3, .practice-note, .method, .table-note, .part-label, .choice-list strong) { color: inherit; }
+  html[data-hub-print-snapshot] .practice .reference-panel { background: transparent; border-color: #59615d; }
+  html[data-hub-print-snapshot] .practice :is(thead, tbody tr.change) { background: transparent; }
+  html[data-hub-print-snapshot] .practice :is(th, td, .student-fields b) { border-color: #cbd0cc; }
+  .practice-prompt > ol { list-style: none; padding-inline-start: 0; }
+  .part-label { color: #154b48; font-weight: 650; margin-inline-end: 3px; }
+.force-graph {display:block;width:min(100%,460px);height:auto;margin:8px auto}
+html[data-hub-print-snapshot] .force-graph {width:96mm;margin:3px auto}
+html[data-sheet-print-edition="blank"] .practice .graph-work [data-sheet-slot] { --sheet-print-height: 96mm; }
+.practice .step {break-inside:avoid}
+.practice .step b {margin-right:6px}
+.reference-panel p {margin:3px 0}
+</style>
+</head><body>
+<main class="practice" data-content-lang="th" lang="th">
+<header class="practice-banner">
+<h1>ฝึกคำนวณโมเมนตัม การดล และแรงดล</h1>
+<p class="student-fields"><span>ชื่อ<b>&nbsp;</b></span><span>ห้อง<b>&nbsp;</b></span></p>
+<p>แสดงวิธีทำทั้ง 12 ข้อ ใช้ขวาหรือตะวันออกเป็นบวก ซ้ายหรือตะวันตกเป็นลบ ระบุหน่วยและทิศทางเมื่อเกี่ยวข้อง</p>
+</header>
+<section class="reference-panel" data-print-keep><h2>สมการอ้างอิงสำหรับการเคลื่อนที่แนวตรง</h2>
+<p>(1) \(p=mv\)　 (2) \(\Delta p=p_f-p_i=m(v-u)\)　 (3) \(J=\Delta p\)</p>
+<p>(4) \(J=F_{\mathrm{net,avg}}\Delta t\)　 (5) \(J=A_+-A_-\)　 (6) \(K=\tfrac12 mv^2\)</p>
+<p>u และ v คือความเร็วต้นและปลาย มวลคงตัว ใช้ขนาดพื้นที่เหนือแกนเวลาลบด้วยขนาดพื้นที่ใต้แกนในกราฟแรงลัพธ์กับเวลา</p>
+<p>\(1\,\mathrm{N\,s}=1\,\mathrm{kg\,m/s}\)　 \(1\,\mathrm{s}=1000\,\mathrm{ms}\)　 \(1\,\mathrm{m/s}=3.6\,\mathrm{km/h}\)</p></section>
+<section class="practice-section"><h2>A · โมเมนตัม</h2>
+<article class="practice-problem " data-problem="1" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>1. โมเมนตัมในชีวิตประจำวัน</h3><p>หาขนาดและทิศทางของโมเมนตัมแต่ละกรณี</p>
+<ol><li><span class="part-label">(ก)</span> ลูกฟุตบอลมวล 400 g เคลื่อนที่ไปทางขวา 15 m/s</li><li><span class="part-label">(ข)</span> รถยนต์มวล 1,200 kg เคลื่อนที่ไปทางซ้าย 72 km/h</li><li><span class="part-label">(ค)</span> วัตถุมวล 50 kg วางนิ่งบนพื้น</li></ol></div>
+<div class="regular-work" data-sheet-slot="momentum-1" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 โมเมนตัมในชีวิตประจำวัน" data-sheet-label-en="Question 1 Everyday momentum">
+<div data-sheet-answer>
+<p class="method">ใช้สมการ (1)</p>
+<p class="step" data-print-keep><b>(ก)</b>\(m=400\,\mathrm g\times\frac{1\,\mathrm{kg}}{1000\,\mathrm g}=0.40\,\mathrm{kg}\)<br>\(p=mv=0.40(15)=+6\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ข)</b>\(v=-72\times\frac{1000}{3600}=-20\,\mathrm{m/s}\)<br>\(p=mv=1200(-20)=-24000\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ค)</b>\(p=mv=50(0)=0\,\mathrm{kg\,m/s}\)<br>นิ่งจึงไม่มีทิศของโมเมนตัม</p>
+</div></div>
+</article>
+<article class="practice-problem " data-problem="2" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>2. รถสองคันที่มีโมเมนตัมเท่ากัน</h3><p>รถยนต์มวล 1,000 kg วิ่งไปทางตะวันออก 12 m/s รถบรรทุกมวล 3,000 kg มีโมเมนตัมเท่ากัน</p>
+<ol><li><span class="part-label">(ก)</span> หาโมเมนตัมของรถยนต์</li><li><span class="part-label">(ข)</span> หาความเร็วรถบรรทุก</li><li><span class="part-label">(ค)</span> หาอัตราส่วนพลังงานจลน์ของรถยนต์ต่อรถบรรทุก</li></ol></div>
+<div class="regular-work" data-sheet-slot="momentum-2" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 รถสองคันที่มีโมเมนตัมเท่ากัน" data-sheet-label-en="Question 2 Equal momenta">
+<div data-sheet-answer>
+<p class="method">ใช้สมการ (1, 6)</p>
+<p class="step" data-print-keep><b>(ก)</b>\(p_c=m_cv_c=1000(12)=+12000\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ข)</b>\(p_t=m_tv_t=p_c\)<br>\(v_t=\frac{p_c}{m_t}=\frac{12000}{3000}=+4\,\mathrm{m/s}\)</p>
+<p class="step" data-print-keep><b>(ค)</b>\(\frac{K_c}{K_t}=\frac{\tfrac12 m_cv_c^2}{\tfrac12 m_tv_t^2}\)<br>\(\frac{K_c}{K_t}=\frac{1000(12)^2}{3000(4)^2}=3\)<br>รถยนต์ต่อรถบรรทุกเท่ากับ 3 ต่อ 1</p>
+</div></div>
+</article>
+<article class="practice-problem " data-problem="3" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>3. วิ่งสวนกัน</h3><p>นักฟุตบอล A มวล 60 kg วิ่งไปทางขวา 4 m/s ส่วน B มวล 80 kg วิ่งไปทางซ้าย 5 m/s</p>
+<ol><li><span class="part-label">(ก)</span> หาโมเมนตัมของแต่ละคน</li><li><span class="part-label">(ข)</span> หาโมเมนตัมรวม</li><li><span class="part-label">(ค)</span> ถ้า A วิ่งเหมือนเดิม B ต้องวิ่งด้วยความเร็วเท่าใดและทิศใดจึงจะได้โมเมนตัมรวมเป็นศูนย์</li></ol></div>
+<div class="regular-work" data-sheet-slot="momentum-3" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3 วิ่งสวนกัน" data-sheet-label-en="Question 3 Running in opposite directions">
+<div data-sheet-answer>
+<p class="method">ใช้สมการ (1)</p>
+<p class="step" data-print-keep><b>(ก)</b>\(p_A=m_Av_A=60(4)=+240\,\mathrm{kg\,m/s}\)<br>\(p_B=m_Bv_B=80(-5)=-400\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ข)</b>\(p_\mathrm{tot}=p_A+p_B=240-400=-160\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ค)</b>\(0=p_A+m_Bv_B\)<br>\(v_B=-\frac{p_A}{m_B}=-\frac{240}{80}=-3\,\mathrm{m/s}\)<br>โมเมนตัมต้องมีขนาดเท่ากันและทิศตรงข้าม</p>
+</div></div>
+</article>
+</section>
+<section class="practice-section"><h2>B · การเปลี่ยนโมเมนตัม</h2>
+<article class="practice-problem " data-problem="4" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>4. รถเข็นสี่กรณี</h3><p>รถเข็นมวล 5 kg เริ่มเคลื่อนที่ไปทางขวา 8 m/s ทุกครั้ง หาโมเมนตัมที่เปลี่ยนไปในแต่ละกรณีแยกกัน</p>
+<ol><li><span class="part-label">(ก)</span> เร่งไปทางขวาจนมีอัตราเร็ว 12 m/s</li><li><span class="part-label">(ข)</span> ชะลอเหลือ 3 m/s ในทิศเดิม</li><li><span class="part-label">(ค)</span> หยุดนิ่ง</li><li><span class="part-label">(ง)</span> กลับไปทางซ้าย 8 m/s</li></ol></div>
+<div class="long-work" data-sheet-slot="momentum-4" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4 รถเข็นสี่กรณี" data-sheet-label-en="Question 4 Four independent trials">
+<div data-sheet-answer>
+<p class="method">ใช้สมการ (1, 2)</p>
+<p class="step" data-print-keep><b>(ก)</b>\(p_i=mu=5(8)=40\,\mathrm{kg\,m/s}\)<br>\(\Delta p=mv-p_i=5(12)-40=+20\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ข)</b>\(\Delta p=5(3)-40=-25\,\mathrm{kg\,m/s}\)<br>รถยังไปขวา แต่โมเมนตัมลดลง</p>
+<p class="step" data-print-keep><b>(ค)</b>\(\Delta p=5(0)-40=-40\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ง)</b>\(\Delta p=5(-8)-40=-80\,\mathrm{kg\,m/s}\)<br>ความเร็วสุดท้ายเป็นลบเพราะกลับทิศ</p>
+</div></div>
+</article>
+<article class="practice-problem " data-problem="5" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>5. ลูกเทนนิสกระทบกำแพง</h3><p>ลูกเทนนิสมวล 200 g พุ่งไปทางซ้าย 20 m/s ชนกำแพงแล้วกระดอนกลับไปทางขวา 15 m/s</p>
+<ol><li><span class="part-label">(ก)</span> หาโมเมนตัมก่อนชน</li><li><span class="part-label">(ข)</span> หาโมเมนตัมหลังชน</li><li><span class="part-label">(ค)</span> หาโมเมนตัมที่เปลี่ยนไปทั้งขนาดและทิศทาง</li></ol></div>
+<div class="regular-work" data-sheet-slot="momentum-5" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 5 ลูกเทนนิสกระทบกำแพง" data-sheet-label-en="Question 5 A tennis ball rebounds">
+<div data-sheet-answer>
+<p class="method">ใช้สมการ (1, 2)</p>
+<p class="step" data-print-keep><b>(ก)</b>\(m=200/1000=0.20\,\mathrm{kg}\)<br>\(p_i=mu=0.20(-20)=-4\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ข)</b>\(p_f=mv=0.20(15)=+3\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ค)</b>\(\Delta p=p_f-p_i=3-(-4)=+7\,\mathrm{kg\,m/s}\)<br>ลบโมเมนตัมต้นที่ติดลบ จึงได้ 7 kg·m/s ไปทางขวา</p>
+</div></div>
+</article>
+</section>
+<section class="practice-section"><h2>C · การดลและแรงดลเฉลี่ย</h2>
+<article class="practice-problem " data-problem="6" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>6. ผู้รักษาประตู</h3><p>ลูกฟุตบอลมวล 500 g เคลื่อนที่ไปทางขวา 24 m/s ผู้รักษาประตูรับจนหยุดใน 0.04 s คิดเฉพาะแนวราบและละแรงต้านอากาศ</p>
+<ol><li><span class="part-label">(ก)</span> หาการดลที่ลูกบอลได้รับ</li><li><span class="part-label">(ข)</span> หาแรงเฉลี่ยจากมือ</li><li><span class="part-label">(ค)</span> ถ้าผ่อนมือให้หยุดใน 0.12 s ขนาดแรงเฉลี่ยเป็นเท่าใด</li><li><span class="part-label">(ง)</span> การผ่อนมือเปลี่ยนขนาดการดลหรือไม่ เพราะเหตุใด</li></ol></div>
+<div class="long-work" data-sheet-slot="momentum-6" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 6 ผู้รักษาประตู" data-sheet-label-en="Question 6 A goalkeeper makes a save">
+<div data-sheet-answer>
+<p class="method">ใช้สมการ (1–4)</p>
+<p class="step" data-print-keep><b>(ก)</b>\(m=500/1000=0.50\,\mathrm{kg}\)<br>\(J=m(v-u)=0.50(0-24)=-12\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(ข)</b>\(J=F_\mathrm{avg}\Delta t\)<br>\(F_\mathrm{avg}=\frac{J}{\Delta t}=\frac{-12}{0.04}=-300\,\mathrm{N}\)</p>
+<p class="step" data-print-keep><b>(ค)</b></p>
+<p class="step" data-print-keep><b>(ง)</b>การดลยังมีขนาด 12 N·s เพราะโมเมนตัมต้นและปลายเดิม เมื่อเพิ่มเวลาเป็นสามเท่า แรงเฉลี่ยจึงเหลือหนึ่งในสาม</p>
+</div></div>
+</article>
+<article class="practice-problem " data-problem="7" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>7. ตีลูกเบสบอล</h3><p>ลูกเบสบอลมวล 150 g พุ่งไปทางขวา 20 m/s ไม้ตีลูกกลับไปทางซ้าย 40 m/s ด้วยแรงเฉลี่ยในแนวราบขนาด 1,800 N ละแรงต้านอากาศ</p>
+<ol><li><span class="part-label">(ก)</span> หาโมเมนตัมที่เปลี่ยนไปในแนวราบ</li><li><span class="part-label">(ข)</span> หาการดลในแนวราบจากไม้</li><li><span class="part-label">(ค)</span> หาเวลาสัมผัสเป็นมิลลิวินาที</li></ol></div>
+<div class="regular-work" data-sheet-slot="momentum-7" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 7 ตีลูกเบสบอล" data-sheet-label-en="Question 7 A baseball hit">
+<div data-sheet-answer>
+<p class="method">ใช้สมการ (1–4)</p>
+<p class="step" data-print-keep><b>(ก)</b>\(m=150/1000=0.15\,\mathrm{kg}\)<br>\(\Delta p=m(v-u)=0.15(-40-20)=-9\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ข)</b>\(J=\Delta p=-9\,\mathrm{\,\mathrm{N}\,s}\)<br>แรงและการดลชี้ไปทางซ้ายทั้งคู่</p>
+<p class="step" data-print-keep><b>(ค)</b>\(J=F_\mathrm{avg}\Delta t\)<br>\(\Delta t=\frac{J}{F_\mathrm{avg}}=\frac{-9}{-1800}=0.005\,\mathrm{s}\)<br>\(\Delta t=0.005\,\mathrm{s}\times\frac{1000\,\mathrm{ms}}{1\,\mathrm{s}}=5\,\mathrm{ms}\)</p>
+</div></div>
+</article>
+<article class="practice-problem " data-problem="8" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>8. กล่องกลับทิศ</h3><p>กล่องมวล 2 kg ไถลไปทางขวา 6 m/s บนพื้นราบลื่น แรงคงตัว 50 N กระทำไปทางซ้ายเป็นเวลา 0.40 s</p>
+<ol><li><span class="part-label">(ก)</span> หาการดล</li><li><span class="part-label">(ข)</span> หาโมเมนตัมสุดท้าย</li><li><span class="part-label">(ค)</span> หาขนาดและทิศของความเร็วสุดท้าย</li><li><span class="part-label">(ง)</span> กล่องหยุดชั่วขณะเมื่อใดนับจากเริ่มออกแรง</li></ol></div>
+<div class="long-work" data-sheet-slot="momentum-8" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 8 กล่องกลับทิศ" data-sheet-label-en="Question 8 A box reverses">
+<div data-sheet-answer>
+<p class="method">ใช้สมการ (1–4)</p>
+<p class="step" data-print-keep><b>(ก)</b>\(J=F\Delta t=(-50)(0.40)=-20\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(ข)</b>\(J=p_f-p_i\)<br>\(p_f=mu+J=2(6)-20=-8\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ค)</b>\(p_f=mv\)<br>\(v=\frac{p_f}{m}=\frac{-8}{2}=-4\,\mathrm{m/s}\)<br>กล่องเคลื่อนที่ไปทางซ้าย</p>
+<p class="step" data-print-keep><b>(ง)</b>เมื่อหยุดชั่วขณะ โมเมนตัมเป็นศูนย์<br>\(Ft=0-mu\)<br>\(t=\frac{-mu}{F}=\frac{-12}{-50}=0.24\,\mathrm{s}\)</p>
+</div></div>
+</article>
+</section>
+<section class="practice-section"><h2>D · กราฟแรงลัพธ์กับเวลา</h2>
+<article class="practice-problem graph-work" data-problem="9" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>9. แรงลัพธ์รูปสามเหลี่ยม</h3><p>วัตถุมวล 2 kg เริ่มจากหยุดนิ่ง แรงลัพธ์เปลี่ยนตามกราฟ</p>
+<img class="force-graph" src="force-9.svg" width="460" height="163" alt="(t [s], F [N]) (0, 0), (0.20, 60), (0.40, 0)">
+<ol><li><span class="part-label">(ก)</span> หาการดลช่วง 0–0.40 s</li><li><span class="part-label">(ข)</span> หาแรงลัพธ์เฉลี่ยตลอดช่วง</li><li><span class="part-label">(ค)</span> หาความเร็วสุดท้าย</li></ol></div>
+<div class="regular-work" data-sheet-slot="momentum-9" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 9 แรงลัพธ์รูปสามเหลี่ยม" data-sheet-label-en="Question 9 Triangular pulse">
+<div data-sheet-answer>
+<p class="method">ใช้สมการ (1–5)</p>
+<p class="step" data-print-keep><b>(ก)</b>ใช้ฐานเต็ม 0.40 s และความสูง 60 N<br>\(J=\tfrac12 bh=\tfrac12(0.40)(60)=12\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(ข)</b>\(F_\mathrm{avg}=\frac{J}{\Delta t}=\frac{12}{0.40}=30\,\mathrm{N}\)</p>
+<p class="step" data-print-keep><b>(ค)</b>\(J=m(v-u)\)<br>\(v=u+\frac{J}{m}=0+\frac{12}{2}=+6\,\mathrm{m/s}\)</p>
+</div></div>
+</article>
+<article class="practice-problem graph-work" data-problem="10" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>10. แรงเพิ่มขึ้น คงที่ แล้วลดลง</h3><p>รถทดลองมวล 4 kg เคลื่อนที่ไปทางขวา 2 m/s แรงลัพธ์เปลี่ยนตามกราฟ</p>
+<img class="force-graph" src="force-10.svg" width="460" height="163" alt="(t [s], F [N]) (0, 0), (0.20, 40), (0.60, 40), (0.80, 0)">
+<ol><li><span class="part-label">(ก)</span> หาการดลในช่วง 0–0.20, 0.20–0.60 และ 0.60–0.80 s</li><li><span class="part-label">(ข)</span> หาการดลรวม</li><li><span class="part-label">(ค)</span> หาโมเมนตัมสุดท้าย</li><li><span class="part-label">(ง)</span> หาความเร็วสุดท้าย</li></ol></div>
+<div class="long-work" data-sheet-slot="momentum-10" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 10 แรงเพิ่มขึ้น คงที่ แล้วลดลง" data-sheet-label-en="Question 10 Rise, plateau and fall">
+<div data-sheet-answer>
+<p class="method">ใช้สมการ (1–5)</p>
+<p class="step" data-print-keep><b>(ก)</b>แบ่งเป็นสามเหลี่ยม สี่เหลี่ยมผืนผ้า และสามเหลี่ยม<br>\(J_1=\tfrac12(0.20)(40)=4\,\mathrm{\,\mathrm{N}\,s}\)<br>\(J_2=(0.60-0.20)(40)=16\,\mathrm{\,\mathrm{N}\,s}\)<br>\(J_3=\tfrac12(0.80-0.60)(40)=4\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(ข)</b>\(J=J_1+J_2+J_3=4+16+4=24\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(ค)</b>\(J=p_f-p_i\)<br>\(p_f=mu+J=4(2)+24=32\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ง)</b>\(p_f=mv\)<br>\(v=\frac{p_f}{m}=\frac{32}{4}=+8\,\mathrm{m/s}\)</p>
+</div></div>
+</article>
+<article class="practice-problem graph-work" data-problem="11" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>11. แรงลัพธ์เปลี่ยนทิศ</h3><p>วัตถุมวล 2 kg เริ่มจากหยุดนิ่ง แรงลัพธ์เปลี่ยนตามกราฟ</p>
+<img class="force-graph" src="force-11.svg" width="460" height="163" alt="(t [s], F [N]) (0, 0), (0.20, 50), (0.40, 0) / (0.40, −15), (0.80, −15)">
+<ol><li><span class="part-label">(ก)</span> หาการดลช่วง 0–0.40 s</li><li><span class="part-label">(ข)</span> หาการดลช่วง 0.40–0.80 s</li><li><span class="part-label">(ค)</span> หาขนาดและทิศของการดลสุทธิ</li><li><span class="part-label">(ง)</span> หาความเร็วที่เวลา 0.80 s</li></ol></div>
+<div class="long-work" data-sheet-slot="momentum-11" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 11 แรงลัพธ์เปลี่ยนทิศ" data-sheet-label-en="Question 11 Force changes direction">
+<div data-sheet-answer>
+<p class="method">ใช้สมการ (1–5)</p>
+<p class="step" data-print-keep><b>(ก)</b>\(J_1=\tfrac12(0.40)(50)=+10\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(ข)</b>พื้นที่ใต้แกนเวลาให้การดลติดลบ<br>\(J_2=(0.80-0.40)(-15)=-6\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(ค)</b>\(J=J_1+J_2=10-6=+4\,\mathrm{\,\mathrm{N}\,s}\)<br>การดลสุทธิขนาด 4 N·s ไปทางขวา</p>
+<p class="step" data-print-keep><b>(ง)</b>\(J=m(v-u)\)<br>\(v=u+\frac{J}{m}=0+\frac{4}{2}=+2\,\mathrm{m/s}\)<br>แรงช่วงท้ายไปซ้าย แต่ยังหยุดวัตถุไม่ได้</p>
+</div></div>
+</article>
+<article class="practice-problem graph-work" data-problem="12" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>12. ย้อนหาขนาดแรงสูงสุด</h3><p>วัตถุมวล 2 kg เคลื่อนที่ไปทางขวา 3 m/s หลังรับแรงลัพธ์ตามกราฟเป็นเวลา 0.60 s วัตถุเคลื่อนที่ไปทางซ้าย 5 m/s รูปช่วงแรงลบไม่ตามมาตราส่วน</p>
+<img class="force-graph" src="force-12.svg" width="460" height="163" alt="(t [s], F [N]) (0, 20), (0.20, 20) / (0.20, 0), (0.40, −F₀), (0.60, 0)">
+<ol><li><span class="part-label">(ก)</span> หาโมเมนตัมต้นและปลาย</li><li><span class="part-label">(ข)</span> หาการดลสุทธิ</li><li><span class="part-label">(ค)</span> หาการดลช่วง 0.20–0.60 s</li><li><span class="part-label">(ง)</span> หาขนาด F₀ ของแรงที่เวลา 0.40 s</li></ol></div>
+<div class="long-work" data-sheet-slot="momentum-12" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 12 ย้อนหาขนาดแรงสูงสุด" data-sheet-label-en="Question 12 Finding an unknown peak">
+<div data-sheet-answer>
+<p class="method">ใช้สมการ (1–5)</p>
+<p class="step" data-print-keep><b>(ก)</b>\(p_i=mu=2(3)=+6\,\mathrm{kg\,m/s}\)<br>\(p_f=mv=2(-5)=-10\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(ข)</b>\(J=p_f-p_i=-10-6=-16\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(ค)</b>\(J_1=20(0.20)=+4\,\mathrm{\,\mathrm{N}\,s}\)<br>\(J_2=J-J_1=-16-4=-20\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(ง)</b>ใช้ความกว้างของสามเหลี่ยมทั้งรูป 0.40 s<br>\(J_2=-\tfrac12(0.60-0.20)F_0\)<br>\(F_0=\frac{-2J_2}{0.40}=\frac{-2(-20)}{0.40}=100\,\mathrm{N}\)<br>ขนาดแรงคือ 100 N ส่วนแรงที่มีเครื่องหมายคือ −100 N</p>
+</div></div>
+</article>
+</section>
+</main>
+<main class="practice" data-content-lang="en" lang="en">
+<header class="practice-banner">
+<h1>Momentum, Impulse and Average Force</h1>
+<p class="student-fields"><span>Name<b>&nbsp;</b></span><span>Class<b>&nbsp;</b></span></p>
+<p>Show working for all 12 questions. Take right or east as positive and left or west as negative. Include units and directions where applicable.</p>
+</header>
+<section class="reference-panel" data-print-keep><h2>Reference equations for motion along a line</h2>
+<p>(1) \(p=mv\)　 (2) \(\Delta p=p_f-p_i=m(v-u)\)　 (3) \(J=\Delta p\)</p>
+<p>(4) \(J=F_{\mathrm{net,avg}}\Delta t\)　 (5) \(J=A_+-A_-\)　 (6) \(K=\tfrac12 mv^2\)</p>
+<p>For constant mass, u and v are initial and final velocities. On a net force–time graph subtract the area below the time axis from the area above it.</p>
+<p>\(1\,\mathrm{N\,s}=1\,\mathrm{kg\,m/s}\)　 \(1\,\mathrm{s}=1000\,\mathrm{ms}\)　 \(1\,\mathrm{m/s}=3.6\,\mathrm{km/h}\)</p></section>
+<section class="practice-section"><h2>A · Momentum</h2>
+<article class="practice-problem " data-problem="1" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>1. Everyday momentum</h3><p>Find the magnitude and direction of momentum in each case.</p>
+<ol><li><span class="part-label">(a)</span> A 400 g football travels right at 15 m/s.</li><li><span class="part-label">(b)</span> A 1,200 kg car travels left at 72 km/h.</li><li><span class="part-label">(c)</span> A 50 kg object rests on the floor.</li></ol></div>
+<div class="regular-work" data-sheet-slot="momentum-1" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 โมเมนตัมในชีวิตประจำวัน" data-sheet-label-en="Question 1 Everyday momentum">
+<div data-sheet-answer>
+<p class="method">Use equations (1)</p>
+<p class="step" data-print-keep><b>(a)</b>\(m=400\,\mathrm g\times\frac{1\,\mathrm{kg}}{1000\,\mathrm g}=0.40\,\mathrm{kg}\)<br>\(p=mv=0.40(15)=+6\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(b)</b>\(v=-72\times\frac{1000}{3600}=-20\,\mathrm{m/s}\)<br>\(p=mv=1200(-20)=-24000\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(c)</b>\(p=mv=50(0)=0\,\mathrm{kg\,m/s}\)<br>Zero momentum has no direction.</p>
+</div></div>
+</article>
+<article class="practice-problem " data-problem="2" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>2. Equal momenta</h3><p>A 1,000 kg car travels east at 12 m/s. A 3,000 kg truck has the same momentum.</p>
+<ol><li><span class="part-label">(a)</span> Find the momentum of the car.</li><li><span class="part-label">(b)</span> Find the velocity of the truck.</li><li><span class="part-label">(c)</span> Find the ratio of the kinetic energies of the car and truck.</li></ol></div>
+<div class="regular-work" data-sheet-slot="momentum-2" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 รถสองคันที่มีโมเมนตัมเท่ากัน" data-sheet-label-en="Question 2 Equal momenta">
+<div data-sheet-answer>
+<p class="method">Use equations (1, 6)</p>
+<p class="step" data-print-keep><b>(a)</b>\(p_c=m_cv_c=1000(12)=+12000\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(b)</b>\(p_t=m_tv_t=p_c\)<br>\(v_t=\frac{p_c}{m_t}=\frac{12000}{3000}=+4\,\mathrm{m/s}\)</p>
+<p class="step" data-print-keep><b>(c)</b>\(\frac{K_c}{K_t}=\frac{\tfrac12 m_cv_c^2}{\tfrac12 m_tv_t^2}\)<br>\(\frac{K_c}{K_t}=\frac{1000(12)^2}{3000(4)^2}=3\)<br>Car to truck is 3 to 1.</p>
+</div></div>
+</article>
+<article class="practice-problem " data-problem="3" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>3. Running in opposite directions</h3><p>Player A (60 kg) runs right at 4 m/s. Player B (80 kg) runs left at 5 m/s.</p>
+<ol><li><span class="part-label">(a)</span> Find each momentum.</li><li><span class="part-label">(b)</span> Find the total momentum.</li><li><span class="part-label">(c)</span> Keeping A’s velocity fixed, what speed and direction must B run at for zero total momentum?</li></ol></div>
+<div class="regular-work" data-sheet-slot="momentum-3" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3 วิ่งสวนกัน" data-sheet-label-en="Question 3 Running in opposite directions">
+<div data-sheet-answer>
+<p class="method">Use equations (1)</p>
+<p class="step" data-print-keep><b>(a)</b>\(p_A=m_Av_A=60(4)=+240\,\mathrm{kg\,m/s}\)<br>\(p_B=m_Bv_B=80(-5)=-400\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(b)</b>\(p_\mathrm{tot}=p_A+p_B=240-400=-160\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(c)</b>\(0=p_A+m_Bv_B\)<br>\(v_B=-\frac{p_A}{m_B}=-\frac{240}{80}=-3\,\mathrm{m/s}\)<br>The two momenta must be equal in magnitude and opposite in direction.</p>
+</div></div>
+</article>
+</section>
+<section class="practice-section"><h2>B · Change in momentum</h2>
+<article class="practice-problem " data-problem="4" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>4. Four independent trials</h3><p>A 5 kg cart starts each trial moving right at 8 m/s. Find its change in momentum for each outcome.</p>
+<ol><li><span class="part-label">(a)</span> It speeds up to 12 m/s to the right.</li><li><span class="part-label">(b)</span> It slows to 3 m/s in the same direction.</li><li><span class="part-label">(c)</span> It stops.</li><li><span class="part-label">(d)</span> It reverses and travels left at 8 m/s.</li></ol></div>
+<div class="long-work" data-sheet-slot="momentum-4" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4 รถเข็นสี่กรณี" data-sheet-label-en="Question 4 Four independent trials">
+<div data-sheet-answer>
+<p class="method">Use equations (1, 2)</p>
+<p class="step" data-print-keep><b>(a)</b>\(p_i=mu=5(8)=40\,\mathrm{kg\,m/s}\)<br>\(\Delta p=mv-p_i=5(12)-40=+20\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(b)</b>\(\Delta p=5(3)-40=-25\,\mathrm{kg\,m/s}\)<br>The cart still moves right but loses momentum.</p>
+<p class="step" data-print-keep><b>(c)</b>\(\Delta p=5(0)-40=-40\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(d)</b>\(\Delta p=5(-8)-40=-80\,\mathrm{kg\,m/s}\)<br>Reversal makes the final velocity negative.</p>
+</div></div>
+</article>
+<article class="practice-problem " data-problem="5" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>5. A tennis ball rebounds</h3><p>A 200 g tennis ball travels left at 20 m/s, strikes a wall and rebounds right at 15 m/s.</p>
+<ol><li><span class="part-label">(a)</span> Find its initial momentum.</li><li><span class="part-label">(b)</span> Find its final momentum.</li><li><span class="part-label">(c)</span> Find the magnitude and direction of its change in momentum.</li></ol></div>
+<div class="regular-work" data-sheet-slot="momentum-5" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 5 ลูกเทนนิสกระทบกำแพง" data-sheet-label-en="Question 5 A tennis ball rebounds">
+<div data-sheet-answer>
+<p class="method">Use equations (1, 2)</p>
+<p class="step" data-print-keep><b>(a)</b>\(m=200/1000=0.20\,\mathrm{kg}\)<br>\(p_i=mu=0.20(-20)=-4\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(b)</b>\(p_f=mv=0.20(15)=+3\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(c)</b>\(\Delta p=p_f-p_i=3-(-4)=+7\,\mathrm{kg\,m/s}\)<br>Subtracting a negative gives 7 kg·m/s to the right.</p>
+</div></div>
+</article>
+</section>
+<section class="practice-section"><h2>C · Impulse and average force</h2>
+<article class="practice-problem " data-problem="6" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>6. A goalkeeper makes a save</h3><p>A 500 g football moves right at 24 m/s. The keeper stops it in 0.04 s. Consider horizontal motion only and neglect air resistance.</p>
+<ol><li><span class="part-label">(a)</span> Find the impulse on the ball.</li><li><span class="part-label">(b)</span> Find the average force from the hands.</li><li><span class="part-label">(c)</span> If the keeper increases the stopping time to 0.12 s, find the new force magnitude.</li><li><span class="part-label">(d)</span> Does this change the impulse magnitude? Explain.</li></ol></div>
+<div class="long-work" data-sheet-slot="momentum-6" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 6 ผู้รักษาประตู" data-sheet-label-en="Question 6 A goalkeeper makes a save">
+<div data-sheet-answer>
+<p class="method">Use equations (1–4)</p>
+<p class="step" data-print-keep><b>(a)</b>\(m=500/1000=0.50\,\mathrm{kg}\)<br>\(J=m(v-u)=0.50(0-24)=-12\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(b)</b>\(J=F_\mathrm{avg}\Delta t\)<br>\(F_\mathrm{avg}=\frac{J}{\Delta t}=\frac{-12}{0.04}=-300\,\mathrm{N}\)</p>
+<p class="step" data-print-keep><b>(c)</b>F_\mathrm{avg}</p>
+<p class="step" data-print-keep><b>(d)</b>Impulse stays at 12 N·s in magnitude because both endpoint momenta are unchanged. Tripling the time cuts the average force magnitude to one third.</p>
+</div></div>
+</article>
+<article class="practice-problem " data-problem="7" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>7. A baseball hit</h3><p>A 150 g baseball travels right at 20 m/s. A bat sends it left at 40 m/s with an average horizontal force of magnitude 1,800 N. Neglect air resistance.</p>
+<ol><li><span class="part-label">(a)</span> Find the horizontal momentum change.</li><li><span class="part-label">(b)</span> Find the horizontal impulse from the bat.</li><li><span class="part-label">(c)</span> Find the contact time in milliseconds.</li></ol></div>
+<div class="regular-work" data-sheet-slot="momentum-7" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 7 ตีลูกเบสบอล" data-sheet-label-en="Question 7 A baseball hit">
+<div data-sheet-answer>
+<p class="method">Use equations (1–4)</p>
+<p class="step" data-print-keep><b>(a)</b>\(m=150/1000=0.15\,\mathrm{kg}\)<br>\(\Delta p=m(v-u)=0.15(-40-20)=-9\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(b)</b>\(J=\Delta p=-9\,\mathrm{\,\mathrm{N}\,s}\)<br>Both force and impulse point left.</p>
+<p class="step" data-print-keep><b>(c)</b>\(J=F_\mathrm{avg}\Delta t\)<br>\(\Delta t=\frac{J}{F_\mathrm{avg}}=\frac{-9}{-1800}=0.005\,\mathrm{s}\)<br>\(\Delta t=0.005\,\mathrm{s}\times\frac{1000\,\mathrm{ms}}{1\,\mathrm{s}}=5\,\mathrm{ms}\)</p>
+</div></div>
+</article>
+<article class="practice-problem " data-problem="8" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>8. A box reverses</h3><p>A 2 kg box slides right at 6 m/s on a smooth horizontal surface. A constant 50 N force acts left for 0.40 s.</p>
+<ol><li><span class="part-label">(a)</span> Find the impulse.</li><li><span class="part-label">(b)</span> Find the final momentum.</li><li><span class="part-label">(c)</span> Find the final speed and direction.</li><li><span class="part-label">(d)</span> When after the force starts does the box momentarily stop?</li></ol></div>
+<div class="long-work" data-sheet-slot="momentum-8" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 8 กล่องกลับทิศ" data-sheet-label-en="Question 8 A box reverses">
+<div data-sheet-answer>
+<p class="method">Use equations (1–4)</p>
+<p class="step" data-print-keep><b>(a)</b>\(J=F\Delta t=(-50)(0.40)=-20\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(b)</b>\(J=p_f-p_i\)<br>\(p_f=mu+J=2(6)-20=-8\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(c)</b>\(p_f=mv\)<br>\(v=\frac{p_f}{m}=\frac{-8}{2}=-4\,\mathrm{m/s}\)<br>The box now moves left.</p>
+<p class="step" data-print-keep><b>(d)</b>At the turning point the momentum is zero.<br>\(Ft=0-mu\)<br>\(t=\frac{-mu}{F}=\frac{-12}{-50}=0.24\,\mathrm{s}\)</p>
+</div></div>
+</article>
+</section>
+<section class="practice-section"><h2>D · Net force versus time</h2>
+<article class="practice-problem graph-work" data-problem="9" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>9. Triangular pulse</h3><p>A 2 kg object starts from rest. The graph shows the net force.</p>
+<img class="force-graph" src="force-9.svg" width="460" height="163" alt="(t [s], F [N]) (0, 0), (0.20, 60), (0.40, 0)">
+<ol><li><span class="part-label">(a)</span> Find the impulse from 0 to 0.40 s.</li><li><span class="part-label">(b)</span> Find the average net force over this interval.</li><li><span class="part-label">(c)</span> Find the final velocity.</li></ol></div>
+<div class="regular-work" data-sheet-slot="momentum-9" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 9 แรงลัพธ์รูปสามเหลี่ยม" data-sheet-label-en="Question 9 Triangular pulse">
+<div data-sheet-answer>
+<p class="method">Use equations (1–5)</p>
+<p class="step" data-print-keep><b>(a)</b>Use the full base of 0.40 s and height of 60 N.<br>\(J=\tfrac12 bh=\tfrac12(0.40)(60)=12\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(b)</b>\(F_\mathrm{avg}=\frac{J}{\Delta t}=\frac{12}{0.40}=30\,\mathrm{N}\)</p>
+<p class="step" data-print-keep><b>(c)</b>\(J=m(v-u)\)<br>\(v=u+\frac{J}{m}=0+\frac{12}{2}=+6\,\mathrm{m/s}\)</p>
+</div></div>
+</article>
+<article class="practice-problem graph-work" data-problem="10" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>10. Rise, plateau and fall</h3><p>A 4 kg cart moves right at 2 m/s. The graph shows the net force.</p>
+<img class="force-graph" src="force-10.svg" width="460" height="163" alt="(t [s], F [N]) (0, 0), (0.20, 40), (0.60, 40), (0.80, 0)">
+<ol><li><span class="part-label">(a)</span> Find the impulse during 0–0.20, 0.20–0.60 and 0.60–0.80 s.</li><li><span class="part-label">(b)</span> Find the total impulse.</li><li><span class="part-label">(c)</span> Find the final momentum.</li><li><span class="part-label">(d)</span> Find the final velocity.</li></ol></div>
+<div class="long-work" data-sheet-slot="momentum-10" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 10 แรงเพิ่มขึ้น คงที่ แล้วลดลง" data-sheet-label-en="Question 10 Rise, plateau and fall">
+<div data-sheet-answer>
+<p class="method">Use equations (1–5)</p>
+<p class="step" data-print-keep><b>(a)</b>Split into a triangle, a rectangle and a triangle.<br>\(J_1=\tfrac12(0.20)(40)=4\,\mathrm{\,\mathrm{N}\,s}\)<br>\(J_2=(0.60-0.20)(40)=16\,\mathrm{\,\mathrm{N}\,s}\)<br>\(J_3=\tfrac12(0.80-0.60)(40)=4\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(b)</b>\(J=J_1+J_2+J_3=4+16+4=24\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(c)</b>\(J=p_f-p_i\)<br>\(p_f=mu+J=4(2)+24=32\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(d)</b>\(p_f=mv\)<br>\(v=\frac{p_f}{m}=\frac{32}{4}=+8\,\mathrm{m/s}\)</p>
+</div></div>
+</article>
+<article class="practice-problem graph-work" data-problem="11" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>11. Force changes direction</h3><p>A 2 kg object starts from rest. The graph shows the net force.</p>
+<img class="force-graph" src="force-11.svg" width="460" height="163" alt="(t [s], F [N]) (0, 0), (0.20, 50), (0.40, 0) / (0.40, −15), (0.80, −15)">
+<ol><li><span class="part-label">(a)</span> Find the impulse from 0 to 0.40 s.</li><li><span class="part-label">(b)</span> Find the impulse from 0.40 to 0.80 s.</li><li><span class="part-label">(c)</span> Find the magnitude and direction of the net impulse.</li><li><span class="part-label">(d)</span> Find the velocity at 0.80 s.</li></ol></div>
+<div class="long-work" data-sheet-slot="momentum-11" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 11 แรงลัพธ์เปลี่ยนทิศ" data-sheet-label-en="Question 11 Force changes direction">
+<div data-sheet-answer>
+<p class="method">Use equations (1–5)</p>
+<p class="step" data-print-keep><b>(a)</b>\(J_1=\tfrac12(0.40)(50)=+10\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(b)</b>The region below the time axis contributes negative impulse.<br>\(J_2=(0.80-0.40)(-15)=-6\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(c)</b>\(J=J_1+J_2=10-6=+4\,\mathrm{\,\mathrm{N}\,s}\)<br>The net impulse is 4 N·s to the right.</p>
+<p class="step" data-print-keep><b>(d)</b>\(J=m(v-u)\)<br>\(v=u+\frac{J}{m}=0+\frac{4}{2}=+2\,\mathrm{m/s}\)<br>The final leftward force slows the object without stopping it.</p>
+</div></div>
+</article>
+<article class="practice-problem graph-work" data-problem="12" data-print-keep>
+<div class="practice-prompt" data-print-keep><h3>12. Finding an unknown peak</h3><p>A 2 kg object moves right at 3 m/s. After 0.60 s under the net force shown, it moves left at 5 m/s. The negative portion is not to scale.</p>
+<img class="force-graph" src="force-12.svg" width="460" height="163" alt="(t [s], F [N]) (0, 20), (0.20, 20) / (0.20, 0), (0.40, −F₀), (0.60, 0)">
+<ol><li><span class="part-label">(a)</span> Find the initial and final momenta.</li><li><span class="part-label">(b)</span> Find the net impulse.</li><li><span class="part-label">(c)</span> Find the impulse from 0.20 to 0.60 s.</li><li><span class="part-label">(d)</span> Find the force magnitude F₀ at 0.40 s.</li></ol></div>
+<div class="long-work" data-sheet-slot="momentum-12" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 12 ย้อนหาขนาดแรงสูงสุด" data-sheet-label-en="Question 12 Finding an unknown peak">
+<div data-sheet-answer>
+<p class="method">Use equations (1–5)</p>
+<p class="step" data-print-keep><b>(a)</b>\(p_i=mu=2(3)=+6\,\mathrm{kg\,m/s}\)<br>\(p_f=mv=2(-5)=-10\,\mathrm{kg\,m/s}\)</p>
+<p class="step" data-print-keep><b>(b)</b>\(J=p_f-p_i=-10-6=-16\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(c)</b>\(J_1=20(0.20)=+4\,\mathrm{\,\mathrm{N}\,s}\)<br>\(J_2=J-J_1=-16-4=-20\,\mathrm{\,\mathrm{N}\,s}\)</p>
+<p class="step" data-print-keep><b>(d)</b>The full triangle spans 0.40 s.<br>\(J_2=-\tfrac12(0.60-0.20)F_0\)<br>\(F_0=\frac{-2J_2}{0.40}=\frac{-2(-20)}{0.40}=100\,\mathrm{N}\)<br>The magnitude is 100 N. The signed force is −100 N.</p>
+</div></div>
+</article>
+</section>
+</main>
+</body></html>

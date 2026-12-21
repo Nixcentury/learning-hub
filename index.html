@@ -11,7 +11,7 @@
     <link rel="icon" type="image/svg+xml" sizes="any" href="%BASE_URL%favicon.svg?v=lh-1" />
     <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%icons/apple-touch-icon.png" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
-    <link rel="stylesheet" href="%BASE_URL%shared/hub-ui.css?v=hub-2" />
+    <link rel="stylesheet" href="%BASE_URL%shared/hub-ui.css?v=hub-3" />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/companion.css" />
     <link rel="stylesheet" href="css/classroom-monitor.css" />
@@ -282,25 +282,34 @@
                   <span class="nav-icon subject-chemistry">⚗</span>
                   <span data-th="เคมี" data-en="Chemistry">เคมี</span>
                 </button>
-                <button class="nav-button" type="button" data-section="biology" data-page-src="pages/biology.html">
+                <button class="nav-button" type="button" data-section="lower-math" data-page-src="pages/lower-math.html">
+                  <span class="nav-icon subject-math" aria-hidden="true">∑</span>
+                  <span data-th="คณิต ม.ต้น พื้นฐาน" data-en="Lower Secondary Math · Core">คณิต ม.ต้น พื้นฐาน</span>
+                </button>
+                <button class="nav-button" type="button" data-section="lower-math-competition" data-page-src="pages/lower-math-competition.html">
+                  <span class="nav-icon subject-math" aria-hidden="true">π</span>
+                  <span data-th="คณิต ม.ต้น แข่งขัน" data-en="Lower Secondary Math · Competition">คณิต ม.ต้น แข่งขัน</span>
+                </button>
+                <!-- Keep existing subject links reachable while these tabs are hidden. -->
+                <button class="nav-button" type="button" data-section="biology" data-page-src="pages/biology.html" hidden>
                   <span class="nav-icon subject-biology">◌</span>
                   <span data-th="ชีววิทยา" data-en="Biology">ชีววิทยา</span>
                 </button>
-                <button class="nav-button" type="button" data-section="lower-science" data-page-src="pages/lower-science.html">
+                <button class="nav-button" type="button" data-section="lower-science" data-page-src="pages/lower-science.html" hidden>
                   <span class="nav-icon subject-science">✦</span>
                   <span data-th="วิทยาศาสตร์ ม.ต้น" data-en="Lower Secondary Science">
                     วิทยาศาสตร์ ม.ต้น
                   </span>
                 </button>
-                <button class="nav-button" type="button" data-section="science-ep" data-page-src="pages/science-ep.html">
+                <button class="nav-button" type="button" data-section="science-ep" data-page-src="pages/science-ep.html" hidden>
                   <span class="nav-icon subject-science">✦</span>
                   <span data-th="วิทยาศาสตร์ EP" data-en="Science EP">วิทยาศาสตร์ EP</span>
                 </button>
-                <button class="nav-button" type="button" data-section="math-ep" data-page-src="pages/math-ep.html">
+                <button class="nav-button" type="button" data-section="math-ep" data-page-src="pages/math-ep.html" hidden>
                   <span class="nav-icon subject-math">∑</span>
                   <span data-th="คณิตศาสตร์ EP" data-en="Mathematics EP">คณิตศาสตร์ EP</span>
                 </button>
-                <button class="nav-button" type="button" data-section="upper-math" data-page-src="pages/upper-math.html">
+                <button class="nav-button" type="button" data-section="upper-math" data-page-src="pages/upper-math.html" hidden>
                   <span class="nav-icon subject-math">∑</span>
                   <span data-th="คณิตศาสตร์ ม.ปลาย" data-en="Upper Secondary Mathematics">
                     คณิตศาสตร์ ม.ปลาย

@@ -2461,11 +2461,11 @@ body.has-maximized-workspace .hub-taskbar {
     border-color: var(--hub-subject-edge, var(--line));
     background: var(--hub-subject-page, #dce5f0);
   }
-  .nav-button:is([data-section="physics"], [data-section="chemistry"], [data-section="biology"], [data-section="lower-science"], [data-section="science-ep"], [data-section="math-ep"], [data-section="upper-math"], [data-section="test"]) .nav-icon {
+  .nav-button:is([data-section="physics"], [data-section="chemistry"], [data-section="biology"], [data-section="lower-science"], [data-section="science-ep"], [data-section="lower-math"], [data-section="lower-math-competition"], [data-section="math-ep"], [data-section="upper-math"], [data-section="test"]) .nav-icon {
     background: var(--hub-subject-soft);
     color: var(--hub-subject-ink);
   }
-  .nav-button:is([data-section="physics"], [data-section="chemistry"], [data-section="biology"], [data-section="lower-science"], [data-section="science-ep"], [data-section="math-ep"], [data-section="upper-math"], [data-section="test"]).is-active {
+  .nav-button:is([data-section="physics"], [data-section="chemistry"], [data-section="biology"], [data-section="lower-science"], [data-section="science-ep"], [data-section="lower-math"], [data-section="lower-math-competition"], [data-section="math-ep"], [data-section="upper-math"], [data-section="test"]).is-active {
     border-color: var(--navy);
     background: var(--hub-subject-accent);
     color: var(--navy);

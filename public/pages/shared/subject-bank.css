@@ -28,23 +28,23 @@
 @media (max-width: 900px) { .bank-view .activity-heading { grid-template-columns: 1fr; } .bank-review-entry { margin-inline-start: 0; white-space: normal; } }
 @media (max-width: 620px) { .bank-entry { padding: 18px; gap: 12px; } .bank-view .activity-grid { grid-template-columns: 1fr; } }
 
-/* Physics bank only: level navigation shares the chapter select's routes. */
-.physics-levels:not([hidden]) {
+/* Physics and chemistry banks: level navigation shares the chapter select's routes. */
+.bank-levels:not([hidden]) {
   display: flex; gap: 12px; margin-block-start: 14px; border-bottom: 1px solid var(--line);
 }
-.physics-levels a {
+.bank-levels a {
   flex: 1; display: grid; gap: 2px; padding: 12px 4px; text-align: center;
   color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent;
 }
-.physics-levels a:hover, .physics-levels a[aria-current] {
+.bank-levels a:hover, .bank-levels a[aria-current] {
   color: var(--subject-accent); border-color: currentColor;
 }
-.physics-levels a:focus-visible { outline: 3px solid var(--subject-accent); outline-offset: 2px; }
-.physics-levels strong { font-size: 1.05rem; }
-.physics-levels span { font-size: .86rem; }
+.bank-levels a:focus-visible { outline: 3px solid var(--subject-accent); outline-offset: 2px; }
+.bank-levels strong { font-size: 1.05rem; }
+.bank-levels span { font-size: .86rem; }
 @media (max-width: 620px) {
-  .physics-levels:not([hidden]) { gap: 0; flex-wrap: wrap; }
-  .physics-levels a { padding-inline: 1px; min-width: 23%; }
-  .physics-levels strong { font-size: .9rem; }
-  .physics-levels span { display: none; }
+  .bank-levels:not([hidden]) { gap: 0; flex-wrap: wrap; }
+  .bank-levels a { padding-inline: 1px; min-width: 23%; }
+  .bank-levels strong { font-size: .9rem; }
+  .bank-levels span { display: none; }
 }

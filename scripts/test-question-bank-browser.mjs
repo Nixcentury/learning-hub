@@ -113,7 +113,7 @@ try {
   assert.equal(await subject.locator('[data-bank-search]').isDisabled(), true);
   // The physics year navigation uses the existing Sheet chapter link, even when
   // the catalog has only a subset of the syllabus and a non-standard chapter.
-  const yearTab = subject.locator('.physics-levels a').filter({hasText:'ม.5'});
+  const yearTab = subject.locator('.bank-levels a').filter({hasText:'ม.5'});
   assert.equal(await yearTab.count(), 1);
   assert.equal(new URL(await yearTab.getAttribute('href')).hash, soundHash);
   await yearTab.click();
@@ -206,6 +206,11 @@ try {
       assert.equal(await subject.locator('[data-bank-back]').isVisible(), false);
       assert.equal(await subject.locator('.prototype-badge').isVisible(), false);
       assert.equal(await subject.locator('body').evaluate(body => body.scrollWidth <= innerWidth + 2), true);
+      if (subjectId === 'chemistry') {
+        const tab = subject.locator('.bank-levels a').first();
+        assert.match(await tab.innerText(), /ม\.5|Year 12/);
+        assert.equal(new URL(await tab.getAttribute('href')).hash, await chapterHash('chemistry', 'กรด–เบส(Acid–base)'));
+      }
       if (width === 390) await page.screenshot({path:resolve(output, `${subjectId}-library-home-mobile.png`)});
       await subject.locator('[data-bank-chapter]').selectOption({index:2});
       await page.waitForURL(url => url.hash.startsWith(`#${subjectId}/bank/chapter/`));

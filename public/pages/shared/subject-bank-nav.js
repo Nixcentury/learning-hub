@@ -11,7 +11,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
   const libraryTitle = bankHome
     ? [`คลังบทเรียน${subject.titleTh}`, `${subject.titleEn} learning library`]
     : [`คลังข้อสอบ${subject.titleTh}`, `${subject.titleEn} question bank`];
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('subject-bank.css?v=physics-levels-20261221', import.meta.url); document.head.append(css);
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('subject-bank.css?v=bank-levels-20261221', import.meta.url); document.head.append(css);
   const launch = document.createElement('button'); launch.type = 'button'; launch.className = 'bank-entry surface';
   launch.innerHTML = '<span class="bank-entry-icon" aria-hidden="true">▤</span><span><strong></strong><small></small></span><b aria-hidden="true">→</b>';
   const localize = (node, th, en) => { node.dataset.th = th; node.dataset.en = en || th;
@@ -81,40 +81,40 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
   localize(panel.querySelector('[data-bank-chapter-label]'), 'เลือกบท', 'Choose chapter');
   localize(refresh, 'รีเฟรชคลัง', 'Refresh bank');
   panel.querySelector('[data-bank-id] summary').textContent = 'ID';
-  // Use the physics syllabus only to label navigation. Always keep the exact
+  // Use the subject syllabus only to label navigation. Always keep the exact
   // Sheet keys for links, search, saved work and tools, even if rows move.
-  const physics = subject.id === 'physics' && bankHome;
-  const physicsNumbers = new Map();
-  const normalizeTitle = title => title.replaceAll('เเ', 'แ').replace(/\s+/g, '');
-  if (physics) {
+  const gradeEnds = bankHome && ({ physics: [7, 14], chemistry: [6, 11] })[subject.id];
+  const levelNumbers = new Map();
+  const normalizeTitle = title => title.replaceAll('เเ', 'แ').replace(/[–—‑]/g, '-').replace(/\s+/g, '');
+  if (gradeEnds) {
     const template = document.getElementById('subject-chapters');
     for (const row of template?.content.querySelectorAll('[data-chapter]') || []) {
       const title = row.querySelector('[data-chapter-title]')?.dataset.th;
-      if (title) physicsNumbers.set(normalizeTitle(title.replace(/^บทที่\s*\d+\s*/, '')), Number(row.dataset.chapter));
+      if (title) levelNumbers.set(normalizeTitle(title.replace(/^บทที่\s*\d+\s*/, '')), Number(row.dataset.chapter));
     }
   }
-  const levelNav = physics && document.createElement('nav');
-  let physicsSummary = null;
-  if (physics) {
-    levelNav.className = 'physics-levels';
-    levelNav.setAttribute('aria-label', 'ระดับชั้นฟิสิกส์ / Physics year groups');
+  const levelNav = gradeEnds && document.createElement('nav');
+  let levelSummary = null;
+  if (gradeEnds) {
+    levelNav.className = 'bank-levels';
+    levelNav.setAttribute('aria-label', `ระดับชั้น${subject.titleTh} / ${subject.titleEn} year groups`);
     panel.querySelector('.bank-controls').before(levelNav);
   }
-  function physicsGroups() {
+  function levelGroups() {
     const groups = new Map();
     for (const entry of chapters) {
       const title = bankTitlePair(entry.title)[0];
-      const number = physicsNumbers.get(normalizeTitle(title));
+      const number = levelNumbers.get(normalizeTitle(title));
       const paper = /^(a-level|คัดเลือกสอวน ค่าย 1)$/i.test(title);
-      const group = number ? (number <= 7 ? 4 : number <= 14 ? 5 : 6) : paper ? 'papers' : 'other';
+      const group = number ? (number <= gradeEnds[0] ? 4 : number <= gradeEnds[1] ? 5 : 6) : paper ? 'papers' : 'other';
       if (!groups.has(group)) groups.set(group, []);
       groups.get(group).push({ entry, number });
     }
     return groups;
   }
-  function physicsOptions(option) {
+  function levelOptions(option) {
     levelNav.replaceChildren();
-    const groups = physicsGroups();
+    const groups = levelGroups();
     const totals = { chapters: 0, topics: 0, papers: 0 };
     // Keep first appearance in the Sheet, including older nonstandard chapters.
     for (const [id, items] of groups) {
@@ -138,7 +138,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       const target = (active || items[0]).entry;
       const link = document.createElement('a');
       const url = new URL('../../index.html', import.meta.url);
-      url.hash = 'physics/bank/chapter/' + target.routeId;
+      url.hash = subject.id + '/bank/chapter/' + target.routeId;
       link.href = url.href; link.target = '_top';
       if (active) link.setAttribute('aria-current', 'page');
       const label = document.createElement('strong'), detail = document.createElement('span');
@@ -156,7 +156,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       };
       levelNav.append(link);
     }
-    physicsSummary = totals.chapters ? [
+    levelSummary = totals.chapters ? [
       `หลักสูตรไทย · ${totals.chapters} บท · ${totals.topics} หัวข้อ · ข้อสอบเก่า ${totals.papers} ชุด`,
       `Thai curriculum · ${totals.chapters} chapters · ${totals.topics} topics · ${totals.papers} past papers`,
     ] : null;
@@ -167,10 +167,10 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     const option = (value, th, en, parent = chapter) => {
       const node = document.createElement('option'); node.value = value; localize(node, th, en); parent.append(node);
     };
-    if (physics) option('', 'เลือกบทหรือหมวดข้อสอบ', 'Choose a chapter or exam');
+    if (gradeEnds) option('', 'เลือกบทหรือหมวดข้อสอบ', 'Choose a chapter or exam');
     else option('', `เลือกบท (${chapters.length} บท)`, `Choose a chapter (${chapters.length})`);
     option(BANK_ALL_CHAPTERS, 'ทุกบท · ค้นหาทั้งคลัง', 'All chapters · Search the bank');
-    if (physics) physicsOptions(option);
+    if (gradeEnds) levelOptions(option);
     else chapters.forEach((entry, index) => {
       const [th, en] = entry.key === BANK_OTHER_CHAPTER ? ['หัวข้ออื่น ๆ', 'Other topics'] : bankTitlePair(entry.title);
       option(entry.key, `${index + 1}. ${th} · ${entry.count} หัวข้อ`, `${index + 1}. ${en} · ${entry.count} topics`);
@@ -210,7 +210,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     bankButton.onclick = () => requestNavigation({ bank: true });
     if (!bankHome) crumbs.append(bankButton);
     updateHeading(set);
-    if (physics) levelNav.hidden = Boolean(currentKey);
+    if (gradeEnds) levelNav.hidden = Boolean(currentKey);
     panel.querySelectorAll('.bank-controls label').forEach(node => { node.hidden = Boolean(currentKey); });
     const allChapters = selectedChapter === BANK_ALL_CHAPTERS;
     localize(panel.querySelector('[data-bank-search-label]'), allChapters ? 'ค้นหาทุกบท' : 'ค้นหาในบทนี้', allChapters ? 'Search all chapters' : 'Search this chapter');
@@ -249,7 +249,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       const selected = chapters.find(entry => entry.key === selectedChapter);
       const [chapterTh, chapterEn] = selected?.title ? bankTitlePair(selected.title) : ['หัวข้ออื่น ๆ', 'Other topics'];
       localize(panel.querySelector('[data-bank-description]'), selected ? chapterTh : 'เลือกบท แล้วเลือกหัวข้อเพื่อเปิดข้อสอบและเครื่องมือ', selected ? chapterEn : 'Choose a chapter, then a topic to open its quiz and tools');
-      if (physicsSummary && !selected) localize(panel.querySelector('[data-bank-description]'), ...physicsSummary);
+      if (levelSummary && !selected) localize(panel.querySelector('[data-bank-description]'), ...levelSummary);
       const term = search.value.trim().toLocaleLowerCase();
       const matches = filterBankSets(catalog.sets, selectedChapter, term);
       for (const entry of matches) {
@@ -264,7 +264,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
           requestNavigation({ bank: true, bankChapterId: selected.routeId, toolKey }));
       }
       if (!catalog.sets.length) status('ยังไม่มีชุดข้อสอบที่เปิดให้ใช้งาน', 'No published sets yet.');
-      else if (physicsSummary && !selectedChapter) status('เลือกชั้นเพื่อเริ่มที่บทแรก หรือเลือกบทจากรายการ', 'Choose a year to start at its first chapter, or choose a chapter from the list.');
+      else if (levelSummary && !selectedChapter) status('เลือกชั้นเพื่อเริ่มที่บทแรก หรือเลือกบทจากรายการ', 'Choose a year to start at its first chapter, or choose a chapter from the list.');
       else if (!selectedChapter) status(`เลือกบทเพื่อดูหัวข้อ · ${chapters.length} บท · ${catalog.sets.length} หัวข้อ`, `Choose a chapter · ${chapters.length} chapters · ${catalog.sets.length} topics`);
       else if (allChapters && !term) status('พิมพ์ชื่อหัวข้อหรือ ID เพื่อค้นหาทุกบท', 'Enter a topic name or ID to search all chapters.');
       else status(matches.length ? `พบ ${matches.length} หัวข้อ` : 'ไม่พบหัวข้อที่ค้นหา', matches.length ? `${matches.length} topics` : 'No matching topics.');
@@ -272,7 +272,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
   }
   async function open(bankKey = null, force = false, bankChapterId = null, { canonicalizeChapter = true } = {}) {
     const version = ++request; currentKey = bankKey; panel.hidden = false; cards.replaceChildren();
-    if (physics) levelNav.hidden = true;
+    if (gradeEnds) levelNav.hidden = true;
     currentChapterId = bankChapterId; missingChapter = false;
     updateHeading();
     updateReviewLink();
@@ -329,14 +329,14 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     ? requestNavigation(chapterSelection()) : backToChapters();
   chapter.addEventListener('change', () => {
     selectedChapter = chapter.value; missingChapter = false; search.value = ''; rememberFilters();
-    if (physics) updateChapters();
+    if (gradeEnds) updateChapters();
     render();
     requestNavigation(chapterSelection());
   });
   search.addEventListener('input', () => { rememberFilters(); render(); });
   document.addEventListener('hub-page-context', () => {
     if (!catalog || panel.hidden) return;
-    if (physics) updateChapters();
+    if (gradeEnds) updateChapters();
     render();
   });
   refresh.onclick = () => void open(currentKey, true, currentChapterId);

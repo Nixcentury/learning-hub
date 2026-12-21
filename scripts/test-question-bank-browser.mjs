@@ -111,7 +111,12 @@ try {
   assert.equal(new URL(page.url()).hash, '#physics/bank');
   assert.equal(await subject.locator('[data-bank-cards] button').count(), 0);
   assert.equal(await subject.locator('[data-bank-search]').isDisabled(), true);
-  await subject.locator('[data-bank-chapter]').selectOption('chapter:' + sound);
+  // The physics year navigation uses the existing Sheet chapter link, even when
+  // the catalog has only a subset of the syllabus and a non-standard chapter.
+  const yearTab = subject.locator('.physics-levels a').filter({hasText:'ม.5'});
+  assert.equal(await yearTab.count(), 1);
+  assert.equal(new URL(await yearTab.getAttribute('href')).hash, soundHash);
+  await yearTab.click();
   await page.waitForURL(url => url.hash === soundHash);
   assert.equal(await subject.locator('[data-bank-cards] button').count(), 1);
   await subject.locator('[data-bank-cards] button').click();

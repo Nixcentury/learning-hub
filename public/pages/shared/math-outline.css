@@ -1,0 +1,53 @@
+.page-heading h1 {
+  font-size: clamp(1.25rem, 3.5vw, 2rem);
+  line-height: 1.4;
+}
+
+.page-heading p,
+.math-outline p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.math-outline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.math-outline section {
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--hub-subject-edge, var(--line));
+  border-radius: var(--hub-radius-panel);
+  box-shadow: var(--hub-panel-shadow);
+}
+
+.math-outline h2 {
+  margin: 0;
+  color: var(--subject-accent);
+  font-size: 1.15rem;
+}
+
+.math-outline ol {
+  margin: 8px 0 0;
+  padding-inline-start: 1.5rem;
+}
+
+.math-outline li {
+  padding: 4px 0 4px 4px;
+  line-height: 1.55;
+}
+
+.math-outline li::marker {
+  color: var(--subject-accent);
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .math-outline { grid-template-columns: 1fr; }
+  .math-outline section { padding: 14px 16px; }
+  .page-heading { padding: 12px; }
+  .page-heading .page-icon { display: none; }
+}

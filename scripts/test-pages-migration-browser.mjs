@@ -59,7 +59,10 @@ try {
   await page.goto(origin + '/learning-hub/');
   await page.locator('#guest-button').click();
   await page.locator('#hub-view').waitFor({ state: 'visible' });
-  for (const section of ['physics', 'chemistry', 'biology', 'lower-science', 'science-ep', 'math-ep', 'upper-math', 'classroom']) {
+  const visibleTabs = ['overview', 'classroom', 'physics', 'chemistry', 'lower-math', 'lower-math-competition'];
+  assert.deepEqual(await page.locator('.nav-button[data-section]:visible').evaluateAll(
+    tabs => tabs.map(tab => tab.dataset.section)), visibleTabs);
+  for (const section of visibleTabs.slice(1)) {
     await page.locator(`[data-section="${section}"]`).click();
     await page.waitForFunction(section => {
       const url = document.querySelector('#hub-page-frame')?.contentDocument?.URL;
@@ -67,7 +70,18 @@ try {
     }, section);
     assert.ok(await page.frameLocator('#hub-page-frame').locator('body').isVisible());
   }
-  console.log('PASS built Hub, all subject tabs and Classroom open under /learning-hub/');
+  const hubFrame = page.frameLocator('#hub-page-frame');
+  assert.equal(await hubFrame.locator('.math-outline section').count(), 6);
+  await page.locator('[data-section="lower-math"]').click();
+  await hubFrame.locator('.math-outline ol').first().waitFor();
+  assert.deepEqual(await hubFrame.locator('.math-outline ol').evaluateAll(
+    books => books.map(book => book.children.length)), [5, 4, 6, 5, 6, 5]);
+  for (const section of ['biology', 'lower-science', 'science-ep', 'math-ep', 'upper-math']) {
+    await page.evaluate(id => { location.hash = id; }, section);
+    await page.waitForFunction(id => document.querySelector('#hub-page-frame')?.contentDocument
+      ?.location.pathname.endsWith('/pages/' + id + '.html'), section);
+  }
+  console.log('PASS visible tabs, math outlines and hidden subject links under /learning-hub/');
 
   const quizUrl = (prefix, content) => `${origin}${prefix}pages/tools/quiz-player.html?content=../../content/${content}&lang=th`;
   await page.goto(quizUrl('/learning-hub/', 'templates/quiz-template.html'));

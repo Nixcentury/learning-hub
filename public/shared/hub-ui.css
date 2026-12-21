@@ -57,7 +57,7 @@
     --hub-subject-ink: #146371;
     --hub-subject-edge: #257482;
   }
-  :where(.theme-math, [data-hub-section="math-ep"], .nav-button[data-section="math-ep"], [data-hub-section="upper-math"], .nav-button[data-section="upper-math"]) {
+  :where(.theme-math, [data-hub-section="lower-math"], .nav-button[data-section="lower-math"], [data-hub-section="lower-math-competition"], .nav-button[data-section="lower-math-competition"], [data-hub-section="math-ep"], .nav-button[data-section="math-ep"], [data-hub-section="upper-math"], .nav-button[data-section="upper-math"]) {
     --hub-subject-page: #ffc8c2;
     --hub-subject-soft: #fff0ec;
     --hub-subject-accent: #f48d86;

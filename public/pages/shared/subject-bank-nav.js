@@ -116,9 +116,8 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     levelNav.replaceChildren();
     const groups = physicsGroups();
     const totals = { chapters: 0, topics: 0, papers: 0 };
-    for (const id of [4, 5, 6, 'papers', 'other']) {
-      const items = groups.get(id);
-      if (!items) continue;
+    // Keep first appearance in the Sheet, including older nonstandard chapters.
+    for (const [id, items] of groups) {
       const count = items.reduce((sum, item) => sum + item.entry.count, 0);
       const papers = id === 'papers', year = typeof id === 'number';
       if (year) { totals.chapters += items.length; totals.topics += count; }

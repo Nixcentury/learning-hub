@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="th" data-learning-simulation data-activity-id="physics-ipst-measurement-unit-conversion">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คำอุปสรรคและการเปลี่ยนหน่วย · Prefixes and unit conversion</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 1100px; overflow-wrap: anywhere; }
+    input, select, button { font: inherit; min-width: 0; max-width: 100%; }
+    canvas { max-width: 100%; }
+  </style>
+</head>
+<body>
+<style>
+    .ucm-lab-wrap { padding: 15px; font-family: 'Prompt','K2D',sans-serif; background:#ffffff; color:#0f172a; }
+    .ucm-head { background:#f8fafc; padding:15px; border-radius:14px; border:2px solid #e2e8f0; margin-bottom:15px; }
+    .ucm-title { margin:0 0 10px 0; color:#1e3a8a; font-size:18px; font-weight:900; }
+    .ucm-progress-track { background:#e2e8f0; border-radius:999px; height:12px; overflow:hidden; margin-bottom:6px; }
+    #lab-progress-bar { width:0%; height:100%; background:#10b981; transition:width .35s ease; }
+    .ucm-progress-text { display:flex; justify-content:space-between; gap:10px; font-size:12px; color:#64748b; font-weight:800; }
+    .ucm-grid { display:flex; flex-wrap:wrap; gap:15px; align-items:stretch; }
+    .ucm-card { border-radius:14px; border:3px solid #0f172a; box-shadow:4px 4px 0 #0f172a; background:#fff; }
+    .ucm-left { flex:1.25; min-width:300px; padding:18px; background:#0f172a; color:#e2e8f0; }
+    .ucm-right { flex:1; min-width:280px; display:flex; flex-direction:column; gap:12px; }
+    .ucm-section { display:inline-block; background:#facc15; color:#0f172a; font-weight:900; padding:6px 10px; border-radius:999px; border:2px solid #000; font-size:12px; margin-bottom:12px; }
+    #ucm-question-title { font-size:20px; font-weight:900; color:#ffffff; margin-bottom:10px; }
+    #ucm-question-prompt { font-size:30px; line-height:1.25; font-weight:900; color:#93c5fd; background:#1e293b; border:2px solid #334155; border-radius:12px; padding:18px; text-align:center; font-family:'Courier New', monospace; }
+    #ucm-mini-hint { margin-top:12px; padding:12px; background:#111827; border-left:5px solid #38bdf8; border-radius:8px; color:#dbeafe; font-size:14px; line-height:1.55; }
+    .ucm-hearts { background:#fff1f2; border:2px solid #fb7185; color:#9f1239; padding:12px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; font-weight:900; }
+    #ucm-hearts-display { font-size:20px; letter-spacing:2px; }
+    .ucm-answer-box { padding:15px; background:#f1f5f9; }
+    .ucm-answer-box label { display:block; font-weight:900; color:#334155; margin-bottom:8px; font-size:14px; }
+    #ucm-answer-select { width:100%; padding:12px; border:3px solid #3b82f6; border-radius:10px; font-size:18px; font-weight:900; background:#fff; cursor:pointer; }
+    #ucm-feedback { display:none; padding:12px; border-radius:10px; border:2px solid #cbd5e1; font-weight:800; line-height:1.5; }
+    .ucm-btn { border:3px solid #000; padding:14px; border-radius:12px; font-weight:900; font-size:16px; cursor:pointer; box-shadow:4px 4px 0 #000; transition:.1s; }
+    .ucm-btn:active { transform:translate(3px,3px); box-shadow:1px 1px 0 #000; }
+    #ucm-check-btn { background:#3b82f6; color:#fff; }
+    #ucm-next-btn { background:#f59e0b; color:#fff; display:none; }
+    .ucm-status { padding:12px; background:#ecfeff; border:2px solid #06b6d4; border-radius:12px; color:#155e75; font-weight:800; font-size:13px; line-height:1.5; }
+</style>
+
+<div class="ucm-lab-wrap">
+    <div class="ucm-head">
+        <h3 class="ucm-title">🧪 ปฏิบัติการจำลอง: <span id="lab-title-name">Prefix & Unit Conversion Master ม.4</span></h3>
+        <div class="ucm-progress-track"><div id="lab-progress-bar"></div></div>
+        <div class="ucm-progress-text">
+            <span id="lab-progress-text">ความคืบหน้า: ด่านที่ 0/20</span>
+            <span id="lab-percent-text">0%</span>
+        </div>
+    </div>
+
+    <div class="ucm-grid">
+        <div class="ucm-card ucm-left">
+            <div id="ucm-section" class="ucm-section">กำลังโหลด...</div>
+            <div id="ucm-question-title">Unit Conversion</div>
+            <div id="ucm-question-prompt">...</div>
+            <div id="ucm-mini-hint">เลือกคำตอบจาก dropdown ให้ถูกต้อง ใช้เลขยกกำลังของคำอุปสรรคช่วยคิด</div>
+        </div>
+
+        <div class="ucm-right">
+            <div class="ucm-hearts">
+                <span>❤️ พลังชีวิต</span>
+                <span id="ucm-hearts-display">❤️❤️❤️❤️❤️</span>
+            </div>
+
+            <div class="ucm-card ucm-answer-box">
+                <label for="ucm-answer-select">เลือกคำตอบ</label>
+                <select id="ucm-answer-select"></select>
+            </div>
+
+            <div id="ucm-feedback"></div>
+
+            <button id="ucm-check-btn" class="ucm-btn" onclick="checkUCMAnswer()">✅ ตรวจคำตอบ</button>
+            <button id="ucm-next-btn" class="ucm-btn" onclick="nextUCMQuestion()">⏩ ข้อต่อไป</button>
+
+            <div class="ucm-status">
+                <b>หลักคิด:</b><br>
+                Prefix → Prefix ใช้เลขชี้กำลังต้นทางลบปลายทาง<br>
+                หน่วยตารางยกกำลัง 2, หน่วยลูกบาศก์ยกกำลัง 3
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function(){
+    function shuffleArray(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+    }
+
+    function sample(arr, n) {
+        return shuffleArray(arr).slice(0, n);
+    }
+
+    function safeText(id, text) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = text;
+    }
+
+    var prefixBaseDB = [
+        {id:'PFX_A_01', section:'คำอุปสรรค SI', title:'atto', prompt:'1 am = ? m', correct:'10⁻¹⁸ m', options:['10⁻¹⁸ m','10⁻¹⁵ m','10⁻¹² m','10¹⁸ m'], explain:'atto (a) = 10⁻¹⁸'},
+        {id:'PFX_A_02', section:'คำอุปสรรค SI', title:'femto', prompt:'1 fm = ? m', correct:'10⁻¹⁵ m', options:['10⁻¹² m','10⁻¹⁵ m','10⁻¹⁸ m','10¹⁵ m'], explain:'femto (f) = 10⁻¹⁵'},
+        {id:'PFX_A_03', section:'คำอุปสรรค SI', title:'pico', prompt:'1 pm = ? m', correct:'10⁻¹² m', options:['10⁻⁹ m','10⁻¹² m','10⁻¹⁵ m','10¹² m'], explain:'pico (p) = 10⁻¹²'},
+        {id:'PFX_A_04', section:'คำอุปสรรค SI', title:'nano', prompt:'1 nm = ? m', correct:'10⁻⁹ m', options:['10⁻⁶ m','10⁻⁹ m','10⁻¹² m','10⁹ m'], explain:'nano (n) = 10⁻⁹'},
+        {id:'PFX_A_05', section:'คำอุปสรรค SI', title:'micro', prompt:'1 µm = ? m', correct:'10⁻⁶ m', options:['10⁻³ m','10⁻⁶ m','10⁻⁹ m','10⁶ m'], explain:'micro (µ) = 10⁻⁶'},
+        {id:'PFX_A_06', section:'คำอุปสรรค SI', title:'milli', prompt:'1 mm = ? m', correct:'10⁻³ m', options:['10⁻² m','10⁻³ m','10⁻⁶ m','10³ m'], explain:'milli (m) = 10⁻³'},
+        {id:'PFX_A_07', section:'คำอุปสรรค SI', title:'centi', prompt:'1 cm = ? m', correct:'10⁻² m', options:['10⁻¹ m','10⁻² m','10⁻³ m','10² m'], explain:'centi (c) = 10⁻²'},
+        {id:'PFX_A_08', section:'คำอุปสรรค SI', title:'deci', prompt:'1 dm = ? m', correct:'10⁻¹ m', options:['10⁻¹ m','10⁻² m','10¹ m','10⁻³ m'], explain:'deci (d) = 10⁻¹'},
+        {id:'PFX_A_09', section:'คำอุปสรรค SI', title:'deca', prompt:'1 dam = ? m', correct:'10¹ m', options:['10¹ m','10² m','10⁻¹ m','10³ m'], explain:'deca (da) = 10¹'},
+        {id:'PFX_A_10', section:'คำอุปสรรค SI', title:'hecto', prompt:'1 hm = ? m', correct:'10² m', options:['10¹ m','10² m','10³ m','10⁻² m'], explain:'hecto (h) = 10²'},
+        {id:'PFX_A_11', section:'คำอุปสรรค SI', title:'kilo', prompt:'1 km = ? m', correct:'10³ m', options:['10² m','10³ m','10⁶ m','10⁻³ m'], explain:'kilo (k) = 10³'},
+        {id:'PFX_A_12', section:'คำอุปสรรค SI', title:'mega', prompt:'1 Mm = ? m', correct:'10⁶ m', options:['10³ m','10⁶ m','10⁹ m','10⁻⁶ m'], explain:'mega (M) = 10⁶'},
+        {id:'PFX_A_13', section:'คำอุปสรรค SI', title:'giga', prompt:'1 Gm = ? m', correct:'10⁹ m', options:['10⁶ m','10⁹ m','10¹² m','10⁻⁹ m'], explain:'giga (G) = 10⁹'},
+        {id:'PFX_A_14', section:'คำอุปสรรค SI', title:'tera', prompt:'1 Tm = ? m', correct:'10¹² m', options:['10⁹ m','10¹² m','10¹⁵ m','10⁻¹² m'], explain:'tera (T) = 10¹²'},
+        {id:'PFX_A_15', section:'คำอุปสรรค SI', title:'peta', prompt:'1 Pm = ? m', correct:'10¹⁵ m', options:['10¹² m','10¹⁵ m','10¹⁸ m','10⁻¹⁵ m'], explain:'peta (P) = 10¹⁵'},
+        {id:'PFX_A_16', section:'คำอุปสรรค SI', title:'exa', prompt:'1 Em = ? m', correct:'10¹⁸ m', options:['10¹⁵ m','10¹⁸ m','10¹² m','10⁻¹⁸ m'], explain:'exa (E) = 10¹⁸'}
+    ];
+
+    var prefixToPrefixDB = [
+        {id:'PFX_B_01', section:'Prefix → Prefix', title:'km เป็น cm', prompt:'1 km = ? cm', correct:'10⁵ cm', options:['10³ cm','10⁵ cm','10² cm','10⁻⁵ cm'], explain:'k = 10³ และ c = 10⁻² ดังนั้น 10³ - (-2) = 10⁵'},
+        {id:'PFX_B_02', section:'Prefix → Prefix', title:'cm เป็น µm', prompt:'1 cm = ? µm', correct:'10⁴ µm', options:['10² µm','10⁴ µm','10⁻⁴ µm','10⁶ µm'], explain:'c = 10⁻² และ µ = 10⁻⁶ ดังนั้น -2 - (-6) = 4'},
+        {id:'PFX_B_03', section:'Prefix → Prefix', title:'nm เป็น pm', prompt:'1 nm = ? pm', correct:'10³ pm', options:['10³ pm','10⁻³ pm','10⁶ pm','10⁻⁶ pm'], explain:'n = 10⁻⁹ และ p = 10⁻¹² ดังนั้น -9 - (-12) = 3'},
+        {id:'PFX_B_04', section:'Prefix → Prefix', title:'mm เป็น µm', prompt:'1 mm = ? µm', correct:'10³ µm', options:['10³ µm','10⁻³ µm','10⁶ µm','10² µm'], explain:'milli = 10⁻³ และ micro = 10⁻⁶ ดังนั้น -3 - (-6) = 3'},
+        {id:'PFX_B_05', section:'Prefix → Prefix', title:'µs เป็น ns', prompt:'1 µs = ? ns', correct:'10³ ns', options:['10³ ns','10⁻³ ns','10⁶ ns','10² ns'], explain:'µ = 10⁻⁶ และ n = 10⁻⁹ ดังนั้น -6 - (-9) = 3'},
+        {id:'PFX_B_06', section:'Prefix → Prefix', title:'GJ เป็น MJ', prompt:'1 GJ = ? MJ', correct:'10³ MJ', options:['10³ MJ','10⁶ MJ','10⁻³ MJ','10² MJ'], explain:'G = 10⁹ และ M = 10⁶ ดังนั้น 9 - 6 = 3'},
+        {id:'PFX_B_07', section:'Prefix → Prefix', title:'MW เป็น kW', prompt:'1 MW = ? kW', correct:'10³ kW', options:['10³ kW','10⁶ kW','10⁻³ kW','10² kW'], explain:'M = 10⁶ และ k = 10³ ดังนั้น 6 - 3 = 3'},
+        {id:'PFX_B_08', section:'Prefix → Prefix', title:'dam เป็น cm', prompt:'1 dam = ? cm', correct:'10³ cm', options:['10¹ cm','10² cm','10³ cm','10⁻³ cm'], explain:'da = 10¹ และ c = 10⁻² ดังนั้น 1 - (-2) = 3'},
+        {id:'PFX_B_09', section:'Prefix → Prefix', title:'dL เป็น mL', prompt:'1 dL = ? mL', correct:'10² mL', options:['10¹ mL','10² mL','10³ mL','10⁻² mL'], explain:'d = 10⁻¹ และ milli = 10⁻³ ดังนั้น -1 - (-3) = 2'},
+        {id:'PFX_B_10', section:'Prefix → Prefix', title:'pA เป็น fA', prompt:'1 pA = ? fA', correct:'10³ fA', options:['10³ fA','10⁻³ fA','10² fA','10⁶ fA'], explain:'p = 10⁻¹² และ f = 10⁻¹⁵ ดังนั้น -12 - (-15) = 3'},
+        {id:'PFX_B_11', section:'Prefix → Prefix', title:'EA เป็น PA', prompt:'1 EA = ? PA', correct:'10³ PA', options:['10³ PA','10⁶ PA','10⁻³ PA','10¹ PA'], explain:'E = 10¹⁸ และ P = 10¹⁵ ดังนั้น 18 - 15 = 3'},
+        {id:'PFX_B_12', section:'Prefix → Prefix', title:'kg เป็น g', prompt:'1 kg = ? g', correct:'10³ g', options:['10³ g','10⁻³ g','10² g','10⁶ g'], explain:'k = 10³ และ g ไม่มี prefix = 10⁰ ดังนั้น 3 - 0 = 3'}
+    ];
+
+    var conversionDB = [
+        {id:'CONV_01', section:'แปลงหน่วยประยุกต์', title:'ความเร็ว', prompt:'1 m/s = ? km/h', correct:'3.6 km/h', options:['0.36 km/h','3.6 km/h','36 km/h','0.278 km/h'], explain:'m/s → km/h คูณ 3.6'},
+        {id:'CONV_02', section:'แปลงหน่วยประยุกต์', title:'ความเร็ว', prompt:'1 km/h = ? m/s', correct:'0.278 m/s', options:['0.278 m/s','3.6 m/s','2.78 m/s','36 m/s'], explain:'km/h → m/s หาร 3.6'},
+        {id:'CONV_03', section:'แปลงหน่วยประยุกต์', title:'ความเร็ว', prompt:'20 m/s = ? km/h', correct:'72 km/h', options:['7.2 km/h','72 km/h','36 km/h','5.56 km/h'], explain:'20 × 3.6 = 72'},
+        {id:'CONV_04', section:'แปลงหน่วยประยุกต์', title:'ความเร็ว', prompt:'36 km/h = ? m/s', correct:'10 m/s', options:['10 m/s','12.96 m/s','3.6 m/s','100 m/s'], explain:'36 ÷ 3.6 = 10'},
+        {id:'CONV_05', section:'แปลงหน่วยประยุกต์', title:'ความหนาแน่น', prompt:'1 g/L = ? kg/m³', correct:'1 kg/m³', options:['1 kg/m³','0.001 kg/m³','1000 kg/m³','10 kg/m³'], explain:'g → kg หาร 1000 และ L → m³ หาร 1000 ตัวเลขจึงเท่าเดิม'},
+        {id:'CONV_06', section:'แปลงหน่วยประยุกต์', title:'ความหนาแน่น', prompt:'1 kg/m³ = ? g/L', correct:'1 g/L', options:['1 g/L','0.001 g/L','1000 g/L','10 g/L'], explain:'kg/m³ กับ g/L มีตัวเลขเท่ากัน'},
+        {id:'CONV_07', section:'แปลงหน่วยประยุกต์', title:'พื้นที่', prompt:'1 cm² = ? m²', correct:'10⁻⁴ m²', options:['10⁻² m²','10⁻⁴ m²','10⁻⁶ m²','10⁴ m²'], explain:'cm = 10⁻² m ดังนั้น cm² = 10⁻⁴ m²'},
+        {id:'CONV_08', section:'แปลงหน่วยประยุกต์', title:'พื้นที่', prompt:'1 mm² = ? m²', correct:'10⁻⁶ m²', options:['10⁻³ m²','10⁻⁶ m²','10⁻⁹ m²','10⁶ m²'], explain:'mm = 10⁻³ m ดังนั้น mm² = 10⁻⁶ m²'},
+        {id:'CONV_09', section:'แปลงหน่วยประยุกต์', title:'พื้นที่', prompt:'1 km² = ? m²', correct:'10⁶ m²', options:['10³ m²','10⁶ m²','10⁹ m²','10⁻⁶ m²'], explain:'km = 10³ m ดังนั้น km² = 10⁶ m²'},
+        {id:'CONV_10', section:'แปลงหน่วยประยุกต์', title:'ปริมาตร', prompt:'1 cm³ = ? m³', correct:'10⁻⁶ m³', options:['10⁻² m³','10⁻⁴ m³','10⁻⁶ m³','10⁶ m³'], explain:'cm = 10⁻² m ดังนั้น cm³ = 10⁻⁶ m³'},
+        {id:'CONV_11', section:'แปลงหน่วยประยุกต์', title:'ปริมาตร', prompt:'1 mm³ = ? m³', correct:'10⁻⁹ m³', options:['10⁻³ m³','10⁻⁶ m³','10⁻⁹ m³','10⁹ m³'], explain:'mm = 10⁻³ m ดังนั้น mm³ = 10⁻⁹ m³'},
+        {id:'CONV_12', section:'แปลงหน่วยประยุกต์', title:'ปริมาตร', prompt:'1 L = ? m³', correct:'10⁻³ m³', options:['10⁻³ m³','10⁻⁶ m³','10³ m³','1 m³'], explain:'1 L = 10⁻³ m³'},
+        {id:'CONV_13', section:'แปลงหน่วยประยุกต์', title:'ปริมาตร', prompt:'1 m³ = ? L', correct:'1000 L', options:['100 L','1000 L','10 L','0.001 L'], explain:'1 m³ = 1000 L'},
+        {id:'CONV_14', section:'แปลงหน่วยประยุกต์', title:'ปริมาตร', prompt:'1 mL = ? cm³', correct:'1 cm³', options:['1 cm³','10 cm³','0.001 cm³','1000 cm³'], explain:'1 mL = 1 cm³'}
+    ];
+
+    var allById = {};
+    prefixBaseDB.concat(prefixToPrefixDB).concat(conversionDB).forEach(function(q){ allById[q.id] = q; });
+
+    if (typeof window.ExamateLab !== 'undefined') { window.ExamateLab = null; }
+
+    window.ExamateLab = {
+        config: { totalSteps: 20, currentStep: 0, wrongAttempts: 0, report: '' },
+        questionOrder: [],
+        currentQ: null,
+        hearts: 5,
+        maxHearts: 5,
+        resolved: false,
+
+        buildOrder: function() {
+            var prefixPart = shuffleArray(sample(prefixBaseDB, 10).concat(sample(prefixToPrefixDB, 5))).map(function(q){ return q.id; });
+            var conversionPart = sample(conversionDB, 5).map(function(q){ return q.id; });
+            this.questionOrder = prefixPart.concat(conversionPart);
+            this.persistOrder();
+        },
+
+        persistOrder: function() {
+            try {
+                this.config.report = JSON.stringify({ order: this.questionOrder });
+            } catch(e) {
+                this.config.report = '';
+            }
+        },
+
+        restoreOrder: function(saved) {
+            var order = null;
+            try {
+                if (saved && saved.questionOrder && Array.isArray(saved.questionOrder)) order = saved.questionOrder;
+                if (!order && saved && saved.report) {
+                    var obj = typeof saved.report === 'string' ? JSON.parse(saved.report) : saved.report;
+                    if (obj && Array.isArray(obj.order)) order = obj.order;
+                }
+            } catch(e) {}
+
+            if (order && order.length >= this.config.totalSteps) {
+                this.questionOrder = order.slice(0, this.config.totalSteps);
+                this.persistOrder();
+            } else {
+                this.buildOrder();
+            }
+        },
+
+        init: function(saved) {
+            this.restoreOrder(saved || null);
+            this.updateProgressUI();
+            if (this.config.currentStep >= this.config.totalSteps) {
+                this.showComplete();
+            } else {
+                this.loadQuestion();
+            }
+        },
+
+        loadQuestion: function() {
+            this.resolved = false;
+            this.hearts = this.maxHearts;
+            this.updateHeartsUI();
+
+            var qid = this.questionOrder[this.config.currentStep];
+            this.currentQ = allById[qid] || prefixBaseDB[0];
+
+            safeText('ucm-section', this.currentQ.section);
+            safeText('ucm-question-title', 'ด่านที่ ' + (this.config.currentStep + 1) + ': ' + this.currentQ.title);
+            safeText('ucm-question-prompt', this.currentQ.prompt);
+            safeText('ucm-mini-hint', this.getHintText(this.currentQ));
+
+            var sel = document.getElementById('ucm-answer-select');
+            if (sel) {
+                sel.innerHTML = '';
+                var first = document.createElement('option');
+                first.value = '';
+                first.textContent = '-- เลือกคำตอบ --';
+                sel.appendChild(first);
+
+                shuffleArray(this.currentQ.options).forEach(function(opt){
+                    var o = document.createElement('option');
+                    o.value = opt;
+                    o.textContent = opt;
+                    sel.appendChild(o);
+                });
+                sel.disabled = false;
+                sel.style.borderColor = '#3b82f6';
+                sel.style.background = '#fff';
+            }
+
+            var fb = document.getElementById('ucm-feedback');
+            if (fb) { fb.style.display = 'none'; fb.innerHTML = ''; }
+
+            var checkBtn = document.getElementById('ucm-check-btn');
+            var nextBtn = document.getElementById('ucm-next-btn');
+            if (checkBtn) { checkBtn.style.display = 'block'; checkBtn.disabled = false; checkBtn.textContent = '✅ ตรวจคำตอบ'; checkBtn.style.background = '#3b82f6'; }
+            if (nextBtn) { nextBtn.style.display = 'none'; }
+
+            this.updateProgressUI();
+        },
+
+        getHintText: function(q) {
+            if (q.section === 'Prefix → Prefix') return 'คิดแบบเลขชี้กำลัง: ต้นทาง - ปลายทาง เช่น k ไป c คือ 3 - (-2)';
+            if (q.section === 'แปลงหน่วยประยุกต์') return 'ดูชนิดหน่วยให้ดี: ความเร็วใช้ 3.6, พื้นที่ยกกำลัง 2, ปริมาตรยกกำลัง 3';
+            return 'จำค่าคำอุปสรรค SI ตั้งแต่ atto ถึง exa แล้วเลือกกำลังสิบที่ถูกต้อง';
+        },
+
+        updateHeartsUI: function() {
+            var s = '';
+            for (var i = 0; i < this.maxHearts; i++) s += i < this.hearts ? '❤️' : '🖤';
+            safeText('ucm-hearts-display', s);
+        },
+
+        completeCurrentQuestion: function() {
+            if (this.resolved) return;
+            this.resolved = true;
+            this.config.currentStep++;
+            this.persistOrder();
+            this.updateProgressUI();
+        },
+
+        updateProgressUI: function() {
+            var cur = this.config.currentStep || 0;
+            var tot = this.config.totalSteps || 20;
+            var percent = tot > 0 ? Math.round((cur / tot) * 100) : 0;
+            var pb = document.getElementById('lab-progress-bar');
+            var pt = document.getElementById('lab-progress-text');
+            var pct = document.getElementById('lab-percent-text');
+            if (pb) pb.style.width = Math.min(percent, 100) + '%';
+            if (pt) pt.textContent = 'ความคืบหน้า: ด่านที่ ' + Math.min(cur, tot) + '/' + tot;
+            if (pct) pct.textContent = Math.min(percent, 100) + '%';
+        },
+
+
+        showComplete: function() {
+            safeText('ucm-section', 'สำเร็จแล้ว');
+            safeText('ucm-question-title', '🏆 เคลียร์ครบ 20 ด่านแล้ว');
+            safeText('ucm-question-prompt', 'ภารกิจสำเร็จ');
+            safeText('ucm-mini-hint', 'จบการฝึกแล้ว');
+            var checkBtn = document.getElementById('ucm-check-btn');
+            var nextBtn = document.getElementById('ucm-next-btn');
+            var sel = document.getElementById('ucm-answer-select');
+            if (checkBtn) { checkBtn.disabled = true; checkBtn.textContent = '🏁 จบภารกิจ'; checkBtn.style.background = '#10b981'; }
+            if (nextBtn) nextBtn.style.display = 'none';
+            if (sel) sel.disabled = true;
+        }
+    };
+
+    window.checkUCMAnswer = function() {
+        var lab = window.ExamateLab;
+        if (!lab || !lab.currentQ || lab.resolved) return;
+
+        var sel = document.getElementById('ucm-answer-select');
+        var fb = document.getElementById('ucm-feedback');
+        if (!sel) return;
+
+        if (!sel.value) {
+            if (fb) {
+                fb.style.display = 'block';
+                fb.style.background = '#fef3c7';
+                fb.style.borderColor = '#f59e0b';
+                fb.style.color = '#92400e';
+                fb.textContent = '⚠️ เลือกคำตอบก่อนครับ';
+            }
+            return;
+        }
+
+        if (sel.value === lab.currentQ.correct) {
+            sel.style.borderColor = '#10b981';
+            sel.style.background = '#dcfce7';
+            if (fb) {
+                fb.style.display = 'block';
+                fb.style.background = '#dcfce7';
+                fb.style.borderColor = '#10b981';
+                fb.style.color = '#065f46';
+                fb.innerHTML = '✅ ถูกต้อง! ไปด่านต่อไปได้เลย';
+            }
+            sel.disabled = true;
+            lab.completeCurrentQuestion();
+            var checkBtn = document.getElementById('ucm-check-btn');
+            var nextBtn = document.getElementById('ucm-next-btn');
+            if (checkBtn) checkBtn.style.display = 'none';
+            if (nextBtn) nextBtn.style.display = 'block';
+            if (lab.config.currentStep >= lab.config.totalSteps) lab.showComplete();
+            return;
+        }
+
+        lab.hearts--;
+        lab.config.wrongAttempts++;
+        lab.updateHeartsUI();
+        sel.style.borderColor = '#ef4444';
+        sel.style.background = '#fee2e2';
+
+        if (lab.hearts <= 0) {
+            if (fb) {
+                fb.style.display = 'block';
+                fb.style.background = '#fee2e2';
+                fb.style.borderColor = '#ef4444';
+                fb.style.color = '#991b1b';
+                fb.innerHTML = '💔 หัวใจหมดแล้ว<br><b>เฉลย:</b> ' + lab.currentQ.correct + '<br><span style="font-size:13px;">' + lab.currentQ.explain + '</span>';
+            }
+            sel.disabled = true;
+            lab.completeCurrentQuestion();
+            var cb = document.getElementById('ucm-check-btn');
+            var nb = document.getElementById('ucm-next-btn');
+            if (cb) { cb.style.display = 'none'; }
+            if (nb) { nb.style.display = 'block'; }
+            if (lab.config.currentStep >= lab.config.totalSteps) lab.showComplete();
+        } else {
+            if (fb) {
+                fb.style.display = 'block';
+                fb.style.background = '#fee2e2';
+                fb.style.borderColor = '#ef4444';
+                fb.style.color = '#991b1b';
+                fb.textContent = '❌ ยังไม่ถูกครับ เสียหัวใจ 1 ดวง ลองคิดจากเลขชี้กำลังของ prefix อีกครั้ง';
+            }
+        }
+    };
+
+    window.nextUCMQuestion = function() {
+        var lab = window.ExamateLab;
+        if (!lab) return;
+        if (lab.config.currentStep >= lab.config.totalSteps) {
+            lab.showComplete();
+        } else {
+            lab.loadQuestion();
+        }
+    };
+
+    setTimeout(function(){
+        var saved = null;
+        if (window.pendingLabSave) {
+            saved = window.pendingLabSave;
+            var savedStep = parseInt(saved.currentStep, 10) || 0;
+            var savedWrong = parseInt(saved.wrongAttempts, 10) || 0;
+            window.ExamateLab.config.currentStep = Math.min(Math.max(savedStep, 0), window.ExamateLab.config.totalSteps);
+            window.ExamateLab.config.wrongAttempts = Math.max(savedWrong, 0);
+            if (typeof saved.report !== 'undefined') window.ExamateLab.config.report = saved.report;
+            window.pendingLabSave = null;
+        }
+        window.ExamateLab.init(saved);
+    }, 500);
+})();
+</script>
+</body>
+</html>

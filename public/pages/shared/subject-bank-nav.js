@@ -3,7 +3,7 @@ import { bankSubjects } from '../../shared/question-bank-model.js';
 import { questionBankTools } from '../../shared/question-bank-config.js';
 import { authoredBankTools } from '../../shared/question-bank-authored.js?v=bank-chapter-tools-20261215';
 import { readMenuCatalog } from './menu-availability.js';
-import { BANK_ALL_CHAPTERS, BANK_OTHER_CHAPTER, bankChapterKey, bankChapterLinks, filterBankSets, bankTitlePair } from '../../shared/question-bank-menu.js?v=bank-chapter-links-20261027';
+import { BANK_ALL_CHAPTERS, BANK_OTHER_CHAPTER, bankChapterKey, bankChapterLinks, filterBankSets, bankTitlePair } from '../../shared/question-bank-menu.js?v=math-bank-20261222';
 
 export function createSubjectBankNavigation({ root, subject, setStage, requestNavigation, backToChapters }) {
   if (!Object.hasOwn(bankSubjects, subject.id)) return null;
@@ -93,16 +93,24 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       if (title) levelNumbers.set(normalizeTitle(title.replace(/^บทที่\s*\d+\s*/, '')), Number(row.dataset.chapter));
     }
   }
-  const levelNav = gradeEnds && document.createElement('nav');
+  const curriculum = bankHome && bankSubjects[subject.id].curriculum;
+  const competition = subject.id === 'lower-math-competition';
+  const levelNav = (gradeEnds || curriculum) && document.createElement('nav');
   let levelSummary = null;
-  if (gradeEnds) {
+  if (levelNav) {
     levelNav.className = 'bank-levels';
-    levelNav.setAttribute('aria-label', `ระดับชั้น${subject.titleTh} / ${subject.titleEn} year groups`);
+    levelNav.setAttribute('aria-label', competition ? 'หมวดคณิตแข่งขัน / Competition categories' : `ระดับชั้น${subject.titleTh} / ${subject.titleEn} year groups`);
     panel.querySelector('.bank-controls').before(levelNav);
   }
   function levelGroups() {
     const groups = new Map();
     for (const entry of chapters) {
+      if (entry.level) {
+        const group = entry.level.id;
+        if (!groups.has(group)) groups.set(group, []);
+        groups.get(group).push({ entry, number: entry.number });
+        continue;
+      }
       const title = bankTitlePair(entry.title)[0];
       const number = levelNumbers.get(normalizeTitle(title));
       const paper = /^(a-level|คัดเลือกสอวน ค่าย 1)$/i.test(title);
@@ -119,19 +127,23 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     // Keep first appearance in the Sheet, including older nonstandard chapters.
     for (const [id, items] of groups) {
       const count = items.reduce((sum, item) => sum + item.entry.count, 0);
-      const papers = id === 'papers', year = typeof id === 'number';
+      const local = items[0].entry.level;
+      const papers = id === 'papers', year = Boolean(local) || typeof id === 'number';
       if (year) { totals.chapters += items.length; totals.topics += count; }
       if (papers) totals.papers = count;
-      const names = year ? [`ม.${id}`, `Year ${id + 7}`] : papers ? ['ข้อสอบเก่า', 'Past papers'] : ['อื่น ๆ', 'Other'];
+      const names = local ? [local.th, local.en] : year ? [`ม.${id}`, `Year ${id + 7}`] : papers ? ['ข้อสอบเก่า', 'Past papers'] : ['อื่น ๆ', 'Other'];
       const group = document.createElement('optgroup');
       group.label = names[document.documentElement.lang === 'en' ? 1 : 0];
       chapter.append(group);
       for (const { entry, number } of items) {
         const [th, en] = entry.key === BANK_OTHER_CHAPTER ? ['หัวข้ออื่น ๆ', 'Other topics'] : bankTitlePair(entry.title);
         const prefix = number ? number + '. ' : '';
+        const [book, part] = local && !competition ? number.split('.') : [];
+        const thPrefix = book ? `เล่ม ${book} บท ${part} · ` : prefix;
+        const enPrefix = book ? `Book ${book} Ch. ${part} · ` : prefix;
         const exam = papers && /^a-level$/i.test(th);
-        option(entry.key, `${prefix}${exam ? 'A-Level และวิชาสามัญ' : th} · ${entry.count} ${papers ? 'ชุด' : 'หัวข้อ'}`,
-          `${prefix}${exam ? 'A-Level & Common Exams' : papers ? 'POSN Camp 1' : en} · ${entry.count} ${papers ? 'papers' : 'topics'}`, group);
+        option(entry.key, `${thPrefix}${exam ? 'A-Level และวิชาสามัญ' : th} · ${entry.count} ${papers ? 'ชุด' : 'หัวข้อ'}`,
+          `${enPrefix}${exam ? 'A-Level & Common Exams' : papers ? 'POSN Camp 1' : en} · ${entry.count} ${papers ? 'papers' : 'topics'}`, group);
       }
       // Each level is a shortcut into the same chapter picker, not a new tool.
       const active = items.find(({ entry }) => entry.key === selectedChapter);
@@ -156,6 +168,13 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       };
       levelNav.append(link);
     }
+    if (curriculum) {
+      levelSummary = [
+        `${competition ? 'แนวโจทย์แข่งขัน · ' + groups.size + ' หมวด' : 'สสวท. ม.1–3 · 6 เล่ม'} · ${totals.chapters} บท · ${totals.topics} หัวข้อ`,
+        `${competition ? 'Competition · ' + groups.size + ' categories' : 'IPST · 6 books'} · ${totals.chapters} chapters · ${totals.topics} topics`,
+      ];
+      return;
+    }
     levelSummary = totals.chapters ? [
       `หลักสูตรไทย · ${totals.chapters} บท · ${totals.topics} หัวข้อ · ข้อสอบเก่า ${totals.papers} ชุด`,
       `Thai curriculum · ${totals.chapters} chapters · ${totals.topics} topics · ${totals.papers} past papers`,
@@ -170,7 +189,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     if (gradeEnds) option('', 'เลือกบทหรือหมวดข้อสอบ', 'Choose a chapter or exam');
     else option('', `เลือกบท (${chapters.length} บท)`, `Choose a chapter (${chapters.length})`);
     option(BANK_ALL_CHAPTERS, 'ทุกบท · ค้นหาทั้งคลัง', 'All chapters · Search the bank');
-    if (gradeEnds) levelOptions(option);
+    if (levelNav) levelOptions(option);
     else chapters.forEach((entry, index) => {
       const [th, en] = entry.key === BANK_OTHER_CHAPTER ? ['หัวข้ออื่น ๆ', 'Other topics'] : bankTitlePair(entry.title);
       option(entry.key, `${index + 1}. ${th} · ${entry.count} หัวข้อ`, `${index + 1}. ${en} · ${entry.count} topics`);
@@ -210,7 +229,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     bankButton.onclick = () => requestNavigation({ bank: true });
     if (!bankHome) crumbs.append(bankButton);
     updateHeading(set);
-    if (gradeEnds) levelNav.hidden = Boolean(currentKey);
+    if (levelNav) levelNav.hidden = Boolean(currentKey);
     panel.querySelectorAll('.bank-controls label').forEach(node => { node.hidden = Boolean(currentKey); });
     const allChapters = selectedChapter === BANK_ALL_CHAPTERS;
     localize(panel.querySelector('[data-bank-search-label]'), allChapters ? 'ค้นหาทุกบท' : 'ค้นหาในบทนี้', allChapters ? 'Search all chapters' : 'Search this chapter');
@@ -264,6 +283,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
           requestNavigation({ bank: true, bankChapterId: selected.routeId, toolKey }));
       }
       if (!catalog.sets.length) status('ยังไม่มีชุดข้อสอบที่เปิดให้ใช้งาน', 'No published sets yet.');
+      else if (competition && !selectedChapter) status('เลือกหมวดเพื่อเริ่มที่บทแรก หรือเลือกบทจากรายการ', 'Choose a category to start at its first chapter, or choose a chapter from the list.');
       else if (levelSummary && !selectedChapter) status('เลือกชั้นเพื่อเริ่มที่บทแรก หรือเลือกบทจากรายการ', 'Choose a year to start at its first chapter, or choose a chapter from the list.');
       else if (!selectedChapter) status(`เลือกบทเพื่อดูหัวข้อ · ${chapters.length} บท · ${catalog.sets.length} หัวข้อ`, `Choose a chapter · ${chapters.length} chapters · ${catalog.sets.length} topics`);
       else if (allChapters && !term) status('พิมพ์ชื่อหัวข้อหรือ ID เพื่อค้นหาทุกบท', 'Enter a topic name or ID to search all chapters.');
@@ -272,7 +292,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
   }
   async function open(bankKey = null, force = false, bankChapterId = null, { canonicalizeChapter = true } = {}) {
     const version = ++request; currentKey = bankKey; panel.hidden = false; cards.replaceChildren();
-    if (gradeEnds) levelNav.hidden = true;
+    if (levelNav) levelNav.hidden = true;
     currentChapterId = bankChapterId; missingChapter = false;
     updateHeading();
     updateReviewLink();
@@ -329,14 +349,14 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     ? requestNavigation(chapterSelection()) : backToChapters();
   chapter.addEventListener('change', () => {
     selectedChapter = chapter.value; missingChapter = false; search.value = ''; rememberFilters();
-    if (gradeEnds) updateChapters();
+    if (levelNav) updateChapters();
     render();
     requestNavigation(chapterSelection());
   });
   search.addEventListener('input', () => { rememberFilters(); render(); });
   document.addEventListener('hub-page-context', () => {
     if (!catalog || panel.hidden) return;
-    if (gradeEnds) updateChapters();
+    if (levelNav) updateChapters();
     render();
   });
   refresh.onclick = () => void open(currentKey, true, currentChapterId);

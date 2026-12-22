@@ -71,17 +71,28 @@ try {
     assert.ok(await page.frameLocator('#hub-page-frame').locator('body').isVisible());
   }
   const hubFrame = page.frameLocator('#hub-page-frame');
-  assert.equal(await hubFrame.locator('.math-outline section').count(), 6);
-  await page.locator('[data-section="lower-math"]').click();
-  await hubFrame.locator('.math-outline ol').first().waitFor();
-  assert.deepEqual(await hubFrame.locator('.math-outline ol').evaluateAll(
-    books => books.map(book => book.children.length)), [5, 4, 6, 5, 6, 5]);
+  for (const [id, counts] of [['lower-math-competition', [10, 10, 14, 7, 4, 3]], ['lower-math', [9, 11, 11]]]) {
+    await page.locator(`[data-section="${id}"]`).click();
+    const root = hubFrame.locator(`[data-subject-id="${id}"][data-subject-home="bank"]`);
+    const levels = root.locator('.bank-levels a');
+    await levels.first().waitFor();
+    assert.equal(await levels.count(), counts.length);
+    assert.equal(await root.locator('.stage-path [data-stage]:visible').count(), 3);
+    assert.deepEqual(await root.locator('[data-bank-chapter] optgroup').evaluateAll(
+      groups => groups.map(group => group.children.length)), counts);
+    await levels.first().click();
+    await page.waitForURL(`**#${id}/bank/chapter/c-*`);
+    await root.locator('[data-bank-cards] .bank-card').first().click();
+    await page.waitForURL(`**#${id}/bank/b-*`);
+    await root.locator('[data-bank-back]').click();
+    await page.waitForURL(`**#${id}/bank/chapter/c-*`);
+  }
   for (const section of ['biology', 'lower-science', 'science-ep', 'math-ep', 'upper-math']) {
     await page.evaluate(id => { location.hash = id; }, section);
     await page.waitForFunction(id => document.querySelector('#hub-page-frame')?.contentDocument
       ?.location.pathname.endsWith('/pages/' + id + '.html'), section);
   }
-  console.log('PASS visible tabs, math outlines and hidden subject links under /learning-hub/');
+  console.log('PASS visible tabs, math bank navigation and hidden subject links under /learning-hub/');
 
   const quizUrl = (prefix, content) => `${origin}${prefix}pages/tools/quiz-player.html?content=../../content/${content}&lang=th`;
   await page.goto(quizUrl('/learning-hub/', 'templates/quiz-template.html'));

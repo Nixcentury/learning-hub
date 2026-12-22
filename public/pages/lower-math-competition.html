@@ -4,47 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="shared/page.css?v=subject-colours-20261025" />
-    <link rel="stylesheet" href="shared/math-outline.css" />
+    <link rel="stylesheet" href="shared/subject-orbit.css" />
+    <link rel="stylesheet" href="shared/math-outline.css?v=bank-20261222" />
     <title>Lower Secondary Math · Competition · Learning Hub</title>
   </head>
-  <body class="theme-math">
-    <main class="page-shell">
-      <header class="page-heading">
-        <span class="page-icon" aria-hidden="true">π</span>
-        <div>
-          <h1 data-th="คณิต ม.ต้น แข่งขัน" data-en="Lower Secondary Math · Competition">คณิต ม.ต้น แข่งขัน</h1>
-          <p data-th="แนวโจทย์แข่งขัน 6 หมวด" data-en="Six competition topics">แนวโจทย์แข่งขัน 6 หมวด</p>
-        </div>
-      </header>
+  <body class="theme-math subject-orbit-page">
+    <main
+      class="page-shell"
+      data-subject-page
+      data-subject-id="lower-math-competition"
+      data-subject-home="bank"
+      data-subject-icon="π"
+      data-subject-title-th="คณิต ม.ต้น แข่งขัน"
+      data-subject-title-en="Lower Secondary Math · Competition"
+    ></main>
 
-      <div class="math-outline">
-        <section>
-          <h2 data-th="ทฤษฎีจำนวน" data-en="Number theory">ทฤษฎีจำนวน</h2>
-          <p data-th="การหารลงตัว จำนวนเฉพาะ และเลขคณิตมอดุลาร์" data-en="Divisibility, primes and modular arithmetic">การหารลงตัว จำนวนเฉพาะ และเลขคณิตมอดุลาร์</p>
-        </section>
-        <section>
-          <h2 data-th="พีชคณิต" data-en="Algebra">พีชคณิต</h2>
-          <p data-th="การแยกตัวประกอบ สมการ อสมการ และลำดับ" data-en="Factorisation, equations, inequalities and sequences">การแยกตัวประกอบ สมการ อสมการ และลำดับ</p>
-        </section>
-        <section>
-          <h2 data-th="เรขาคณิต" data-en="Geometry">เรขาคณิต</h2>
-          <p data-th="ความคล้าย พื้นที่ วงกลม และการพิสูจน์ทฤษฎีบท" data-en="Similarity, area, circles and geometric proofs">ความคล้าย พื้นที่ วงกลม และการพิสูจน์ทฤษฎีบท</p>
-        </section>
-        <section>
-          <h2 data-th="การนับและความน่าจะเป็น" data-en="Counting and probability">การนับและความน่าจะเป็น</h2>
-          <p data-th="การจัดหมู่ การนับเส้นทาง และหลักรังนกพิราบ" data-en="Combinations, counting paths and the pigeonhole principle">การจัดหมู่ การนับเส้นทาง และหลักรังนกพิราบ</p>
-        </section>
-        <section>
-          <h2 data-th="ตรรกศาสตร์และการแก้ปัญหา" data-en="Logic and problem solving">ตรรกศาสตร์และการแก้ปัญหา</h2>
-          <p data-th="การแยกกรณี การหาแบบรูป และการพิสูจน์โดยขัดแย้ง" data-en="Case analysis, patterns and proof by contradiction">การแยกกรณี การหาแบบรูป และการพิสูจน์โดยขัดแย้ง</p>
-        </section>
-        <section>
-          <h2 data-th="คณิตศาสตร์ประยุกต์" data-en="Applied mathematics">คณิตศาสตร์ประยุกต์</h2>
-          <p data-th="อัตราส่วน ของผสม การเดินทาง และอัตราการทำงาน" data-en="Ratios, mixtures, motion and work rates">อัตราส่วน ของผสม การเดินทาง และอัตราการทำงาน</p>
-        </section>
-      </div>
-    </main>
+    <template id="subject-chapters"></template>
     <script src="../shared/learning-hub-tools.js"></script>
+    <script src="shared/subject-orbit.js"></script>
+    <script src="shared/subject-page.js?v=math-bank-20261222"></script>
     <script src="shared/page.js"></script>
   </body>
 </html>

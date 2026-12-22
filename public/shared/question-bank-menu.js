@@ -6,6 +6,7 @@ export const BANK_OTHER_CHAPTER = 'other';
 export const bankChapterIdPattern = /^(?:c-[a-f0-9]{24}|all)$/;
 
 export function bankChapterKey(set) {
+  if (set.chapter) return 'chapter:' + set.chapter.code;
   return set.path.length >= 4 && set.path[2].trim()
     ? `chapter:${set.path[2].trim()}` : BANK_OTHER_CHAPTER;
 }
@@ -15,6 +16,7 @@ export function bankChapters(sets) {
   for (const set of sets) {
     const key = bankChapterKey(set);
     if (!chapters.has(key)) chapters.set(key, {
+      ...(set.chapter && { level: set.chapter.level, number: set.chapter.number }),
       key, title: key === BANK_OTHER_CHAPTER ? '' : set.path[2].trim(), count: 0,
     });
     chapters.get(key).count++;
@@ -34,7 +36,7 @@ export function filterBankSets(sets, chapter, query = '') {
   const term = query.trim().toLocaleLowerCase();
   if (!chapter || (chapter === BANK_ALL_CHAPTERS && !term)) return [];
   return sets.filter(set => (chapter === BANK_ALL_CHAPTERS || bankChapterKey(set) === chapter) &&
-    (!term || `${set.title} ${set.legacyId} ${set.path.join(' ')}`.toLocaleLowerCase().includes(term)));
+    (!term || `${set.title} ${set.legacyId} ${set.bankKey} ${set.path.join(' ')}`.toLocaleLowerCase().includes(term)));
 }
 
 // Existing bilingual Sheet labels use Thai followed by an English translation.

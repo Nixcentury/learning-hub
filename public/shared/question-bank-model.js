@@ -1,6 +1,10 @@
 export const bankSubjects = Object.freeze({
   physics: { tab: 'PHYSIC', th: 'ฟิสิกส์', en: 'Physics' },
   chemistry: { tab: 'CHEMISTRY', th: 'เคมี', en: 'Chemistry' },
+  'lower-math': { th: 'คณิต ม.ต้น พื้นฐาน', en: 'Lower Secondary Math · Core',
+    curriculum: () => import('./lower-math-curriculum.js') },
+  'lower-math-competition': { th: 'คณิต ม.ต้น แข่งขัน', en: 'Lower Secondary Math · Competition',
+    curriculum: () => import('./lower-math-competition-curriculum.js') },
   'lower-science': { tab: 'SCI_JHC', th: 'วิทยาศาสตร์ ม.ต้น', en: 'Lower Secondary Science' },
 });
 export const bankKeyPattern = /^b-[a-f0-9]{24}$/;

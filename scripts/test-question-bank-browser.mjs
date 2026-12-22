@@ -198,10 +198,21 @@ try {
   console.log('PASS chapter-first menu, scoped/global search, TH/EN, empty topics and remembered filters after back/refresh/reload');
   for (const width of [390, 820]) {
     await page.setViewportSize({width, height:1000});
-    for (const subjectId of ['chemistry', 'physics', 'lower-science']) {
-      await page.locator(`[data-section="${subjectId}"]`).tap();
+    for (const subjectId of ['chemistry', 'physics', 'lower-math', 'lower-math-competition', 'lower-science']) {
+      const tab = page.locator(`[data-section="${subjectId}"]`);
+      if (subjectId === 'lower-science') {
+        // The legacy subject still supports shared links, but no longer has a visible tab.
+        assert.equal(await tab.isVisible(), false);
+        await page.evaluate(id => { location.hash = id + '/bank'; }, subjectId);
+      } else await tab.tap();
       await page.waitForURL(url => url.hash.startsWith(`#${subjectId}/bank`));
-      await subject.locator('[data-bank-chapter] option').nth(2).waitFor({state:'attached'});
+      const subjectRoot = subject.locator(`[data-subject-id="${subjectId}"]`);
+      await subjectRoot.locator('[data-bank-chapter] option').nth(2).waitFor({state:'attached'});
+      if (subjectId.startsWith('lower-math')) {
+        assert.equal(await subjectRoot.locator('.bank-levels a').count(), subjectId === 'lower-math' ? 3 : 6);
+        assert.equal(await subjectRoot.locator('.stage-path [data-stage]:visible').count(), 3);
+        assert.ok(await subjectRoot.evaluate(node => node.querySelector('.stage-path').offsetWidth === node.querySelector('.bank-view').offsetWidth));
+      }
       assert.equal(await subject.locator('#chapter-view').isVisible(), false);
       assert.equal(await subject.locator('[data-bank-back]').isVisible(), false);
       assert.equal(await subject.locator('.prototype-badge').isVisible(), false);
@@ -217,6 +228,11 @@ try {
       const chapterUrl = page.url();
       if (subjectId === 'lower-science' && width === 820) await page.screenshot({path:resolve(output, 'lower-science-library-tablet.png')});
       await subject.locator('[data-bank-cards] button').first().tap();
+      if (subjectId.startsWith('lower-math')) {
+        await subjectRoot.locator('[data-bank-back]').waitFor();
+        assert.equal(await subjectRoot.getByRole('button', {name:/แสดงข้อสอบ|Open quiz/}).isDisabled(), true);
+        assert.equal(await subjectRoot.getByRole('button', {name:/สมุดบันทึก|Notebook/}).isEnabled(), true);
+      }
       if (subjectId === 'lower-science') {
         assert.equal(await subject.getByRole('button', {name:/แสดงข้อสอบ|Open quiz/}).isDisabled(), true);
         assert.equal(await subject.getByRole('button', {name:/สมุดบันทึก|Notebook/}).isEnabled(), true);
@@ -243,7 +259,7 @@ try {
   await subject.locator('[data-bank-chapter] option').nth(2).waitFor({state:'attached'});
   await subject.locator('[data-bank-cards] button').first().tap();
   await page.setViewportSize({width:1360,height:1000});
-  console.log('PASS Physics/Chemistry/Lower Science library homes, phone/tablet taps, hidden legacy menus, back controls and service retry');
+  console.log('PASS Physics/Chemistry/Math tabs and Lower Science links, phone/tablet taps, hidden legacy menus, back controls and service retry');
   await subject.getByRole('button', {name:/แสดงข้อสอบ/}).click();
   let frame = page.frameLocator('.workspace-tool-frame');
   await frame.locator('[data-current-options] .quiz-option').first().waitFor();

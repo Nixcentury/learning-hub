@@ -1,5 +1,33 @@
 import { questionBankConfig } from './question-bank-config.js';
-import { bankContentId, bankRevisionPattern, normalizeBankCatalog, validateBankSnapshot, BANK_MAX_BYTES } from './question-bank-model.js';
+import { bankSubjects, sha256, bankContentId, bankRevisionPattern, normalizeBankCatalog, validateBankSnapshot, BANK_MAX_BYTES } from './question-bank-model.js';
+
+// Local outlines use the same catalog as sheet-backed subjects. Keep navigation
+// metadata local and out of the remote response and saved quiz schema.
+async function curriculumCatalog(subjectId) {
+  const subject = bankSubjects[subjectId];
+  const { default: groups } = await subject.curriculum();
+  const entries = [], chapters = new Set();
+  for (const { id, th, en, chapters: rows } of groups) {
+    const level = { id, th, en };
+    for (const [code, number, chapterTh, chapterEn, topics] of rows) {
+      if (chapters.has(code) || !topics.length) throw Error('Invalid curriculum chapter');
+      chapters.add(code);
+      const chapter = { code, number, level };
+      for (const [topic, titleTh, titleEn] of topics) {
+        const legacyId = code + '-' + topic;
+        const title = titleTh + ' (' + titleEn + ')';
+        const path = [subject.th + ' (' + subject.en + ')', 'Learning hub', chapterTh + ' (' + chapterEn + ')', title];
+        entries.push({ legacyId, title, path, chapter, questionCount: 0 });
+      }
+    }
+  }
+  const sets = await Promise.all(entries.map(async entry => ({ ...entry,
+    bankKey: 'b-' + (await sha256(subjectId + '\n' + entry.legacyId)).slice(0, 24),
+  })));
+  const catalog = normalizeBankCatalog({ schemaVersion: 1, subjectId, sets }, subjectId);
+  catalog.sets.forEach((set, i) => { set.chapter = entries[i].chapter; });
+  return catalog;
+}
 
 export function createBankClient({ config = questionBankConfig, fetcher = (...args) => fetch(...args) } = {}) {
   const cache = new Map(), pending = new Map();
@@ -41,13 +69,17 @@ export function createBankClient({ config = questionBankConfig, fetcher = (...ar
       const previous = cache.get(subjectId);
       // A manual refresh is allowed every 3s. It never mutates an open quiz.
       if (previous && Date.now() - previous.fetchedAt < (force ? 3000 : config.cacheMs)) return previous;
-      const request = read({ action: 'catalog', subject: subjectId }).then(value => {
-        const catalog = normalizeBankCatalog(value, subjectId); cache.set(subjectId, catalog); return catalog;
+      const source = bankSubjects[subjectId].curriculum
+        ? curriculumCatalog(subjectId)
+        : read({ action: 'catalog', subject: subjectId }).then(value => normalizeBankCatalog(value, subjectId));
+      const request = source.then(catalog => {
+        cache.set(subjectId, catalog); return catalog;
       }).finally(() => pending.delete(subjectId));
       pending.set(subjectId, request); return request;
     },
     async snapshot(subjectId, bankKey, revision = '') {
       bankContentId(subjectId, bankKey);
+      if (bankSubjects[subjectId].curriculum) throw Error('ยังไม่มีข้อสอบในหัวข้อนี้ / No questions yet');
       if (revision && !bankRevisionPattern.test(revision)) throw Error('Invalid bank revision');
       const value = await read({ action: 'questions', subject: subjectId, key: bankKey, ...(revision ? { revision } : {}) });
       return validateBankSnapshot(value, subjectId, bankKey, revision);

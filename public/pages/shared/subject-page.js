@@ -8,7 +8,7 @@
 const subjectRoot = document.querySelector("[data-subject-page]");
 const chapterTemplate = document.querySelector("#subject-chapters");
 const contentNavigationUrl = new URL("subject-content-nav.js", document.currentScript.src).href;
-const bankNavigationUrl = new URL("subject-bank-nav.js?v=bank-chapter-tools-20261215", document.currentScript.src).href;
+const bankNavigationUrl = new URL("subject-bank-nav.js?v=math-bank-20261222", document.currentScript.src).href;
 
 function setLocalizedText(element, thai, english) {
   element.dataset.th = thai;
@@ -208,7 +208,7 @@ function buildSubjectPage() {
       selection: { subjectId: subject.id, ...selection } }, location.origin);
     return true;
   }
-  subjectRoot.classList.toggle("has-content-menus", hasContentMenus);
+  subjectRoot.classList.toggle("has-content-menus", bankHome || hasContentMenus);
   const bankNavigationPromise = subjectRoot.dataset.subjectHome === 'bank'
     ? import(bankNavigationUrl).then(({ createSubjectBankNavigation }) => {
       bankNavigation = createSubjectBankNavigation({ root: subjectRoot, subject, setStage,

@@ -261,3 +261,41 @@ test('repository discovery is optional, deterministic and rejects unexpected loc
     }
   } finally { await rm(folder, { recursive: true, force: true }); }
 });
+
+test('math banks share the chapter, topic, notebook and authored tool routes without a Sheet', async () => {
+  const { createBankClient } = await import('../public/shared/question-bank-client.js');
+  const { bankChapterLinks, filterBankSets, bankTitlePair } = await import('../public/shared/question-bank-menu.js');
+  const client = createBankClient({ fetcher: () => assert.fail('Unexpected Sheet request') });
+  for (const [subjectId, count, topics] of [['lower-math', 31, 96], ['lower-math-competition', 48, 99]]) {
+    const { sets } = await client.catalog(subjectId);
+    const chapters = await bankChapterLinks(sets);
+    assert.equal(new Set(chapters.map(entry => entry.routeId)).size, count);
+    assert.equal(new Set(sets.map(entry => entry.bankKey)).size, topics);
+    for (const entry of chapters) {
+      assert.ok(entry.level.th && entry.level.en);
+      assert.equal(filterBankSets(sets, entry.key).length, entry.count);
+      assert.notEqual(bankTitlePair(entry.title)[0], bankTitlePair(entry.title)[1]);
+    }
+    for (const set of sets) {
+      assert.equal(set.questionCount, 0);
+      assert.notEqual(bankTitlePair(set.title)[0], bankTitlePair(set.title)[1]);
+      assert.deepEqual(filterBankSets(sets, 'all', set.legacyId), [set]);
+    }
+    const bankKey = sets[0].bankKey, bankChapterId = chapters[0].routeId;
+    const files = fixture();
+    files.set('index.html', `<button data-section="${subjectId}" data-page-src="pages/math.html"></button>`);
+    files.set('pages/math.html', `<main data-subject-page data-subject-id="${subjectId}"></main><template id="subject-chapters"></template>`);
+    const menus = [bankChapterId, bankKey].map((id, i) => {
+      const path = `content/bank/${subjectId}/${id}.html`;
+      files.set(path, menu(link('practice', 'math-practice-' + i, 'pdf', 'data-status="draft" data-pdf-common=""'))
+        .replace('physics', subjectId).replace(key, id).replace('measurement', 'math-' + i));
+      return path;
+    });
+    const catalog = await make(files, { menus });
+    assert.equal(resolveNavigation(catalog, '#' + subjectId).route.hash, '#' + subjectId + '/bank');
+    for (const scope of [bankChapterId, bankKey]) assert.equal(authoredBankTools(catalog, subjectId, scope)[0].toolKind, 'pdf');
+    const notebook = routeForSelection(catalog, { subjectId, bank: true, bankKey, toolKey: 'notebook' });
+    assert.equal(activityForRoute(catalog, notebook, hub).tool.context.topicId, bankKey);
+    await assert.rejects(client.snapshot(subjectId, bankKey), /No questions yet/);
+  }
+});

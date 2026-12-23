@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/6-3-exercises.guide.json" data-sheet-revision="2026-12-23-1"
+ data-print-blank-sizing="preset" data-print-subject-th="ฟิสิกส์" data-print-subject-en="Physics"
+ data-print-chapter-th="โมเมนตัมและการชน" data-print-chapter-en="Momentum and Collisions"
+ data-print-topic-th="การดล" data-print-topic-en="Impulse"
+ data-print-work-th="แบบฝึกหัด 6.3" data-print-work-en="6.3 Exercises">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบฝึกหัด 6.3 · การดล / 6.3 Exercises · Impulse</title>
+<link rel="stylesheet" href="../../../../shared/learning-sheet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f5f4; color: #26363a; font: 16px/1.62 "Noto Sans Thai", "Noto Sans", Tahoma, sans-serif; }
+  .practice { width: min(100%, 800px); margin: 0 auto; padding: 20px 22px 36px; }
+  .practice-banner { border-top: 5px solid #17665f; background: #fff; padding: 16px 21px 18px; }
+  .practice h1, .practice h2, .practice h3 { margin: 0; line-height: 1.35; color: #154b48; }
+  .practice h1 { font-size: clamp(21px, 5vw, 31px); }
+  .practice h2 { margin: 25px 0 10px; font-size: 21px; }
+  .practice h3 { margin-bottom: 6px; font-size: 17px; }
+  .practice p { margin: 5px 0; overflow-wrap: anywhere; }
+  .practice .student-fields { font-size: 13px; display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .student-fields span { flex: 1; }
+  .student-fields span + span { flex: 0 1 33%; }
+  .student-fields b { display: inline-block; min-width: 60%; margin-inline-start: 5px; border-bottom: 1px solid #829995; }
+  .practice-note { color: #405854; font-size: 0.94em; }
+  .practice-problem { background: #fff; padding: 15px 18px 18px; margin-block: 10px 13px; border: 1px solid #d3dfdd; border-radius: 9px; min-width: 0; }
+  .practice-prompt > ol { margin: 5px 0 5px; padding-inline-start: 24px; }
+  .practice-prompt > ol > li { padding-inline-start: 2px; margin: 2px 0; }
+  .practice .mathline { margin: 5px 0; min-width: 0; }
+  .mathline mjx-container[display="true"] { text-align: left !important; margin: .25em 0 !important; }
+  .practice [data-hub-math] mjx-container > svg { max-width: 100% !important; height: auto !important; }
+  .practice [data-sheet-slot] { --sheet-width: 100%; --sheet-print-height: 19mm; margin-top: 7px; }
+  .practice [data-sheet-answer] { padding: 2px 2px 4px; min-width: 0; }
+  .practice .method { color: #154b48; font-weight: 650; }
+  @media (max-width: 550px) {
+    .practice { padding: 9px 8px 20px; }
+    .practice-banner, .practice-problem { padding: 11px 10px; }
+    .practice { font-size: 15px; }
+      }
+  html[data-hub-print-snapshot] body { background: #fff; }
+  html[data-hub-print-snapshot] .practice { width: auto; padding: 0; font-size: 10pt; line-height: 1.42; }
+  html[data-hub-print-snapshot] .practice-banner { padding: 0 0 5px; border: 0; }
+  html[data-hub-print-snapshot] .practice h1,
+  html[data-hub-print-snapshot] .practice h2,
+  html[data-hub-print-snapshot] .practice h3 { font-size: 11pt; }
+  html[data-hub-print-snapshot] .practice h2 { margin: 9px 0 4px; }
+  html[data-hub-print-snapshot] .practice .student-fields { font-size: 8pt; }
+  html[data-hub-print-snapshot] .practice-problem { border: 0; border-top: 1px solid #cbd0cc; border-radius: 0; padding: 6px 0 1px; margin: 3px 0; }
+  html[data-hub-print-snapshot] .practice :is(th, td, .student-fields b) { border-color: #cbd0cc; }
+  .practice-prompt > ol { list-style: none; padding-inline-start: 0; }
+  .part-label { color: #154b48; font-weight: 650; margin-inline-end: 3px; }
+.practice .step {break-inside:avoid}
+.practice .step b {margin-right:6px}
+.practice .source {color:#465754;font-size:.9em}
+.practice .prompt {margin:0;padding-left:1.6em;text-indent:-1.6em}
+.practice .prompt [data-hub-math] {text-indent:0}
+.practice .part {margin:1px 0 0 2em}
+.practice .answer {color:#154b48}
+.practice .mathline {break-inside:avoid}
+html[data-hub-print-snapshot] .practice [data-hub-math="display"] {padding:1px 0;margin:0}
+html[data-hub-print-snapshot] .practice .mathline {margin:2px 0}
+html[data-hub-print-snapshot] .practice p {margin-block:2px}
+html[data-hub-print-snapshot] .practice [data-sheet-slot] {--sheet-print-height:0mm;margin-block:3px}
+html[data-hub-print-snapshot] .practice [data-sheet-answer] {padding:0}
+html[data-hub-print-snapshot] .practice .practice-problem {padding-top:4px}
+html[data-hub-print-snapshot] .practice .source {font-size:10pt;color:inherit}
+html[data-hub-print-snapshot] .practice .answer {color:inherit}
+html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-sheet-slot] {--sheet-print-height:var(--space)}
+@media(max-width:520px){.practice{padding:8px}.practice-problem,.practice-banner{padding:12px}}
+
+.practice .plot {margin:8px auto;text-align:center;width:min(100%,530px)}
+.practice .plot-5 {width:min(100%,440px)}
+.plot svg {width:100%;height:auto;display:block}
+.plot figcaption {font-size:.88em}
+.practice .options {display:grid;grid-template-columns:1fr 1fr;gap:1px 6px}
+.practice .options p {margin:1px 0}
+@media(max-width:530px){.practice .options {display:block}}
+html[data-hub-print-snapshot] .practice .plot {width:115mm;margin:2px auto}
+html[data-hub-print-snapshot] .practice .plot-5 {width:96mm}
+</style>
+</head><body>
+<main class="practice" data-content-lang="th" lang="th">
+<header class="practice-banner" data-print-keep>
+<h1>แบบฝึกหัด 6.3 · การดล</h1>
+<p class="student-fields"><span>ชื่อ<b>&nbsp;</b></span><span>ห้อง<b>&nbsp;</b></span></p>
+<p class="source">ที่มา สสวท. หนังสือเรียนฟิสิกส์ เล่ม 2 บทที่ 6 หน้า 172–173</p>
+</header>
+<article class="practice-problem" data-problem="1" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> รถยนต์กำลังแล่นไปตามถนน คนขับรถยนต์เห็นรถบรรทุกจอดนิ่งอยู่ข้างหน้าในระยะกระชั้นชิด เขาจึงเหยียบเบรกทันที ขณะที่ความเร็วของรถยนต์ลดลงเกือบหยุด รถยนต์ก็ชนรถบรรทุก ถ้ารถยนต์จะหยุดนิ่งภายในเวลา \(5\times10^{-3}\) วินาที แรงที่รถยนต์กระทำต่อรถบรรทุกเป็น \(1.0\times10^6\) นิวตัน การดลที่กระทำต่อรถบรรทุกเป็นเท่าใด</p></div>
+<div data-sheet-slot="impulse-1" style="--space:67mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1" data-sheet-label-en="Question 1">
+<div data-sheet-answer>
+<p>พิจารณารถบรรทุก กำหนดให้ทิศที่รถยนต์แล่นเป็นบวก ใช้แรงที่รถยนต์กระทำต่อรถบรรทุกในช่วงที่รถทั้งสองชนกัน</p>
+<div class="mathline">\[\begin{aligned}I_x&=F_{{\rm av},x}\Delta t\\&=(1.0\times10^6\,\mathrm N)(5\times10^{-3}\,\mathrm s)\\&=5.0\times10^{6-3}\,\mathrm{N\,s}\\&=5.0\times10^3\,\mathrm{N\,s}\end{aligned}\]</div>
+<p class="answer"><strong>ตอบ</strong> การดลที่กระทำต่อรถบรรทุกมีขนาด \(5.0\times10^3\,\mathrm{N\,s}\) ในทิศที่รถยนต์แล่น</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="2" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> ลูกบอลมวล 0.5 กิโลกรัม ขณะที่มีความเร็ว 10 เมตรต่อวินาที ในทิศทางขวา นักกีฬาคนหนึ่งใช้เท้าเตะลูกบอลให้มีความเร็วเปลี่ยนเป็น 15 เมตรต่อวินาที ในทิศทางตรงข้าม การดลเฉลี่ยที่เท้านักกีฬากระทำต่อลูกบอลมีขนาดเท่าใด</p></div>
+<div data-sheet-slot="impulse-2" style="--space:86mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Question 2">
+<div data-sheet-answer>
+<p>กำหนดให้ทางขวาเป็นบวก ก่อนเตะ \(u_x=+10\,\mathrm{m/s}\) หลังเตะลูกบอลเคลื่อนที่ไปทางซ้าย จึงได้ \(v_x=-15\,\mathrm{m/s}\)</p>
+<p>หาการดลตลอดช่วงที่เท้าสัมผัสลูกบอล โดยใช้การเปลี่ยนโมเมนตัมในแนวระดับ</p>
+<div class="mathline">\[\begin{aligned}I_x&=\Delta p_x\\&=mv_x-mu_x\\&=m(v_x-u_x)\\&=(0.5\,\mathrm{kg})[(-15)-(+10)]\,\mathrm{m/s}\\&=-12.5\,\mathrm{N\,s}\end{aligned}\]</div>
+<p class="answer"><strong>ตอบ</strong> การดลมีขนาด \(12.5\,\mathrm{N\,s}\) เครื่องหมายลบบอกว่าการดลมีทิศไปทางซ้าย</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="3" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> ลูกบอลมวล 400 กรัม ตกจากหลังคาตึกสูง 10 เมตร เมื่อลูกบอลกระทบพื้น จะกระดอนขึ้นไป ถ้าลูกบอลกระทบพื้นนาน 0.01 วินาที และแรงดลเฉลี่ยที่พื้นกระทำต่อลูกบอลมีค่า 960 นิวตัน จงหาระยะสูงสุดที่ลูกบอลกระดอนขึ้นไป</p></div>
+<div data-sheet-slot="impulse-3" style="--space:122mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3" data-sheet-label-en="Question 3">
+<div data-sheet-answer>
+<p>กำหนดให้ทิศขึ้นเป็นบวก มวล \(400\,\mathrm g=0.400\,\mathrm{kg}\) ลูกบอลเริ่มตกจากหยุดนิ่ง ไม่คิดแรงต้านอากาศ</p>
+<p>ก่อนกระทบพื้น ลูกบอลเคลื่อนที่ลง จึงเลือกรากที่เป็นลบ</p>
+<div class="mathline">\[\begin{aligned}v_1^2&=0+2(-g)(-h_1)\\v_1&=-\sqrt{2gh_1}\\&=-\sqrt{2(9.8\,\mathrm{m/s^2})(10\,\mathrm m)}\\&=-14\,\mathrm{m/s}\end{aligned}\]</div>
+<p>ขณะสัมผัสพื้น น้ำหนักประมาณ \(3.92\,\mathrm N\) น้อยมากเมื่อเทียบกับแรงเฉลี่ยจากพื้น \(960\,\mathrm N\) จึงละการดลเนื่องจากน้ำหนักในช่วงนี้</p>
+<div class="mathline">\[\begin{aligned}m(v_2-v_1)&\approx F_{\rm av}\Delta t\\v_2&\approx v_1+\frac{F_{\rm av}\Delta t}{m}\\&=-14\,\mathrm{m/s}+\frac{(960\,\mathrm N)(0.01\,\mathrm s)}{0.400\,\mathrm{kg}}\\&=+10\,\mathrm{m/s}\end{aligned}\]</div>
+<p>หลังพ้นพื้น ลูกบอลเคลื่อนที่ขึ้นจนความเร็วเป็นศูนย์ที่จุดสูงสุด</p>
+<div class="mathline">\[\begin{aligned}0&=v_2^2-2gh_2\\h_2&=\frac{v_2^2}{2g}\\&=\frac{(10\,\mathrm{m/s})^2}{2(9.8\,\mathrm{m/s^2})}\\&\approx5.10\,\mathrm m\end{aligned}\]</div>
+<p class="answer"><strong>ตอบ</strong> ลูกบอลกระดอนขึ้นไปได้สูงประมาณ \(5.10\,\mathrm m\) จากพื้น</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="4" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>4.</strong> ลูกบอลมวล 0.4 กิโลกรัม เคลื่อนที่ด้วยความเร็ว 10 เมตรต่อวินาทีในแนวระดับ ถูกตีสวนด้วยไม้ กราฟระหว่างแรงกับเวลาในขณะกระทบกัน ดังรูป</p><figure class="plot plot-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 196" role="img" aria-label="แรงเพิ่มจากศูนย์ถึง 1000 นิวตันที่ 0.02 วินาที แล้วลดถึงศูนย์ที่ 0.03 วินาที ลูกบอลเคลื่อนที่ไปทางขวาแล้วกลับไปทางซ้าย"><g fill="none" text-anchor="middle" font-size="17"><path fill="#fbe0bd" d="M62 162L178 42L236 162Z"/>
+<path stroke="#536265" stroke-dasharray="5 5" d="M62 42H178V162"/>
+<path stroke="#182727" stroke-width="2.6" d="M62 162L178 42L236 162"/>
+<path stroke="#182727" stroke-width="1.5" d="M62 14V162H331M57 42H67M57 102H67M120 158V166M178 158V166M236 158V166M294 158V166"/>
+<text fill="#182727" x="62" y="13">F (N)</text><text fill="#182727" x="30" y="47">1000</text><text fill="#182727" x="35" y="107">500</text><text fill="#182727" x="50" y="168">0</text>
+<text fill="#182727" x="120" y="184">1</text><text fill="#182727" x="178" y="184">2</text><text fill="#182727" x="236" y="184">3</text><text fill="#182727" x="294" y="184">4</text><text fill="#182727" x="383" y="168">t (10⁻² s)</text>
+<path stroke="#263737" stroke-width="2" d="M391 46H443C463 46 463 72 443 72H420"/>
+<path fill="#263737" d="M409 72L429 65L425 72L429 79Z"/>
+<circle cx="380" cy="46" r="11" stroke="#46504c" fill="#f7f4ed"/>
+<path stroke="#ad5347" stroke-width="2" stroke-dasharray="2 1" d="M369 48Q380 48 390 40M371 52Q383 52 391 45"/>
+<path stroke="#43635e" fill="#a9d9ce" d="M460 24Q469 21 478 24L472 133H464Z"/>
+<path stroke="#796041" fill="#eed2aa" d="M464 133H472V180H475V184H461V180H464Z"/>
+<path stroke="#796041" d="M464 145L472 137M464 156L472 148M464 167L472 159M464 178L472 170"/>
+<path stroke="#657675" d="M489 30Q481 55 489 78M498 36Q492 55 498 71M506 43Q502 54 506 64"/></g></svg><figcaption>รูป ประกอบแบบฝึกหัด 6.3 ข้อ 4</figcaption></figure>
+<div><p class="part">ก. พื้นที่ใต้กราฟมีค่าเท่าใด และค่านี้แทนปริมาณใด</p><p class="part">ข. การดลที่ไม้กระทำต่อลูกบอลมีค่าเท่าใด</p><p class="part">ค. ความเร็วของลูกบอลหลังถูกตีเป็นเท่าใด</p></div></div>
+<div data-sheet-slot="impulse-4" style="--space:114mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4" data-sheet-label-en="Question 4">
+<div data-sheet-answer>
+<p>ก. แกนเวลาแต่ละหน่วยแทน \(10^{-2}\,\mathrm s\) แรงกลับเป็นศูนย์ที่ขีด 3 ฐานของรูปสามเหลี่ยมจึงยาว \(0.03\,\mathrm s\)</p>
+<div class="mathline">\[\begin{aligned}A&=\tfrac12\Delta t\,F_{\max}\\&=\tfrac12(0.03\,\mathrm s)(1000\,\mathrm N)\\&=15\,\mathrm{N\,s}\end{aligned}\]</div>
+<p>พื้นที่ \(15\,\mathrm{N\,s}\) แทนขนาดของการดล</p>
+<p>ข. กำหนดให้ทิศเข้าหาไม้เป็นบวก ไม้ออกแรงไปทางซ้าย การดลจึงมีขนาด \(15\,\mathrm{N\,s}\) ไปทางซ้าย หรือ \(I_x=-15\,\mathrm{N\,s}\)</p>
+<p>ค. ใช้การดลที่มีเครื่องหมายหาความเร็วหลังถูกตี</p>
+<div class="mathline">\[\begin{aligned}I_x&=m(v_x-u_x)\\v_x&=u_x+\frac{I_x}{m}\\&=10\,\mathrm{m/s}+\frac{-15\,\mathrm{N\,s}}{0.4\,\mathrm{kg}}\\&=-27.5\,\mathrm{m/s}\end{aligned}\]</div>
+<p class="answer"><strong>ตอบ</strong> ค. ลูกบอลเคลื่อนที่ออกจากไม้ไปทางซ้ายด้วยอัตราเร็ว \(27.5\,\mathrm{m/s}\)</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="5" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>5.</strong> กล่องบรรจุของมีมวล 4.0 กิโลกรัม มีแรงลัพธ์ที่มีขนาดเปลี่ยนแปลงตามเวลากระทำ ดังกราฟในรูป ทำให้กล่องเคลื่อนที่ไปโดยมีความเร่งไม่คงตัว</p><figure class="plot plot-5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196" role="img" aria-label="แรงลัพธ์เพิ่มเป็นเส้นตรงจาก 10 นิวตันที่เวลาเริ่มต้น ผ่าน 15 นิวตันที่ 1 วินาที ถึง 20 นิวตันที่ 2 วินาที แล้วคงตัวถึง 4 วินาที"><g fill="none" text-anchor="middle" font-size="17"><text fill="#182727" x="89" y="18">แรงลัพธ์ (N)</text>
+<path stroke="#182727" stroke-width="1.5" d="M80 26V166H354M75 34H85M75 78H85M75 100H85M75 122H85M140 162V170M200 162V170M320 162V170"/>
+<path stroke="#536265" stroke-dasharray="5 5" d="M80 100H140V166M200 166V78M320 166V78"/>
+<path stroke="#182727" stroke-width="2.6" d="M80 122L200 78H320"/>
+<text fill="#182727" x="60" y="40">30</text><text fill="#182727" x="60" y="84">20</text><text fill="#182727" x="60" y="106">15</text><text fill="#182727" x="60" y="128">10</text><text fill="#182727" x="66" y="172">0</text>
+<text fill="#182727" x="140" y="188">1</text><text fill="#182727" x="200" y="188">2</text><text fill="#182727" x="320" y="188">4</text><text fill="#182727" x="395" y="172">เวลา (s)</text></g></svg><figcaption>รูป ประกอบแบบฝึกหัด 6.3 ข้อ 5</figcaption></figure>
+<div><p class="part">เมื่อเวลา \(t=0\) กล่องนี้มีความเร็ว 10 เมตรต่อวินาที ในทิศทางของแรงลัพธ์ จงหา</p><p class="part">ก. พื้นที่ใต้กราฟในช่วง 0-2 วินาที และ 2-4 วินาที มีค่าเท่าใด และแทนปริมาณใด</p><p class="part">ข. อัตราเร็วของกล่องเมื่อเวลา \(t=4\,\mathrm{s}\)</p><p class="part">ค. ขนาดของความเร่งเมื่อเวลา \(t=1\,\mathrm{s}\)</p></div></div>
+<div data-sheet-slot="impulse-5" style="--space:115mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 5" data-sheet-label-en="Question 5">
+<div data-sheet-answer>
+<p>ก. กำหนดให้ทิศของแรงลัพธ์เป็นบวก ช่วง 0–2 วินาที พื้นที่เป็นรูปสี่เหลี่ยมคางหมู ช่วง 2–4 วินาที เป็นรูปสี่เหลี่ยมผืนผ้า</p>
+<div class="mathline">\[\begin{aligned}I_{0,2}&=\tfrac12(F_0+F_2)(t_2-t_0)\\&=\tfrac12(10+20)\,\mathrm N(2\,\mathrm s)\\&=30\,\mathrm{N\,s}\\I_{2,4}&=F_2(t_4-t_2)\\&=(20\,\mathrm N)(4-2)\,\mathrm s\\&=40\,\mathrm{N\,s}\end{aligned}\]</div>
+<p>พื้นที่ทั้งสองแทนการดลในแต่ละช่วงเวลา มีค่า \(30\) และ \(40\,\mathrm{N\,s}\) ตามลำดับ</p>
+<p>ข. รวมการดลทั้งสองช่วงก่อนหาความเร็วปลาย</p>
+<div class="mathline">\[\begin{aligned}m(v-u)&=I_{0,2}+I_{2,4}\\v&=u+\frac{I_{0,2}+I_{2,4}}{m}\\&=10\,\mathrm{m/s}+\frac{(30+40)\,\mathrm{N\,s}}{4.0\,\mathrm{kg}}\\&=27.5\,\mathrm{m/s}\end{aligned}\]</div>
+<p>อัตราเร็วเมื่อสิ้นวินาทีที่ 4 เท่ากับ \(27.5\,\mathrm{m/s}\)</p>
+<p>ค. เมื่อ \(t=1\,\mathrm s\) อ่านค่าแรงลัพธ์จากความสูงของกราฟได้ \(15\,\mathrm N\) ใช้กฎการเคลื่อนที่ข้อที่สองของนิวตัน</p>
+<div class="mathline">\[\begin{aligned}F_{\rm net}&=ma\\a&=\frac{F_{\rm net}}{m}\\&=\frac{15\,\mathrm N}{4.0\,\mathrm{kg}}\\&=3.75\,\mathrm{m/s^2}\end{aligned}\]</div>
+<p class="answer"><strong>ตอบ</strong> ค. ขนาดของความเร่งที่เวลา 1 วินาทีเท่ากับ \(3.75\,\mathrm{m/s^2}\)</p>
+</div></div>
+</article>
+</main>
+<main class="practice" data-content-lang="en" lang="en">
+<header class="practice-banner" data-print-keep>
+<h1>6.3 Exercises · Impulse</h1>
+<p class="student-fields"><span>Name<b>&nbsp;</b></span><span>Class<b>&nbsp;</b></span></p>
+<p class="source">Adapted into English from IPST, Physics, Vol. 2, Chapter 6, pp. 172–173.</p>
+</header>
+<article class="practice-problem" data-problem="1" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> The driver of a moving car sees a stationary truck a short distance ahead and immediately applies the brakes. The car has almost come to rest when it strikes the truck. During the collision, the car comes to rest in \(5\times10^{-3}\) s and exerts a force of \(1.0\times10^6\) N on the truck. What impulse does the car exert on the truck?</p></div>
+<div data-sheet-slot="impulse-1" style="--space:67mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1" data-sheet-label-en="Question 1">
+<div data-sheet-answer>
+<p>Consider the truck. Take the direction of travel of the car as positive and use the force exerted by the car on the truck during contact.</p>
+<div class="mathline">\[\begin{aligned}I_x&=F_{{\rm av},x}\Delta t\\&=(1.0\times10^6\,\mathrm N)(5\times10^{-3}\,\mathrm s)\\&=5.0\times10^{6-3}\,\mathrm{N\,s}\\&=5.0\times10^3\,\mathrm{N\,s}\end{aligned}\]</div>
+<p class="answer"><strong>Answer</strong> The impulse on the truck is \(5.0\times10^3\,\mathrm{N\,s}\) in the car’s original direction of travel.</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="2" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> A ball of mass 0.5 kg is moving to the right at 10 m/s. A player kicks the ball so that it moves at 15 m/s in the opposite direction. Determine the magnitude of the impulse exerted on the ball by the player’s foot.</p></div>
+<div data-sheet-slot="impulse-2" style="--space:86mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Question 2">
+<div data-sheet-answer>
+<p>Take right as positive. Initially \(u_x=+10\,\mathrm{m/s}\). The ball leaves the foot travelling to the left, so \(v_x=-15\,\mathrm{m/s}\).</p>
+<p>Use the change in horizontal momentum to find the impulse over the entire contact interval.</p>
+<div class="mathline">\[\begin{aligned}I_x&=\Delta p_x\\&=mv_x-mu_x\\&=m(v_x-u_x)\\&=(0.5\,\mathrm{kg})[(-15)-(+10)]\,\mathrm{m/s}\\&=-12.5\,\mathrm{N\,s}\end{aligned}\]</div>
+<p class="answer"><strong>Answer</strong> The magnitude is \(12.5\,\mathrm{N\,s}\). The negative sign indicates that the impulse acts to the left.</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="3" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> A ball of mass 400 g falls from the roof of a building 10 m above the ground. It strikes the ground and rebounds. The ball is in contact with the ground for 0.01 s, during which the ground exerts an average force of 960 N on it. Determine the maximum height the ball reaches above the ground after rebounding.</p></div>
+<div data-sheet-slot="impulse-3" style="--space:122mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3" data-sheet-label-en="Question 3">
+<div data-sheet-answer>
+<p>Take upward as positive. The mass is \(400\,\mathrm g=0.400\,\mathrm{kg}\). The ball falls from rest. Neglect air resistance.</p>
+<p>Just before impact the ball moves downwards, so choose the negative root.</p>
+<div class="mathline">\[\begin{aligned}v_1^2&=0+2(-g)(-h_1)\\v_1&=-\sqrt{2gh_1}\\&=-\sqrt{2(9.8\,\mathrm{m/s^2})(10\,\mathrm m)}\\&=-14\,\mathrm{m/s}\end{aligned}\]</div>
+<p>During contact the weight of \(3.92\,\mathrm N\) is small compared with the average ground force of \(960\,\mathrm N\). Neglect the impulse of the weight during contact.</p>
+<div class="mathline">\[\begin{aligned}m(v_2-v_1)&\approx F_{\rm av}\Delta t\\v_2&\approx v_1+\frac{F_{\rm av}\Delta t}{m}\\&=-14\,\mathrm{m/s}+\frac{(960\,\mathrm N)(0.01\,\mathrm s)}{0.400\,\mathrm{kg}}\\&=+10\,\mathrm{m/s}\end{aligned}\]</div>
+<p>After the ball leaves the ground, its velocity falls to zero at the highest point.</p>
+<div class="mathline">\[\begin{aligned}0&=v_2^2-2gh_2\\h_2&=\frac{v_2^2}{2g}\\&=\frac{(10\,\mathrm{m/s})^2}{2(9.8\,\mathrm{m/s^2})}\\&\approx5.10\,\mathrm m\end{aligned}\]</div>
+<p class="answer"><strong>Answer</strong> The ball rebounds to a height of approximately \(5.10\,\mathrm m\) above the ground.</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="4" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>4.</strong> A ball of mass 0.4 kg travelling horizontally at 10 m/s is struck by a bat moving in the opposite direction. The graph shows how the force varies with time during contact.</p><figure class="plot plot-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 196" role="img" aria-label="Force rises from zero to 1000 N at 0.02 s and falls to zero at 0.03 s. The ball travels right and rebounds to the left."><g fill="none" text-anchor="middle" font-size="17"><path fill="#fbe0bd" d="M62 162L178 42L236 162Z"/>
+<path stroke="#536265" stroke-dasharray="5 5" d="M62 42H178V162"/>
+<path stroke="#182727" stroke-width="2.6" d="M62 162L178 42L236 162"/>
+<path stroke="#182727" stroke-width="1.5" d="M62 14V162H331M57 42H67M57 102H67M120 158V166M178 158V166M236 158V166M294 158V166"/>
+<text fill="#182727" x="62" y="13">F (N)</text><text fill="#182727" x="30" y="47">1000</text><text fill="#182727" x="35" y="107">500</text><text fill="#182727" x="50" y="168">0</text>
+<text fill="#182727" x="120" y="184">1</text><text fill="#182727" x="178" y="184">2</text><text fill="#182727" x="236" y="184">3</text><text fill="#182727" x="294" y="184">4</text><text fill="#182727" x="383" y="168">t (10⁻² s)</text>
+<path stroke="#263737" stroke-width="2" d="M391 46H443C463 46 463 72 443 72H420"/>
+<path fill="#263737" d="M409 72L429 65L425 72L429 79Z"/>
+<circle cx="380" cy="46" r="11" stroke="#46504c" fill="#f7f4ed"/>
+<path stroke="#ad5347" stroke-width="2" stroke-dasharray="2 1" d="M369 48Q380 48 390 40M371 52Q383 52 391 45"/>
+<path stroke="#43635e" fill="#a9d9ce" d="M460 24Q469 21 478 24L472 133H464Z"/>
+<path stroke="#796041" fill="#eed2aa" d="M464 133H472V180H475V184H461V180H464Z"/>
+<path stroke="#796041" d="M464 145L472 137M464 156L472 148M464 167L472 159M464 178L472 170"/>
+<path stroke="#657675" d="M489 30Q481 55 489 78M498 36Q492 55 498 71M506 43Q502 54 506 64"/></g></svg><figcaption>Figure for Exercise 6.3, Question 4</figcaption></figure>
+<div><p class="part">(a) Calculate the area under the graph. What physical quantity does it represent?</p><p class="part">(b) Determine the impulse exerted by the bat on the ball.</p><p class="part">(c) Determine the velocity of the ball immediately after it is struck.</p></div></div>
+<div data-sheet-slot="impulse-4" style="--space:114mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4" data-sheet-label-en="Question 4">
+<div data-sheet-answer>
+<p>(a) Each time division represents \(10^{-2}\,\mathrm s\). The force returns to zero at division 3, so the triangle has a base of \(0.03\,\mathrm s\).</p>
+<div class="mathline">\[\begin{aligned}A&=\tfrac12\Delta t\,F_{\max}\\&=\tfrac12(0.03\,\mathrm s)(1000\,\mathrm N)\\&=15\,\mathrm{N\,s}\end{aligned}\]</div>
+<p>The area of \(15\,\mathrm{N\,s}\) represents the magnitude of the impulse.</p>
+<p>(b) Take the direction towards the bat as positive. The bat exerts a force to the left, so the impulse is \(15\,\mathrm{N\,s}\) to the left, or \(I_x=-15\,\mathrm{N\,s}\).</p>
+<p>(c) Use the signed impulse to find the final velocity.</p>
+<div class="mathline">\[\begin{aligned}I_x&=m(v_x-u_x)\\v_x&=u_x+\frac{I_x}{m}\\&=10\,\mathrm{m/s}+\frac{-15\,\mathrm{N\,s}}{0.4\,\mathrm{kg}}\\&=-27.5\,\mathrm{m/s}\end{aligned}\]</div>
+<p class="answer"><strong>Answer</strong> (c) The ball travels away from the bat at \(27.5\,\mathrm{m/s}\) to the left.</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="5" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>5.</strong> A box and its contents have a total mass of 4.0 kg. The magnitude of the resultant force acting on the box varies with time as shown in the graph, causing the box to move with non-uniform acceleration.</p><figure class="plot plot-5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196" role="img" aria-label="Resultant force increases linearly from 10 N at zero time through 15 N at 1 s to 20 N at 2 s and remains at 20 N until 4 s."><g fill="none" text-anchor="middle" font-size="17"><text fill="#182727" x="89" y="18">Resultant force (N)</text>
+<path stroke="#182727" stroke-width="1.5" d="M80 26V166H354M75 34H85M75 78H85M75 100H85M75 122H85M140 162V170M200 162V170M320 162V170"/>
+<path stroke="#536265" stroke-dasharray="5 5" d="M80 100H140V166M200 166V78M320 166V78"/>
+<path stroke="#182727" stroke-width="2.6" d="M80 122L200 78H320"/>
+<text fill="#182727" x="60" y="40">30</text><text fill="#182727" x="60" y="84">20</text><text fill="#182727" x="60" y="106">15</text><text fill="#182727" x="60" y="128">10</text><text fill="#182727" x="66" y="172">0</text>
+<text fill="#182727" x="140" y="188">1</text><text fill="#182727" x="200" y="188">2</text><text fill="#182727" x="320" y="188">4</text><text fill="#182727" x="395" y="172">Time (s)</text></g></svg><figcaption>Figure for Exercise 6.3, Question 5</figcaption></figure>
+<div><p class="part">At \(t=0\), the box is moving at 10 m/s in the direction of the resultant force. Determine the following.</p><p class="part">(a) The areas under the graph from 0 to 2 s and from 2 to 4 s. What does each area represent?</p><p class="part">(b) The speed of the box at \(t=4\,\mathrm{s}\).</p><p class="part">(c) The magnitude of its acceleration at \(t=1\,\mathrm{s}\).</p></div></div>
+<div data-sheet-slot="impulse-5" style="--space:115mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 5" data-sheet-label-en="Question 5">
+<div data-sheet-answer>
+<p>(a) Take the direction of the resultant force as positive. The area from 0 to 2 s is a trapezium. From 2 to 4 s it is a rectangle.</p>
+<div class="mathline">\[\begin{aligned}I_{0,2}&=\tfrac12(F_0+F_2)(t_2-t_0)\\&=\tfrac12(10+20)\,\mathrm N(2\,\mathrm s)\\&=30\,\mathrm{N\,s}\\I_{2,4}&=F_2(t_4-t_2)\\&=(20\,\mathrm N)(4-2)\,\mathrm s\\&=40\,\mathrm{N\,s}\end{aligned}\]</div>
+<p>The areas give the impulses over the two intervals, \(30\) and \(40\,\mathrm{N\,s}\), respectively.</p>
+<p>(b) Add the impulses before calculating the final velocity.</p>
+<div class="mathline">\[\begin{aligned}m(v-u)&=I_{0,2}+I_{2,4}\\v&=u+\frac{I_{0,2}+I_{2,4}}{m}\\&=10\,\mathrm{m/s}+\frac{(30+40)\,\mathrm{N\,s}}{4.0\,\mathrm{kg}}\\&=27.5\,\mathrm{m/s}\end{aligned}\]</div>
+<p>The speed at 4 s is \(27.5\,\mathrm{m/s}\).</p>
+<p>(c) At \(t=1\,\mathrm s\) the height of the graph gives a resultant force of \(15\,\mathrm N\). Apply Newton’s second law.</p>
+<div class="mathline">\[\begin{aligned}F_{\rm net}&=ma\\a&=\frac{F_{\rm net}}{m}\\&=\frac{15\,\mathrm N}{4.0\,\mathrm{kg}}\\&=3.75\,\mathrm{m/s^2}\end{aligned}\]</div>
+<p class="answer"><strong>Answer</strong> (c) The magnitude of the acceleration at 1 s is \(3.75\,\mathrm{m/s^2}\).</p>
+</div></div>
+</article>
+</main>
+</body></html>

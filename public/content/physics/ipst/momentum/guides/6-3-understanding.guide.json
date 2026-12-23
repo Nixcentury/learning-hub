@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-3-understanding",
+    "revision": "2026-12-23-1",
+    "sha256": "a982ff3322477572e6ce1c465efc2a1d10ad5f07d4ed2d29782540584dc642bd"
+  },
+  "title": {
+    "th": "คำถามตรวจสอบความเข้าใจ 6.3 · การดล",
+    "en": "6.3 Check Your Understanding · Impulse"
+  },
+  "prerequisites": {
+    "th": "โมเมนตัมเป็นเวกเตอร์ ทบทวนกฎการเคลื่อนที่ข้อที่สองของนิวตัน",
+    "en": "Recall momentum as a vector and Newton’s second law."
+  },
+  "goal": {
+    "th": "อธิบายผลของแรงและช่วงเวลาที่แรงกระทำต่อการดล",
+    "en": "Explain how force and duration determine impulse."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "ทิศของการดล",
+        "en": "Direction of impulse"
+      },
+      "summary": {
+        "th": "ระบุแรงที่กระทำ\nเปรียบเทียบทิศของเวกเตอร์",
+        "en": "Identify the force.\nCompare the vector directions."
+      },
+      "story": {
+        "th": "ลองนึกถึงลูกบอลที่ยังกลิ้งไปข้างหน้าแต่กำลังช้าลง",
+        "en": "Picture a ball rolling forwards while slowing down."
+      },
+      "action": {
+        "th": "วาดลูกศรแทนความเร็วและการเปลี่ยนความเร็วแยกกัน",
+        "en": "Draw separate arrows for velocity and change in velocity."
+      },
+      "after": {
+        "th": "ตรวจว่าลูกศรใดชี้ตามแรงลัพธ์",
+        "en": "Check which arrows point along the resultant force."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "แรงลัพธ์ชี้ตามความเร็วเสมอหรือไม่",
+          "en": "Must the resultant force point along the velocity?"
+        },
+        "answer": {
+          "th": "ไม่ ขณะเบรกแรงลัพธ์อาจสวนกับความเร็ว",
+          "en": "No. During braking it can oppose the velocity."
+        }
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "เวลาในการหยุด",
+        "en": "Stopping time"
+      },
+      "summary": {
+        "th": "เปรียบเทียบโมเมนตัมก่อนและหลัง\nพิจารณาช่วงเวลาที่แรงกระทำ",
+        "en": "Compare initial and final momenta.\nConsider how long the force acts."
+      },
+      "story": {
+        "th": "จักรยานสองคันหยุดพร้อมกันได้แม้เริ่มเบรกคนละเวลา",
+        "en": "Two bicycles can stop together even if one starts braking earlier."
+      },
+      "action": {
+        "th": "กำหนดโมเมนตัมเริ่มต้นให้เท่ากัน แล้วลองลดเวลาเบรกลงครึ่งหนึ่ง",
+        "en": "Fix the initial momentum and halve the braking time."
+      },
+      "after": {
+        "th": "อธิบายว่าปริมาณใดต้องเปลี่ยนเพื่อให้รถหยุดเหมือนเดิม",
+        "en": "Explain what must change to bring the bicycle to rest."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เมื่อการดลเท่าเดิมแต่ใช้เวลาครึ่งหนึ่ง แรงเฉลี่ยเปลี่ยนอย่างไร",
+          "en": "For a fixed impulse, what happens if the duration halves?"
+        },
+        "answer": {
+          "th": "ขนาดของแรงเฉลี่ยเพิ่มเป็นสองเท่า",
+          "en": "The average force doubles."
+        }
+      }
+    }
+  ],
+  "finish": {
+    "th": "อธิบายการเบรกโดยแยกแรงเฉลี่ยออกจากการดล",
+    "en": "Distinguish average force from impulse when explaining braking."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "ถ้าแรงคงตัวกระทำนานขึ้นสองเท่า การดลเปลี่ยนอย่างไร",
+      "en": "What if a constant force acts for twice as long?"
+    },
+    "answer": {
+      "th": "ขนาดเพิ่มสองเท่า ทิศคงเดิม",
+      "en": "Its impulse doubles in magnitude with no change in direction."
+    }
+  }
+}

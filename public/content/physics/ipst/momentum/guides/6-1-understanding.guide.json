@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-1-understanding",
+    "revision": "2026-12-23-1",
+    "sha256": "600f7efb4a0ea6ff77abf9abe39a0718855381dafd43daa27e33032a347269c4"
+  },
+  "title": {
+    "th": "คำถามตรวจสอบความเข้าใจ 6.1 · โมเมนตัม",
+    "en": "6.1 Check Your Understanding · Momentum"
+  },
+  "prerequisites": {
+    "th": "ทวนความแตกต่างระหว่างอัตราเร็วกับความเร็ว",
+    "en": "Review the distinction between speed and velocity."
+  },
+  "goal": {
+    "th": "เปรียบเทียบโมเมนตัมโดยพิจารณามวล อัตราเร็ว และทิศทาง",
+    "en": "Compare momenta using mass, speed and direction."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "ขนาดและทิศทาง",
+        "en": "Magnitude and direction"
+      },
+      "summary": {
+        "th": "โมเมนตัมมีทิศเดียวกับความเร็ว\nสำหรับมวลคงตัว การเปลี่ยนทิศของความเร็วทำให้โมเมนตัมเปลี่ยน",
+        "en": "Momentum points in the direction of velocity.\nFor a fixed mass, a change in direction changes the momentum."
+      },
+      "story": {
+        "th": "ลองนึกถึงรถที่กำลังเลี้ยวโดยมาตรวัดอัตราเร็วอ่านค่าเดิม",
+        "en": "Imagine a car turning with a steady speedometer reading."
+      },
+      "action": {
+        "th": "วาดลูกศรแสดงทิศการเคลื่อนที่สองกรณีแล้วตอบข้อ 1–2",
+        "en": "Sketch arrows for two directions and answer questions 1 and 2."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "รถเลี้ยวแล้วปริมาณใดเปลี่ยนแม้อัตราเร็วคงตัว",
+          "en": "What changes when the car turns at constant speed?"
+        },
+        "answer": {
+          "th": "ทิศของความเร็วและโมเมนตัม",
+          "en": "The directions of velocity and momentum."
+        }
+      },
+      "after": {
+        "th": "บอกเงื่อนไขที่ทำให้โมเมนตัมคงตัว",
+        "en": "State when momentum remains constant."
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "การเปรียบเทียบขนาด",
+        "en": "Comparing magnitudes"
+      },
+      "summary": {
+        "th": "เมื่ออัตราเร็วเท่ากัน ขนาดโมเมนตัมแปรผันตรงกับมวล\nเมื่อมวลเท่ากัน พลังงานจลน์แปรผันตรงกับกำลังสองของขนาดโมเมนตัม",
+        "en": "At equal speeds, momentum magnitude is proportional to mass.\nAt equal masses, kinetic energy is proportional to the square of momentum magnitude."
+      },
+      "story": {
+        "th": "ชี้ให้เห็นว่าข้อ 3 และ 4 กำหนดปริมาณคงตัวต่างกัน",
+        "en": "Which quantity is held constant in each comparison?"
+      },
+      "action": {
+        "th": "ตั้งอัตราส่วนในข้อ 3 แล้วกำจัดอัตราเร็วในข้อ 4",
+        "en": "Set up the ratio in question 3 and eliminate speed in question 4."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้ามวลคงเดิมและอัตราเร็วเพิ่มเป็นสองเท่า พลังงานจลน์เปลี่ยนอย่างไร",
+          "en": "At fixed mass, what happens to kinetic energy when speed doubles?"
+        },
+        "answer": {
+          "th": "เพิ่มเป็นสี่เท่า",
+          "en": "It quadruples."
+        }
+      },
+      "after": {
+        "th": "ลองกลับลำดับอัตราส่วนของนกทั้งสองแล้วตรวจผล",
+        "en": "Reverse the ratio for the two birds and check your result."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ระบุว่ากำลังเปรียบเทียบเวกเตอร์หรือขนาดของเวกเตอร์",
+    "en": "State whether you are comparing vectors or their magnitudes."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "วัตถุเดิมกลับทิศโดยมีอัตราเร็วเท่าเดิม ปริมาณใดคงเดิม",
+      "en": "An object reverses direction at the same speed. What stays unchanged?"
+    },
+    "answer": {
+      "th": "ขนาดโมเมนตัมและพลังงานจลน์คงเดิม แต่โมเมนตัมกลับทิศ",
+      "en": "Momentum magnitude and kinetic energy stay unchanged, but momentum reverses direction."
+    }
+  }
+}

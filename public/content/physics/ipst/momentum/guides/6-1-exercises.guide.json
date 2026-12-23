@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-1-exercises",
+    "revision": "2026-12-23-1",
+    "sha256": "266771131e9e92d79883d9ea8111007350542e08b240f8648233b9b0f8b6355e"
+  },
+  "title": {
+    "th": "แบบฝึกหัด 6.1 · โมเมนตัม",
+    "en": "6.1 Exercises · Momentum"
+  },
+  "prerequisites": {
+    "th": "ทวนการแปลงหน่วยและการเคลื่อนที่ด้วยความเร่งคงตัว",
+    "en": "Review unit conversion and motion with constant acceleration."
+  },
+  "goal": {
+    "th": "คำนวณโมเมนตัมและโมเมนตัมรวมพร้อมระบุทิศทาง",
+    "en": "Calculate individual and total momenta and state their directions."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "หน่วยเอสไอ",
+        "en": "SI units"
+      },
+      "summary": {
+        "th": "ใช้มวลในหน่วย kg และอัตราเร็วในหน่วย m/s\nโมเมนตัมมีหน่วย kg·m/s และมีทิศเดียวกับความเร็ว",
+        "en": "Use mass in kg and speed in m/s.\nMomentum is measured in kg·m/s and points along the velocity."
+      },
+      "story": {
+        "th": "เปรียบเทียบสิ่งที่ถามในข้อ 1 กับข้อ 2",
+        "en": "Compare what questions 1 and 2 ask for."
+      },
+      "action": {
+        "th": "แปลงหน่วยก่อนคูณ ตรวจว่าต้องตอบทิศด้วยหรือไม่",
+        "en": "Convert units before multiplying. Check whether a direction is required."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เปลี่ยน km/h เป็น m/s อย่างไร",
+          "en": "How do you convert km/h to m/s?"
+        },
+        "answer": {
+          "th": "คูณด้วย 1000 แล้วหารด้วย 3600",
+          "en": "Multiply by 1000 and divide by 3600."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่าคำตอบข้อ 2 มีทิศทางกำกับ",
+        "en": "Check that the answer to question 2 includes a direction."
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "การรวมและเปรียบเทียบ",
+        "en": "Adding and comparing momenta"
+      },
+      "summary": {
+        "th": "การรวมโมเมนตัมต้องใช้ทิศบวกเดียวกัน\nการเปรียบเทียบขนาดใช้ค่าไม่ติดลบ",
+        "en": "Use a common positive direction when adding momenta.\nCompare magnitudes using non-negative values."
+      },
+      "story": {
+        "th": "นักฟุตบอลวิ่งสวนทางกัน จะรวมขนาดตรง ๆ ได้หรือไม่",
+        "en": "Can the magnitudes simply be added when the players run in opposite directions?"
+      },
+      "action": {
+        "th": "ระบุเครื่องหมายของแต่ละคน แล้วตั้งสมการเปรียบเทียบรถสองคัน",
+        "en": "Assign a sign to each player’s momentum, then equate the vehicle momentum magnitudes."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "โมเมนตัมรวมเป็นลบหมายถึงอะไร",
+          "en": "What does a negative total momentum component mean?"
+        },
+        "answer": {
+          "th": "โมเมนตัมรวมชี้ตรงข้ามทิศบวก",
+          "en": "The total momentum points opposite to the positive direction."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่ารถที่เบากว่าต้องเคลื่อนที่เร็วกว่าเพราะเหตุใด",
+        "en": "Explain why the lighter vehicle must travel faster."
+      }
+    },
+    {
+      "id": "part-5",
+      "title": {
+        "th": "การเคลื่อนที่แนวดิ่ง",
+        "en": "Vertical motion"
+      },
+      "summary": {
+        "th": "เมื่อกำหนดให้ทิศขึ้นเป็นบวก ความเร่งโน้มถ่วงมีองค์ประกอบ −g\nหาองค์ประกอบความเร็ว ณ เวลาที่โจทย์ถามก่อนคูณด้วยมวล",
+        "en": "With upwards positive, the acceleration component is −g.\nFind the velocity at the specified instant before multiplying by the mass."
+      },
+      "story": {
+        "th": "แยกความเร็วขณะปล่อยออกจากความเร็วในเวลาที่ถาม",
+        "en": "Distinguish the launch velocity from the velocity at the specified instant."
+      },
+      "action": {
+        "th": "หาเครื่องหมายของความเร็วและแปลเป็นทิศทาง",
+        "en": "Determine the sign of the velocity and interpret the direction."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-5"
+          },
+          "label": {
+            "th": "ข้อ 5",
+            "en": "Question 5"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ที่จุดสูงสุด โมเมนตัมเป็นเท่าใด",
+          "en": "What is the momentum at the highest point?"
+        },
+        "answer": {
+          "th": "เป็นศูนย์เพราะความเร็วเป็นศูนย์ชั่วขณะ",
+          "en": "It is zero because the stone is momentarily at rest."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่าขนาดเป็นบวกและระบุทิศแยกต่างหาก",
+        "en": "Check that the magnitude is positive and give the direction separately."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจหน่วย ขนาด และทิศทางตามคำถามแต่ละข้อ",
+    "en": "Check the units, magnitude and direction required in each question."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "วัตถุสองชิ้นมีโมเมนตัมขนาดเท่ากัน โมเมนตัมรวมเป็นศูนย์เมื่อใด",
+      "en": "Two objects have momenta of equal magnitude. When is their total momentum zero?"
+    },
+    "answer": {
+      "th": "เมื่อโมเมนตัมทั้งสองมีทิศตรงข้ามกัน",
+      "en": "When their momenta point in opposite directions."
+    }
+  }
+}

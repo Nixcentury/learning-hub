@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-3-exercises",
+    "revision": "2026-12-23-1",
+    "sha256": "5ef1779b9f11157977218a707183b03f5ae4904274249dade1f1d750a22af30e"
+  },
+  "title": {
+    "th": "แบบฝึกหัด 6.3 · การดล",
+    "en": "6.3 Exercises · Impulse"
+  },
+  "prerequisites": {
+    "th": "ทบทวนการตกแบบเสรี การเปลี่ยนโมเมนตัม และพื้นที่ของรูปเรขาคณิต",
+    "en": "Review free fall, change in momentum and areas of plane figures."
+  },
+  "goal": {
+    "th": "เลือกวิธีหาการดลจากข้อมูลแรง เวลา ความเร็ว หรือกราฟ",
+    "en": "Determine impulse from force and time, velocities or a force–time graph."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "ก่อนและหลังชน",
+        "en": "Before and after impact"
+      },
+      "summary": {
+        "th": "เลือกทิศบวกและแปลงหน่วย\nแยกช่วงสัมผัสออกจากช่วงเคลื่อนที่อิสระ",
+        "en": "Choose a positive direction and convert units.\nSeparate contact from free flight."
+      },
+      "story": {
+        "th": "ลูกบอลกลับทิศได้ในช่วงเวลาสั้นมาก",
+        "en": "A ball can reverse direction in a very short time."
+      },
+      "action": {
+        "th": "เขียนความเร็วพร้อมเครื่องหมายก่อนและหลังชน ในข้อ 3 วาดแยกช่วงตก ช่วงสัมผัส และช่วงกระดอน",
+        "en": "Write signed velocities before and after impact. For Question 3 sketch the fall, contact and rebound separately."
+      },
+      "after": {
+        "th": "ตรวจว่าขนาดเป็นบวกและอธิบายทิศด้วยคำพูด",
+        "en": "Check that magnitudes are positive and state directions in words."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้ากำหนดให้ขึ้นเป็นบวก ความเร็วก่อนกระทบพื้นมีเครื่องหมายใด",
+          "en": "With upward positive, what sign has the velocity just before impact?"
+        },
+        "answer": {
+          "th": "ลบ เพราะลูกบอลเคลื่อนที่ลง",
+          "en": "Negative, because the ball is moving downwards."
+        }
+      }
+    },
+    {
+      "id": "part-4",
+      "title": {
+        "th": "อ่านกราฟแรงกับเวลา",
+        "en": "Reading force–time graphs"
+      },
+      "summary": {
+        "th": "ดูหน่วยบนแกนเวลา\nแยกพื้นที่ตามช่วงที่ความชันเปลี่ยน",
+        "en": "Check the time scale.\nSplit the area where the slope changes."
+      },
+      "story": {
+        "th": "กราฟเดียวกันบอกได้ทั้งแรง ณ ขณะหนึ่งและการดลตลอดช่วงเวลา",
+        "en": "One graph gives both instantaneous force and impulse over an interval."
+      },
+      "action": {
+        "th": "ทำเครื่องหมายฐานและความสูงของแต่ละรูป จากนั้นกำหนดทิศของการดล",
+        "en": "Mark the base and height of each shape, then assign the direction of impulse."
+      },
+      "after": {
+        "th": "ตรวจหน่วยของพื้นที่และหน่วยของค่าที่อ่านจากแกนตั้ง",
+        "en": "Check the units of the area and of the vertical axis."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-5"
+          },
+          "label": {
+            "th": "ข้อ 5",
+            "en": "Question 5"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้าต้องการความเร่ง ณ ขณะหนึ่ง ต้องอ่านค่าใด",
+          "en": "What should you read to find instantaneous acceleration?"
+        },
+        "answer": {
+          "th": "อ่านแรงลัพธ์ขณะนั้นแล้วหารด้วยมวล",
+          "en": "Read the resultant force at that instant and divide by mass."
+        }
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจว่าทิศของการเปลี่ยนโมเมนตัมตรงกับทิศของการดล",
+    "en": "Check that momentum change points along the impulse."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "พื้นที่ใต้กราฟแรงกับเวลามีหน่วยใด",
+      "en": "What is the unit of area under a force–time graph?"
+    },
+    "answer": {
+      "th": "นิวตัน วินาที เทียบเท่ากิโลกรัม เมตรต่อวินาที",
+      "en": "The newton second, equivalent to the kilogram metre per second."
+    }
+  }
+}

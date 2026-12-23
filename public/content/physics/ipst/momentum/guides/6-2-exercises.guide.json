@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-2-exercises",
+    "revision": "2026-12-23-1",
+    "sha256": "64b63ea33dc297076bd63616238803a79124f940c70e1b07bdc779b8e97e88a1"
+  },
+  "title": {
+    "th": "แบบฝึกหัด 6.2 · แรงและการเปลี่ยนโมเมนตัม",
+    "en": "6.2 Exercises · Force and Change in Momentum"
+  },
+  "prerequisites": {
+    "th": "ทวนการกำหนดทิศบวกและกฎการเคลื่อนที่ข้อที่สามของนิวตัน",
+    "en": "Review sign conventions and Newton’s third law."
+  },
+  "goal": {
+    "th": "เลือกแรงที่กระทำต่อวัตถุที่พิจารณา แล้วหาโมเมนตัมที่เปลี่ยน แรงเฉลี่ย หรือเวลาชน",
+    "en": "Identify the force acting on the chosen object and calculate a change in momentum, an average force or a contact time."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "กระดอนกลับกับหยุดนิ่ง",
+        "en": "Rebounding and coming to rest"
+      },
+      "summary": {
+        "th": "เมื่อกระดอนกลับ ความเร็วเปลี่ยนเครื่องหมาย เมื่อหยุด ความเร็วสุดท้ายเป็นศูนย์\nนำโมเมนตัมที่เปลี่ยนไปหารด้วยเวลาจึงได้แรงลัพธ์เฉลี่ย",
+        "en": "On rebound the velocity changes sign. On stopping the final velocity is zero.\nDivide the change in momentum by the elapsed time to find the average net force."
+      },
+      "story": {
+        "th": "เปรียบเทียบวัตถุที่เด้งกลับกับลูกฟุตบอลที่ผู้รักษาประตูรับไว้",
+        "en": "Compare a rebounding object with a football caught by a goalkeeper."
+      },
+      "action": {
+        "th": "เขียนความเร็วก่อนและหลังในข้อ 1–2 พร้อมเครื่องหมาย",
+        "en": "Write the signed initial and final velocities for questions 1 and 2."
+      },
+      "after": {
+        "th": "ระบุว่าแรงที่คำนวณจากโมเมนตัมของลูกบอลกระทำต่อใคร",
+        "en": "Identify which body experiences the force calculated from the ball’s momentum."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "change-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "change-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้าอัตราเร็วเท่าเดิมแต่ทิศกลับกัน การเปลี่ยนโมเมนตัมเป็นศูนย์หรือไม่",
+          "en": "Is the change in momentum zero when the speed is unchanged but the direction is reversed?"
+        },
+        "answer": {
+          "th": "ไม่ ขนาดของการเปลี่ยนโมเมนตัมเป็นสองเท่าของขนาดโมเมนตัมเดิม",
+          "en": "No. Its magnitude is twice the initial momentum magnitude."
+        }
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "เวลาชนและแรงคู่ปฏิกิริยา",
+        "en": "Contact time and interaction forces"
+      },
+      "summary": {
+        "th": "ในข้อ 3 ใช้แรงที่ผนังกระทำต่อลูกกลมกับการเปลี่ยนโมเมนตัมของลูกกลม\nในข้อ 4 ข. ต้องกลับทิศแรงเพื่อหาแรงที่วัตถุกระทำต่อกำแพง",
+        "en": "In question 3, use the force on the sphere with the sphere’s change in momentum.\nIn question 4(b), reverse the force on the object to obtain the force on the wall."
+      },
+      "story": {
+        "th": "ขีดเส้นใต้ชื่อผู้กระทำแรงและผู้รับแรงในแต่ละข้อ",
+        "en": "Underline the body exerting each force and the body experiencing it."
+      },
+      "action": {
+        "th": "จัดรูปหาเวลาในข้อ 3 แล้วใช้คำตอบข้อ 4 ก. คำนวณแรงในข้อ 4 ข.",
+        "en": "Rearrange for time in question 3. Use the result of 4(a) to find the force in 4(b)."
+      },
+      "after": {
+        "th": "ตรวจว่าเวลาเป็นบวกและแรงที่ตอบกระทำต่อวัตถุที่โจทย์ถาม",
+        "en": "Check that time is positive and that the force acts on the requested body."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "change-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "change-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ทำไมแรงทั้งคู่จึงไม่หักล้างกันบนลูกกลม",
+          "en": "Why do the two forces not cancel on the sphere?"
+        },
+        "answer": {
+          "th": "เพราะแรงหนึ่งกระทำต่อลูกกลม อีกแรงกระทำต่อผนัง",
+          "en": "One acts on the sphere and the other on the wall."
+        }
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจหน่วย kg·m/s, N และ s พร้อมทิศของแรงที่ต้องการ",
+    "en": "Check kg·m/s, N and s, and the direction of the requested force."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "ถ้าโมเมนตัมเปลี่ยนเท่าเดิมแต่เวลาชนเพิ่มเป็นสองเท่า ขนาดแรงเฉลี่ยเปลี่ยนอย่างไร",
+      "en": "For the same change in momentum, what happens to the average force magnitude if the contact time doubles?"
+    },
+    "answer": {
+      "th": "ลดเหลือครึ่งหนึ่ง",
+      "en": "It is halved."
+    }
+  }
+}

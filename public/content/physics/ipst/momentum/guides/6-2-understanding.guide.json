@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-2-understanding",
+    "revision": "2026-12-23-1",
+    "sha256": "1ada6bd033aa978331e683897412c5ac783bd97b5efc4e79707619e10d7deb54"
+  },
+  "title": {
+    "th": "คำถามตรวจสอบความเข้าใจ 6.2 · แรงและการเปลี่ยนโมเมนตัม",
+    "en": "6.2 Check Your Understanding · Force and Change in Momentum"
+  },
+  "prerequisites": {
+    "th": "ทวนโมเมนตัมในฐานะปริมาณเวกเตอร์และการลบเวกเตอร์",
+    "en": "Review momentum as a vector and the subtraction of vectors."
+  },
+  "goal": {
+    "th": "อธิบายผลของแรงลัพธ์ต่อขนาดและทิศของโมเมนตัม",
+    "en": "Explain how a net force affects the magnitude and direction of momentum."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "แรงกับทิศการเปลี่ยนโมเมนตัม",
+        "en": "Force and the direction of the change in momentum"
+      },
+      "summary": {
+        "th": "หา Δp จากโมเมนตัมสุดท้ายลบโมเมนตัมเริ่มต้นแบบเวกเตอร์\nเมื่อ Δp ไม่เป็นศูนย์ ทิศของ Δp ตรงกับทิศแรงลัพธ์เฉลี่ย",
+        "en": "Subtract the initial momentum vector from the final one to find Δp.\nA non-zero Δp points in the direction of the average net force."
+      },
+      "story": {
+        "th": "รถกำลังเบรกแต่ยังเคลื่อนไปข้างหน้า ลูกศรใดควรชี้ไปข้างหลัง",
+        "en": "A car brakes while moving forwards. Which arrows should point backwards?"
+      },
+      "action": {
+        "th": "แยกลูกศรโมเมนตัมออกจากลูกศรการเปลี่ยนโมเมนตัมแล้วตอบข้อ 1–2",
+        "en": "Draw separate arrows for momentum and its change, then answer questions 1 and 2."
+      },
+      "after": {
+        "th": "อธิบายว่าทำไมรถที่เลี้ยวจึงมีโมเมนตัมเปลี่ยนได้",
+        "en": "Explain why a turning car can change its momentum."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "change-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "change-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้ามีหลายแรงต้องพิจารณาแรงใด",
+          "en": "Which force matters when several forces act?"
+        },
+        "answer": {
+          "th": "แรงลัพธ์จากการรวมแรงทั้งหมดแบบเวกเตอร์",
+          "en": "The net force, found by adding all the forces as vectors."
+        }
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "อัตราเร็วและการตกแบบเสรี",
+        "en": "Speed and free fall"
+      },
+      "summary": {
+        "th": "เมื่อมวลคงตัว ขนาดโมเมนตัมแปรผันตามอัตราเร็ว ส่วนพลังงานจลน์แปรผันตามอัตราเร็วยกกำลังสอง\nในการตกแบบเสรี แรงโน้มถ่วงทำให้โมเมนตัมเปลี่ยนในทิศลง",
+        "en": "At constant mass, momentum magnitude varies with speed and kinetic energy with speed squared.\nIn free fall, gravity produces a downward change in momentum."
+      },
+      "story": {
+        "th": "เปรียบเทียบลูกบอลที่เพิ่งถูกโยนขึ้นกับลูกบอลที่กำลังตกลงมา",
+        "en": "Compare a ball just after it is thrown upwards with one that is falling."
+      },
+      "action": {
+        "th": "ลองเพิ่มอัตราเร็วเป็นสองเท่าในข้อ 3 แล้วระบุแรงที่กระทำในข้อ 4",
+        "en": "Double the speed in question 3, then identify the force in question 4."
+      },
+      "after": {
+        "th": "ตรวจว่าคำตอบแยกทิศของการเคลื่อนที่กับทิศของแรงได้",
+        "en": "Check that your answer distinguishes motion from the direction of the force."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "change-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "change-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ที่จุดสูงสุดของการโยนขึ้นในแนวดิ่ง แรงโน้มถ่วงหายไปหรือไม่",
+          "en": "Does gravity vanish at the highest point of a vertical throw?"
+        },
+        "answer": {
+          "th": "ไม่ แรงโน้มถ่วงยังคงมีทิศลง",
+          "en": "No. The gravitational force still acts downwards."
+        }
+      }
+    }
+  ],
+  "finish": {
+    "th": "แยกให้ชัดว่ากำลังพิจารณาโมเมนตัม ขนาดโมเมนตัม หรือการเปลี่ยนโมเมนตัม",
+    "en": "Distinguish momentum, its magnitude and its change."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "อัตราเร็วคงตัวรับประกันว่าโมเมนตัมคงตัวหรือไม่",
+      "en": "Does constant speed guarantee constant momentum?"
+    },
+    "answer": {
+      "th": "ไม่ ถ้าทิศการเคลื่อนที่เปลี่ยน โมเมนตัมก็เปลี่ยน",
+      "en": "No. A change of direction changes momentum."
+    }
+  }
+}

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/6-2-understanding.guide.json" data-sheet-revision="2026-12-23-1"
+ data-print-blank-sizing="preset" data-print-subject-th="ฟิสิกส์" data-print-subject-en="Physics"
+ data-print-chapter-th="โมเมนตัมและการชน" data-print-chapter-en="Momentum and Collisions"
+ data-print-topic-th="แรงและการเปลี่ยนโมเมนตัม" data-print-topic-en="Force and Change in Momentum"
+ data-print-work-th="คำถามตรวจสอบความเข้าใจ 6.2" data-print-work-en="6.2 Check Your Understanding">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คำถามตรวจสอบความเข้าใจ 6.2 · แรงและการเปลี่ยนโมเมนตัม / 6.2 Check Your Understanding · Force and Change in Momentum</title>
+<link rel="stylesheet" href="../../../../shared/learning-sheet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f5f4; color: #26363a; font: 16px/1.62 "Noto Sans Thai", "Noto Sans", Tahoma, sans-serif; }
+  .practice { width: min(100%, 800px); margin: 0 auto; padding: 20px 22px 36px; }
+  .practice-banner { border-top: 5px solid #17665f; background: #fff; padding: 16px 21px 18px; }
+  .practice h1, .practice h2, .practice h3 { margin: 0; line-height: 1.35; color: #154b48; }
+  .practice h1 { font-size: clamp(21px, 5vw, 31px); }
+  .practice h2 { margin: 25px 0 10px; font-size: 21px; }
+  .practice h3 { margin-bottom: 6px; font-size: 17px; }
+  .practice p { margin: 5px 0; overflow-wrap: anywhere; }
+  .practice .student-fields { font-size: 13px; display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .student-fields span { flex: 1; }
+  .student-fields span + span { flex: 0 1 33%; }
+  .student-fields b { display: inline-block; min-width: 60%; margin-inline-start: 5px; border-bottom: 1px solid #829995; }
+  .practice-note { color: #405854; font-size: 0.94em; }
+  .practice-problem { background: #fff; padding: 15px 18px 18px; margin-block: 10px 13px; border: 1px solid #d3dfdd; border-radius: 9px; min-width: 0; }
+  .practice-prompt > ol { margin: 5px 0 5px; padding-inline-start: 24px; }
+  .practice-prompt > ol > li { padding-inline-start: 2px; margin: 2px 0; }
+  .practice .mathline { margin: 5px 0; min-width: 0; }
+  .mathline mjx-container[display="true"] { text-align: left !important; margin: .25em 0 !important; }
+  .practice [data-hub-math] mjx-container > svg { max-width: 100% !important; height: auto !important; }
+  .practice [data-sheet-slot] { --sheet-width: 100%; --sheet-print-height: 19mm; margin-top: 7px; }
+  .practice [data-sheet-answer] { padding: 2px 2px 4px; min-width: 0; }
+  .practice .method { color: #154b48; font-weight: 650; }
+  @media (max-width: 550px) {
+    .practice { padding: 9px 8px 20px; }
+    .practice-banner, .practice-problem { padding: 11px 10px; }
+    .practice { font-size: 15px; }
+      }
+  html[data-hub-print-snapshot] body { background: #fff; }
+  html[data-hub-print-snapshot] .practice { width: auto; padding: 0; font-size: 10pt; line-height: 1.42; }
+  html[data-hub-print-snapshot] .practice-banner { padding: 0 0 5px; border: 0; }
+  html[data-hub-print-snapshot] .practice h1,
+  html[data-hub-print-snapshot] .practice h2,
+  html[data-hub-print-snapshot] .practice h3 { font-size: 11pt; }
+  html[data-hub-print-snapshot] .practice h2 { margin: 9px 0 4px; }
+  html[data-hub-print-snapshot] .practice .student-fields { font-size: 8pt; }
+  html[data-hub-print-snapshot] .practice-problem { border: 0; border-top: 1px solid #cbd0cc; border-radius: 0; padding: 6px 0 1px; margin: 3px 0; }
+  html[data-hub-print-snapshot] .practice :is(th, td, .student-fields b) { border-color: #cbd0cc; }
+  .practice-prompt > ol { list-style: none; padding-inline-start: 0; }
+  .part-label { color: #154b48; font-weight: 650; margin-inline-end: 3px; }
+.practice .step {break-inside:avoid}
+.practice .step b {margin-right:6px}
+.practice .source {color:#465754;font-size:.9em}
+.practice .prompt {margin:0;padding-left:1.6em;text-indent:-1.6em}
+.practice .prompt [data-hub-math] {text-indent:0}
+.practice .part {margin:1px 0 0 2em}
+.practice .answer {color:#154b48}
+.practice .mathline {break-inside:avoid}
+html[data-hub-print-snapshot] .practice [data-hub-math="display"] {padding:1px 0;margin:0}
+html[data-hub-print-snapshot] .practice .mathline {margin:2px 0}
+html[data-hub-print-snapshot] .practice p {margin-block:2px}
+html[data-hub-print-snapshot] .practice [data-sheet-slot] {--sheet-print-height:0mm;margin-block:3px}
+html[data-hub-print-snapshot] .practice [data-sheet-answer] {padding:0}
+html[data-hub-print-snapshot] .practice .practice-problem {padding-top:4px}
+html[data-hub-print-snapshot] .practice .source {font-size:10pt;color:inherit}
+html[data-hub-print-snapshot] .practice .answer {color:inherit}
+html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-sheet-slot] {--sheet-print-height:var(--space)}
+@media(max-width:520px){.practice{padding:8px}.practice-problem,.practice-banner{padding:12px}}
+</style>
+</head><body>
+<main class="practice" data-content-lang="th" lang="th">
+<header class="practice-banner" data-print-keep>
+<h1>คำถามตรวจสอบความเข้าใจ 6.2 · แรงและการเปลี่ยนโมเมนตัม</h1>
+<p class="student-fields"><span>ชื่อ<b>&nbsp;</b></span><span>ห้อง<b>&nbsp;</b></span></p>
+<p class="source">ที่มา สสวท. หนังสือเรียนฟิสิกส์ เล่ม 2 บทที่ 6 หน้า 160</p>
+</header>
+<article class="practice-problem" data-problem="1" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> แรงทำให้โมเมนตัมของวัตถุเปลี่ยนได้อย่างไร</p></div>
+<div data-sheet-slot="change-1" style="--space:40mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1" data-sheet-label-en="Question 1">
+<div data-sheet-answer>
+<p>พิจารณาแรงลัพธ์เฉลี่ยที่กระทำต่อวัตถุในช่วงเวลาหนึ่ง จากกฎการเคลื่อนที่ข้อที่สองของนิวตัน</p>
+<div class="mathline">\[\begin{aligned}\vec F_{\mathrm{net,av}}&=\frac{\Delta\vec p}{\Delta t}\\\Delta\vec p&=\vec F_{\mathrm{net,av}}\,\Delta t\end{aligned}\]</div>
+<p>เช่น เมื่อออกแรงผลักรถไปตามแนวที่รถกำลังเคลื่อนที่บนพื้นลื่น รถจะมีอัตราเร็วเพิ่มขึ้น ส่วนรถที่เลี้ยวด้วยอัตราเร็วคงตัวจะมีทิศทางการเคลื่อนที่เปลี่ยนไป</p>
+<p class="answer"><strong>ตอบ</strong> แรงลัพธ์ทำให้ขนาดหรือทิศทางของโมเมนตัมเปลี่ยนไป หรือทำให้ทั้งขนาดและทิศทางเปลี่ยนพร้อมกันได้</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="2" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> การเปลี่ยนโมเมนตัมมีทิศทางเดียวกับแรงหรือไม่ อย่างไร</p></div>
+<div data-sheet-slot="change-2" style="--space:40mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Question 2">
+<div data-sheet-answer>
+<p>การเปลี่ยนโมเมนตัมคือผลต่างของเวกเตอร์โมเมนตัมสุดท้ายกับโมเมนตัมเริ่มต้น ในช่วงเวลา \(\Delta t>0\) จะได้</p>
+<div class="mathline">\[\begin{aligned}\Delta\vec p&=\vec p_f-\vec p_i\\&=\vec F_{\mathrm{net,av}}\,\Delta t\end{aligned}\]</div>
+<p>การคูณเวกเตอร์ด้วยช่วงเวลาที่เป็นบวกไม่เปลี่ยนทิศของเวกเตอร์ เช่น ขณะรถเบรก รถยังเคลื่อนที่ไปข้างหน้า แต่แรงลัพธ์และการเปลี่ยนโมเมนตัมมีทิศไปข้างหลัง</p>
+<p class="answer"><strong>ตอบ</strong> ใช่ เมื่อการเปลี่ยนโมเมนตัมไม่เป็นศูนย์ จะมีทิศเดียวกับแรงลัพธ์เฉลี่ยในช่วงเวลานั้น</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="3" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> เมื่อขนาดความเร็วของวัตถุเพิ่ม การเปลี่ยนขนาดโมเมนตัมและการเปลี่ยนพลังงานจลน์ของวัตถุจะเป็นอย่างไร</p></div>
+<div data-sheet-slot="change-3" style="--space:44mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3" data-sheet-label-en="Question 3">
+<div data-sheet-answer>
+<p>ให้ \(m\) เป็นมวลคงตัวของวัตถุ และ \(v\) เป็นอัตราเร็ว พิจารณาขนาดของโมเมนตัมและพลังงานจลน์จาก</p>
+<div class="mathline">\[\begin{aligned}p&=mv\\E_k&=\tfrac12 mv^2\end{aligned}\]</div>
+<p>ถ้าอัตราเร็วเพิ่มเป็น 2 เท่า ขนาดของโมเมนตัมจะเป็น 2 เท่า แต่พลังงานจลน์จะเป็น 4 เท่าของค่าเดิม</p>
+<p class="answer"><strong>ตอบ</strong> ทั้งสองปริมาณเพิ่มขึ้น ขนาดของโมเมนตัมแปรผันตรงกับอัตราเร็ว ส่วนพลังงานจลน์แปรผันตรงกับกำลังสองของอัตราเร็ว</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="4" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>4.</strong> วัตถุที่ตกแบบเสรีมีการเปลี่ยนโมเมนตัมหรือไม่ อย่างไร</p></div>
+<div data-sheet-slot="change-4" style="--space:40mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4" data-sheet-label-en="Question 4">
+<div data-sheet-answer>
+<p>ในการตกแบบเสรี แรงโน้มถ่วงเป็นแรงเพียงแรงเดียวที่กระทำต่อวัตถุ ใกล้ผิวโลกถือว่า \(\vec g\) คงตัว จึงได้</p>
+<div class="mathline">\[\begin{aligned}\vec F_{\mathrm{net}}&=m\vec g\\\Delta\vec p&=m\vec g\,\Delta t\end{aligned}\]</div>
+<p>ในช่วงเวลาที่เท่ากัน โมเมนตัมจึงเปลี่ยนไปเท่ากัน แม้ขณะที่วัตถุที่โยนขึ้นกำลังเคลื่อนที่ขึ้น แรงโน้มถ่วงก็ยังมีทิศลง</p>
+<p class="answer"><strong>ตอบ</strong> มีการเปลี่ยนโมเมนตัม โดยเวกเตอร์การเปลี่ยนโมเมนตัมมีทิศลงในแนวดิ่งเสมอ</p>
+</div></div>
+</article>
+</main>
+<main class="practice" data-content-lang="en" lang="en">
+<header class="practice-banner" data-print-keep>
+<h1>6.2 Check Your Understanding · Force and Change in Momentum</h1>
+<p class="student-fields"><span>Name<b>&nbsp;</b></span><span>Class<b>&nbsp;</b></span></p>
+<p class="source">Adapted into English from IPST, Physics, Vol. 2, Chapter 6, p. 160.</p>
+</header>
+<article class="practice-problem" data-problem="1" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> How can a force change the momentum of an object?</p></div>
+<div data-sheet-slot="change-1" style="--space:40mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1" data-sheet-label-en="Question 1">
+<div data-sheet-answer>
+<p>Consider the average net force acting on the object over a time interval. Newton’s second law gives</p>
+<div class="mathline">\[\begin{aligned}\vec F_{\mathrm{net,av}}&=\frac{\Delta\vec p}{\Delta t}\\\Delta\vec p&=\vec F_{\mathrm{net,av}}\,\Delta t\end{aligned}\]</div>
+<p>For example, a push in the direction of motion speeds up a cart on a frictionless surface. A car rounding a bend at constant speed changes its direction of motion.</p>
+<p class="answer"><strong>Answer</strong> A net force can change the magnitude of the momentum, its direction or both.</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="2" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> Is the change in momentum in the same direction as the force? Explain.</p></div>
+<div data-sheet-slot="change-2" style="--space:40mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Question 2">
+<div data-sheet-answer>
+<p>The change in momentum is the final momentum minus the initial momentum. For a time interval \(\Delta t>0\),</p>
+<div class="mathline">\[\begin{aligned}\Delta\vec p&=\vec p_f-\vec p_i\\&=\vec F_{\mathrm{net,av}}\,\Delta t\end{aligned}\]</div>
+<p>Multiplication by a positive time interval preserves direction. For example, as a car brakes while moving forwards, the net force and the change in momentum both point backwards.</p>
+<p class="answer"><strong>Answer</strong> Yes. A non-zero change in momentum is in the direction of the average net force over the interval.</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="3" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> As the speed of an object increases, how do the magnitude of its momentum and its kinetic energy change?</p></div>
+<div data-sheet-slot="change-3" style="--space:44mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3" data-sheet-label-en="Question 3">
+<div data-sheet-answer>
+<p>Let \(m\) be the constant mass of the object and \(v\) its speed. The momentum magnitude and kinetic energy are given by</p>
+<div class="mathline">\[\begin{aligned}p&=mv\\E_k&=\tfrac12 mv^2\end{aligned}\]</div>
+<p>For example, doubling the speed doubles the magnitude of the momentum and quadruples the kinetic energy.</p>
+<p class="answer"><strong>Answer</strong> Both increase. The magnitude of momentum is proportional to speed, whereas kinetic energy is proportional to the square of speed.</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="4" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>4.</strong> Does the momentum of an object in free fall change? Explain how.</p></div>
+<div data-sheet-slot="change-4" style="--space:40mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4" data-sheet-label-en="Question 4">
+<div data-sheet-answer>
+<p>In free fall, gravity is the only force acting on the object. Near the Earth’s surface, take \(\vec g\) to be constant. Then</p>
+<div class="mathline">\[\begin{aligned}\vec F_{\mathrm{net}}&=m\vec g\\\Delta\vec p&=m\vec g\,\Delta t\end{aligned}\]</div>
+<p>The changes in momentum are equal in equal time intervals. Even while an object thrown upwards is rising, gravity still acts downwards.</p>
+<p class="answer"><strong>Answer</strong> Yes. The change in momentum is always vertically downwards.</p>
+</div></div>
+</article>
+</main>
+</body></html>

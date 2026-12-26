@@ -30,7 +30,7 @@ const server = createServer(async (req, res) => {
             <p>\\(F = 2 \\times 3 = 6\\,N\\)</p></aside>
           <aside hidden data-study-card data-study-topic="Acceleration" data-for-questions="q2"><p data-card-front>Acceleration</p><p data-card-back>m/s²</p></aside><header`);
     }
-    res.setHeader('Content-Type', ({ '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.json':'application/json' })[extname(file)] || 'application/octet-stream');
+    res.setHeader('Content-Type', ({ '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript', '.css':'text/css', '.png':'image/png', '.svg':'image/svg+xml', '.json':'application/json' })[extname(file)] || 'application/octet-stream');
     res.end(bytes);
   } catch { res.writeHead(404); res.end('Not found'); }
 });
@@ -228,6 +228,47 @@ try {
     await page.click('[data-open-print]');
     assert.deepEqual(await page.locator('[data-export-format] option').evaluateAll(nodes => nodes.map(n => n.value)), ['worksheet','answer',...expected]);
     await page.click('[data-print-dialog-close]');
+  }
+  if (process.env.QA_BUILT === '1') {
+    // Exercise a published local paper next to an A-Level Sheet chapter with no live requests.
+    await page.route('https://script.google.com/**', route => route.fulfill({
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: { ok: true, data: {schemaVersion: 1, subjectId: 'physics', sets: [{
+        bankKey: 'b-' + 'a'.repeat(24), legacyId: 'sample', title: 'Sample',
+        path: ['Physics', 'Learning hub', 'A-Level', 'Sample'], questionCount: 1,
+      }] } },
+    }));
+    await page.goto(origin + prefix + 'index.html#physics/bank');
+    if (await page.isVisible('#guest-button')) await page.click('#guest-button');
+    const bank = page.frameLocator('#hub-page-frame');
+    const picker = bank.locator('[data-bank-chapter]');
+    await picker.selectOption('chapter:A-Level');
+    await page.waitForURL(url => url.hash.includes('/bank/chapter/c-'));
+    await picker.selectOption('chapter:kru-nix-past-papers');
+    const chapter = '#physics/bank/chapter/c-7cc99a9155286b0ac57649f4';
+    await page.waitForURL(url => url.hash === chapter);
+    const paperButton = bank.locator('[data-bank-cards] button').filter({hasText:'Y12'});
+    await paperButton.waitFor();
+    await bank.locator('[data-bank-search]').fill('AY26');
+    await page.screenshot({path:resolve(output,'quiz-variant-y12-bank.png')});
+    await paperButton.click();
+    await page.waitForURL(url => url.hash === chapter + '/y12-physics-ay26-t2-01');
+    const player = page.frameLocator('.workspace-window iframe');
+    await player.locator('[data-current-prompt]').waitFor();
+    const source = player.locator('[data-quiz-print-source]');
+    assert.equal(await source.locator('[data-question]').count(), 60);
+    assert.equal(await source.locator('[data-question-type="number"]').count(), 5);
+    assert.equal(await source.locator('[data-parallel-number]').count(), 20);
+    assert.equal(await source.locator('[data-study-card]').count(), 73);
+    assert.equal(await source.locator('[data-study-formula]').count(), 20);
+    const figures = await source.locator('img').evaluateAll(async images => {
+      const urls = [...new Set(images.map(img => img.src))];
+      await Promise.all(urls.map(url => { const img = new Image(); img.src = url; return img.decode(); }));
+      return urls.length;
+    });
+    assert.equal(figures, 57);
+    await page.screenshot({path:resolve(output,'quiz-variant-y12-quiz.png')});
+    console.log('PASS Kru Nix past paper picker, Y12 quiz, parallel set, cards and figures');
   }
   assert.deepEqual(errors, []);
   console.log('PASS bilingual quiz and print, study, timer, confirmation, reload, scoring and retry');

@@ -5,6 +5,12 @@ import { authoredBankTools } from '../../shared/question-bank-authored.js?v=bank
 import { readMenuCatalog } from './menu-availability.js';
 import { BANK_ALL_CHAPTERS, BANK_OTHER_CHAPTER, bankChapterKey, bankChapterLinks, filterBankSets, bankTitlePair } from '../../shared/question-bank-menu.js?v=math-bank-20261222';
 
+// Authored exams use chapter tool routes. Never send these to the Sheet snapshot API.
+const teacherPapers = {
+  key: 'chapter:kru-nix-past-papers', routeId: 'c-7cc99a9155286b0ac57649f4',
+  title: 'ข้อสอบเก่าครูนิก (Kru Nix’s Past Papers)', count: 1, localPapers: true,
+};
+
 export function createSubjectBankNavigation({ root, subject, setStage, requestNavigation, backToChapters }) {
   if (!Object.hasOwn(bankSubjects, subject.id)) return null;
   const bankHome = root.dataset.subjectHome === 'bank';
@@ -116,7 +122,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       }
       const title = bankTitlePair(entry.title)[0];
       const number = levelNumbers.get(normalizeTitle(title));
-      const paper = /^(a-level|คัดเลือกสอวน ค่าย 1)$/i.test(title);
+      const paper = entry.localPapers || /^(a-level|คัดเลือกสอวน ค่าย 1)$/i.test(title);
       const group = number ? (number <= gradeEnds[0] ? 4 : number <= gradeEnds[1] ? 5 : 6) : paper ? 'papers' : 'other';
       if (!groups.has(group)) groups.set(group, []);
       groups.get(group).push({ entry, number });
@@ -147,7 +153,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
         const enPrefix = book ? `Book ${book} Ch. ${part} · ` : prefix;
         const exam = papers && /^a-level$/i.test(th);
         option(entry.key, `${thPrefix}${exam ? 'A-Level และวิชาสามัญ' : th} · ${entry.count} ${papers ? 'ชุด' : 'หัวข้อ'}`,
-          `${enPrefix}${exam ? 'A-Level & Common Exams' : papers ? 'POSN Camp 1' : en} · ${entry.count} ${papers ? 'papers' : 'topics'}`, group);
+          `${enPrefix}${exam ? 'A-Level & Common Exams' : papers && !entry.localPapers ? 'POSN Camp 1' : en} · ${entry.count} ${papers ? (entry.count === 1 ? 'paper' : 'papers') : 'topics'}`, group);
       }
       // Each level is a shortcut into the same chapter picker, not a new tool.
       const active = items.find(({ entry }) => entry.key === selectedChapter);
@@ -187,6 +193,15 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       `Thai curriculum · ${totals.chapters} chapters · ${totals.topics} topics · ${totals.papers} past papers`,
     ] : null;
   }
+  function updatePaperCount() {
+    const entry = chapters.find(item => item.localPapers);
+    if (!entry || !toolsCatalog) return;
+    const count = authoredBankTools(toolsCatalog, subject.id, entry.routeId).length;
+    if (entry.count !== count) {
+      entry.count = count;
+      updateChapters();
+    }
+  }
   function updateChapters() {
     if (selectedChapter !== BANK_ALL_CHAPTERS && !chapters.some(entry => entry.key === selectedChapter)) selectedChapter = '';
     chapter.replaceChildren();
@@ -212,8 +227,11 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     localize(node.querySelector('strong'), ...title); localize(node.querySelector('.activity-copy > span'), ...detail);
     node.onclick = action; cards.append(node);
   }
-  function renderAuthoredTools(scopeId, open) {
-    for (const tool of authoredBankTools(toolsCatalog, subject.id, scopeId)) {
+  function renderAuthoredTools(scopeId, open, query = '') {
+    const tools = authoredBankTools(toolsCatalog, subject.id, scopeId).filter(tool => !query ||
+      [tool.titleTh, tool.titleEn, tool.descriptionTh, tool.descriptionEn, tool.key, tool.contentId]
+        .join(' ').toLocaleLowerCase().includes(query));
+    for (const tool of tools) {
       const preparing = tool.status !== 'ready';
       const pendingLabel = tool.toolKind === 'pdf'
         ? ['กำลังเตรียมเอกสาร', 'Document in preparation'] : ['กำลังเตรียมเนื้อหา', 'Content in preparation'];
@@ -223,6 +241,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
         icon: tool.toolKind === 'video' ? '▶' : tool.toolKind === 'quiz' ? '✓' : tool.toolKind === 'simulation' ? '◉' : '▤',
         disabled: preparing, action: () => open(tool.key) });
     }
+    return tools.length;
   }
   function render() {
     updateReviewLink();
@@ -286,6 +305,15 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
         card({ title: bankTitlePair(entry.title), detail: detail.map((text, index) => allChapters ? `${chapterTitle[index]} · ${text}` : text),
           action: () => requestNavigation({ bank: true, bankKey: entry.bankKey }) });
       }
+      if (subject.id === 'physics' && (selected?.localPapers || (allChapters && term))) {
+        const count = renderAuthoredTools(teacherPapers.routeId, toolKey =>
+          requestNavigation({ bank: true, bankChapterId: teacherPapers.routeId, toolKey }), term);
+        if (toolsState === 'loading') return status('กำลังโหลดข้อสอบ…', 'Loading papers…');
+        if (toolsState === 'unavailable') return status('โหลดข้อสอบครูนิกไม่ได้ ลองรีเฟรชคลัง', 'Could not load Kru Nix’s papers. Refresh the bank.', true);
+        const total = matches.length + count;
+        return status(total ? `พบ ${total} ชุด` : 'ไม่พบข้อสอบที่ค้นหา',
+          total ? `${total} ${total === 1 ? 'result' : 'results'}` : 'No matching papers.');
+      }
       if (selected) {
         renderAuthoredTools(selected.routeId, toolKey =>
           requestNavigation({ bank: true, bankChapterId: selected.routeId, toolKey }));
@@ -320,7 +348,10 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
         { signal: controller.signal }).catch(() => null).finally(() => clearTimeout(timer)).then(authored => {
           if (version !== request) return;
           toolsCatalog = authored; toolsState = authored ? 'ready' : 'unavailable';
-          if (sheetReady) render();
+          if (sheetReady) {
+            updatePaperCount();
+            render();
+          }
         });
       // Do not await the optional catalog: the original Quiz/Notebook can open
       // as soon as the live Sheet returns, even when media loading is offline.
@@ -328,6 +359,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       if (version !== request) return false;
       const chapterLinks = await bankChapterLinks(value.sets);
       if (version !== request) return false;
+      if (subject.id === 'physics') chapterLinks.push({ ...teacherPapers });
       catalog = value; chapters = chapterLinks; sheetReady = true;
       if (currentKey) {
         const set = catalog.sets.find(entry => entry.bankKey === currentKey);
@@ -339,7 +371,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
         if (selectedChapter !== key || missingChapter) search.value = '';
         selectedChapter = key;
       }
-      updateChapters(); render();
+      updatePaperCount(); updateChapters(); render();
       // A restored filter is visible navigation too. Canonicalize it so the
       // existing Hub Share button and the address bar describe the same chapter.
       // The parent also restores this menu behind an open Quiz/review window.

@@ -117,25 +117,44 @@ export function mountHistory(host, history, title, label) {
 
 // Authored resources are safe to review before grading. Legacy quizzes get
 // review cards only for solutions that the player already allows the learner to see.
-export function hasStudy(root, state) {
-  return Boolean(root.querySelector('[data-study-card], [data-study-formula]') ||
-    state.masteredIds.length || Object.values(state.giveUps).some(Boolean));
+export const resources = {
+  cards: ['แฟลชการ์ด', 'Flashcards'],
+  formulas: ['ใบสูตร', 'Formula sheet'],
+  notes: ['สรุปเข้มข้น', 'Revision notes'],
+  examples: ['ตัวอย่างวิธีทำ', 'Worked examples'],
+};
+
+export function hasContent(node) {
+  return Boolean(node && (node.textContent.trim() || node.dataset.th || node.dataset.en ||
+    node.querySelector('img, svg, math')));
 }
 
-export function openStudy(dialog, root, state, current, label, typeset, cloneInto) {
-  const entries = [];
-  for (const node of root.querySelectorAll('[data-study-card], [data-study-formula]')) {
+// Only explicit, standalone study material may be handed out before grading.
+export function studyItems(root) {
+  const result = [];
+  for (const node of root.querySelectorAll('[data-study-card],[data-study-formula],[data-study-note],[data-study-example]')) {
+    if (node.closest('[data-question]') || !hasContent(node)) continue;
     const ids = (node.dataset.forQuestions || '').split(/\s+/).filter(Boolean);
-    if (node.hasAttribute('data-study-formula')) entries.push({ ids, formula: node });
-    else {
+    if (node.hasAttribute('data-study-card')) {
       const front = node.querySelector('[data-card-front]');
       const back = node.querySelector('[data-card-back]');
-      if (front && back) entries.push({ ids, front, back });
+      if (hasContent(front) && hasContent(back)) result.push({ kind: 'cards', ids, front, back, node });
+    } else {
+      const kind = node.hasAttribute('data-study-formula') ? 'formulas'
+        : node.hasAttribute('data-study-example') ? 'examples' : 'notes';
+      result.push({ kind, ids, sheet: node, node });
     }
   }
-  for (const q of state.questions) {
-    if (state.masteredIds.includes(q.id) || state.giveUps[q.id]) {
-      entries.push({ ids: [q.id], front: q.prompt, back: q.solution, question: q });
+  return result;
+}
+
+export function openStudy(dialog, root, state, current, label, typeset, cloneInto, kind = 'cards') {
+  const entries = studyItems(root).filter(item => item.kind === kind);
+  if (kind === 'cards' && root.dataset.autoCards !== 'off') {
+    for (const q of state.questions) {
+      if (state.masteredIds.includes(q.id) || state.giveUps[q.id]) {
+        entries.push({ ids: [q.id], front: q.prompt, back: q.solution, question: q });
+      }
     }
   }
   const nearby = entries.filter(entry => !entry.ids.length || entry.ids.includes(current?.id));
@@ -145,11 +164,11 @@ export function openStudy(dialog, root, state, current, label, typeset, cloneInt
   const controls = dialog.querySelector('footer');
   const counter = dialog.querySelector('[data-study-count]');
   const groups = [
-    [label('การ์ดข้อนี้', 'Question cards'), current && nearby.filter(e => e.front)],
-    [label('การ์ดทั้งชุด', 'All cards'), entries.filter(e => e.front)],
-    [label('สูตรข้อนี้', 'Question formulas'), current && nearby.filter(e => e.formula)],
-    [label('สูตรทั้งชุด', 'Formula sheet'), entries.filter(e => e.formula)],
+    [label('เฉพาะข้อนี้', 'This question'), current && nearby],
+    [label('ทั้งชุด', 'Entire set'), entries],
   ].filter(([, items]) => items?.length);
+  dialog.querySelector('#practice-title').textContent = label(...resources[kind]);
+  scope.hidden = groups.length < 2 || nearby.length === entries.length;
   if (!groups.length) return;
   scope.replaceChildren(...groups.map(([title], i) => new Option(title, i)));
   let deck, index, showing;
@@ -163,7 +182,7 @@ export function openStudy(dialog, root, state, current, label, typeset, cloneInt
   }
   function add(node) {
     const box = document.createElement('div');
-    cloneInto(box, node, true);
+    cloneInto(box, node, !node.matches('[data-study-example],[data-study-formula],[data-study-note]'));
     body.append(box);
   }
   function draw() {
@@ -178,8 +197,8 @@ export function openStudy(dialog, root, state, current, label, typeset, cloneInt
       return;
     }
     const card = deck[index];
-    if (card.formula) {
-      deck.forEach(entry => add(entry.formula));
+    if (card.sheet) {
+      deck.forEach(entry => add(entry.sheet));
       counter.textContent = '';
     } else {
       if (card.question) {
@@ -258,4 +277,111 @@ export function pairTranslations(root) {
       node.append(translation);
     }
   }
+}
+
+// Keep the handout selection independent of both the question picker and the
+// live card deck. Unlocked solutions are never used to build printable cards.
+export function mountExport(panel, { root, label, mode, current, practice, summary, changeMode }) {
+  const pick = selector => panel.querySelector(selector);
+  const format = pick('[data-export-format]');
+  const locale = pick('[data-export-language]');
+  const list = pick('[data-resource-list]');
+  const print = pick('[data-print-resource]');
+  const entries = practice ? studyItems(root) : [];
+  const titles = {
+    worksheet: ['โจทย์นักเรียน', 'Worksheet'],
+    answer: ['โจทย์พร้อมเฉลย', 'Questions with solutions'],
+    ...resources, summary: ['สรุปประจำชุด', 'Quiz summary'],
+  };
+  const available = Object.keys(titles).filter(key =>
+    key === 'worksheet' || key === 'answer' || (key === 'summary' ? summary : entries.some(e => e.kind === key)));
+  const previous = format.value;
+  const checked = [...list.querySelectorAll('input')].map(input => input.checked);
+  format.replaceChildren(...available.map(key => new Option(label(...titles[key]), key)));
+  if (available.includes(previous)) format.value = previous;
+  locale.value = mode();
+  locale.onchange = () => changeMode(locale.value);
+  const topic = pick('[data-resource-topic]');
+
+  function update() {
+    const selected = list.querySelectorAll('input:checked').length;
+    print.disabled = format.value !== 'summary' && !selected;
+    pick('[data-resource-count]').textContent = selected + ' / ' + list.childElementCount;
+  }
+  function draw() {
+    const key = format.value;
+    const isQuestion = ['worksheet', 'answer'].includes(key);
+    const items = entries.filter(e => e.kind === key);
+    pick('[data-question-settings]').hidden = !isQuestion;
+    pick('[data-print-workspace]').parentElement.hidden = key !== 'worksheet';
+    pick('[data-resource-settings]').hidden = !items.length;
+    pick('[data-print-mode="worksheet"]').hidden = key !== 'worksheet';
+    pick('[data-print-mode="answer"]').hidden = key !== 'answer';
+    print.hidden = isQuestion;
+    const matches = item => !item.ids.length || item.ids.includes(current);
+    pick('[data-resource-current]').hidden = !current || !items.some(matches);
+    const topics = [...new Set(items.map(item => item.node.dataset.studyTopic).filter(Boolean))];
+    topic.hidden = topics.length === 0;
+    topic.replaceChildren(new Option(label('ทุกหัวข้อ', 'All topics'), ''),
+      ...topics.map(t => new Option(t, t)));
+    list.replaceChildren();
+    items.forEach((item, i) => {
+      const row = document.createElement('label');
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.checked = true;
+      check.value = i;
+      const source = item.front || item.node;
+      const lang = mode() === 'en' ? 'en' : 'th';
+      const text = item.node.dataset.studyTitle || source.dataset[lang] ||
+        source.querySelector('[data-quiz-language="' + lang + '"]')?.textContent || source.textContent;
+      row.append(check, (i + 1) + '. ' + (text.trim().replace(/\s+/g, ' ').slice(0, 110) || label(...titles[key])));
+      list.append(row);
+    });
+    list.onchange = update;
+    const select = fn => {
+      for (const input of list.querySelectorAll('input')) input.checked = fn(items[input.value]);
+      update();
+    };
+    topic.onchange = () => select(item => !topic.value || item.node.dataset.studyTopic === topic.value);
+    pick('[data-resource-all]').onclick = () => select(() => true);
+    pick('[data-resource-none]').onclick = () => select(() => false);
+    pick('[data-resource-current]').onclick = () => select(matches);
+    print.onclick = () => window.LearningHubPrint.print(key);
+    update();
+  }
+  format.onchange = draw;
+  draw();
+  if (previous === format.value && checked.length === list.childElementCount) {
+    list.querySelectorAll('input').forEach((input, i) => { input.checked = checked[i]; });
+    update();
+  }
+}
+
+export function resourcePaper(root, kind, panel, label) {
+  const all = studyItems(root).filter(e => e.kind === kind);
+  const format = panel.querySelector('[data-export-format]');
+  const selected = format.value === kind
+    ? [...panel.querySelectorAll('[data-resource-list] input:checked')].map(n => all[n.value]).filter(Boolean)
+    : all;
+  if (!selected.length) return null;
+  const section = document.createElement('section');
+  section.className = 'study-paper study-paper-' + kind;
+  const heading = document.createElement('h2');
+  heading.textContent = label(...resources[kind]);
+  section.append(heading);
+  for (const item of selected) {
+    const block = document.createElement('article');
+    const parts = item.front ? [item.front, item.back] : [item.node];
+    for (const part of parts) {
+      const cell = document.createElement('div');
+      const copy = part.cloneNode(true);
+      copy.hidden = false;
+      copy.querySelectorAll('button, input, select, textarea, [data-no-print], .no-print').forEach(n => n.remove());
+      cell.append(copy);
+      block.append(cell);
+    }
+    section.append(block);
+  }
+  return section;
 }

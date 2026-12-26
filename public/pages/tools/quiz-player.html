@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="../../shared/notebook-backup.css?v=6c-backup-2" />
     <link rel="stylesheet" href="../../shared/hub-ui.css?v=hub-1" />
     <link rel="stylesheet" href="../../shared/hub-engine.css?v=hub-1" />
-    <link rel="stylesheet" href="../../shared/quiz-paper.css?v=20261226" />
+    <link rel="stylesheet" href="../../shared/quiz-paper.css?v=20261227" />
     <title>Quiz Engine · Learning Hub</title>
     <script>
       window.MathJax = {
@@ -138,14 +138,29 @@
     >
       <header class="quiz-dialog-header">
         <div>
-          <small data-th="ชุดข้อที่จะพิมพ์" data-en="Questions to print">ชุดข้อที่จะพิมพ์</small>
-          <strong data-th="เลือกเฉพาะข้อที่ต้องการ" data-en="Choose the questions you need">
-            เลือกเฉพาะข้อที่ต้องการ
-          </strong>
+          <small>Learning Hub</small>
+          <strong data-th="พิมพ์ / บันทึก PDF" data-en="Print / Save PDF">พิมพ์ / บันทึก PDF</strong>
         </div>
         <button type="button" data-print-dialog-close aria-label="Close">×</button>
       </header>
       <div class="quiz-print-dialog-body">
+        <div class="quiz-export-options">
+          <label><span data-th="เอกสาร" data-en="Document">เอกสาร</span><select data-export-format></select></label>
+          <label><span data-th="ภาษา Quiz และเอกสาร" data-en="Quiz and paper language">ภาษา Quiz และเอกสาร</span>
+            <select data-export-language><option value="th">ไทย</option><option value="en">EN</option><option value="both">ไทย + EN</option></select>
+          </label>
+        </div>
+        <section data-resource-settings hidden>
+          <div class="quiz-print-selection-actions">
+            <button type="button" data-resource-current data-th="เฉพาะข้อนี้" data-en="This question">เฉพาะข้อนี้</button>
+            <button type="button" data-resource-all data-th="ทั้งหมด" data-en="All">ทั้งหมด</button>
+            <button type="button" data-resource-none data-th="ล้าง" data-en="Clear">ล้าง</button>
+            <output data-resource-count></output>
+          </div>
+          <select data-resource-topic aria-label="หัวข้อ / Topic" hidden></select>
+          <div data-resource-list></div>
+        </section>
+        <section data-question-settings>
         <label class="quiz-print-space-setting">
           <span data-th="พื้นที่เขียนต่อข้อ" data-en="Writing space per question">พื้นที่เขียนต่อข้อ</span>
           <select data-print-workspace>
@@ -167,15 +182,19 @@
           </button>
         </div>
         <div class="activity-print-question-list" data-print-question-list></div>
+        </section>
       </div>
       <footer class="quiz-dialog-footer is-print">
+        <button class="quiz-print-action is-worksheet" type="button" data-print-resource hidden>
+          <span data-th="พิมพ์ / บันทึก PDF" data-en="Print / Save PDF">พิมพ์ / บันทึก PDF</span>
+        </button>
         <button class="quiz-print-action is-worksheet" type="button" data-print-mode="worksheet" disabled>
           <span aria-hidden="true">▣</span>
-          <span data-th="ปริ้นไปทำ" data-en="Print worksheet">ปริ้นไปทำ</span>
+          <span data-th="พิมพ์โจทย์" data-en="Print worksheet">พิมพ์โจทย์</span>
         </button>
         <button class="quiz-print-action is-answer" type="button" data-print-mode="answer" disabled>
           <span aria-hidden="true">✓</span>
-          <span data-th="ปริ้นเฉลย" data-en="Print answer key">ปริ้นเฉลย</span>
+          <span data-th="พิมพ์พร้อมเฉลย" data-en="Print answer key">พิมพ์พร้อมเฉลย</span>
         </button>
       </footer>
     </section>
@@ -219,10 +238,10 @@
     <div data-evidence-export-host aria-hidden="true"></div>
 
     <script src="../../shared/learning-hub-tools.js"></script>
-    <script src="../../shared/print-names.js?v=print-names-20261028"></script>
-    <script src="../../shared/print-core.js?v=quiz-paper-20261226"></script>
+    <script src="../../shared/print-names.js?v=print-names-20261227"></script>
+    <script src="../../shared/print-core.js?v=quiz-paper-20261227"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-    <script type="module" src="../../shared/quiz-core.js?v=practice-20261226"></script>
+    <script type="module" src="../../shared/quiz-core.js?v=practice-20261227"></script>
   </body>
 </html>

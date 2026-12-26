@@ -61,8 +61,30 @@
     });
   }
 
+  // Keep the original data-th/data-en values intact for search and later switches.
+  function renderBilingualLabel(node) {
+    const { th, en } = node.dataset;
+    if (!th || !en || th.trim() === en.trim()) {
+      node.textContent = th || en || "";
+      return;
+    }
+    if (node.tagName === "OPTION") {
+      node.textContent = th + " / " + en;
+      return;
+    }
+    // One flex item even when the label itself is a button.
+    const pair = document.createElement("span");
+    pair.className = "hub-label-pair";
+    const translation = document.createElement("span");
+    translation.className = "hub-label-en";
+    translation.lang = "en";
+    translation.textContent = en;
+    pair.append(th, " ", translation);
+    node.replaceChildren(pair);
+  }
+
   installInteractionGuard();
   window.LearningHubTools = Object.freeze({
-    installInteractionGuard,
+    installInteractionGuard, renderBilingualLabel,
   });
 })();

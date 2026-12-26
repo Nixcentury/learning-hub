@@ -33,7 +33,8 @@ export function createSubjectContentNavigation({ root, subject, setStage, backTo
 
   function localized(node, th, en) {
     node.dataset.th = th || ""; node.dataset.en = en || th || "";
-    node.textContent = document.documentElement.lang === "en" ? node.dataset.en : node.dataset.th;
+    if (document.documentElement.hasAttribute("data-bilingual")) window.LearningHubTools.renderBilingualLabel(node);
+    else node.textContent = document.documentElement.lang === "en" ? node.dataset.en : node.dataset.th;
   }
   function message(th, en, error = false) {
     notice.hidden = false;

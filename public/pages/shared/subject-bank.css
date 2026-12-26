@@ -48,3 +48,7 @@
   .bank-levels strong { font-size: .9rem; }
   .bank-levels span { display: none; }
 }
+
+[data-bilingual] .bank-levels a { overflow-wrap: anywhere; }
+[data-bilingual] .bank-view .activity-heading > div { min-width: 0; overflow-wrap: anywhere; }
+[data-bilingual] .bank-view :is(.bank-review-entry, .back-button) { white-space: normal; }

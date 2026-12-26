@@ -15,7 +15,9 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
   const launch = document.createElement('button'); launch.type = 'button'; launch.className = 'bank-entry surface';
   launch.innerHTML = '<span class="bank-entry-icon" aria-hidden="true">▤</span><span><strong></strong><small></small></span><b aria-hidden="true">→</b>';
   const localize = (node, th, en) => { node.dataset.th = th; node.dataset.en = en || th;
-    node.textContent = document.documentElement.lang === 'en' ? node.dataset.en : th; };
+    if (document.documentElement.hasAttribute('data-bilingual')) window.LearningHubTools.renderBilingualLabel(node);
+    else node.textContent = document.documentElement.lang === 'en' ? node.dataset.en : th;
+  };
   localize(launch.querySelector('strong'), `คลังข้อสอบ${subject.titleTh}`, `${subject.titleEn} question bank`);
   localize(launch.querySelector('small'), 'เลือกบท ค้นหาหัวข้อ และเปิดเครื่องมือ', 'Choose a chapter, find a topic and open tools');
   if (!bankHome) root.querySelector('#chapter-view .section-intro').after(launch);
@@ -134,7 +136,8 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       if (papers) totals.papers = count;
       const names = local ? [local.th, local.en] : year ? [`ม.${id}`, `Year ${id + 7}`] : papers ? ['ข้อสอบเก่า', 'Past papers'] : ['อื่น ๆ', 'Other'];
       const group = document.createElement('optgroup');
-      group.label = names[document.documentElement.lang === 'en' ? 1 : 0];
+      group.label = document.documentElement.hasAttribute('data-bilingual')
+        ? [...new Set(names)].join(' / ') : names[document.documentElement.lang === 'en' ? 1 : 0];
       chapter.append(group);
       for (const { entry, number } of items) {
         const [th, en] = entry.key === BANK_OTHER_CHAPTER ? ['หัวข้ออื่น ๆ', 'Other topics'] : bankTitlePair(entry.title);
@@ -237,7 +240,8 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     panel.querySelectorAll('.bank-controls label').forEach(node => { node.hidden = Boolean(currentKey); });
     const allChapters = selectedChapter === BANK_ALL_CHAPTERS;
     localize(panel.querySelector('[data-bank-search-label]'), allChapters ? 'ค้นหาทุกบท' : 'ค้นหาในบทนี้', allChapters ? 'Search all chapters' : 'Search this chapter');
-    search.placeholder = document.documentElement.lang === 'en' ? 'Topic name or ID' : 'ชื่อหัวข้อหรือ ID';
+    search.placeholder = document.documentElement.hasAttribute('data-bilingual')
+      ? 'ชื่อหัวข้อ / Topic / ID' : document.documentElement.lang === 'en' ? 'Topic name or ID' : 'ชื่อหัวข้อหรือ ID';
     search.disabled = !selectedChapter;
     panel.querySelector('[data-bank-id]').hidden = !set;
     if (set) panel.querySelector('[data-bank-id] p').replaceChildren(

@@ -157,8 +157,20 @@ try {
   assert.equal(await subject.locator('[data-bank-cards] strong').first().textContent(), 'Forces and Motion');
   assert.match(await subject.locator('[data-bank-chapter]').evaluate(node => node.selectedOptions[0].textContent), /Mechanics/);
   assert.equal(await subject.locator('[data-bank-search]').getAttribute('placeholder'), 'Topic name or ID');
+  await page.locator('[data-language="both"]:visible').click();
+  const translatedTopic = subject.locator('[data-bank-cards] strong .hub-label-en').first();
+  await translatedTopic.waitFor();
+  assert.equal(await translatedTopic.textContent(), 'Forces and Motion');
+  assert.match(await subject.locator('[data-bank-cards] strong').first().textContent(), /แรงและการเคลื่อนที่/);
+  assert.match(await subject.locator('[data-bank-chapter]').evaluate(node => node.selectedOptions[0].textContent), /กลศาสตร์.*Mechanics/);
+  assert.equal(await page.locator('[data-section="physics"] .hub-label-en').textContent(), 'Physics');
+  await page.reload();
+  await translatedTopic.waitFor();
+  assert.equal(await subject.locator('[data-bank-search]').inputValue(), 'แรง');
+  assert.equal(new URL(page.url()).hash, mechanicsHash);
   await page.locator('[data-language="th"]:visible').click();
-  await page.waitForFunction(() => document.querySelector('#hub-page-frame').contentDocument.documentElement.lang === 'th');
+  await subject.locator('html:not([data-bilingual])[lang="th"]').waitFor({state:'attached'});
+  assert.equal(await subject.locator('[data-bank-cards] strong').first().textContent(), 'แรงและการเคลื่อนที่');
   await subject.locator('[data-bank-chapter]').selectOption('chapter:' + sound);
   await page.waitForURL(url => url.hash === soundHash);
   await page.goBack(); await page.waitForURL(url => url.hash === mechanicsHash);
@@ -227,11 +239,27 @@ try {
       await page.waitForURL(url => url.hash.startsWith(`#${subjectId}/bank/chapter/`));
       const chapterUrl = page.url();
       if (subjectId === 'lower-science' && width === 820) await page.screenshot({path:resolve(output, 'lower-science-library-tablet.png')});
+      if (subjectId === 'math-ep') {
+        await page.locator('[data-language="both"]:visible').tap();
+        await subjectRoot.locator('[data-bank-cards] strong .hub-label-en').first().waitFor();
+        assert.equal(await subjectRoot.locator('.bank-levels strong .hub-label-en').count(), 0);
+        assert.ok(await subject.locator('body').evaluate(body => body.scrollWidth <= innerWidth + 2));
+        await page.screenshot({path:resolve(output, `math-ep-bilingual-${width}.png`)});
+      }
       await subject.locator('[data-bank-cards] button').first().tap();
       if (subjectId.startsWith('lower-math') || subjectId === 'math-ep') {
         await subjectRoot.locator('[data-bank-back]').waitFor();
         assert.equal(await subjectRoot.getByRole('button', {name:/แสดงข้อสอบ|Open quiz/}).isDisabled(), true);
         assert.equal(await subjectRoot.getByRole('button', {name:/สมุดบันทึก|Notebook/}).isEnabled(), true);
+      }
+      if (subjectId === 'math-ep') {
+        await subjectRoot.locator('[data-bank-title] .hub-label-en').waitFor();
+        await page.locator('[data-language="en"]:visible').tap();
+        await subject.locator('html[lang="en"]').waitFor({state:'attached'});
+        const title = subjectRoot.locator('[data-bank-title]');
+        assert.equal(await title.textContent(), await title.getAttribute('data-en'));
+        await page.locator('[data-language="th"]:visible').tap();
+        await subject.locator('html[lang="th"]:not([data-bilingual])').waitFor({state:'attached'});
       }
       if (subjectId === 'lower-science') {
         assert.equal(await subject.getByRole('button', {name:/แสดงข้อสอบ|Open quiz/}).isDisabled(), true);

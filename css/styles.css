@@ -217,6 +217,7 @@ a:focus-visible,
 }
 
 .language-button {
+  white-space: nowrap;
   height: 28px;
   padding: 0 11px;
   border: 0;
@@ -2493,6 +2494,15 @@ body.is-subject-menu-collapsed { --workspace-top: 74px; }
 }
 @media (max-width: 420px) {
   .hub-brand-group { gap: 4px; }
+}
+@media (max-width: 1050px) {
+  .hub-topbar { height: auto; min-height: 74px; padding-block: 4px; }
+  .hub-actions { min-width: 0; flex-wrap: wrap; justify-content: flex-end; }
+  .hub-actions .language-switch { flex-shrink: 0; }
+}
+@media (max-width: 420px) {
+  .hub-topbar .brand { display: none; }
+  .hub-topbar .language-switch { gap: 1px; padding: 2px; }
 }
 
 /* Shared floating windows and paired activities keep their existing iframes. */

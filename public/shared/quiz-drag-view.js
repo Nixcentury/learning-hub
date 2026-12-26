@@ -51,7 +51,7 @@ export function createDragEvidenceBody(question, answer, lang, { labels = true }
   return body;
 }
 
-export function mountDragAnswer(target, { question, value, disabled, language: lang, onChange, canEdit = () => true, typeset = () => {} }) {
+export function mountDragAnswer(target, { question, value, disabled, language: lang, bilingual = false, onChange, canEdit = () => true, typeset = () => {} }) {
   const abort = new AbortController();
   const listen = (node, type, handler, options = {}) => node.addEventListener(type, handler, { ...options, signal: abort.signal });
   const label = (th, en) => lang === "en" ? en : th;
@@ -68,6 +68,26 @@ export function mountDragAnswer(target, { question, value, disabled, language: l
   root.querySelector("h3").textContent = label("ชิ้นคำตอบ", "Answer pieces");
   const body = root.querySelector(".quiz-drag-body");
   body.append(fragment(question.body[lang], lang));
+  // Preserve one shared set of interactive targets, even in bilingual mode.
+  function addEnglish(target, text) {
+    const translation = document.createElement("span");
+    translation.className = "quiz-translation";
+    translation.lang = "en";
+    translation.append(text);
+    target.append(translation);
+  }
+  if (bilingual) {
+    for (const node of body.querySelectorAll("[data-th][data-en]")) {
+      if (!node.children.length && !node.matches("[data-drop-slot]") && node.dataset.en !== node.dataset.th) {
+        addEnglish(node, node.dataset.en);
+      }
+    }
+  }
+  function itemCopy(item) {
+    const copy = fragment(item.text[lang], lang);
+    if (bilingual && item.text.en !== item.text.th) addEnglish(copy, fragment(item.text.en, "en"));
+    return copy;
+  }
   const bank = root.querySelector(".quiz-drag-pieces");
   const status = root.querySelector(".quiz-drag-status");
   const slots = new Map();
@@ -82,7 +102,7 @@ export function mountDragAnswer(target, { question, value, disabled, language: l
     for (const [id, { button, remove, copy }] of slots) {
       const item = question.items.find(item => item.id === answer[id]);
       const slot = question.slots.find(slot => slot.id === id);
-      copy.replaceChildren(item ? fragment(item.text[lang], lang) : document.createTextNode(label("วางคำตอบ", "Place answer")));
+      copy.replaceChildren(item ? itemCopy(item) : document.createTextNode(label("วางคำตอบ", "Place answer")));
       button.dataset.filled = String(Boolean(item));
       button.setAttribute("aria-label", `${slot.label[lang]}: ${item ? textOf(item.text[lang], lang) : label("ว่าง", "empty")}`);
       remove.hidden = !item;
@@ -123,6 +143,7 @@ export function mountDragAnswer(target, { question, value, disabled, language: l
     const heading = document.createElement("span");
     heading.className = "quiz-drag-slot-label";
     heading.textContent = slot.label[lang];
+    if (bilingual && slot.label.en !== slot.label.th) addEnglish(heading, slot.label.en);
     const copy = document.createElement("span");
     copy.className = "quiz-drag-slot-copy";
     button.append(heading, copy);
@@ -156,7 +177,7 @@ export function mountDragAnswer(target, { question, value, disabled, language: l
     button.disabled = disabled;
     const copy = document.createElement("span");
     copy.className = "quiz-drag-piece-copy";
-    copy.append(fragment(item.text[lang], lang));
+    copy.append(itemCopy(item));
     const badge = document.createElement("small");
     badge.className = "quiz-drag-piece-state";
     button.append(copy, badge);

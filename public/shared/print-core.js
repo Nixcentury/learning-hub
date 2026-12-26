@@ -28,6 +28,7 @@
   let catalog = null, catalogRequest = null, hubContext = {}, bankMetadata = {}, bankMetadataKey = '';
   let configuredTitle = null;
   let configuredContent = null;
+  let prepareQuizCopy;
   let selectedQuestionIds = new Set();
   let activeMode = null;
   let preparingPrint = false;
@@ -183,8 +184,13 @@
   }
 
   function setAllQuestions(selected) {
+    selectQuestions(() => selected);
+  }
+
+  function selectQuestions(matches) {
     selectedQuestionIds.clear();
     questionList?.querySelectorAll("[data-print-question]").forEach((checkbox) => {
+      const selected = matches(checkbox.value);
       checkbox.checked = selected;
       if (selected) selectedQuestionIds.add(checkbox.value);
     });
@@ -317,6 +323,7 @@
   }
 
   function decorateQuizPaper(question, mode) {
+    prepareQuizCopy?.(question);
     const prompt = question.querySelector('[data-question-prompt]');
     if (prompt) {
       prependPaperLabel(prompt, 'quiz-paper-number', `${question.dataset.printIndex}.`);
@@ -330,10 +337,13 @@
       prependPaperLabel(option, 'quiz-paper-letter', `${String.fromCharCode(65 + index)}.`);
     });
     const authored = Number(question.dataset.printColumns);
-    const columns = authored >= 1 && authored <= 5 && Number.isInteger(authored) ? authored : longest <= 24 ? 5 : longest <= 65 ? 2 : 1;
+    const columns = question.querySelector('[data-choice-id] .quiz-translation') ? 1 : authored >= 1 && authored <= 5 && Number.isInteger(authored) ? authored : longest <= 24 ? 5 : longest <= 65 ? 2 : 1;
     question.style.setProperty('--quiz-paper-columns', String(columns));
     if (mode !== 'worksheet') return;
-    const choice = Number(document.querySelector('[data-print-workspace]')?.value) || 40;
+    const workspaceChoice = document.querySelector('[data-print-workspace]')?.value;
+    const automatic = question.dataset.questionType === 'number' ? 67 :
+      Number(question.dataset.timeLimit || 120) >= 120 ? 40 : 25;
+    const choice = workspaceChoice === 'auto' ? automatic : Number(workspaceChoice) || 40;
     const custom = Number(question.dataset.printWorkspaceMm);
     const height = custom >= 20 && custom <= 120 ? custom : choice;
     const workspace = document.createElement('section');
@@ -344,6 +354,8 @@
     caption.append(createDualText('span', 'เหตุผล / วิธีทำ / แผนภาพ', 'Reasoning / working / diagram'));
     const answer = document.createElement('span');
     answer.textContent = localized('ตอบ __________', 'Answer __________');
+    const unit = question.dataset[language() === 'en' ? 'unitEn' : 'unitTh'];
+    if (unit && question.dataset.questionType === 'number') answer.append(' ' + unit);
     caption.append(answer);
     workspace.append(caption);
     question.append(workspace);
@@ -352,6 +364,7 @@
   function buildPrintDocument(mode) {
     const clone = cloneContent();
     if (!clone) return null;
+    clone.querySelectorAll('[data-study-card], [data-study-formula]').forEach(node => node.remove());
     clone.querySelectorAll('[data-question-type="drag-drop"]').forEach(question => {
       question.querySelectorAll("[data-th][data-en]").forEach(node => { if (!node.children.length) node.textContent = node.dataset[language()]; });
       question.querySelectorAll("[data-question-body]").forEach(body => body.classList.add("quiz-drag-body"));
@@ -371,6 +384,7 @@
 
     if (mode === "summary") {
       questionSection?.remove();
+      if (summary) prepareQuizCopy?.(summary);
     } else {
       summary?.remove();
       const selected = selectedQuestionsIn(clone);
@@ -423,6 +437,12 @@
   async function typesetPrint() {
     if (window.MathJax?.startup?.promise) await window.MathJax.startup.promise;
     if (window.MathJax?.typesetPromise) await window.MathJax.typesetPromise([printHost]);
+    if (printHost.querySelector('.quiz-print-content')) {
+      await Promise.all([...printHost.querySelectorAll('img[src]')].map(image => {
+        image.loading = 'eager';
+        return image.decode?.();
+      }));
+    }
     await document.fonts?.ready;
   }
 
@@ -436,7 +456,7 @@
       window.print();
     } catch {
       restore();
-      window.alert(localized('จัดสูตรสำหรับพิมพ์ไม่สำเร็จ กรุณาลองอีกครั้ง', 'Could not prepare equations for printing. Please retry.'));
+      window.alert(localized('เตรียมรูปหรือสมการสำหรับพิมพ์ไม่สำเร็จ กรุณาลองอีกครั้ง', 'Could not prepare images or equations for printing. Please retry.'));
     } finally { preparingPrint = false; }
   }
 
@@ -482,7 +502,8 @@
     } finally { preparingPrint = false; }
   }
 
-  function configure({ getTitle, getContent } = {}) {
+  function configure({ getTitle, getContent, prepareQuizCopy: prepareCopy } = {}) {
+    prepareQuizCopy = prepareCopy;
     bankMetadata = {}; bankMetadataKey = '';
     if (getTitle) configuredTitle = getTitle;
     if (getContent) configuredContent = getContent;
@@ -518,6 +539,7 @@
     print,
     printReview,
     restore,
+    selectQuestions,
     selectAll: () => setAllQuestions(true),
     selectNone: () => setAllQuestions(false),
   });

@@ -1,3 +1,4 @@
+import * as practiceTools from './quiz-practice.js?v=20261226';
 import { assistLive } from './classroom-assist-model.js';
 import { configureQuizReviewLink } from './quiz-review-link.js?v=sheet-review-20261102';
 import { gradeHomework, homeworkStorageKey } from './classroom-submission-model.js?v=emergency-work-20261102';
@@ -8,7 +9,7 @@ import { createNotebookBackupUi } from "./notebook-backup-ui.js?v=6c-backup-2";
 import { readQuizContent } from "./quiz-content-adapter.js?v=mixed-reasoning-20261030";
 import { hasAnswer, isCorrectAnswer, isStoredAnswer, parseNumericAnswer, requiresReasoning } from "./quiz-question-model.js?v=mixed-reasoning-20261030";
 import { mountNumericAnswer, hideMathKeyboard } from "./quiz-math-input.js";
-import { mountDragAnswer, createDragEvidenceBody } from "./quiz-drag-view.js?v=skip-drag-review-20261031";
+import { mountDragAnswer, createDragEvidenceBody } from "./quiz-drag-view.js?v=paired-20261226";
 import { dragAnswerSummary } from "./quiz-drag-model.js";
 import { readBankSelection, loadBankQuiz } from "./question-bank-player.js?v=bank-svg-2-20261026";
 import { resolveAuthoredPdfLinks } from "./pdf-content-model.js";
@@ -77,6 +78,13 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   };
 
   let contentRoot = null;
+  const practiceMode = !homeworkMode && !temporary;
+  let practice = practiceTools.emptyPractice();
+  let bilingual = false;
+  const languageMode = () => bilingual ? "both" : language();
+  let tickQuestion = null;
+  let navigatorOpen;
+  const studyDialog = document.querySelector('[data-practice-study]');
   let timerHandle = null;
   let localSaveHandle = null;
   let cloudSaveHandle = null;
@@ -167,6 +175,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   function questionStatus(question) {
     if (state.masteredIds.includes(question.id)) return "mastered";
     if (state.giveUps[question.id]) return "giveup";
+    if (practice.confirmed.includes(question.id)) return "confirmed";
     if (state.skippedIds.includes(question.id)) return "skipped";
     if (question.type === "drag-drop" && hasAnswer(state.answers[question.id]) && !dragAnswerSummary(question, state.answers[question.id]).complete) return "partial";
     if (hasAnswer(state.answers[question.id])) return "answered";
@@ -217,6 +226,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
           ? evidenceManager.serializeLocal()
           : evidenceManager.serializeCloud()
         : state.evidenceSnapshot,
+      ...(includeLocalEvidence && practiceMode ? { practice } : {}),
       ...(includeLocalEvidence ? { localSync: { base: syncBase, dirty: unsyncedChanges,
         ...(bankReplacementBase !== undefined ? { bankReplacementBase } : {}) } } : {}),
     };
@@ -260,6 +270,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     if (!validSnapshot(saved)) return false;
     closeNavigationDialog();
     if (homeworkMode) { homeworkBaseSubmissionId = saved.homeworkBaseSubmissionId || ''; homeworkAssistEpoch=saved.homeworkAssistEpoch || ''; }
+    const sameAnswers = !localEvidence && progressSignature(saved) === progressSignature(state);
     const validIds = new Set(state.questions.map((question) => question.id));
     // Unmount before replacing evidence, so the old canvas cannot flush into
     // the freshly restored metadata when render() mounts the next question.
@@ -287,6 +298,9 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     state.latestScore = saved.latestScore || null;
     state.savedAt = Math.max(0, Number(saved.savedAt) || 0);
     state.evidenceSnapshot = saved.evidence || null;
+    if (practiceMode && !sameAnswers) {
+      practice = practiceTools.restorePractice(localEvidence ? saved.practice : null, state);
+    }
     if (localEvidence) {
       syncBase = typeof saved.localSync?.base === "string" ? saved.localSync.base : null;
       unsyncedChanges = saved.localSync?.dirty === true;
@@ -599,13 +613,14 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
 
   function cloneInto(target, source, useLanguage = false) {
     target.replaceChildren();
-    const selected = useLanguage ? activeLanguageNode(source) : source;
+    const selected = useLanguage && !bilingual ? activeLanguageNode(source) : source;
     if (selected) {
       const copy = selected.cloneNode(true);
       // Reveal the unlocked presentation clone, keeping the source and any
       // deliberately hidden descendants unchanged.
       copy.removeAttribute("hidden");
-      if (useLanguage && !copy.children.length && selected.dataset?.[language()]) copy.textContent = selected.dataset[language()];
+      if (bilingual) practiceTools.pairTranslations(copy);
+      else if (useLanguage && !copy.children.length && selected.dataset?.[language()]) copy.textContent = selected.dataset[language()];
       target.append(copy);
     }
   }
@@ -718,7 +733,8 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     state.questions.forEach((question, index) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = `${index + 1}${questionStatus(question) === "skipped" ? " ↷" : ""}`;
+      const status = questionStatus(question);
+      button.textContent = `${index + 1}${status === "skipped" ? " ↷" : status === "confirmed" ? " ✓" : ""}`;
       button.dataset.questionJump = String(index);
       button.dataset.status = questionStatus(question);
       if (index === state.currentIndex) button.dataset.current = "true";
@@ -745,6 +761,8 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     const isMastered = state.masteredIds.includes(question.id);
     const isGivenUp = Boolean(state.giveUps[question.id]);
 
+    const confirmed = practice.confirmed.includes(question.id);
+    const readOnly = isMastered || isGivenUp || confirmed;
     cloneInto(promptTarget, question.prompt, true);
     cloneInto(contextTarget, question.context);
     contextTarget.hidden = !question.context;
@@ -756,18 +774,23 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       button.type = "button";
       button.className = "quiz-option";
       button.dataset.selected = String(state.answers[question.id] === optionId);
-      button.disabled = isMastered || isGivenUp;
+      button.disabled = readOnly;
       button.setAttribute("aria-pressed", String(state.answers[question.id] === optionId));
       button.innerHTML = `<span class="quiz-option-letter">${String.fromCharCode(65 + index)}</span><span class="quiz-option-copy"></span>`;
       const optionCopy = button.querySelector(".quiz-option-copy");
-      [...option.childNodes].forEach((node) => optionCopy.append(node.cloneNode(true)));
+      if (bilingual) {
+        const copy = option.cloneNode(true);
+        practiceTools.pairTranslations(copy);
+        optionCopy.append(...copy.childNodes);
+      } else if (!option.children.length && option.dataset[language()]) optionCopy.textContent = option.dataset[language()];
+      else [...option.childNodes].forEach((node) => optionCopy.append(node.cloneNode(true)));
       button.addEventListener("click", () => selectAnswer(question.id, optionId));
       optionTarget.append(button);
     });
 
     if (question.type === "number") {
       mountNumericAnswer(optionTarget, {
-        value: state.answers[question.id] ?? "", disabled: isMastered || isGivenUp,
+        value: state.answers[question.id] ?? "", disabled: readOnly,
         unit: question.unit[language()], language: language(),
         onInput(value) {
           if (!canAnswerQuestion(question.id)) return;
@@ -783,7 +806,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     if (question.type === "drag-drop") {
       dragAnswerUi = mountDragAnswer(optionTarget, {
         question, value: state.answers[question.id], disabled: isMastered || isGivenUp,
-        language: language(), typeset, canEdit: () => canAnswerQuestion(question.id),
+        language: language(), bilingual, typeset, canEdit: () => canAnswerQuestion(question.id),
         onChange(value) {
           if (!canAnswerQuestion(question.id)) return;
           evidenceManager?.markContextChanged(question.id);
@@ -840,7 +863,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       isMastered || isGivenUp || visibleHintCount >= question.hints.length;
     document.querySelector("[data-hint-count]").textContent = String(visibleHintCount + 1);
     const giveUpButton = document.querySelector("[data-giveup-button]");
-    giveUpButton.disabled = isMastered || isGivenUp;
+    giveUpButton.disabled = readOnly;
     giveUpButton.textContent = isGivenUp
       ? label("⚑ ยอมแพ้แล้ว", "⚑ Gave up")
       : label("⚑ ยอมแพ้", "⚑ Give up");
@@ -851,12 +874,76 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     document.querySelector("[data-next-button]").textContent = lastQuestion && reviewable
       ? label("ตรวจและอ่านทวน", "Check and reread") : `${label("ถัดไป", "Next")} ›`;
     document.querySelector("[data-question-lock]").hidden = !isMastered;
+    mountPractice(question, readOnly, confirmed);
     typeset(document.querySelector("[data-question-card]"));
     evidenceManager?.mount(
       document.querySelector("[data-evidence-panel]"),
       question,
     );
     lockHomeworkControls();
+  }
+
+  function mountPractice(question, readOnly, confirmed) {
+    tickQuestion = null;
+    const id = question.id;
+    const clock = app.querySelector('[data-quiz-clock]');
+    const controls = app.querySelector('[data-practice-actions]');
+    const toggle = app.querySelector('[data-confirm-answer]');
+    const reset = app.querySelector('[data-clear-answer]');
+    const editable = () => !navigationBusy() && currentQuestion() === question && canAnswerQuestion(id);
+    const repaint = () => { renderNavigation(); renderQuestion(); renderStats(); };
+    controls.hidden = !practiceMode || (readOnly && !confirmed);
+    clock.hidden = !practiceMode || readOnly;
+    if (!clock.hidden) tickQuestion = practiceTools.mountClock(clock, question, practice, label, persistLocalOnly, editable);
+    if (practiceMode) app.querySelector('[data-skip-button]').disabled = readOnly;
+    if (!controls.hidden) {
+      // Drag-fill retains its existing check-and-reread gate.
+      toggle.hidden = question.type === 'drag-drop';
+      toggle.textContent = confirmed ? label('แก้คำตอบ', 'Edit answer') : label('ยืนยันคำตอบข้อนี้', 'Confirm answer');
+      const note = controls.querySelector('[role=status]');
+      note.textContent = confirmed ? label('ยืนยันแล้ว · รอตรวจเมื่อส่งทั้งชุด', 'Confirmed · graded on submission') : '';
+      toggle.onclick = () => {
+        if (navigationBusy() || currentQuestion() !== question) return;
+        const timer = practice.clocks[id];
+        if (confirmed) {
+          practice.confirmed = practice.confirmed.filter(key => key !== id);
+          if (timer) { timer.end = Date.now() + (timer.left ?? practiceTools.secondsLeft(timer)) * 1000; delete timer.left; }
+        } else {
+          if (!editable()) return;
+          if (!hasAnswer(state.answers[id]) || (question.type === 'number' && parseNumericAnswer(state.answers[id]) === null)) {
+            note.textContent = label('กรุณาตอบให้ครบก่อนยืนยัน', 'Enter a valid answer before confirming.');
+            return;
+          }
+          clearSkipped(question);
+          practice.confirmed.push(id);
+          if (timer) timer.left = practiceTools.secondsLeft(timer);
+        }
+        persistLocalOnly();
+        repaint();
+      };
+      reset.hidden = confirmed;
+      reset.onclick = () => {
+        if (!editable()) return;
+        if (hasAnswer(state.answers[id]) && !window.confirm(label('ล้างคำตอบข้อนี้หรือไม่? วิธีทำและคำใบ้ยังอยู่', 'Clear this answer? Working and hints are kept.'))) return;
+        if (Object.hasOwn(state.answers, id)) evidenceManager?.markContextChanged(id);
+        delete state.answers[id];
+        delete practice.clocks[id];
+        state.skippedIds = state.skippedIds.filter(key => key !== id);
+        persist();
+        repaint();
+      };
+    }
+    const tally = app.querySelector('[data-round-progress]');
+    if (practiceMode) tally.textContent = label(
+      `รอบ ${state.attempt} · ยืนยันแล้ว ${practice.confirmed.length} ข้อ`,
+      `Round ${state.attempt} · ${practice.confirmed.length} confirmed`);
+    const study = app.querySelector('[data-quiz-study]');
+    study.hidden = !practiceMode || !practiceTools.hasStudy(contentRoot, state);
+    study.onclick = () => {
+      if (navigationBusy()) return;
+      hideMathKeyboard();
+      practiceTools.openStudy(studyDialog, contentRoot, state, question, label, typeset, cloneInto);
+    };
   }
 
   function renderStats() {
@@ -910,6 +997,9 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
           <article><strong>${Object.values(state.hintLevels).reduce((sum, value) => sum + Number(value || 0), 0)}</strong><span>${label("คำใบ้", "Hints")}</span></article>
           <article><strong>${results.filter((result) => !result.correct).length}</strong><span>${label("ต้องทบทวน", "To review")}</span></article>
         </div>
+        ${practiceMode ? `<section class="quiz-round-history"><div data-round-history></div>
+          <button type="button" class="quiz-quiet-button" data-study-results>${label('แฟลชการ์ดและสูตร', 'Study cards & formulas')}</button>
+          <button type="button" class="quiz-quiet-button" data-open-print>Export PDF</button></section>` : ''}
         <section class="quiz-result-list">
           <header>
             <div><small>${label("ตรวจรายข้อ", "Question review")}</small><h2>${label("ย้อนดูและแก้เฉพาะจุด", "Review and fix specific questions")}</h2></div>
@@ -931,6 +1021,16 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       </section>`;
 
     if (temporary) document.querySelector("[data-evidence-gate]")?.remove();
+    if (practiceMode) {
+      const history = app.querySelector('[data-round-history]');
+      const title = contentRoot.querySelector('[data-activity-title]')?.dataset[language()] || state.contentId;
+      const rows = practice.history.length ? practice.history : [{ attempt: state.attempt, score, total: results.length }];
+      practiceTools.mountHistory(history, rows, title, label);
+      const study = app.querySelector('[data-study-results]');
+      study.hidden = !practiceTools.hasStudy(contentRoot, state);
+      study.onclick = () => practiceTools.openStudy(studyDialog, contentRoot, state, null, label, typeset, cloneInto);
+      app.querySelector('[data-open-print]').onclick = () => printToggle?.click();
+    }
     const list = document.querySelector("[data-result-items]");
     results.forEach((result, index) => {
       const item = document.createElement("button");
@@ -978,6 +1078,8 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   }
 
   function renderExam() {
+    const previousNav = app.querySelector('.quiz-navigator');
+    if (previousNav) navigatorOpen = previousNav.open;
     const previousActions = app.querySelector('[data-action-dock-panel]');
     if (previousActions) actionsExpanded = previousActions.open;
     dragAnswerUi?.destroy(); dragAnswerUi = null;
@@ -992,21 +1094,29 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
             <span class="quiz-question-badge" data-question-position></span>
           </div>
           <div class="quiz-meta-row">
-            <span>${state.questions.length} ${label("ข้อ", "questions")}</span>
+            <span data-round-progress>${state.questions.length} ${label("ข้อ", "questions")}</span>
             <span>${label("ทำทีละข้อ · ตรวจคะแนนรวมเมื่อส่ง", "One at a time · Final score on submission")}</span>
             <span class="quiz-save-status" data-quiz-storage-status></span>
-            <button type="button" class="quiz-print-menu-button" data-open-print>▣ ${label("เครื่องมือพิมพ์", "Print tools")}</button>
+            <button type="button" class="quiz-print-menu-button" data-open-print>Export PDF</button>
           </div>
           <div class="quiz-progress-track"><span data-progress-fill></span></div>
         </header>
 
-        <details class="quiz-navigator" open>
-          <summary><span>${label("เลือกหรือย้อนกลับไปยังข้อ", "Jump to any question")}</span><small>${label("สีจะแสดงสถานะของแต่ละข้อ", "Colours show question status")}</small></summary>
+        <details class="quiz-navigator" ${(navigatorOpen ?? state.questions.length <= 12) ? 'open' : ''}>
+          <summary><span>${label("เลือกหรือย้อนกลับไปยังข้อ", "Jump to any question")}</span><small>${label("✓ ยืนยัน · ↷ ข้าม", "✓ Confirmed · ↷ Skipped")}</small></summary>
           <nav data-question-navigation aria-label="Questions"></nav>
         </details>
 
         <article class="quiz-question-card" data-question-card>
+          <div class="quiz-practice-bar">
+            <div data-quiz-clock hidden>
+              <span data-countdown role="timer"></span>
+              <select aria-label="${label('เวลาฝึกข้อนี้', 'Time for this question')}"></select>
+              <button type="button" class="quiz-quiet-button"></button><span role="status"></span>
+            </div>
+            <button type="button" class="quiz-quiet-button" data-quiz-study hidden>${label('การ์ดและสูตร', 'Study tools')}</button>
           ${!temporary ? `<button type="button" class="quiz-quiet-button quiz-variant-button" data-generate-variant>✨ ${label('สร้างแนวข้อสอบจากข้อนี้', 'Create practice from this question')}</button><p role="status" data-variant-status hidden></p>` : ''}
+          </div>
           <div class="quiz-question-heading">
             <span class="quiz-question-number">${state.currentIndex + 1}</span>
             <div data-current-prompt></div>
@@ -1015,9 +1125,13 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
           <div class="quiz-question-context" data-current-context hidden></div>
           <div class="quiz-options" data-current-options></div>
 
-          <div class="quiz-evidence-panel" data-evidence-panel></div>
-
+          <div data-practice-actions hidden>
+            <span role="status"></span>
+            <button type="button" class="quiz-quiet-button" data-clear-answer>${label('ล้างคำตอบข้อนี้', 'Clear this answer')}</button>
+            <button type="button" class="quiz-primary-button" data-confirm-answer></button>
+          </div>
           <div class="quiz-hints" data-current-hints></div>
+          <div class="quiz-evidence-panel" data-evidence-panel></div>
           <section class="quiz-solution" data-current-solution hidden></section>
         </article>
 
@@ -1061,6 +1175,8 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   function render() {
     if (!contentRoot) return;
     closeNavigationDialog();
+    tickQuestion = null;
+    if (studyDialog?.open) studyDialog.close();
     if (state.view === "results") renderResults();
     else renderExam();
     renderHomeworkBanner();
@@ -1069,7 +1185,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
 
   function canAnswerQuestion(questionId) {
     return !submissionBusy && !closing && !(homeworkMode && (homeworkClosed || homeworkLocked)) &&
-      !state.masteredIds.includes(questionId) && !state.giveUps[questionId];
+      !practice.confirmed.includes(questionId) && !state.masteredIds.includes(questionId) && !state.giveUps[questionId];
   }
 
   function selectAnswer(questionId, optionId) {
@@ -1257,6 +1373,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     const question = currentQuestion();
     if (!question || !canAnswerQuestion(question.id)) return;
     evidenceManager?.markContextChanged(question.id);
+    delete practice.clocks[question.id];
     state.giveUps[question.id] = true;
     delete state.answers[question.id];
     state.skippedIds = state.skippedIds.filter(id => id !== question.id);
@@ -1410,6 +1527,11 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     state.elapsedBeforeMs = elapsedMs();
     state.startedAt = Date.now();
     state.view = "results";
+    if (practiceMode) {
+      practiceTools.recordRound(practice, state.attempt, score, state.questions.length);
+      practice.confirmed = [];
+      practice.clocks = {};
+    }
     if (temporary) state.latestScore.status = state.latestScore.scoreStatus;
     markEdited();
     saveLocalNow();
@@ -1483,6 +1605,8 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     });
     const first = state.questions.findIndex((question) => !state.masteredIds.includes(question.id));
     state.currentIndex = first < 0 ? 0 : first;
+    practice.confirmed = [];
+    practice.clocks = {};
     state.attempt += 1;
     state.view = "exam";
     persist();
@@ -1597,9 +1721,11 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   }
 
   function setLanguage(nextLanguage) {
+    bilingual = nextLanguage === "both";
+    if (studyDialog?.open) studyDialog.close();
     document.documentElement.lang = nextLanguage === "en" ? "en" : "th";
     document.querySelectorAll("[data-language-button]").forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.languageButton === language()));
+      button.setAttribute("aria-pressed", String(button.dataset.languageButton === languageMode()));
     });
     document.querySelectorAll("[data-th][data-en]:not([data-question-prompt]):not([data-question-solution]):not([data-choice-id])").forEach((element) => {
       if (element.children.length === 0 || element.matches("button, span, small, strong, p")) {
@@ -1741,6 +1867,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
         evidenceManager?.dispose(); evidenceManager = null;
         Object.assign(state, { answers: {}, giveUps: {}, hintLevels: {}, masteredIds: [], skippedIds: [], currentIndex: 0,
           attempt: 1, view: 'exam', startedAt: Date.now(), elapsedBeforeMs: 0, latestScore: null, savedAt: 0, evidenceSnapshot: evidence });
+        practice = practiceTools.emptyPractice();
         if (bankSelection) { syncBase = null; unsyncedChanges = false; pendingRemote = null; cloudReady = false; }
       }
       if (bankResult) { state.bankRevision = bankResult.revision; bankReplacementBase = bankResult.replacementBase; }
@@ -1786,6 +1913,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       window.LearningHubPrint?.configure({
         getTitle: () => contentRoot.querySelector("[data-activity-title]")?.dataset[language()],
         getContent: () => contentRoot,
+        prepareQuizCopy: node => { if (bilingual) practiceTools.pairTranslations(node); },
       });
 
       loading.hidden = true;
@@ -1817,7 +1945,8 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   }
 
   function applyHubContext(context) {
-    if (temporary) { if (context?.language) setLanguage(context.language); return; }
+    const nextMode = context?.bilingual ? "both" : context?.language;
+    if (temporary) { if (nextMode) setLanguage(nextMode); return; }
     latestHubContext = context;
     bankContextWaiter?.(context);
     if (homeworkMode && contentReady && context.identity?.uid !== (homework?.actorUid || homework?.uid)) {
@@ -1829,7 +1958,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     }
     if(homeworkMode) {updateHomeworkLock(context);if(contentReady){renderHomeworkBanner();lockHomeworkControls();}}
     const nextIdentity = homeworkMode && homework ? homework.uid : context?.identity?.uid || "guest";
-    if (context?.language && context.language !== language()) setLanguage(context.language);
+    if (nextMode && nextMode !== languageMode()) setLanguage(nextMode);
     if (!contentReady || nextIdentity === state.identityKey) return;
     closeNavigationDialog();
     if (bankSelection) { flushLocal(); location.reload(); return; }
@@ -1860,6 +1989,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       elapsedBeforeMs: 0, latestScore: null, savedAt: 0,
       evidenceSnapshot: null, storageStatus: "local",
     });
+    practice = practiceTools.emptyPractice();
     state.identityKey = nextIdentity;
     loadLocal();
     initializeEvidenceManager();
@@ -1902,7 +2032,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     button.addEventListener("click", () => {
       setLanguage(button.dataset.languageButton);
       if (parent !== window && location.origin !== 'null') parent.postMessage({
-        type: 'learning-hub-language-request', language: language(),
+        type: 'learning-hub-language-request', language: languageMode(),
       }, location.origin);
     });
   });
@@ -1942,7 +2072,18 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     printPanel.hidden = true;
     printToggle?.setAttribute("aria-expanded", "false");
   });
+  const selectForPrint = predicate => {
+    const ids = new Set(state.questions.filter(predicate).map(q => q.id));
+    window.LearningHubPrint.selectQuestions(id => ids.has(id));
+  };
+  const parallel = q => Number(q.element.dataset.parallelNumber) > 0;
+  document.querySelector('[data-print-current]')?.addEventListener('click', () => selectForPrint((_, i) => i === state.currentIndex));
+  document.querySelector('[data-print-remaining]')?.addEventListener('click', () => selectForPrint(q => !state.masteredIds.includes(q.id)));
+  document.querySelector('[data-print-parallel]')?.addEventListener('click', () => selectForPrint(parallel));
   printToggle?.addEventListener("click", () => {
+    printPanel.querySelector('[data-print-current]').hidden = state.view !== 'exam';
+    printPanel.querySelector('[data-print-remaining]').disabled = state.masteredIds.length === state.questions.length;
+    printPanel.querySelector('[data-print-parallel]').hidden = !state.questions.some(parallel);
     if (!printPanel.hidden) printPanel.querySelector("button")?.focus();
   });
   document.addEventListener("keydown", (event) => {
@@ -2013,6 +2154,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   }
 
   timerHandle = setInterval(() => {
+    tickQuestion?.();
     const timer = document.querySelector("[data-elapsed-time]");
     if (timer) timer.textContent = formatDuration(elapsedMs());
   }, 1000);

@@ -1,3 +1,4 @@
+import * as practiceTools from '../public/shared/quiz-practice.js';
 import { gradeHomework, homeworkStorageKey } from '../public/shared/classroom-submission-model.js';
 import { assistLive } from '../public/shared/classroom-assist-model.js';
 import { requiresReasoning } from "../public/shared/quiz-question-model.js";
@@ -155,7 +156,7 @@ function makeHarness({ homeworkBinding = null, temporary = false, renderQuestion
     fetch: async () => ({ ok: true, text: async () => "<test-content>" }),
     QuizEvidenceManager: EvidenceStub,
     createNotebookBackupUi: () => ({ busy: false, open() {}, invalidate() {} }),
-    assistLive, gradeHomework, homeworkStorageKey, readHomeworkQuiz: () => ({ root }),
+    practiceTools, assistLive, gradeHomework, homeworkStorageKey, readHomeworkQuiz: () => ({ root }),
     requiresReasoning, readQuizContent, hasAnswer, isCorrectAnswer, isStoredAnswer, parseNumericAnswer, MAX_ANSWER_LENGTH, dragAnswerSummary, readBankSelection, resolveAuthoredPdfLinks,
     warmQuizEngine: async () => 'https://example.test/quiz-player.html?quizRefresh=test',
     receiveTemporaryQuiz: async () => ({ root, language: "en" }),

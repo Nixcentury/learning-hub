@@ -100,6 +100,7 @@ export function createWorkspace({
   taskbarItems,
   countElement,
   getLanguage,
+  getLanguageMode = getLanguage,
   getIdentity,
   getRole,
   canOpen = () => true,
@@ -408,9 +409,9 @@ export function createWorkspace({
     record.toolbarToggle.setAttribute('aria-label', record.toolbarToggle.title);
     record.resizeHandle.title = label("ลากมุมเพื่อปรับขนาด หรือใช้ปุ่มลูกศรเมื่อเลือกมุมนี้", "Drag to resize, or use arrow keys when this handle is focused");
     record.resizeHandle.setAttribute("aria-label", record.resizeHandle.title);
-    for (const [code, button] of [["th", record.languageTh], ["en", record.languageEn]]) {
-      button.setAttribute("aria-pressed", String(language() === code));
-      button.title = code === "th" ? "ภาษาไทย" : "English";
+    for (const [code, button] of [["th", record.languageTh], ["en", record.languageEn], ["both", record.languageBoth]]) {
+      button.setAttribute("aria-pressed", String(getLanguageMode() === code));
+      button.title = code === "both" ? "ไทย + EN · Quiz" : code === "th" ? "ภาษาไทย" : "English";
     }
     record.shareButton.title = label("แชร์ลิงก์งานนี้", "Share this activity");
     record.shareButton.setAttribute("aria-label", record.shareButton.title);
@@ -530,7 +531,7 @@ export function createWorkspace({
         role: getRole(),
         identity: getIdentity(),
         content: record.tool.context,
-      }), ...(record.tool.homework ? { homework: record.tool.homework, homeworkStatus: getHomeworkStatus(record.tool.homework) } : {}) },
+      }), bilingual: getLanguageMode() === "both", ...(record.tool.homework ? { homework: record.tool.homework, homeworkStatus: getHomeworkStatus(record.tool.homework) } : {}) },
       targetOrigin,
     );
   }
@@ -920,7 +921,7 @@ export function createWorkspace({
           <button class="window-toolbar-toggle" type="button" aria-controls="window-tools-${tool.id}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg></button>
         </div>
         <div class="window-trailing-tools" id="window-tools-${tool.id}">
-          <div class="window-language" role="group" aria-label="ภาษา / Language"><button type="button" data-window-language="th" lang="th">TH</button><button type="button" data-window-language="en" lang="en">EN</button></div>
+          <div class="window-language" role="group" aria-label="ภาษา / Language"><button type="button" data-window-language="th" lang="th">TH</button><button type="button" data-window-language="en" lang="en">EN</button><button type="button" data-window-language="both">TH+EN</button></div>
           ${tool.context.toolKind === "simulation" ? '<button class="window-simulation-guide" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zm16 0h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3z"/></svg><span></span></button>' : ''}
           <button class="window-split" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg><span></span></button>
           ${tool.context.toolKind === "html" ? '<button class="window-sheet-guide" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zm16 0h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3z"/></svg><span></span></button>' : ''}
@@ -979,6 +980,7 @@ export function createWorkspace({
       simulationGuideButton: element.querySelector('.window-simulation-guide'),
       simulationGuideProgress: { example: false, stepId: null },
       languageTh: element.querySelector('[data-window-language="th"]'),
+      languageBoth: element.querySelector('[data-window-language="both"]'),
       languageEn: element.querySelector('[data-window-language="en"]'),
       printButton: tool.context.toolKind === "html" ? element.querySelector(".window-html-print") : null,
       revisionAnswers: element.querySelector('.window-revision-answers'),
@@ -1035,6 +1037,7 @@ export function createWorkspace({
       onShare(owner?.tool || record.tool, record.shareButton);
     });
     record.languageTh.addEventListener("click", () => onLanguageChange("th"));
+    record.languageBoth.addEventListener("click", () => onLanguageChange("both"));
     record.languageEn.addEventListener("click", () => onLanguageChange("en"));
     record.revisionAnswers?.addEventListener('click', () => {
       if (record.sheetAnswersInWindow) {
@@ -1400,7 +1403,7 @@ export function createWorkspace({
       return;
     }
     if (event.origin === location.origin && event.data?.type === "learning-hub-language-request" &&
-        ["th", "en"].includes(event.data.language)) {
+        ["th", "en", "both"].includes(event.data.language)) {
       const record = [...records.values()].find(candidate => candidate.frame.isConnected && candidate.frame.contentWindow === event.source);
       if (record) onLanguageChange(event.data.language);
       return;

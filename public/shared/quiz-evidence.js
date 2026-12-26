@@ -327,6 +327,7 @@ export class QuizEvidenceManager {
     this.identityKey = options.identityKey || "guest";
     this.questions = options.questions || [];
     this.language = options.language;
+    this.label = options.label || ((th, en) => this.language() === "en" ? en : th);
     this.onChange = options.onChange || (() => {});
     this.workerUrl = options.workerUrl || AI_WORKER_FALLBACK;
     this.state = this.emptyState();
@@ -653,22 +654,22 @@ export class QuizEvidenceManager {
       <section class="quiz-reasoning-card">
         <header class="quiz-evidence-heading">
           <div>
-            <strong>${this.language() === "en" ? "Your working · AI review" : "พื้นที่วิธีทำ · ให้ AI ตรวจ"}</strong>
-            <small>${this.language() === "en" ? "Explain with text or handwriting. You do not need to use every tool." : "ใช้ข้อความหรือสมุดทดอธิบายวิธีคิด ไม่จำเป็นต้องใช้ครบทุกเครื่องมือ"}</small>
+            <strong>${this.label("พื้นที่วิธีทำ · ให้ AI ตรวจ", "Your working · AI review")}</strong>
+            <small>${this.label("ใช้ข้อความหรือสมุดทดอธิบายวิธีคิด ไม่จำเป็นต้องใช้ครบทุกเครื่องมือ", "Explain with text or handwriting. You do not need to use every tool.")}</small>
           </div>
           <span class="quiz-evidence-badge" data-evidence-badge></span>
         </header>
         <label class="quiz-reasoning-field">
-          <span>${this.language() === "en" ? "Explain your reasoning" : "อธิบายเหตุผลหรือวิธีคิด"}</span>
-          <textarea data-reasoning-input rows="4" maxlength="6000" placeholder="${this.language() === "en" ? "Write the important steps or explain why you chose this answer…" : "เขียนขั้นสำคัญ หรืออธิบายว่าทำไมจึงเลือกคำตอบนี้…"}"></textarea>
+          <span>${this.label("อธิบายเหตุผลหรือวิธีคิด", "Explain your reasoning")}</span>
+          <textarea data-reasoning-input rows="4" maxlength="6000" placeholder="${this.label("เขียนขั้นสำคัญ หรืออธิบายว่าทำไมจึงเลือกคำตอบนี้…", "Write the important steps or explain why you chose this answer…")}"></textarea>
           <small><span data-reasoning-count>0</span>/6000</small>
         </label>
         <details class="quiz-notebook-panel" data-notebook-panel>
           <summary>
-            <span><b>✎ ${this.language() === "en" ? "Working notebook" : "สมุดทด"}</b><small>${this.language() === "en" ? "Writing is kept on this device and separated by question." : "ลายมือเก็บในเครื่องนี้และแยกตามข้อ"}</small></span>
+            <span><b>✎ ${this.label("สมุดทด", "Working notebook")}</b><small>${this.label("ลายมือเก็บในเครื่องนี้และแยกตามข้อ", "Writing is kept on this device and separated by question.")}</small></span>
             <span data-notebook-evidence-status></span>
           </summary>
-          <div data-notebook-mount><p class="quiz-notebook-loading">${this.language() === "en" ? "Open the notebook to start writing." : "เปิดสมุดเพื่อเริ่มเขียน"}</p></div>
+          <div data-notebook-mount><p class="quiz-notebook-loading">${this.label("เปิดสมุดเพื่อเริ่มเขียน", "Open the notebook to start writing.")}</p></div>
         </details>
         <div class="quiz-evidence-milestone" data-evidence-milestone hidden></div>
         <div class="quiz-ai-review-card" data-ai-review-card>
@@ -676,7 +677,7 @@ export class QuizEvidenceManager {
             <span class="quiz-ai-status" data-ai-status></span>
             <p data-ai-feedback></p>
           </div>
-          <button type="button" class="quiz-ai-check-button" data-ai-check>${this.language() === "en" ? "Check this reasoning" : "ให้ AI ตรวจวิธีทำข้อนี้"}</button>
+          <button type="button" class="quiz-ai-check-button" data-ai-check>${this.label("ให้ AI ตรวจวิธีทำข้อนี้", "Check this reasoning")}</button>
         </div>
       </section>`;
 
@@ -729,7 +730,7 @@ export class QuizEvidenceManager {
       this.current.notebook = null;
       this.storageFailures.add(this.notebookKey(question.id));
       this.storageFailed = true;
-      mount.innerHTML = `<p>${this.language() === "en" ? "Could not load saved writing. No blank page was saved over it." : "โหลดลายมือเดิมไม่สำเร็จ ระบบยังไม่บันทึกหน้าว่างทับงานเดิม"}</p><button type="button">${this.language() === "en" ? "Retry notebook" : "ลองเปิดสมุดอีกครั้ง"}</button>`;
+      mount.innerHTML = `<p>${this.label("โหลดลายมือเดิมไม่สำเร็จ ระบบยังไม่บันทึกหน้าว่างทับงานเดิม", "Could not load saved writing. No blank page was saved over it.")}</p><button type="button">${this.label("ลองเปิดสมุดอีกครั้ง", "Retry notebook")}</button>`;
       mount.querySelector("button").addEventListener("click", () => void this.mountNotebook(container, question));
       this.onChange({ type: "notebook-storage" });
       return;
@@ -767,19 +768,11 @@ export class QuizEvidenceManager {
     badge.dataset.tone = hasReasoning || hasInk ? "ready" : "missing";
     badge.textContent =
       hasReasoning || hasInk
-        ? this.language() === "en"
-          ? "Evidence ready"
-          : "มีหลักฐานแล้ว"
-        : this.language() === "en"
-          ? "No reasoning yet"
-          : "ยังไม่มีเหตุผล/กระดาษทด";
+        ? this.label("มีหลักฐานแล้ว", "Evidence ready")
+        : this.label("ยังไม่มีเหตุผล/กระดาษทด", "No reasoning yet");
     notebookStatus.textContent = hasInk
-      ? this.language() === "en"
-        ? `${entry.notebook.strokeCount} strokes`
-        : `${entry.notebook.strokeCount} เส้น`
-      : this.language() === "en"
-        ? "No writing"
-        : "ยังไม่มีลายมือ";
+      ? this.label(`${entry.notebook.strokeCount} เส้น`, `${entry.notebook.strokeCount} strokes`)
+      : this.label("ยังไม่มีลายมือ", "No writing");
 
     const review = this.effectiveReview(current.questionId);
     const statusCopy = {
@@ -791,26 +784,16 @@ export class QuizEvidenceManager {
       recheck: ["แก้ไขแล้ว ต้องตรวจใหม่", "Edited — recheck required"],
     }[review?.status] || ["รอ AI ตรวจ", "Awaiting AI check"];
     status.dataset.status = review?.status || "idle";
-    status.textContent = this.language() === "en" ? statusCopy[1] : statusCopy[0];
+    status.textContent = this.label(...statusCopy);
     feedback.textContent =
       (this.language() === "en" ? review?.feedbackEn : review?.feedbackTh) ||
       review?.error ||
-      (this.language() === "en"
-        ? "AI checks the method independently; the Quiz Engine still grades the final answer."
-        : "AI ตรวจวิธีคิดแยกจากกัน ส่วนคำตอบสุดท้าย Quiz Engine เป็นผู้ตรวจ");
+      this.label("AI ตรวจวิธีคิดแยกจากกัน ส่วนคำตอบสุดท้าย Quiz Engine เป็นผู้ตรวจ", "AI checks the method independently; the Quiz Engine still grades the final answer.");
     checkButton.disabled = review?.status === "awaiting";
-    checkButton.textContent =
-      review?.status === "awaiting"
-        ? this.language() === "en"
-          ? "Checking…"
-          : "กำลังตรวจ…"
-        : review
-          ? this.language() === "en"
-            ? "Check again"
-            : "ตรวจอีกครั้ง"
-          : this.language() === "en"
-            ? "Check this reasoning"
-            : "ให้ AI ตรวจวิธีทำข้อนี้";
+    checkButton.textContent = review?.status === "awaiting"
+      ? this.label("กำลังตรวจ…", "Checking…")
+      : review ? this.label("ตรวจอีกครั้ง", "Check again")
+        : this.label("ให้ AI ตรวจวิธีทำข้อนี้", "Check this reasoning");
 
     const count = this.evidenceCount();
     milestone.hidden = count < 20 || !this.needsExport();

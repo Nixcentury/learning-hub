@@ -1182,6 +1182,18 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
         </footer>
       </section>`;
 
+    const intro = contentRoot.querySelector('[data-activity-description]');
+    if (practiceMode && practiceTools.hasContent(intro)) {
+      const details = document.createElement('details');
+      details.className = 'quiz-paper-intro';
+      const summary = document.createElement('summary');
+      summary.textContent = label('คำชี้แจง', 'Instructions');
+      const body = document.createElement('div');
+      cloneInto(body, intro);
+      details.append(summary, body);
+      app.querySelector('.quiz-identity-card').append(details);
+      details.ontoggle = () => { if (details.open) typeset(body); };
+    }
     renderNavigation();
     renderQuestion();
     renderStats();

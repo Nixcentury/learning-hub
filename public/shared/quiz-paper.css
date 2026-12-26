@@ -162,6 +162,10 @@
   .quiz-print-content .quiz-translation { color: #333; break-before: avoid; }
 }
 
+@media screen {
+  .quiz-paper-intro summary { cursor: pointer; padding: 9px 0; font-weight: 600; }
+  .quiz-paper-intro > div { line-height: 1.6; overflow-wrap: anywhere; }
+}
 /* A compact reading toolbar and a single document picker. */
 @media screen {
   .quiz-shell [data-study-buttons]:not(:empty) {

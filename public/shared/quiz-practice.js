@@ -126,7 +126,7 @@ export const resources = {
 
 export function hasContent(node) {
   return Boolean(node && (node.textContent.trim() || node.dataset.th || node.dataset.en ||
-    node.querySelector('img, svg, math')));
+    node.querySelector('img, svg, math, [data-en]:not([data-en=""]), [data-th]:not([data-th=""])')));
 }
 
 // Only explicit, standalone study material may be handed out before grading.
@@ -338,12 +338,13 @@ export function mountExport(panel, { root, label, mode, current, practice, summa
       row.append(check, (i + 1) + '. ' + (text.trim().replace(/\s+/g, ' ').slice(0, 110) || label(...titles[key])));
       list.append(row);
     });
-    list.onchange = update;
-    const select = fn => {
+    list.onchange = () => { topic.value = ''; update(); };
+    const select = (fn, byTopic = false) => {
+      if (!byTopic) topic.value = '';
       for (const input of list.querySelectorAll('input')) input.checked = fn(items[input.value]);
       update();
     };
-    topic.onchange = () => select(item => !topic.value || item.node.dataset.studyTopic === topic.value);
+    topic.onchange = () => select(item => !topic.value || item.node.dataset.studyTopic === topic.value, true);
     pick('[data-resource-all]').onclick = () => select(() => true);
     pick('[data-resource-none]').onclick = () => select(() => false);
     pick('[data-resource-current]').onclick = () => select(matches);

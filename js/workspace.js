@@ -411,7 +411,7 @@ export function createWorkspace({
     record.resizeHandle.setAttribute("aria-label", record.resizeHandle.title);
     for (const [code, button] of [["th", record.languageTh], ["en", record.languageEn], ["both", record.languageBoth]]) {
       button.setAttribute("aria-pressed", String(getLanguageMode() === code));
-      button.title = code === "both" ? "ไทย + EN · Quiz" : code === "th" ? "ภาษาไทย" : "English";
+      button.title = code === "both" ? "ไทย + EN · Hub / Quiz" : code === "th" ? "ภาษาไทย" : "English";
     }
     record.shareButton.title = label("แชร์ลิงก์งานนี้", "Share this activity");
     record.shareButton.setAttribute("aria-label", record.shareButton.title);

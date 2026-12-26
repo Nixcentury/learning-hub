@@ -578,7 +578,11 @@ function setLanguage(mode) {
   document.documentElement.lang = language;
 
   document.querySelectorAll("[data-th][data-en]").forEach((element) => {
-    element.textContent = element.dataset[language];
+    if (mode === "both" && window.LearningHubTools?.renderBilingualLabel && element.closest("#hub-subject-menu")) {
+      window.LearningHubTools.renderBilingualLabel(element);
+    } else {
+      element.textContent = element.dataset[language];
+    }
   });
 
   document.querySelectorAll("[data-aria-th][data-aria-en]").forEach((element) => {

@@ -1,12 +1,15 @@
 const supportedLanguages = new Set(["th", "en"]);
 const initialLanguage = new URLSearchParams(location.search).get("lang");
 
-function setLanguage(language) {
+function setLanguage(language, bilingual = false) {
   const nextLanguage = supportedLanguages.has(language) ? language : "th";
   document.documentElement.lang = nextLanguage;
+  const both = bilingual && Boolean(window.LearningHubTools?.renderBilingualLabel) && !document.body.hasAttribute("data-classroom-page");
+  document.documentElement.toggleAttribute("data-bilingual", both);
 
   document.querySelectorAll("[data-th][data-en]").forEach((element) => {
-    element.textContent = element.dataset[nextLanguage];
+    if (both) window.LearningHubTools.renderBilingualLabel(element);
+    else element.textContent = element.dataset[nextLanguage];
   });
 
   document.querySelectorAll("[data-aria-th][data-aria-en]").forEach((element) => {
@@ -33,7 +36,7 @@ function setRole(role) {
 
 window.addEventListener("message", (event) => {
   if (parent === window || event.source !== parent || event.origin !== location.origin || event.data?.type !== "learning-hub-context") return;
-  setLanguage(event.data.language);
+  setLanguage(event.data.language, event.data.bilingual === true);
   setRole(event.data.role);
   document.dispatchEvent(new CustomEvent("hub-page-context", { detail: event.data }));
 });

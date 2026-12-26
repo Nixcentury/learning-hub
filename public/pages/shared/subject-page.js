@@ -13,7 +13,8 @@ const bankNavigationUrl = new URL("subject-bank-nav.js?v=math-bank-20261222", do
 function setLocalizedText(element, thai, english) {
   element.dataset.th = thai;
   element.dataset.en = english;
-  element.textContent = document.documentElement.lang === "en" ? english : thai;
+  if (document.documentElement.hasAttribute("data-bilingual")) window.LearningHubTools.renderBilingualLabel(element);
+  else element.textContent = document.documentElement.lang === "en" ? english : thai;
 }
 
 function readLocalizedText(element, fallbackThai, fallbackEnglish) {

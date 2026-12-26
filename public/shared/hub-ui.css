@@ -72,3 +72,19 @@
     --hub-subject-edge: #3d6092;
   }
 }
+
+/* Use inherited colours so selected tabs and dark surfaces keep their contrast. */
+[data-th][data-en] > .hub-label-pair {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+[data-th][data-en] > .hub-label-pair > .hub-label-en {
+  display: block;
+  font-size: .86em;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-transform: none;
+}

@@ -3,7 +3,8 @@
   const localize = (element, th, en) => {
     element.dataset.th = th;
     element.dataset.en = en;
-    element.textContent = document.documentElement.lang === "en" ? en : th;
+    if (document.documentElement.hasAttribute("data-bilingual")) window.LearningHubTools.renderBilingualLabel(element);
+    else element.textContent = document.documentElement.lang === "en" ? en : th;
   };
   const cleanTitle = (title) => title.replace(/^(?:บทที่\s*\d+|Chapter\s*\d+)\s*[:·.\-–]?\s*/i, "");
   const drawings = {

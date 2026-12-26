@@ -81,7 +81,30 @@ try {
       language: mode === 'en' ? 'en' : 'th', bilingual: mode === 'both', identity: { status: 'guest' } }, location.origin), language);
     await page.waitForSelector(`[data-language-button="${language}"][aria-pressed=true]`);
   };
-  await mode('both');
+  const output = resolve(root, process.env.QA_OUTPUT_DIR || 'qa-output');
+  await mkdir(output, {recursive:true});
+  const labels = [
+    ['giveup-button', 'ยอมแพ้', 'Give up'], ['skip-button', 'ข้ามไว้ก่อน', 'Skip for now'],
+    ['previous-button', 'ก่อนหน้า', 'Previous'], ['next-button', 'ถัดไป', 'Next'],
+    ['hint-button', 'คำใบ้', 'Hint'], ['submit-all', 'ตรวจคำตอบทั้งหมด', 'Submit all answers'],
+    ['confirm-answer', 'ยืนยันคำตอบข้อนี้', 'Confirm answer'], ['summary-open', 'สรุป', 'Review'],
+    ['print-current', 'เฉพาะข้อนี้', 'Current question'],
+  ];
+  for (const language of ['both','th','en','both']) {
+    await mode(language);
+    for (const [key, th, en] of labels) {
+      const caption = await page.textContent('[data-' + key + ']');
+      assert.equal(caption.includes(th), language !== 'en', key + ' TH in ' + language);
+      assert.equal(caption.includes(en), language !== 'th', key + ' EN in ' + language);
+    }
+  }
+  for (const width of [820, 320, 390]) {
+    await page.setViewportSize({width, height:860});
+    const controls = page.locator('.quiz-action-dock');
+    assert.ok(await controls.evaluate(el => [...el.querySelectorAll('button')].every(b =>
+      b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().right <= innerWidth + 1)), 'controls ' + width);
+    await controls.screenshot({path:resolve(output, 'quiz-variant-controls-' + width + '.png')});
+  }
   const prompt = page.locator('[data-current-prompt]');
   assert.match(await prompt.innerText(), /ส่วนใด.*?Which part/s);
   assert.match(await page.locator('.quiz-option').first().innerText(), /ไฟล์.*?Each content file/s);
@@ -101,8 +124,6 @@ try {
     assert.ok((await page.innerText('[data-study-body]')).includes(phrase));
     await page.click('[data-study-close]');
   }
-  const output = resolve(root, process.env.QA_OUTPUT_DIR || 'qa-output');
-  await mkdir(output, {recursive:true});
   await page.click('[data-open-print]');
   await page.selectOption('[data-export-format]', 'cards');
   await page.selectOption('[data-resource-topic]', 'Acceleration');
@@ -229,6 +250,15 @@ try {
     assert.deepEqual(await page.locator('[data-export-format] option').evaluateAll(nodes => nodes.map(n => n.value)), ['worksheet','answer',...expected]);
     await page.click('[data-print-dialog-close]');
   }
+  await mode('both');
+  await page.click('[data-giveup-button]');
+  assert.match(await page.innerText('[data-giveup-button]'), /ยอมแพ้แล้ว.*Gave up/s);
+  assert.ok(await page.isDisabled('[data-giveup-button]'));
+  await mode('en');
+  assert.doesNotMatch(await page.innerText('[data-giveup-button]'), /ยอมแพ้/);
+  await mode('both');
+  assert.match(await page.innerText('[data-giveup-button]'), /ยอมแพ้แล้ว.*Gave up/s);
+  console.log('PASS TH, EN and bilingual controls, widths and give-up state');
   if (process.env.QA_BUILT === '1') {
     // Exercise a published local paper next to an A-Level Sheet chapter with no live requests.
     await page.route('https://script.google.com/**', route => route.fulfill({

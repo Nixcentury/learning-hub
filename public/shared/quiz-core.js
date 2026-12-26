@@ -4,7 +4,7 @@ import { configureQuizReviewLink } from './quiz-review-link.js?v=sheet-review-20
 import { gradeHomework, homeworkStorageKey } from './classroom-submission-model.js?v=emergency-work-20261102';
 import { readHomeworkQuiz } from './classroom-submission-quiz.js';
 import { captureVariantSource, receiveTemporaryQuiz } from './quiz-variant-model.js?v=practice-20261028';
-import { QuizEvidenceManager } from "./quiz-evidence.js?v=emergency-work-20261102";
+import { QuizEvidenceManager } from "./quiz-evidence.js?v=quiz-labels-1";
 import { createNotebookBackupUi } from "./notebook-backup-ui.js?v=6c-backup-2";
 import { readQuizContent } from "./quiz-content-adapter.js?v=mixed-reasoning-20261030";
 import { hasAnswer, isCorrectAnswer, isStoredAnswer, parseNumericAnswer, requiresReasoning } from "./quiz-question-model.js?v=mixed-reasoning-20261030";
@@ -136,9 +136,13 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     return document.documentElement.lang === "en" ? "en" : "th";
   }
 
-  function label(thai, english) {
+  function label(thai, english, separator = " / ") {
+    if (bilingual && thai && english && thai !== english) return thai + separator + english;
     return language() === "en" ? english : thai;
   }
+
+  // The six navigation buttons have limited space on split and mobile screens.
+  const actionLabel = (th, en) => label(th, en, "\n");
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -865,14 +869,14 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     const giveUpButton = document.querySelector("[data-giveup-button]");
     giveUpButton.disabled = readOnly;
     giveUpButton.textContent = isGivenUp
-      ? label("⚑ ยอมแพ้แล้ว", "⚑ Gave up")
-      : label("⚑ ยอมแพ้", "⚑ Give up");
+      ? "⚑ " + actionLabel("ยอมแพ้แล้ว", "Gave up")
+      : "⚑ " + actionLabel("ยอมแพ้", "Give up");
     document.querySelector("[data-previous-button]").disabled = state.currentIndex === 0;
     const lastQuestion = state.currentIndex === state.questions.length - 1;
     const reviewable = needsDragReview(question);
     document.querySelector("[data-next-button]").disabled = lastQuestion && !reviewable;
     document.querySelector("[data-next-button]").textContent = lastQuestion && reviewable
-      ? label("ตรวจและอ่านทวน", "Check and reread") : `${label("ถัดไป", "Next")} ›`;
+      ? actionLabel("ตรวจและอ่านทวน", "Check and reread") : `${actionLabel("ถัดไป", "Next")} ›`;
     document.querySelector("[data-question-lock]").hidden = !isMastered;
     mountPractice(question, readOnly, confirmed);
     typeset(document.querySelector("[data-question-card]"));
@@ -1018,7 +1022,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
         </div>
         ${practiceMode ? `<section class="quiz-round-history"><div data-round-history></div>
           <div data-study-buttons></div>
-          <button type="button" class="quiz-quiet-button" data-open-print>Export PDF</button></section>` : ''}
+          <button type="button" class="quiz-quiet-button" data-open-print>${label("ส่งออก PDF", "Export PDF")}</button></section>` : ''}
         <section class="quiz-result-list">
           <header>
             <div><small>${label("ตรวจรายข้อ", "Question review")}</small><h2>${label("ย้อนดูและแก้เฉพาะจุด", "Review and fix specific questions")}</h2></div>
@@ -1114,7 +1118,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
             <span data-round-progress>${state.questions.length} ${label("ข้อ", "questions")}</span>
             <span>${label("ทำทีละข้อ · ตรวจคะแนนรวมเมื่อส่ง", "One at a time · Final score on submission")}</span>
             <span class="quiz-save-status" data-quiz-storage-status></span>
-            <button type="button" class="quiz-print-menu-button" data-open-print>Export PDF</button>
+            <button type="button" class="quiz-print-menu-button" data-open-print>${label("ส่งออก PDF", "Export PDF")}</button>
           </div>
           <div class="quiz-progress-track"><span data-progress-fill></span></div>
         </header>
@@ -1168,12 +1172,12 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
             <span class="quiz-stopwatch">● <strong data-elapsed-time>${formatDuration(elapsedMs())}</strong></span>
           </div>
           <div class="quiz-action-grid">
-            <button type="button" class="quiz-review-button" data-topic-review-open aria-haspopup="dialog" aria-controls="quiz-topic-review">📖 ${label("ทวนเนื้อหา", "Review topic")}</button>
-            <button type="button" class="quiz-hint-button" data-hint-button>💡 ${label("คำใบ้", "Hint")} #<span data-hint-count>1</span></button>
-            <button type="button" class="quiz-giveup-button" data-giveup-button>⚑ ${label("ยอมแพ้", "Give up")}</button>
-            <button type="button" class="quiz-secondary-button" data-previous-button>‹ ${label("ก่อนหน้า", "Previous")}</button>
-            <button type="button" class="quiz-skip-button" data-skip-button>↷ ${label("ข้ามไว้ก่อน", "Skip for now")}</button>
-            <button type="button" class="quiz-next-button" data-next-button>${label("ถัดไป", "Next")} ›</button>
+            <button type="button" class="quiz-review-button" data-topic-review-open aria-haspopup="dialog" aria-controls="quiz-topic-review">📖 ${actionLabel("ทวนเนื้อหา", "Review topic")}</button>
+            <button type="button" class="quiz-hint-button" data-hint-button>💡 ${actionLabel("คำใบ้", "Hint")} #<span data-hint-count>1</span></button>
+            <button type="button" class="quiz-giveup-button" data-giveup-button>⚑ ${actionLabel("ยอมแพ้", "Give up")}</button>
+            <button type="button" class="quiz-secondary-button" data-previous-button>‹ ${actionLabel("ก่อนหน้า", "Previous")}</button>
+            <button type="button" class="quiz-skip-button" data-skip-button>↷ ${actionLabel("ข้ามไว้ก่อน", "Skip for now")}</button>
+            <button type="button" class="quiz-next-button" data-next-button>${actionLabel("ถัดไป", "Next")} ›</button>
           </div>
           <button type="button" class="quiz-submit-button" data-submit-all>${label("ตรวจคำตอบทั้งหมด", "Submit all answers")}</button>
           <div class="quiz-ai-batch-status" data-ai-batch-status hidden></div>
@@ -1761,7 +1765,9 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     });
     document.querySelectorAll("[data-th][data-en]:not([data-question-prompt]):not([data-question-solution]):not([data-choice-id])").forEach((element) => {
       if (element.children.length === 0 || (!printSource.contains(element) && element.matches("button, span, small, strong, p"))) {
-        element.textContent = element.dataset[language()];
+        // Authored quiz text is paired on its display clone. Keep its source single-language.
+        element.textContent = element.closest("[data-quiz-print-source], [data-quiz-app], [data-print-host]")
+          ? element.dataset[language()] : label(element.dataset.th, element.dataset.en);
       }
     });
     render();
@@ -1778,7 +1784,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       identityKey: state.identityKey,
       exportContext:homework?.assistId ? ()=>label('งานใน Classroom','Classroom assignment') : null,
       questions: state.questions,
-      language,
+      language, label,
       workerUrl: shell.dataset.aiWorkerUrl,
       onChange(detail) {
         if (epoch !== identityEpoch) return;

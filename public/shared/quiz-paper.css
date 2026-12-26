@@ -242,3 +242,18 @@
   .study-paper-cards > article > div + div { border-left: .25mm dotted #666; }
   .study-paper-cards img { max-height: 45mm; }
 }
+
+@media screen {
+  .quiz-action-grid button { white-space: pre-line; overflow-wrap: anywhere; min-width: 0; }
+  .quiz-shell:has([data-language-button="both"][aria-pressed="true"]) :is(.quiz-quiet-button, .quiz-print-menu-button, .quiz-submit-button, .quiz-ai-check-button) {
+    white-space: normal; overflow-wrap: anywhere; min-width: 0; max-width: 100%; height: auto;
+  }
+  @media (max-width: 900px) {
+    .quiz-shell:has([data-language-button="both"][aria-pressed="true"]) .quiz-action-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 0; gap: 6px;
+    }
+    .quiz-shell:has([data-language-button="both"][aria-pressed="true"]) .quiz-action-grid > button {
+      grid-column: auto; padding-inline: 3px;
+    }
+  }
+}

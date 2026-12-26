@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/6-4-exercises.guide.json" data-sheet-revision="2026-12-27-1"
+ data-print-blank-sizing="preset" data-print-subject-th="ฟิสิกส์" data-print-subject-en="Physics"
+ data-print-chapter-th="โมเมนตัมและการชน" data-print-chapter-en="Momentum and Collisions"
+ data-print-topic-th="การอนุรักษ์โมเมนตัม" data-print-topic-en="Conservation of Momentum"
+ data-print-work-th="แบบฝึกหัด 6.4" data-print-work-en="6.4 Exercises">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบฝึกหัด 6.4 · การอนุรักษ์โมเมนตัม / 6.4 Exercises · Conservation of Momentum</title>
+<link rel="stylesheet" href="../../../../shared/learning-sheet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f5f4; color: #26363a; font: 16px/1.62 "Noto Sans Thai", "Noto Sans", Tahoma, sans-serif; }
+  .practice { width: min(100%, 800px); margin: 0 auto; padding: 20px 22px 36px; }
+  .practice-banner { border-top: 5px solid #17665f; background: #fff; padding: 16px 21px 18px; }
+  .practice h1, .practice h2, .practice h3 { margin: 0; line-height: 1.35; color: #154b48; }
+  .practice h1 { font-size: clamp(21px, 5vw, 31px); }
+  .practice h2 { margin: 25px 0 10px; font-size: 21px; }
+  .practice h3 { margin-bottom: 6px; font-size: 17px; }
+  .practice p { margin: 5px 0; overflow-wrap: anywhere; }
+  .practice .student-fields { font-size: 13px; display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .student-fields span { flex: 1; }
+  .student-fields span + span { flex: 0 1 33%; }
+  .student-fields b { display: inline-block; min-width: 60%; margin-inline-start: 5px; border-bottom: 1px solid #829995; }
+  .practice-note { color: #405854; font-size: 0.94em; }
+  .practice-problem { background: #fff; padding: 15px 18px 18px; margin-block: 10px 13px; border: 1px solid #d3dfdd; border-radius: 9px; min-width: 0; }
+  .practice-prompt > ol { margin: 5px 0 5px; padding-inline-start: 24px; }
+  .practice-prompt > ol > li { padding-inline-start: 2px; margin: 2px 0; }
+  .practice .mathline { margin: 5px 0; min-width: 0; }
+  .mathline mjx-container[display="true"] { text-align: left !important; margin: .25em 0 !important; }
+  .practice [data-hub-math] mjx-container > svg { max-width: 100% !important; height: auto !important; }
+  .practice [data-sheet-slot] { --sheet-width: 100%; --sheet-print-height: 19mm; margin-top: 7px; }
+  .practice [data-sheet-answer] { padding: 2px 2px 4px; min-width: 0; }
+  .practice .method { color: #154b48; font-weight: 650; }
+  @media (max-width: 550px) {
+    .practice { padding: 9px 8px 20px; }
+    .practice-banner, .practice-problem { padding: 11px 10px; }
+    .practice { font-size: 15px; }
+      }
+  html[data-hub-print-snapshot] body { background: #fff; }
+  html[data-hub-print-snapshot] .practice { width: auto; padding: 0; font-size: 10pt; line-height: 1.42; }
+  html[data-hub-print-snapshot] .practice-banner { padding: 0 0 5px; border: 0; }
+  html[data-hub-print-snapshot] .practice h1,
+  html[data-hub-print-snapshot] .practice h2,
+  html[data-hub-print-snapshot] .practice h3 { font-size: 11pt; }
+  html[data-hub-print-snapshot] .practice h2 { margin: 9px 0 4px; }
+  html[data-hub-print-snapshot] .practice .student-fields { font-size: 8pt; }
+  html[data-hub-print-snapshot] .practice-problem { border: 0; border-top: 1px solid #cbd0cc; border-radius: 0; padding: 6px 0 1px; margin: 3px 0; }
+  html[data-hub-print-snapshot] .practice :is(th, td, .student-fields b) { border-color: #cbd0cc; }
+  .practice-prompt > ol { list-style: none; padding-inline-start: 0; }
+  .part-label { color: #154b48; font-weight: 650; margin-inline-end: 3px; }
+.practice .step {break-inside:avoid}
+.practice .step b {margin-right:6px}
+.practice .source {color:#465754;font-size:.9em}
+.practice .prompt {margin:0;padding-left:1.6em;text-indent:-1.6em}
+.practice .prompt [data-hub-math] {text-indent:0}
+.practice .part {margin:1px 0 0 2em}
+.practice .answer {color:#154b48}
+.practice .mathline {break-inside:avoid}
+html[data-hub-print-snapshot] .practice [data-hub-math="display"] {padding:1px 0;margin:0}
+html[data-hub-print-snapshot] .practice .mathline {margin:2px 0}
+html[data-hub-print-snapshot] .practice p {margin-block:2px}
+html[data-hub-print-snapshot] .practice [data-sheet-slot] {--sheet-print-height:0mm;margin-block:3px}
+html[data-hub-print-snapshot] .practice [data-sheet-answer] {padding:0}
+html[data-hub-print-snapshot] .practice .practice-problem {padding-top:4px}
+html[data-hub-print-snapshot] .practice .source {font-size:10pt;color:inherit}
+html[data-hub-print-snapshot] .practice .answer {color:inherit}
+html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-sheet-slot] {--sheet-print-height:var(--space)}
+@media(max-width:520px){.practice{padding:8px}.practice-problem,.practice-banner{padding:12px}}
+
+.practice .spring {width:min(100%,370px);margin:8px auto;text-align:center}
+.spring svg {width:100%;height:auto;display:block}
+.spring figcaption {font-size:.88em}
+html[data-hub-print-snapshot] .practice .spring {width:86mm;margin:3px auto}
+</style>
+</head><body>
+<main class="practice" data-content-lang="th" lang="th">
+<header class="practice-banner" data-print-keep>
+<h1>แบบฝึกหัด 6.4 · การอนุรักษ์โมเมนตัม</h1>
+<p class="student-fields"><span>ชื่อ<b>&nbsp;</b></span><span>ห้อง<b>&nbsp;</b></span></p>
+<p class="source">ที่มา สสวท. คู่มือครูฟิสิกส์ เล่ม 2 บทที่ 6 หน้า 233–234</p>
+</header>
+<article class="practice-problem" data-problem="1" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> วัตถุมวล 10 กิโลกรัม เคลื่อนที่บนพื้นลื่น ไปทางขวาด้วยความเร็ว 2.0 เมตรต่อวินาที ชนวัตถุมวล 5 กิโลกรัม ที่อยู่นิ่ง หลังชน วัตถุทั้งสองติดกันไป วัตถุทั้งสองที่ติดกันไปมีขนาดความเร็วเท่าใด และมีทิศทางใด</p></div>
+<div data-sheet-slot="momentum-1" style="--space:78mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1" data-sheet-label-en="Question 1">
+<div data-sheet-answer>
+<p>กำหนดให้ทางขวาเป็นบวก เลือกวัตถุทั้งสองเป็นระบบ บนพื้นลื่นไม่มีแรงลัพธ์ภายนอกในแนวระดับ โมเมนตัมรวมในแนวนี้จึงคงตัว</p>
+<p>ก่อนชน \(u_1=+2.0\,\mathrm{m/s}\) และ \(u_2=0\) หลังชนวัตถุติดกันจึงมีความเร็วเดียวกัน \(v\)</p>
+<div class="mathline">\[\begin{aligned}p_i&=p_f\\m_1u_1+m_2u_2&=(m_1+m_2)v\\v&=\frac{m_1u_1+m_2u_2}{m_1+m_2}\\&=\frac{(10\,\mathrm{kg})(+2.0\,\mathrm{m/s})+0}{(10+5)\,\mathrm{kg}}\\&=\frac{20\,\mathrm{kg\,m/s}}{15\,\mathrm{kg}}\\&\approx +1.3\,\mathrm{m/s}\end{aligned}\]</div>
+<p>เครื่องหมายบวกบอกว่าทิศการเคลื่อนที่ยังเหมือนเดิม อัตราเร็วลดลงเพราะมวลที่เคลื่อนที่ด้วยกันเพิ่มขึ้น แต่โมเมนตัมรวมเท่าเดิม</p>
+<p class="answer"><strong>ตอบ</strong> วัตถุทั้งสองเคลื่อนที่ไปทางขวาด้วยอัตราเร็วประมาณ \(1.3\,\mathrm{m/s}\)</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="2" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> พิจารณาการดีดตัวแยกออกจากกันของมวล 1 กิโลกรัม และมวล 2 กิโลกรัม ที่อัดสปริงเบาไว้ และเดิมมวลทั้งสองอยู่นิ่ง ดังรูป</p><figure class="spring"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 105" role="img" aria-label="มวล 1 กิโลกรัมด้านซ้ายและมวล 2 กิโลกรัมด้านขวาอัดสปริงเบาอยู่บนพื้นระดับ">
+<g stroke="#26363a" stroke-width="1.7"><path d="M5 95H425"/><path fill="#ecc5a3" d="M56 95V33H128V95Z"/><path fill="#c7cace" d="M302 95V10H389V95Z"/><path fill="none" d="M128 62H144Q144 94 150 94C160 94 160 39 154 39C147 39 147 94 158 94C168 94 168 39 162 39C155 39 155 94 166 94C176 94 176 39 170 39C163 39 163 94 174 94C184 94 184 39 178 39C171 39 171 94 182 94C192 94 192 39 186 39C179 39 179 94 190 94C200 94 200 39 194 39C187 39 187 94 198 94C208 94 208 39 202 39C195 39 195 94 206 94C216 94 216 39 210 39C203 39 203 94 214 94C224 94 224 39 218 39C211 39 211 94 222 94C232 94 232 39 226 39C219 39 219 94 230 94C240 94 240 39 234 39C227 39 227 94 238 94C248 94 248 39 242 39C235 39 235 94 246 94C256 94 256 39 250 39C243 39 243 94 254 94C264 94 264 39 258 39C251 39 251 94 262 94C272 94 272 39 266 39C259 39 259 94 270 94C280 94 280 39 274 39C267 39 267 94 278 94Q284 94 284 62H302"/></g>
+<g fill="#182727" text-anchor="middle" font-size="21"><text x="92" y="71">1 kg</text><text x="346" y="60">2 kg</text></g></svg>
+<figcaption>รูป ประกอบแบบฝึกหัด 6.4 ข้อ 2</figcaption></figure><p>ถ้ามวล 1 กิโลกรัม เคลื่อนที่ไปทางซ้ายด้วยความเร็ว 10 เมตรต่อวินาที มวล 2 กิโลกรัม จะเคลื่อนที่ด้วยความเร็วเท่าใด ในทิศทางใด</p></div>
+<div data-sheet-slot="momentum-2" style="--space:76mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Question 2">
+<div data-sheet-answer>
+<p>กำหนดให้ทางขวาเป็นบวก เลือกมวลทั้งสองและสปริงเบาเป็นระบบ แรงจากสปริงเป็นแรงภายใน เมื่อไม่มีแรงลัพธ์ภายนอกในแนวระดับ โมเมนตัมรวมในแนวระดับจึงคงตัว</p>
+<p>เริ่มต้นทั้งสองมวลอยู่นิ่ง โมเมนตัมรวมจึงเป็นศูนย์ หลังดีดตัวมวลแรกเคลื่อนที่ไปทางซ้าย จึงได้ \(v_1=-10\,\mathrm{m/s}\)</p>
+<div class="mathline">\[\begin{aligned}p_i&=p_f\\0&=m_1v_1+m_2v_2\\m_2v_2&=-m_1v_1\\v_2&=-\frac{m_1v_1}{m_2}\\&=-\frac{(1\,\mathrm{kg})(-10\,\mathrm{m/s})}{2\,\mathrm{kg}}\\&=+5\,\mathrm{m/s}\end{aligned}\]</div>
+<p>ตรวจสอบ โมเมนตัมของมวลทั้งสองเป็น \(-10\) และ \(+10\,\mathrm{kg\,m/s}\) ตามลำดับ เมื่อรวมกันได้ศูนย์เท่ากับก่อนดีดตัว</p>
+<p class="answer"><strong>ตอบ</strong> มวล 2 กิโลกรัมเคลื่อนที่ไปทางขวาด้วยอัตราเร็ว \(5\,\mathrm{m/s}\)</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="3" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> เมล็ดพืชชนิดหนึ่งขณะกำลังตกลงพื้นด้วยขนาดความเร็วตามแนวดิ่ง \(v\) เกิดการดีดตัวแยกเป็นสองส่วนเท่ากัน ส่วนหนึ่งของเมล็ดมีขนาดความเร็ว \(v\) ในทิศทางเคลื่อนที่ขึ้น อีกส่วนหนึ่งจะมีขนาดความเร็วเท่าใด</p></div>
+<div data-sheet-slot="momentum-3" style="--space:137mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3" data-sheet-label-en="Question 3">
+<div data-sheet-answer>
+<p>กำหนดให้ทิศขึ้นเป็นบวก ให้เมล็ดพืชมีมวล \(2m\) แต่ละส่วนจึงมีมวล \(m\) ก่อนแยกเมล็ดเคลื่อนที่ลงด้วยความเร็ว \(-v\) หลังแยกส่วนแรกมีความเร็ว \(+v\) ให้ความเร็วของอีกส่วนเป็น \(v_f\)</p>
+<p>น้ำหนักเป็นแรงภายนอก แต่การแยกตัวเกิดขึ้นในเวลาสั้นมาก จึงละการดลเนื่องจากน้ำหนักในช่วงนั้นได้ เปรียบเทียบโมเมนตัมทันทีก่อนและทันทีหลังแยกตัว</p>
+<div class="mathline">\[\begin{aligned}p_i&=p_f\\(2m)(-v)&=m(+v)+mv_f\\-2mv&=mv+mv_f\\mv_f&=-2mv-mv\\&=-3mv\\v_f&=\frac{-3mv}{m}\\&=-3v\end{aligned}\]</div>
+<p>ตรวจสอบ เมื่อรวมโมเมนตัมหลังแยกตัวจะได้ \(mv-3mv=-2mv\) เท่ากับโมเมนตัมก่อนแยกตัว เครื่องหมายลบของ \(v_f\) บอกทิศลง</p>
+<p class="answer"><strong>ตอบ</strong> อีกส่วนหนึ่งมีขนาดความเร็ว \(3v\) และเคลื่อนที่ลง</p>
+</div></div>
+</article>
+</main>
+<main class="practice" data-content-lang="en" lang="en">
+<header class="practice-banner" data-print-keep>
+<h1>6.4 Exercises · Conservation of Momentum</h1>
+<p class="student-fields"><span>Name<b>&nbsp;</b></span><span>Class<b>&nbsp;</b></span></p>
+<p class="source">Adapted into English from IPST, Physics Teacher’s Guide, Vol. 2, Chapter 6, pp. 233–234.</p>
+</header>
+<article class="practice-problem" data-problem="1" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> A 10 kg object moves to the right at 2.0 m/s on a smooth horizontal surface. It collides with a stationary 5 kg object. The objects stick together. Find their speed and direction of motion immediately after the collision.</p></div>
+<div data-sheet-slot="momentum-1" style="--space:78mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1" data-sheet-label-en="Question 1">
+<div data-sheet-answer>
+<p>Take right as positive. The smooth surface exerts no friction, so there is no resultant external horizontal force on the two objects. Their total horizontal momentum is conserved.</p>
+<p>Initially \(u_1=+2.0\,\mathrm{m/s}\) and \(u_2=0\). The objects stick together, so both have the same final velocity \(v\).</p>
+<div class="mathline">\[\begin{aligned}p_i&=p_f\\m_1u_1+m_2u_2&=(m_1+m_2)v\\v&=\frac{m_1u_1+m_2u_2}{m_1+m_2}\\&=\frac{(10\,\mathrm{kg})(+2.0\,\mathrm{m/s})+0}{(10+5)\,\mathrm{kg}}\\&=\frac{20\,\mathrm{kg\,m/s}}{15\,\mathrm{kg}}\\&\approx +1.3\,\mathrm{m/s}\end{aligned}\]</div>
+<p>The positive sign indicates motion to the right. The same total momentum is now shared by a greater moving mass, so the speed decreases.</p>
+<p class="answer"><strong>Answer</strong> The objects move together to the right at approximately \(1.3\,\mathrm{m/s}\).</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="2" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> Two blocks of mass 1 kg and 2 kg are initially at rest with a light spring compressed between them, as shown. The spring is released and the blocks move apart.</p><figure class="spring"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 105" role="img" aria-label="A compressed light spring between a 1 kg block on the left and a 2 kg block on the right on a horizontal surface.">
+<g stroke="#26363a" stroke-width="1.7"><path d="M5 95H425"/><path fill="#ecc5a3" d="M56 95V33H128V95Z"/><path fill="#c7cace" d="M302 95V10H389V95Z"/><path fill="none" d="M128 62H144Q144 94 150 94C160 94 160 39 154 39C147 39 147 94 158 94C168 94 168 39 162 39C155 39 155 94 166 94C176 94 176 39 170 39C163 39 163 94 174 94C184 94 184 39 178 39C171 39 171 94 182 94C192 94 192 39 186 39C179 39 179 94 190 94C200 94 200 39 194 39C187 39 187 94 198 94C208 94 208 39 202 39C195 39 195 94 206 94C216 94 216 39 210 39C203 39 203 94 214 94C224 94 224 39 218 39C211 39 211 94 222 94C232 94 232 39 226 39C219 39 219 94 230 94C240 94 240 39 234 39C227 39 227 94 238 94C248 94 248 39 242 39C235 39 235 94 246 94C256 94 256 39 250 39C243 39 243 94 254 94C264 94 264 39 258 39C251 39 251 94 262 94C272 94 272 39 266 39C259 39 259 94 270 94C280 94 280 39 274 39C267 39 267 94 278 94Q284 94 284 62H302"/></g>
+<g fill="#182727" text-anchor="middle" font-size="21"><text x="92" y="71">1 kg</text><text x="346" y="60">2 kg</text></g></svg>
+<figcaption>Figure for Exercise 6.4, Question 2</figcaption></figure><p>If the 1 kg block moves to the left at 10 m/s, what is the speed of the 2 kg block and in which direction does it move?</p></div>
+<div data-sheet-slot="momentum-2" style="--space:76mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Question 2">
+<div data-sheet-answer>
+<p>Take right as positive. Include both blocks and the light spring in the system. The spring forces are internal. With no resultant external horizontal force, horizontal momentum is conserved.</p>
+<p>Both blocks start at rest, so the total initial momentum is zero. The first block moves left after release, so \(v_1=-10\,\mathrm{m/s}\).</p>
+<div class="mathline">\[\begin{aligned}p_i&=p_f\\0&=m_1v_1+m_2v_2\\m_2v_2&=-m_1v_1\\v_2&=-\frac{m_1v_1}{m_2}\\&=-\frac{(1\,\mathrm{kg})(-10\,\mathrm{m/s})}{2\,\mathrm{kg}}\\&=+5\,\mathrm{m/s}\end{aligned}\]</div>
+<p>Check the result. The momenta are \(-10\) and \(+10\,\mathrm{kg\,m/s}\), respectively. Their sum is zero, as it was before release.</p>
+<p class="answer"><strong>Answer</strong> The 2 kg block moves to the right at \(5\,\mathrm{m/s}\).</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="3" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> A seed falling vertically at speed \(v\) suddenly splits into two equal parts. One part moves vertically upwards at speed \(v\). What is the speed of the other part immediately after the seed splits?</p></div>
+<div data-sheet-slot="momentum-3" style="--space:137mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3" data-sheet-label-en="Question 3">
+<div data-sheet-answer>
+<p>Take upward as positive. Let the seed have mass \(2m\), so each part has mass \(m\). The initial velocity is \(-v\). After separation, one part has velocity \(+v\). Let the velocity of the other part be \(v_f\).</p>
+<p>Weight is an external force, but the seed splits so quickly that the gravitational impulse during separation is negligible. Compare the momenta immediately before and immediately after separation.</p>
+<div class="mathline">\[\begin{aligned}p_i&=p_f\\(2m)(-v)&=m(+v)+mv_f\\-2mv&=mv+mv_f\\mv_f&=-2mv-mv\\&=-3mv\\v_f&=\frac{-3mv}{m}\\&=-3v\end{aligned}\]</div>
+<p>Check the final momentum. The sum \(mv-3mv=-2mv\) agrees with the initial momentum. The negative sign of \(v_f\) indicates downward motion.</p>
+<p class="answer"><strong>Answer</strong> The other part moves downwards at a speed of \(3v\).</p>
+</div></div>
+</article>
+</main>
+</body></html>

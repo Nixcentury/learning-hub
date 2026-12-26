@@ -402,8 +402,25 @@ try {
   await helper.locator('.quiz-option').nth(emergencyQuestion.correct).click();
   await helper.locator('[data-reasoning-input]').fill('Emergency device: work and notes belong to the student.');
   await helper.locator('[data-notebook-panel] summary').click();
-  const ink=helper.locator('[data-notebook-canvas]');await ink.waitFor();await ink.evaluate(node=>{const r=node.getBoundingClientRect(),top=document.querySelector('.quiz-topbar').getBoundingClientRect().bottom;window.scrollBy({top:r.top-top-24,behavior:'instant'});});const bounds=await ink.boundingBox();
-  await teacher.page.mouse.move(bounds.x+30,bounds.y+30);await teacher.page.mouse.down();await teacher.page.mouse.move(bounds.x+150,bounds.y+90,{steps:8});await teacher.page.mouse.up();
+  const ink = helper.locator('[data-notebook-canvas]');
+  await ink.waitFor();
+  // A non-sticky Quiz toolbar may already be above the viewport. Its negative
+  // bottom would scroll the first stroke offscreen in the teacher's iframe.
+  await ink.evaluate(canvas => {
+    const toolbar = document.querySelector('.quiz-topbar').getBoundingClientRect();
+    const inset = Math.max(0, toolbar.bottom);
+    window.scrollBy({ top: canvas.getBoundingClientRect().top - inset - 24, behavior: 'instant' });
+  });
+  assert.ok(await ink.evaluate(canvas => {
+    const rect = canvas.getBoundingClientRect();
+    return document.elementFromPoint(rect.left + rect.width / 2, rect.top + 30) === canvas;
+  }), 'Teacher can start a stroke on the visible notebook canvas');
+  const bounds = await ink.boundingBox();
+  const startX = bounds.x + bounds.width / 2;
+  await teacher.page.mouse.move(startX, bounds.y + 30);
+  await teacher.page.mouse.down();
+  await teacher.page.mouse.move(startX + 120, bounds.y + 90, { steps: 8 });
+  await teacher.page.mouse.up();
   await helper.locator('[data-notebook-evidence-status]').filter({hasText:'เส้น'}).waitFor();
   await helper.locator('[data-quiz-storage-status]').filter({hasText:'บันทึกบน Cloud แล้ว'}).waitFor();
   if(!await helperDock.evaluate(node=>node.open))await helperDock.locator('summary').click();

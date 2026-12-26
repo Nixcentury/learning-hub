@@ -38,3 +38,37 @@
 ## ตรวจงาน
 
 หลัง build ให้รัน `QA_BUILT=1 node scripts/test-quiz-practice-browser.mjs` ด้วย Playwright และ Chromium เพื่อตรวจปุ่มจาก Hub ไป Quiz และย้อนกลับ การบันทึกคำตอบ เครื่องมือฝึก ใบงาน เฉลย และการเริ่มรอบใหม่ การทดสอบใช้บัญชีผู้เยี่ยมชมในเครื่องและบล็อกคำขอภายนอก
+
+## สื่อเสริมและการพิมพ์รายชุด
+
+ใส่เฉพาะสื่อที่ต้องใช้ใน `article[data-learning-activity-content]` เป็นพี่น้องของส่วนคำถาม ใช้หนึ่งบล็อกต่อการ์ด สูตร หัวข้อสรุป หรือตัวอย่าง ตัวอย่างต่อไปนี้ใช้โจทย์สาธิตแยกจากข้อเก็บคะแนน
+
+```html
+<aside hidden data-study-formula data-study-topic="แรง / Force" data-for-questions="q1 q2">
+  <h3 data-th="แรงลัพธ์" data-en="Net force">แรงลัพธ์</h3>
+  <p>\(\sum \vec F=m\vec a\)</p>
+  <p data-th="ใช้กับมวลคงที่ในกรอบเฉื่อย" data-en="For constant mass in an inertial frame.">ใช้กับมวลคงที่ในกรอบเฉื่อย</p>
+</aside>
+<aside hidden data-study-note data-study-topic="แรง / Force">
+  <p data-th="เมื่อแรงลัพธ์เป็นศูนย์ ความเร็วคงตัว" data-en="Zero net force means constant velocity.">เมื่อแรงลัพธ์เป็นศูนย์ ความเร็วคงตัว</p>
+</aside>
+<aside hidden data-study-example data-for-questions="q1">
+  <section data-quiz-language="th">
+    <h3>กล่องมวล 2 kg มีความเร่ง 3 m/s² จงหาแรงลัพธ์</h3>
+    <p>กำหนดทิศความเร่งเป็นบวก ใช้กฎข้อที่สองของนิวตัน</p>
+    <p>\(\sum F=ma\)</p><p>\(\sum F=2\times3\)</p><p>แรงลัพธ์ 6 N ในทิศความเร่ง</p>
+  </section>
+  <section data-quiz-language="en">
+    <h3>A 2 kg box accelerates at 3 m/s². Find the net force.</h3>
+    <p>Take the acceleration direction as positive. Apply Newton’s second law.</p>
+    <p>\(\sum F=ma\)</p><p>\(\sum F=2\times3\)</p><p>The net force is 6 N in the direction of acceleration.</p>
+  </section>
+</aside>
+```
+
+- การ์ดใช้ `data-study-card` พร้อมด้านหน้าและหลังตามตัวอย่างด้านบน ไม่ใส่บล็อกเปล่าเพื่อจองปุ่ม หากต้องการปิดการ์ดอัตโนมัติจากข้อที่เปิดเฉลยได้แล้ว ให้ใส่ `data-auto-cards="off"` ที่ article หลัก
+- `data-for-questions` เป็นรหัสข้อคั่นด้วยช่องว่าง ละไว้เมื่อใช้กับทุกข้อ ส่วน `data-study-topic` เป็นชื่อหมวดสำหรับเลือกพิมพ์ ควรใส่ชื่อสองภาษาสั้น ๆ เหมือนกันทั้งหมวด
+- เนื้อหาที่จัดทำไว้เปิดได้ตั้งแต่เริ่มฝึก ห้ามใส่เฉลยของข้อเก็บคะแนนในสื่อเสริม การ์ดทวนที่สร้างจากข้อซึ่งปลดล็อกแล้วจะไม่ถูกส่งออกในชุดการ์ด
+- สรุปเดิมใน `data-quiz-summary-content` ยังเปิดและพิมพ์ได้ ถ้ามีเนื้อหาชุดเดียวอย่าทำซ้ำใน `data-study-note` แต่ละบล็อกใหม่เลือกพิมพ์แยกได้
+- เลือก Export PDF แล้วเลือกเอกสาร ภาษา และรายการ กดพิมพ์เพื่อดูหน้าต่างพิมพ์ของเครื่อง การเลือกภาษาจะเปลี่ยนภาษา Quiz ด้วย พิมพ์การ์ดหน้าเดียว ตัดตามเส้นประรอบกรอบแล้วพับตามแนวจุดตรงกลาง
+- เปิดเอกสาร A4 ตัวอย่าง ตรวจเลขข้อ รูป ตาราง สูตร และการแยกหน้า ทดสอบทั้งชุดที่ไม่มีสื่อ ชุดมีเพียงชนิดเดียว และชุดผสม ก่อนส่ง PR

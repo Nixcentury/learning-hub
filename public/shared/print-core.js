@@ -28,7 +28,7 @@
   let catalog = null, catalogRequest = null, hubContext = {}, bankMetadata = {}, bankMetadataKey = '';
   let configuredTitle = null;
   let configuredContent = null;
-  let prepareQuizCopy;
+  let prepareQuizCopy, getResource;
   let selectedQuestionIds = new Set();
   let activeMode = null;
   let preparingPrint = false;
@@ -364,7 +364,20 @@
   function buildPrintDocument(mode) {
     const clone = cloneContent();
     if (!clone) return null;
-    clone.querySelectorAll('[data-study-card], [data-study-formula]').forEach(node => node.remove());
+    clone.querySelectorAll('[data-study-card], [data-study-formula], [data-study-note], [data-study-example]').forEach(node => node.remove());
+    if (!supportedModes.has(mode)) {
+      const paper = getResource?.(mode);
+      if (!paper) return null;
+      const intro = clone.querySelector('[data-activity-intro]');
+      const footer = clone.querySelector('footer[data-activity-footer], :scope > footer');
+      clone.replaceChildren(...[intro, paper, footer].filter(Boolean));
+      clone.classList.add('activity-print-document');
+      clone.querySelectorAll('[data-th][data-en]').forEach(node => {
+        if (!node.children.length) node.textContent = node.dataset[language()];
+      });
+      prepareQuizCopy?.(clone);
+      return clone;
+    }
     clone.querySelectorAll('[data-question-type="drag-drop"]').forEach(question => {
       question.querySelectorAll("[data-th][data-en]").forEach(node => { if (!node.children.length) node.textContent = node.dataset[language()]; });
       question.querySelectorAll("[data-question-body]").forEach(body => body.classList.add("quiz-drag-body"));
@@ -411,7 +424,7 @@
   }
 
   function prepare(mode = activeMode || "worksheet") {
-    if (!supportedModes.has(mode)) return false;
+    if (!supportedModes.has(mode) && !(getResource && ['cards', 'formulas', 'notes', 'examples'].includes(mode))) return false;
     const documentClone = buildPrintDocument(mode);
     if (!documentClone) return false;
 
@@ -502,7 +515,8 @@
     } finally { preparingPrint = false; }
   }
 
-  function configure({ getTitle, getContent, prepareQuizCopy: prepareCopy } = {}) {
+  function configure({ getTitle, getContent, prepareQuizCopy: prepareCopy, getResource: resource } = {}) {
+    getResource = resource;
     prepareQuizCopy = prepareCopy;
     bankMetadata = {}; bankMetadataKey = '';
     if (getTitle) configuredTitle = getTitle;

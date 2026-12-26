@@ -1,4 +1,4 @@
-import * as practiceTools from './quiz-practice.js?v=20261226';
+import * as practiceTools from './quiz-practice.js?v=resources-1';
 import { assistLive } from './classroom-assist-model.js';
 import { configureQuizReviewLink } from './quiz-review-link.js?v=sheet-review-20261102';
 import { gradeHomework, homeworkStorageKey } from './classroom-submission-model.js?v=emergency-work-20261102';
@@ -937,13 +937,32 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     if (practiceMode) tally.textContent = label(
       `รอบ ${state.attempt} · ยืนยันแล้ว ${practice.confirmed.length} ข้อ`,
       `Round ${state.attempt} · ${practice.confirmed.length} confirmed`);
-    const study = app.querySelector('[data-quiz-study]');
-    study.hidden = !practiceMode || !practiceTools.hasStudy(contentRoot, state);
-    study.onclick = () => {
-      if (navigationBusy()) return;
-      hideMathKeyboard();
-      practiceTools.openStudy(studyDialog, contentRoot, state, question, label, typeset, cloneInto);
-    };
+    mountStudyButtons(question);
+  }
+
+  function mountStudyButtons(question) {
+    const bar = app.querySelector('[data-study-buttons]');
+    if (!bar || !practiceMode) return;
+    const kinds = new Set(practiceTools.studyItems(contentRoot).map(item => item.kind));
+    const fallback = !kinds.has('cards') && contentRoot.dataset.autoCards !== 'off' &&
+      (state.masteredIds.length || Object.values(state.giveUps).some(Boolean));
+    if (fallback) kinds.add('cards');
+    bar.replaceChildren();
+    for (const [kind, names] of Object.entries(practiceTools.resources)) {
+      if (!kinds.has(kind)) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'quiz-quiet-button';
+      button.dataset.studyKind = kind;
+      if (kind === 'cards') button.dataset.quizStudy = '';
+      button.textContent = fallback && kind === 'cards' ? label('ทวนข้อที่เปิดเฉลยแล้ว', 'Review unlocked questions') : label(...names);
+      button.onclick = () => {
+        if (navigationBusy()) return;
+        hideMathKeyboard();
+        practiceTools.openStudy(studyDialog, contentRoot, state, question, label, typeset, cloneInto, kind);
+      };
+      bar.append(button);
+    }
   }
 
   function renderStats() {
@@ -998,7 +1017,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
           <article><strong>${results.filter((result) => !result.correct).length}</strong><span>${label("ต้องทบทวน", "To review")}</span></article>
         </div>
         ${practiceMode ? `<section class="quiz-round-history"><div data-round-history></div>
-          <button type="button" class="quiz-quiet-button" data-study-results>${label('แฟลชการ์ดและสูตร', 'Study cards & formulas')}</button>
+          <div data-study-buttons></div>
           <button type="button" class="quiz-quiet-button" data-open-print>Export PDF</button></section>` : ''}
         <section class="quiz-result-list">
           <header>
@@ -1026,9 +1045,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       const title = contentRoot.querySelector('[data-activity-title]')?.dataset[language()] || state.contentId;
       const rows = practice.history.length ? practice.history : [{ attempt: state.attempt, score, total: results.length }];
       practiceTools.mountHistory(history, rows, title, label);
-      const study = app.querySelector('[data-study-results]');
-      study.hidden = !practiceTools.hasStudy(contentRoot, state);
-      study.onclick = () => practiceTools.openStudy(studyDialog, contentRoot, state, null, label, typeset, cloneInto);
+      mountStudyButtons(null);
       app.querySelector('[data-open-print]').onclick = () => printToggle?.click();
     }
     const list = document.querySelector("[data-result-items]");
@@ -1114,7 +1131,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
               <select aria-label="${label('เวลาฝึกข้อนี้', 'Time for this question')}"></select>
               <button type="button" class="quiz-quiet-button"></button><span role="status"></span>
             </div>
-            <button type="button" class="quiz-quiet-button" data-quiz-study hidden>${label('การ์ดและสูตร', 'Study tools')}</button>
+          <div data-study-buttons></div>
           ${!temporary ? `<button type="button" class="quiz-quiet-button quiz-variant-button" data-generate-variant>✨ ${label('สร้างแนวข้อสอบจากข้อนี้', 'Create practice from this question')}</button><p role="status" data-variant-status hidden></p>` : ''}
           </div>
           <div class="quiz-question-heading">
@@ -1165,6 +1182,18 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
         </footer>
       </section>`;
 
+    const intro = contentRoot.querySelector('[data-activity-description]');
+    if (practiceMode && practiceTools.hasContent(intro)) {
+      const details = document.createElement('details');
+      details.className = 'quiz-paper-intro';
+      const summary = document.createElement('summary');
+      summary.textContent = label('คำชี้แจง', 'Instructions');
+      const body = document.createElement('div');
+      cloneInto(body, intro);
+      details.append(summary, body);
+      app.querySelector('.quiz-identity-card').append(details);
+      details.ontoggle = () => { if (details.open) typeset(body); };
+    }
     renderNavigation();
     renderQuestion();
     renderStats();
@@ -1177,6 +1206,9 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     closeNavigationDialog();
     tickQuestion = null;
     if (studyDialog?.open) studyDialog.close();
+    const summaryButton = document.querySelector('[data-summary-open]');
+    if (summaryButton && practiceMode) summaryButton.hidden = Boolean(bankSelection) ||
+      !practiceTools.hasContent(contentRoot.querySelector('[data-quiz-summary-content]'));
     if (state.view === "results") renderResults();
     else renderExam();
     renderHomeworkBanner();
@@ -1728,12 +1760,13 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       button.setAttribute("aria-pressed", String(button.dataset.languageButton === languageMode()));
     });
     document.querySelectorAll("[data-th][data-en]:not([data-question-prompt]):not([data-question-solution]):not([data-choice-id])").forEach((element) => {
-      if (element.children.length === 0 || element.matches("button, span, small, strong, p")) {
+      if (element.children.length === 0 || (!printSource.contains(element) && element.matches("button, span, small, strong, p"))) {
         element.textContent = element.dataset[language()];
       }
     });
     render();
     topicReviewBrowser?.refreshLanguage();
+    if (printPanel && !printPanel.hidden && contentRoot) showExportOptions();
   }
 
   function initializeEvidenceManager() {
@@ -1913,6 +1946,8 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       window.LearningHubPrint?.configure({
         getTitle: () => contentRoot.querySelector("[data-activity-title]")?.dataset[language()],
         getContent: () => contentRoot,
+        getResource: kind => practiceMode && printPanel
+          ? practiceTools.resourcePaper(contentRoot, kind, printPanel, label) : null,
         prepareQuizCopy: node => { if (bilingual) practiceTools.pairTranslations(node); },
       });
 
@@ -2080,7 +2115,16 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   document.querySelector('[data-print-current]')?.addEventListener('click', () => selectForPrint((_, i) => i === state.currentIndex));
   document.querySelector('[data-print-remaining]')?.addEventListener('click', () => selectForPrint(q => !state.masteredIds.includes(q.id)));
   document.querySelector('[data-print-parallel]')?.addEventListener('click', () => selectForPrint(parallel));
+  function showExportOptions() {
+    practiceTools.mountExport(printPanel, {
+      root: contentRoot, label, mode: languageMode, practice: practiceMode,
+      current: state.view === 'exam' ? currentQuestion()?.id : null,
+      summary: practiceMode && !bankSelection && practiceTools.hasContent(contentRoot.querySelector('[data-quiz-summary-content]')),
+      changeMode: mode => document.querySelector('[data-language-button="' + mode + '"]').click(),
+    });
+  }
   printToggle?.addEventListener("click", () => {
+    if (!printPanel.hidden) showExportOptions();
     printPanel.querySelector('[data-print-current]').hidden = state.view !== 'exam';
     printPanel.querySelector('[data-print-remaining]').disabled = state.masteredIds.length === state.questions.length;
     printPanel.querySelector('[data-print-parallel]').hidden = !state.questions.some(parallel);

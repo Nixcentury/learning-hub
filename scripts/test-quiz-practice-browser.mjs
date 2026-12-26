@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +24,11 @@ const server = createServer(async (req, res) => {
         .replace('<header', `<aside hidden data-study-card data-for-questions="q1">
           <p data-card-front data-th="หน่วยแรง" data-en="Unit of force">หน่วยแรง</p>
           <p data-card-back>Newton</p></aside>
-          <aside hidden data-study-formula>F = ma</aside><header`);
+          <aside hidden data-study-formula>F = ma</aside>
+          <aside hidden data-study-note><p data-th="แรงลัพธ์" data-en="Net force">แรงลัพธ์</p></aside>
+          <aside hidden data-study-example><h3 data-th="ตัวอย่าง" data-en="Example">ตัวอย่าง</h3>
+            <p>\\(F = 2 \\times 3 = 6\\,N\\)</p></aside>
+          <aside hidden data-study-card data-study-topic="Acceleration" data-for-questions="q2"><p data-card-front>Acceleration</p><p data-card-back>m/s²</p></aside><header`);
     }
     res.setHeader('Content-Type', ({ '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.json':'application/json' })[extname(file)] || 'application/octet-stream');
     res.end(bytes);
@@ -88,9 +92,80 @@ try {
   assert.match(await page.innerText('[data-study-body]'), /Unit of force/);
   await page.click('[data-practice-study] footer button');
   assert.match(await page.innerText('[data-study-body]'), /Newton/);
-  await page.selectOption('[data-practice-study] select', {index:2});
+  await page.click('[data-study-close]');
+  await page.click('[data-study-kind="formulas"]');
   assert.match(await page.innerText('[data-study-body]'), /F = ma/);
   await page.click('[data-study-close]');
+  for (const [kind, phrase] of [['notes', 'Net force'], ['examples', 'Example']]) {
+    await page.click('[data-study-kind="' + kind + '"]');
+    assert.ok((await page.innerText('[data-study-body]')).includes(phrase));
+    await page.click('[data-study-close]');
+  }
+  const output = resolve(root, process.env.QA_OUTPUT_DIR || 'qa-output');
+  await mkdir(output, {recursive:true});
+  await page.click('[data-open-print]');
+  await page.selectOption('[data-export-format]', 'cards');
+  await page.selectOption('[data-resource-topic]', 'Acceleration');
+  assert.equal(await page.locator('[data-resource-list] input:checked').inputValue(), '1');
+  await page.selectOption('[data-export-language]', 'en');
+  await page.waitForSelector('[data-language-button="en"][aria-pressed=true]');
+  assert.equal(await page.locator('[data-resource-list] input:checked').inputValue(), '1');
+  await page.selectOption('[data-export-language]', 'both');
+  await page.waitForSelector('[data-language-button="both"][aria-pressed=true]');
+  await page.click('[data-resource-current]');
+  assert.equal(await page.locator('[data-resource-list] input:checked').count(), 1);
+  await page.click('[data-resource-none]');
+  assert.ok(await page.isDisabled('[data-print-resource]'));
+  await page.click('[data-resource-all]');
+  await page.screenshot({path: resolve(output, 'quiz-variant-print-picker.png')});
+  const expected = {cards:'Newton', formulas:'F = ma', notes:'Net force', examples:'Example',
+    summary:'Content-only quiz structure', worksheet:'Which part', answer:'Answer B'};
+  for (const [kind, phrase] of Object.entries(expected)) {
+    await page.selectOption('[data-export-format]',kind);
+    await page.evaluate(async kind => {
+      if (!LearningHubPrint.prepare(kind)) throw Error('Could not build ' + kind);
+      await LearningHubPrint.typesetPrint();
+    },kind);
+    await page.emulateMedia({media:'print'});
+    const host = page.locator('[data-print-host]');
+    assert.ok((await host.innerText()).includes(phrase),kind);
+    if (kind !== 'answer') assert.equal(await host.locator('[data-question-solution]').count(),0);
+    if (kind === 'examples') assert.ok(await host.locator('mjx-container').count());
+    if (kind === 'cards') assert.equal(await host.locator('.study-paper-cards article').count(),2);
+    const base = resolve(output, 'quiz-variant-paper-' + kind);
+    const pdf = await page.pdf({path:base+'.pdf', preferCSSPageSize:true, printBackground:true});
+    assert.ok(pdf.length > 1000 && pdf.toString('ascii',0,5)==='%PDF-');
+    console.log('PDF',kind,pdf.length,'bytes');
+    // Render the actual paginated PDF with the same local PDF.js as the Hub.
+    const pages = await page.evaluate(async base64 => {
+      const vendor = new URL('../../vendor/pdfjs-6.4.299/legacy/build/', location.href);
+      const viewer = await import(new URL('pdf.min.mjs', vendor).href);
+      viewer.GlobalWorkerOptions.workerSrc = new URL('pdf.worker.min.mjs', vendor).href;
+      const task = viewer.getDocument({data: Uint8Array.from(atob(base64), c => c.charCodeAt(0))});
+      const doc = await task.promise;
+      const images = [];
+      for (let i = 1; i <= doc.numPages; i++) {
+        const sheet = await doc.getPage(i);
+        const viewport = sheet.getViewport({scale: 1});
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await sheet.render({canvas, viewport}).promise;
+        images.push({width: viewport.width, height: viewport.height, png: canvas.toDataURL().split(',')[1]});
+      }
+      await task.destroy();
+      return images;
+    }, pdf.toString('base64'));
+    assert.ok(pages.length);
+    for (const [i, sheet] of pages.entries()) {
+      assert.ok(Math.abs(sheet.width - 595) < 3 && Math.abs(sheet.height - 842) < 3, 'A4 ' + kind);
+      await writeFile(base + '-' + (i + 1) + '.png', Buffer.from(sheet.png,'base64'));
+    }
+    await page.evaluate(() => LearningHubPrint.restore());
+    await page.emulateMedia({media:'screen'});
+  }
+  await page.selectOption('[data-export-format]', 'worksheet');
+  await page.click('[data-print-dialog-close]');
   await page.click('[data-confirm-answer]');
   assert.equal(await page.locator('.quiz-option').first().isEnabled(), true);
   await page.click('[data-quiz-clock] button');
@@ -138,6 +213,22 @@ try {
   await page.click('[data-print-dialog-close]');
   await page.click('[data-retry]');
   assert.equal((await state()).attempt, 2);
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.screenshot({path:resolve(output,'quiz-variant-study-tablet.png')});
+  for (const keep of ['formulas', 'none']) {
+    await page.evaluate(keep => {
+      const root = document.querySelector('[data-quiz-print-source] [data-learning-activity-content]');
+      root.dataset.autoCards = 'off';
+      root.querySelectorAll('[data-study-note],[data-study-example],[data-study-card],[data-quiz-summary-content]').forEach(node => node.remove());
+      if (keep === 'none') root.querySelector('[data-study-formula]').remove();
+    }, keep);
+    await mode(keep === 'none' ? 'th' : 'en');
+    const expected = keep === 'none' ? [] : [keep];
+    assert.deepEqual(await page.locator('[data-study-kind]').evaluateAll(nodes => nodes.map(n => n.dataset.studyKind)), expected);
+    await page.click('[data-open-print]');
+    assert.deepEqual(await page.locator('[data-export-format] option').evaluateAll(nodes => nodes.map(n => n.value)), ['worksheet','answer',...expected]);
+    await page.click('[data-print-dialog-close]');
+  }
   assert.deepEqual(errors, []);
   console.log('PASS bilingual quiz and print, study, timer, confirmation, reload, scoring and retry');
 } finally {

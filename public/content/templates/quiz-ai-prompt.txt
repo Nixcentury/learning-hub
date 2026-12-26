@@ -49,3 +49,10 @@ LEARNING HUB/public/content/templates/quiz-template.html
 - รัน build และรายงานลิงก์ทดสอบ โดยไม่แก้ deployment workflow
 
 หากหนึ่งชุดมีทั้งลากวาง ข้อกา และเติมตัวเลข ให้ใช้ data-quiz-mode="mixed" และ quiz-mixed-template.html อ่าน QUESTION-MODEL-V1.md ส่วนชุดผสมและผลตรวจวิธีทำ คะแนนยังตรวจตามคำตอบเดิม ส่วนตรา AI แยกจากคะแนน
+
+สื่อเสริมสำหรับ Quiz ปกติ เลือกใส่ได้ตั้งแต่ศูนย์ชนิดตามคำสั่งครู
+- อ่าน docs/quiz/PRACTICE-AND-BILINGUAL-PRINT.md ก่อนสร้างสื่อ วาง aside hidden เป็นลูกของ article หลัก แยกจากส่วนข้อสอบ
+- ใช้ data-study-card พร้อม data-card-front และ data-card-back, data-study-formula, data-study-note หรือ data-study-example ตามประเภท ไม่ทำปุ่มหรือคำสั่งพิมพ์เอง
+- ผูก data-for-questions กับรหัสข้อที่มีอยู่ ระบุ data-study-topic เมื่อมีหลายหัวข้อ ห้ามคัดเฉลยข้อสอบไปเป็นตัวอย่างที่เปิดได้ก่อนทำ
+- ให้แต่ละรายการมีเนื้อหาจริงทั้งสองภาษา หลีกเลี่ยงสรุปซ้ำใบสูตร ถ้าไม่ต้องการการ์ดทวนจากข้อที่ปลดล็อก ใส่ data-auto-cards="off" ที่ article หลัก
+- ตรวจปุ่มที่แสดงจริงและ Export PDF ว่าตรงกับเนื้อหา ไม่พิมพ์เฉลยปนใบโจทย์

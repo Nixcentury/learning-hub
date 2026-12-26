@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="../../shared/notebook-backup.css?v=6c-backup-2" />
     <link rel="stylesheet" href="../../shared/hub-ui.css?v=hub-1" />
     <link rel="stylesheet" href="../../shared/hub-engine.css?v=hub-1" />
+    <link rel="stylesheet" href="../../shared/quiz-paper.css?v=20261226" />
     <title>Quiz Engine · Learning Hub</title>
     <script>
       window.MathJax = {
@@ -47,6 +48,7 @@
           <div class="quiz-language" aria-label="Language">
             <button type="button" data-language-button="th" aria-pressed="true">ไทย</button>
             <button type="button" data-language-button="en" aria-pressed="false">EN</button>
+            <button type="button" data-language-button="both" aria-pressed="false">ไทย + EN</button>
           </div>
           <button class="quiz-quiet-button" type="button" data-summary-open>
             <span aria-hidden="true">▤</span>
@@ -66,6 +68,17 @@
       <div data-quiz-app hidden></div>
       <div data-quiz-print-source hidden></div>
     </main>
+
+    <dialog class="quiz-dialog quiz-study-dialog" data-practice-study aria-labelledby="practice-title">
+      <header>
+        <strong id="practice-title" data-th="ทบทวน" data-en="Study">ทบทวน</strong>
+        <select aria-label="เลือกชุด / Select deck"></select>
+        <span data-study-count></span>
+        <button type="button" data-study-close aria-label="ปิด / Close">×</button>
+      </header>
+      <div data-study-body aria-live="polite"></div>
+      <footer></footer>
+    </dialog>
 
     <dialog class="quiz-dialog quiz-summary-dialog" data-summary-dialog>
       <form method="dialog" class="quiz-dialog-header">
@@ -137,11 +150,15 @@
           <span data-th="พื้นที่เขียนต่อข้อ" data-en="Writing space per question">พื้นที่เขียนต่อข้อ</span>
           <select data-print-workspace>
             <option value="25" data-th="น้อย (2.5 ซม.)" data-en="Small (2.5 cm)">น้อย (2.5 ซม.)</option>
-            <option value="40" selected data-th="ปกติ (4 ซม.)" data-en="Standard (4 cm)">ปกติ (4 ซม.)</option>
+            <option value="auto" selected data-th="อัตโนมัติตามโจทย์" data-en="Fit to question">อัตโนมัติตามโจทย์</option>
+            <option value="40" data-th="ปกติ (4 ซม.)" data-en="Standard (4 cm)">ปกติ (4 ซม.)</option>
             <option value="65" data-th="มาก (6.5 ซม.)" data-en="Large (6.5 cm)">มาก (6.5 ซม.)</option>
           </select>
         </label>
         <div class="quiz-print-selection-actions">
+          <button type="button" data-print-current data-th="เฉพาะข้อนี้" data-en="Current question">เฉพาะข้อนี้</button>
+          <button type="button" data-print-remaining data-th="ข้อที่ยังไม่ผ่าน" data-en="Unmastered">ข้อที่ยังไม่ผ่าน</button>
+          <button type="button" data-print-parallel hidden data-th="ชุดคู่ขนาน" data-en="Parallel set">ชุดคู่ขนาน</button>
           <button type="button" data-print-select-all disabled data-th="เลือกทั้งหมด" data-en="Select all">
             เลือกทั้งหมด
           </button>
@@ -203,9 +220,9 @@
 
     <script src="../../shared/learning-hub-tools.js"></script>
     <script src="../../shared/print-names.js?v=print-names-20261028"></script>
-    <script src="../../shared/print-core.js?v=print-rich-text-20261029"></script>
+    <script src="../../shared/print-core.js?v=quiz-paper-20261226"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-    <script type="module" src="../../shared/quiz-core.js?v=number-jump-20261104"></script>
+    <script type="module" src="../../shared/quiz-core.js?v=practice-20261226"></script>
   </body>
 </html>

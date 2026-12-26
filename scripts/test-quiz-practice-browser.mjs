@@ -1,0 +1,146 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { resolve, extname, sep } from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+// Real authored questions and player DOM; local synthetic guest progress only.
+// Block every non-local request, including AI. No live student account or data.
+const root = fileURLToPath(new URL('../', import.meta.url));
+const directory = process.env.QA_BUILT === '1' ? resolve(root, 'dist') : resolve(root, 'public');
+const prefix = '/learning-hub/';
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const server = createServer(async (req, res) => {
+  try {
+    const pathname = new URL(req.url, 'http://localhost').pathname;
+    if (!pathname.startsWith(prefix)) throw Error('Outside player');
+    const file = resolve(directory, decodeURIComponent(pathname.slice(prefix.length)));
+    if (!file.startsWith(directory + sep)) throw Error('Outside artifact');
+    let bytes = await readFile(file);
+    if (pathname.endsWith('/templates/quiz-template.html')) {
+      bytes = String(bytes).replace('data-question-id="q1"', 'data-question-id="q1" data-time-limit="2"')
+        .replace('data-question-id="q2"', 'data-question-id="q2" data-parallel-number="1"')
+        .replace('<header', `<aside hidden data-study-card data-for-questions="q1">
+          <p data-card-front data-th="หน่วยแรง" data-en="Unit of force">หน่วยแรง</p>
+          <p data-card-back>Newton</p></aside>
+          <aside hidden data-study-formula>F = ma</aside><header`);
+    }
+    res.setHeader('Content-Type', ({ '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.json':'application/json' })[extname(file)] || 'application/octet-stream');
+    res.end(bytes);
+  } catch { res.writeHead(404); res.end('Not found'); }
+});
+await new Promise(done => server.listen(0, '127.0.0.1', done));
+const origin = 'http://127.0.0.1:' + server.address().port;
+let browser;
+try {
+  browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_EXECUTABLE, ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}) });
+  const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  const page = await context.newPage(), errors = [];
+  page.setDefaultTimeout(6000); page.on('pageerror', error => errors.push(error.message));
+  const state = () => page.evaluate(() => LearningHubQuiz.getState());
+
+  if (process.env.QA_BUILT === '1') {
+    await page.goto(origin + prefix + 'index.html#physics/bank/b-746a471754733ee41d2e7c4d/practice-4-1');
+    await page.click('#guest-button');
+    await page.click('.hub-actions [data-language="both"]');
+    assert.equal(await page.evaluate(() => localStorage.getItem('learning-hub-language')), 'both');
+    const player = page.frameLocator('.workspace-window iframe');
+    await player.locator('[data-current-prompt] .quiz-translation').waitFor();
+    await player.locator('.quiz-drag-body .quiz-translation').first().waitFor();
+    await player.locator('[data-language-button="en"]').click();
+    await page.waitForSelector('.hub-actions [data-language="en"][aria-pressed=true]');
+    await page.click('.hub-actions [data-language="both"]');
+    await player.locator('[data-current-prompt] .quiz-translation').waitFor();
+    await page.evaluate(() => {
+      // Check available space with the signed-in controls, but no live account.
+      document.querySelector('#role-button').hidden = false;
+      document.querySelector('#presence-button').hidden = false;
+    });
+    for (const width of [1280, 1024, 820, 390, 360, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const bar = page.locator('.hub-topbar');
+      const bounds = await bar.evaluate(el => [el.clientWidth, el.scrollWidth]);
+      assert.equal(bounds[0], bounds[1], 'Hub width ' + width);
+      if (process.env.QA_OUTPUT_DIR) await bar.screenshot({path: process.env.QA_OUTPUT_DIR+'/top-'+width+'.png'});
+    }
+    await page.reload();
+    await page.waitForSelector('[data-language="both"][aria-pressed="true"]', {state:'attached'});
+    assert.equal(await page.locator('html').getAttribute('lang'), 'th');
+  }
+  await page.setViewportSize({ width: 390, height: 860 });
+  await page.goto(origin + prefix + 'pages/tools/quiz-player.html?content=../../content/templates/quiz-template.html');
+  await page.waitForSelector('[data-confirm-answer]');
+  const mode = async language => {
+    await page.evaluate(mode => window.postMessage({ type: 'learning-hub-context',
+      language: mode === 'en' ? 'en' : 'th', bilingual: mode === 'both', identity: { status: 'guest' } }, location.origin), language);
+    await page.waitForSelector(`[data-language-button="${language}"][aria-pressed=true]`);
+  };
+  await mode('both');
+  const prompt = page.locator('[data-current-prompt]');
+  assert.match(await prompt.innerText(), /ส่วนใด.*?Which part/s);
+  assert.match(await page.locator('.quiz-option').first().innerText(), /ไฟล์.*?Each content file/s);
+  assert.equal(await page.locator('.quiz-option .quiz-translation').count(), 3);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  if (process.env.QA_OUTPUT_DIR) await page.screenshot({path: process.env.QA_OUTPUT_DIR+'/paired.png', fullPage:true});
+  await page.click('[data-quiz-study]');
+  assert.match(await page.innerText('[data-study-body]'), /Unit of force/);
+  await page.click('[data-practice-study] footer button');
+  assert.match(await page.innerText('[data-study-body]'), /Newton/);
+  await page.selectOption('[data-practice-study] select', {index:2});
+  assert.match(await page.innerText('[data-study-body]'), /F = ma/);
+  await page.click('[data-study-close]');
+  await page.click('[data-confirm-answer]');
+  assert.equal(await page.locator('.quiz-option').first().isEnabled(), true);
+  await page.click('[data-quiz-clock] button');
+  await page.waitForFunction(() => document.querySelector('[data-countdown]').textContent === '0:00');
+  await page.locator('.quiz-option').nth(1).click();
+  await page.click('[data-confirm-answer]');
+  await mode('en');
+  assert.doesNotMatch(await prompt.innerText(), /ส่วนใด/);
+  assert.equal((await state()).answers.q1, 'b');
+  await page.evaluate(() => LearningHubQuiz.flushLocal());
+  await page.reload();
+  await page.waitForSelector('[data-confirm-answer]');
+  assert.equal(await page.locator('.quiz-option').first().isDisabled(), true);
+  await page.click('[data-confirm-answer]');
+  page.once("dialog", dialog => dialog.accept());
+  await page.click('[data-clear-answer]');
+  assert.equal((await state()).answers.q1, undefined);
+  await page.locator('.quiz-option').nth(1).click();
+  await page.click('[data-language-button="both"]');
+  await page.click('[data-open-print]');
+  const ids = () => page.evaluate(() => LearningHubPrint.getSelectedQuestionIds());
+  await page.click('[data-print-parallel]');
+  assert.deepEqual(await ids(), ['q2']);
+  await page.click('[data-print-current]');
+  assert.deepEqual(await ids(), ['q1']);
+  await page.click('[data-print-dialog-close]');
+  await page.evaluate(async () => { LearningHubPrint.prepare('worksheet'); await LearningHubPrint.typesetPrint(); });
+  await page.emulateMedia({media:'print'});
+  const paper = page.locator('.quiz-print-content.activity-print-document');
+  assert.match(await paper.innerText(), /ส่วนใด.*?Which part/s);
+  assert.equal(await paper.locator('[data-question-solution], [data-study-card]').count(), 0);
+  if (process.env.QA_OUTPUT_DIR) await page.pdf({path: process.env.QA_OUTPUT_DIR+'/paired.pdf', preferCSSPageSize:true});
+  await page.evaluate(() => { LearningHubPrint.restore(); LearningHubPrint.prepare('answer'); });
+  assert.match(await paper.locator('[data-question-solution]').innerText(), /ตอบ B.*Answer B/s);
+  await page.evaluate(() => LearningHubPrint.restore());
+  await page.emulateMedia({media:'screen'});
+  await page.click('[data-submit-all]');
+  await page.locator('.quiz-results, [data-evidence-warning-continue]:visible').first().waitFor();
+  if (await page.isVisible('[data-evidence-warning-continue]')) await page.click('[data-evidence-warning-continue]');
+  await page.waitForSelector('.quiz-results');
+  assert.match(await page.innerText("[data-round-history]"), /1[/]2/);
+  await page.click('[data-open-print]');
+  await page.click('[data-print-remaining]');
+  assert.deepEqual(await ids(), ['q2']);
+  await page.click('[data-print-dialog-close]');
+  await page.click('[data-retry]');
+  assert.equal((await state()).attempt, 2);
+  assert.deepEqual(errors, []);
+  console.log('PASS bilingual quiz and print, study, timer, confirmation, reload, scoring and retry');
+} finally {
+  await browser?.close();
+  server.close();
+}

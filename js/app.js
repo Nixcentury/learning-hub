@@ -115,7 +115,9 @@ const taskbarItems = document.querySelector("#taskbar-items");
 const workspaceCount = document.querySelector("#workspace-count");
 
 const fallbackAvatar = accountAvatar.src;
-let currentLanguage = readSavedLanguage();
+// Keep menus, accessibility metadata and single-language tools on a real locale.
+let languageMode = readSavedLanguage();
+let currentLanguage = languageMode === "en" ? "en" : "th";
 const companion = createCompanion({ language: currentLanguage });
 let subjectMenuCollapsed = readSubjectMenuCollapsed();
 let activeSession = { status: "loading", isGuest: false, user: null };
@@ -227,6 +229,7 @@ workspace = createWorkspace({
   taskbarItems,
   countElement: workspaceCount,
   getLanguage: () => currentLanguage,
+  getLanguageMode: () => languageMode,
   getIdentity: getWorkspaceIdentity,
   getRole: getWorkspaceRole,
   canOpen: () => canOpenHubWorkspace(activeSession),
@@ -273,7 +276,8 @@ document.addEventListener('visibilitychange', () => classroomMonitor.setVisible(
 
 function readSavedLanguage() {
   try {
-    return localStorage.getItem(languageStorageKey) === "en" ? "en" : "th";
+    const mode = localStorage.getItem(languageStorageKey);
+    return mode === "en" || mode === "both" ? mode : "th";
   } catch {
     return "th";
   }
@@ -296,6 +300,7 @@ function postContextToPage() {
         role: getWorkspaceRole(),
         identity: getWorkspaceIdentity(),
       }),
+      bilingual: languageMode === "both",
       classroom: createClassroomAccess(activeSession, activeRole),
       classroomRooms: activeSectionId === "classroom" && classroomRooms?.uid === activeSession.user?.uid ? classroomRooms : null,
       classroomMonitor: activeSectionId === 'classroom' && classroomMonitorState?.uid === activeSession.user?.uid ? classroomMonitorState : null,
@@ -566,7 +571,9 @@ function renderSubjectMenu() {
   requestAnimationFrame(syncWorkspaceTop);
 }
 
-function setLanguage(language) {
+function setLanguage(mode) {
+  languageMode = mode;
+  const language = mode === "en" ? "en" : "th";
   currentLanguage = language;
   document.documentElement.lang = language;
 
@@ -581,7 +588,7 @@ function setLanguage(language) {
   });
 
   languageButtons.forEach((button) => {
-    const isActive = button.dataset.language === language;
+    const isActive = button.dataset.language === mode;
     button.classList.toggle("is-active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
   });
@@ -602,7 +609,7 @@ function setLanguage(language) {
   monitorView?.refresh();
   assignmentNotice?.refresh();
   googleClassroomDialog?.update(googleClassroom.getState());
-  saveLanguage(language);
+  saveLanguage(mode);
 }
 
 function showHub(focus = true) {
@@ -761,7 +768,7 @@ function showSection(sectionId, force = false) {
   setPresenceContext({ sectionId });
 }
 
-setLanguage(currentLanguage);
+setLanguage(languageMode);
 
 if (typeof ResizeObserver === "function") {
   const menuResizeObserver = new ResizeObserver(syncWorkspaceTop);

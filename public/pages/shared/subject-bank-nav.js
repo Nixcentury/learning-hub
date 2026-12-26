@@ -94,6 +94,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     }
   }
   const curriculum = bankHome && bankSubjects[subject.id].curriculum;
+  const mathEP = subject.id === 'math-ep';
   const competition = subject.id === 'lower-math-competition';
   const levelNav = (gradeEnds || curriculum) && document.createElement('nav');
   let levelSummary = null;
@@ -137,8 +138,8 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       chapter.append(group);
       for (const { entry, number } of items) {
         const [th, en] = entry.key === BANK_OTHER_CHAPTER ? ['หัวข้ออื่น ๆ', 'Other topics'] : bankTitlePair(entry.title);
-        const prefix = number ? number + '. ' : '';
-        const [book, part] = local && !competition ? number.split('.') : [];
+        const prefix = mathEP ? local.th + ' · ' + number + '. ' : number ? number + '. ' : '';
+        const [book, part] = subject.id === 'lower-math' ? number.split('.') : [];
         const thPrefix = book ? `เล่ม ${book} บท ${part} · ` : prefix;
         const enPrefix = book ? `Book ${book} Ch. ${part} · ` : prefix;
         const exam = papers && /^a-level$/i.test(th);
@@ -169,9 +170,12 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       levelNav.append(link);
     }
     if (curriculum) {
+      const [summaryTh, summaryEn] = mathEP ? ['FS+ Mathematics · M1–M3', 'FS+ Mathematics · M1–M3']
+        : competition ? [`แนวโจทย์แข่งขัน · ${groups.size} หมวด`, `Competition · ${groups.size} categories`]
+        : ['สสวท. ม.1–3 · 6 เล่ม', 'IPST · 6 books'];
       levelSummary = [
-        `${competition ? 'แนวโจทย์แข่งขัน · ' + groups.size + ' หมวด' : 'สสวท. ม.1–3 · 6 เล่ม'} · ${totals.chapters} บท · ${totals.topics} หัวข้อ`,
-        `${competition ? 'Competition · ' + groups.size + ' categories' : 'IPST · 6 books'} · ${totals.chapters} chapters · ${totals.topics} topics`,
+        `${summaryTh} · ${totals.chapters} บท · ${totals.topics} หัวข้อ`,
+        `${summaryEn} · ${totals.chapters} chapters · ${totals.topics} topics`,
       ];
       return;
     }

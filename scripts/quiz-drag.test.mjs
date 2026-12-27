@@ -102,3 +102,61 @@ test("the mixed template loads, validates and grades all three types in one set"
   root.dataset.quizMode = "standard";
   assert.match(readQuizContent(root).errors.join(" "), /separate/);
 });
+
+test("grid mirrors use directed endpoints, allow partial drafts and award a single mark", async () => {
+  const {gradeHomework} = await import('../public/shared/classroom-submission-model.js');
+  const url = new URL('../public/content/templates/quiz-grid-template.html', import.meta.url);
+  const source = readFileSync(url, 'utf8');
+  const root = parseHTML(source).document.querySelector('[data-learning-activity-content]');
+  const {questions:[q], errors} = readQuizContent(root);
+  assert.deepEqual(errors, []);
+  const validator = createContentValidator({read:async () => source});
+  await validator.validateFile(fileURLToPath(url));
+  assert.deepEqual(validator.errors, []);
+  assert.equal(q.type, 'grid');
+  const full = { focus:'p-8-4', incident:'p-4-6-14-6', reflected:'p-14-6-8-4' };
+  const partial = {focus:full.focus};
+  assert.equal(isStoredAnswer(q,partial), true);
+  assert.equal(isCorrectAnswer(q,partial), false);
+  assert.equal(isCorrectAnswer(q,full), true);
+  for (const wrong of [{focus:'p-7-4'},{reflected:'p-8-4-14-6'},{incident:'p-14-6-4-6'}]) {
+    assert.equal(gradeHomework([q],{[q.id]:{...full,...wrong}}).score,0);
+  }
+  for (const invalid of [{bad:'p-3-4'},{focus:'p-17-4'},{focus:'p-08-4'},{focus:[]},{incident:'p-3-4-3-4'}]) {
+    assert.equal(isStoredAnswer(q,invalid),false);
+    assert.equal(isCorrectAnswer(q,{...full,...invalid}),false);
+  }
+  assert.equal(gradeHomework([q],{[q.id]:full}).score,1);
+  assert.equal(gradeHomework([q],{[q.id]:full},{[q.id]:true}).score,0);
+  root.querySelector('[data-grid-board]').dataset.gridTargets = '8 4; 4 6; 14 6; 7 4';
+  const restricted = readQuizContent(root);
+  assert.deepEqual(restricted.errors, []);
+  assert.equal(isStoredAnswer(restricted.questions[0],{focus:'p-7-4'}),true);
+  assert.equal(isStoredAnswer(restricted.questions[0],{focus:'p-6-4'}),false);
+  root.querySelector('[data-grid-tool="focus"]').dataset.answer = '6 4';
+  assert.match(readQuizContent(root).errors.join(' '),/unreachable/);
+  root.querySelector('[data-grid-tool="reflected"]').dataset.gridTool = 'focus';
+  assert.match(readQuizContent(root).errors.join(' '),/duplicate/);
+});
+
+test("grid segment endpoints commute but vectors are directed, including in mixed sets", async () => {
+  const {encodePlacement} = await import('../public/shared/quiz-grid-model.js');
+  const mixed = readFileSync(new URL('../public/content/templates/quiz-mixed-template.html', import.meta.url),'utf8');
+  const root = parseHTML(mixed).document.querySelector('[data-learning-activity-content]');
+  root.querySelector('[data-activity-questions]').insertAdjacentHTML('beforeend', `
+    <article data-question data-question-id="draw" data-question-type="grid">
+      <header data-question-prompt data-th="วาด" data-en="Draw"></header>
+      <ul data-grid-board="8 6" hidden>
+        <li data-grid-tool="side" data-kind="segment" data-th="ด้าน" data-en="Side" data-answer="3 4 2 1"></li>
+        <li data-grid-tool="force" data-kind="vector" data-th="แรง" data-en="Force" data-answer="3 4 2 1"></li>
+      </ul>
+      <section data-question-solution data-th="รูป" data-en="Diagram" hidden></section>
+    </article>`);
+  const {questions,errors} = readQuizContent(root);
+  assert.deepEqual(errors,[]);
+  assert.deepEqual(questions.map(q=>q.type),['drag-drop','number','choice','grid']);
+  const q=questions.at(-1);
+  const values=q.grid.tools.map(t=>encodePlacement(t,[2,1,3,4]));
+  assert.equal(isCorrectAnswer(q,{side:values[0],force:values[1]}),false);
+  assert.equal(isCorrectAnswer(q,{side:values[0],force:'p-3-4-2-1'}),true);
+});

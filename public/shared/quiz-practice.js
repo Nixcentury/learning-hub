@@ -1,4 +1,4 @@
-export { createQuizPaper } from './quiz-print-center.js?v=print-center-1';
+export { createQuizPaper } from './quiz-print-center.js?v=grid-1';
 // Optional practice aids. No answer keys, scores or deadlines are sent to the grader.
 export function emptyPractice() {
   return { clocks: {}, confirmed: [], history: [] };
@@ -11,7 +11,7 @@ export function restorePractice(saved, state) {
   const editable = id => ids.has(id) && !state.giveUps[id] && !state.masteredIds.includes(id);
   if (Array.isArray(saved.confirmed)) {
     value.confirmed = [...new Set(saved.confirmed.filter(id => editable(id) &&
-      state.questions.some(q => q.id === id && q.type !== 'drag-drop') && Object.hasOwn(state.answers, id)))];
+      state.questions.some(q => q.id === id && !['drag-drop','grid'].includes(q.type)) && Object.hasOwn(state.answers, id)))];
   }
   for (const [id, clock] of Object.entries(saved.clocks || {})) {
     if (!editable(id) || !Number.isSafeInteger(clock?.seconds) || clock.seconds < 1 || clock.seconds > 3600 ||

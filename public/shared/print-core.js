@@ -260,6 +260,7 @@
   }
 
   function answerText(question) {
+    if (question.dataset.questionType === "grid") return localized("ดูภาพเฉลย", "See the completed diagram");
     if (question.dataset.questionType === "drag-drop") {
       return [...question.querySelectorAll("[data-drop-slot]")].map(slot => {
         const item = [...question.querySelectorAll("[data-item-id]")].find(item => item.dataset.itemId === slot.dataset.answer);
@@ -340,6 +341,7 @@
     const authored = Number(question.dataset.printColumns);
     const columns = question.querySelector('[data-choice-id] .quiz-translation') ? 1 : authored >= 1 && authored <= 5 && Number.isInteger(authored) ? authored : longest <= 24 ? 5 : longest <= 65 ? 2 : 1;
     question.style.setProperty('--quiz-paper-columns', String(columns));
+    if (question.dataset.questionType === 'grid') return;
     if (mode !== 'worksheet' && mode !== 'continue') return;
     const workspaceChoice = document.querySelector('[data-print-workspace]')?.value;
     // Drag questions already provide a writing blank for each slot.

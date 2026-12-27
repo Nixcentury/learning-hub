@@ -1,16 +1,16 @@
-import * as practiceTools from './quiz-practice.js?v=print-center-1';
+import * as practiceTools from './quiz-practice.js?v=grid-1';
 import { assistLive } from './classroom-assist-model.js';
 import { configureQuizReviewLink } from './quiz-review-link.js?v=sheet-review-20261102';
 import { gradeHomework, homeworkStorageKey } from './classroom-submission-model.js?v=emergency-work-20261102';
 import { readHomeworkQuiz } from './classroom-submission-quiz.js';
 import { captureVariantSource, receiveTemporaryQuiz } from './quiz-variant-model.js?v=practice-20261028';
-import { QuizEvidenceManager } from "./quiz-evidence.js?v=print-center-1";
+import { QuizEvidenceManager } from "./quiz-evidence.js?v=grid-1";
 import { createNotebookBackupUi } from "./notebook-backup-ui.js?v=6c-backup-2";
-import { readQuizContent } from "./quiz-content-adapter.js?v=mixed-reasoning-20261030";
-import { hasAnswer, isCorrectAnswer, isStoredAnswer, parseNumericAnswer, requiresReasoning } from "./quiz-question-model.js?v=mixed-reasoning-20261030";
+import { readQuizContent } from "./quiz-content-adapter.js?v=grid-1";
+import { hasAnswer, isCorrectAnswer, isStoredAnswer, parseNumericAnswer, requiresReasoning } from "./quiz-question-model.js?v=grid-1";
 import { mountNumericAnswer, hideMathKeyboard } from "./quiz-math-input.js";
-import { mountDragAnswer, createDragEvidenceBody } from "./quiz-drag-view.js?v=paired-20261226";
-import { dragAnswerSummary } from "./quiz-drag-model.js";
+import { mountDragAnswer, createDragEvidenceBody } from "./quiz-drag-view.js?v=grid-1";
+import { dragAnswerSummary } from "./quiz-drag-model.js?v=grid-1";
 import { readBankSelection, loadBankQuiz } from "./question-bank-player.js?v=bank-svg-2-20261026";
 import { resolveAuthoredPdfLinks } from "./pdf-content-model.js";
 import { warmQuizEngine } from "./quiz-refresh.js";
@@ -176,12 +176,14 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       : `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
   }
 
+  const isPlacement = question => question?.type === "drag-drop" || question?.type === "grid";
+
   function questionStatus(question) {
     if (state.masteredIds.includes(question.id)) return "mastered";
     if (state.giveUps[question.id]) return "giveup";
     if (practice.confirmed.includes(question.id)) return "confirmed";
     if (state.skippedIds.includes(question.id)) return "skipped";
-    if (question.type === "drag-drop" && hasAnswer(state.answers[question.id]) && !dragAnswerSummary(question, state.answers[question.id]).complete) return "partial";
+    if (isPlacement(question) && hasAnswer(state.answers[question.id]) && !dragAnswerSummary(question, state.answers[question.id]).complete) return "partial";
     if (hasAnswer(state.answers[question.id])) return "answered";
     return "empty";
   }
@@ -766,6 +768,8 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     const isGivenUp = Boolean(state.giveUps[question.id]);
 
     const confirmed = practice.confirmed.includes(question.id);
+    const variant = app.querySelector("[data-generate-variant]");
+    if (variant) variant.hidden = Boolean(question.grid);
     const readOnly = isMastered || isGivenUp || confirmed;
     cloneInto(promptTarget, question.prompt, true);
     cloneInto(contextTarget, question.context);
@@ -807,7 +811,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       });
     }
 
-    if (question.type === "drag-drop") {
+    if (isPlacement(question)) {
       dragAnswerUi = mountDragAnswer(optionTarget, {
         question, value: state.answers[question.id], disabled: isMastered || isGivenUp,
         language: language(), bilingual, typeset, canEdit: () => canAnswerQuestion(question.id),
@@ -840,7 +844,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       const copy = document.createElement("div");
       cloneInto(copy, question.solution, true);
       solutionTarget.append(heading);
-      if (question.type === "drag-drop") {
+      if (isPlacement(question)) {
         // Show every correct placement as a readable passage. Do not write this
         // answer key into the student's answers, evidence or score.
         const correct = Object.fromEntries(question.slots.map(slot => [slot.id, slot.answer]));
@@ -902,7 +906,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     if (practiceMode) app.querySelector('[data-skip-button]').disabled = readOnly;
     if (!controls.hidden) {
       // Drag-fill retains its existing check-and-reread gate.
-      toggle.hidden = question.type === 'drag-drop';
+      toggle.hidden = isPlacement(question);
       toggle.textContent = confirmed ? label('แก้คำตอบ', 'Edit answer') : label('ยืนยันคำตอบข้อนี้', 'Confirm answer');
       const note = controls.querySelector('[role=status]');
       note.textContent = confirmed ? label('ยืนยันแล้ว · รอตรวจเมื่อส่งทั้งชุด', 'Confirmed · graded on submission') : '';
@@ -971,7 +975,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
 
   function renderStats() {
     const answered = state.questions.filter(
-      (question) => state.masteredIds.includes(question.id) || (question.type === "drag-drop"
+      (question) => state.masteredIds.includes(question.id) || (isPlacement(question)
         ? dragAnswerSummary(question, state.answers[question.id]).complete : hasAnswer(state.answers[question.id])),
     ).length;
     const hints = Object.values(state.hintLevels).reduce((sum, count) => sum + Number(count || 0), 0);
@@ -1033,7 +1037,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
         <section class="quiz-evidence-gate" data-evidence-gate data-complete="${String(!evidenceManager?.needsExport())}">
           <div>
             <h2>${evidenceManager?.needsExport() ? label("ส่งออกหลักฐานเพื่อจบรอบ", "Export evidence to finish this attempt") : label("ส่งออกหลักฐานแล้ว", "Evidence export completed")}</h2>
-            <p>${evidenceManager?.needsExport() ? label("PDF รวมโจทย์ คำตอบ เหตุผล สมุดทด และผลตรวจ AI ของข้อกา/ตัวเลข ส่วนลากวางแสดงผลตรวจคำตอบตามปกติ", "The PDF includes questions, answers, working and AI review stamps for choice/numeric questions. Drag-fill questions show automatic answer results.") : label("หากกลับไปแก้คำตอบ เหตุผล หรือลายมือ ระบบจะขอให้ตรวจและส่งออกใหม่", "Editing an answer, reasoning, or notebook page will require a new check and export.")}</p>
+            <p>${evidenceManager?.needsExport() ? label("PDF รวมโจทย์ คำตอบ เหตุผล สมุดทด และผลตรวจ AI ของข้อกา/ตัวเลข ส่วนลากวางและตารางแสดงผลตรวจคำตอบตามปกติ", "The PDF includes questions, answers, working and AI review stamps for choice/numeric questions. Drag-fill and grid questions show automatic answer results.") : label("หากกลับไปแก้คำตอบ เหตุผล หรือลายมือ ระบบจะขอให้ตรวจและส่งออกใหม่", "Editing an answer, reasoning, or notebook page will require a new check and export.")}</p>
           </div>
           <button type="button" class="quiz-export-evidence-button" data-export-evidence>${evidenceManager?.needsExport() ? label("ดาวน์โหลดหลักฐาน PDF", "Download evidence PDF") : label("ดาวน์โหลด PDF อีกครั้ง", "Download PDF again")}</button>
         </section>
@@ -1069,9 +1073,9 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       const sourcePrompt = result.question.prompt;
       const prompt = (sourcePrompt?.dataset?.[language()] || activeLanguageNode(sourcePrompt)?.textContent)?.replace(/\s+/g, " ").trim();
       item.querySelector("[data-result-prompt]").textContent = prompt || `Q${index + 1}`;
-      if (result.question.type === "drag-drop") {
+      if (isPlacement(result.question)) {
         const detail = dragAnswerSummary(result.question, result.answer);
-        item.querySelector("[data-result-prompt]").textContent += label(` · ถูก ${detail.correct}/${detail.total} ช่อง`, ` · ${detail.correct}/${detail.total} slots correct`);
+        if (!result.question.grid) item.querySelector("[data-result-prompt]").textContent += label(` · ถูก ${detail.correct}/${detail.total} ช่อง`, ` · ${detail.correct}/${detail.total} slots correct`);
       }
       item.querySelector(".quiz-result-ai-stamp").textContent = aiStamp
         ? language() === "en"
@@ -1247,7 +1251,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   }
 
   function needsDragReview(question = currentQuestion()) {
-    return question?.type === "drag-drop" && !state.giveUps[question.id] &&
+    return isPlacement(question) && !state.giveUps[question.id] &&
       !state.masteredIds.includes(question.id) && !(homeworkMode && (homeworkClosed || homeworkLocked));
   }
 
@@ -1304,6 +1308,12 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     navigationDialog.querySelector("[data-navigation-copy]").textContent = correct
       ? label("อ่านบทความที่คุณเติมไว้อีกครั้ง แล้วกดยืนยันเพื่อไปต่อ", "Reread the passage you completed, then confirm to continue.")
       : label("อ่านบทความตามที่คุณเติมไว้ แล้วกลับไปทบทวนและแก้ไข ระบบยังไม่เปิดเฉลยหรือระบุช่องที่ผิด", "Reread your own completed passage, then return to review and edit. No answer key or incorrect slots are shown.");
+    if (question.grid) {
+      navigationDialog.querySelector("[data-navigation-kicker]").textContent = label("ตรวจภาพบนตาราง", "Review your drawing");
+      navigationDialog.querySelector("[data-navigation-copy]").textContent = correct
+        ? label("ตรวจภาพที่วาดแล้วกดยืนยันเพื่อไปต่อ", "Review your drawing and confirm to continue.")
+        : label("ทบทวนตำแหน่งและทิศทางของทุกชิ้น", "Check the position and direction of every object.");
+    }
     const body = navigationDialog.querySelector("[data-navigation-body]");
     body.replaceChildren();
     const prompt = document.createElement("div"); prompt.className = "quiz-navigation-prompt";
@@ -1913,6 +1923,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
 
       variantSources = new Map();
       if (!temporary) for (const lang of ['th', 'en']) for (const question of validation.questions) {
+        if (question.grid) continue;
         try { variantSources.set(`${lang}:${question.id}`, captureVariantSource(question, {
           title: root.querySelector('[data-activity-title]')?.dataset[lang] || '', language: lang,
         })); } catch { /* Show a source-size error at the button, never truncate the question. */ }
@@ -2133,7 +2144,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
         const { id, type } = question;
         const answer = state.answers[id];
         const started = hasAnswer(answer);
-        const complete = started && (type === 'drag-drop' ? dragAnswerSummary(question, answer).complete
+        const complete = started && (isPlacement(question) ? dragAnswerSummary(question, answer).complete
           : type !== 'number' || parseNumericAnswer(answer) !== null);
         switch (filter) {
           case 'answered': return complete;

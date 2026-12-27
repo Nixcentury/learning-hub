@@ -1,8 +1,8 @@
 import './print-names.js';
 import { NotebookCore } from "../pages/tools/notebook-core.js";
 import { validateNotebookBackup, restoreNotebookRecords } from "./notebook-backup.js";
-import { requiresReasoning } from "./quiz-question-model.js?v=mixed-reasoning-20261030";
-import { dragAnswerText, dragQuestionText, createDragEvidenceBody } from "./quiz-drag-view.js";
+import { requiresReasoning } from "./quiz-question-model.js?v=grid-1";
+import { dragAnswerText, dragQuestionText, createDragEvidenceBody } from "./quiz-drag-view.js?v=grid-1";
 
 const EVIDENCE_SCHEMA = "HUB_QUIZ_EVIDENCE_V1";
 const NOTEBOOK_DB = "learning-hub-quiz-evidence";
@@ -89,7 +89,7 @@ function activeLanguageNode(source, language) {
 }
 
 function selectedOptionText(question, answer, language = "th") {
-  if (question.type === "drag-drop") return dragAnswerText(question, answer, language);
+  if ((question.type === "drag-drop" || question.type === "grid")) return dragAnswerText(question, answer, language);
   if (question.type === "number" && answer) {
     const scientific = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))[eE]([+-]?\d+)$/.exec(String(answer).replace(/\s/g, ""));
     const expression = scientific ? `${scientific[1]}\\times10^{${Number(scientific[2])}}` : answer;
@@ -839,7 +839,7 @@ export class QuizEvidenceManager {
     prompt.querySelectorAll("[data-th][data-en]").forEach(node => {
       if (!node.children.length) node.textContent = node.dataset[this.language()];
     });
-    if (question.type === "drag-drop") {
+    if ((question.type === "drag-drop" || question.type === "grid")) {
       prompt.append(createDragEvidenceBody(question, this.getAnswer?.(question.id), this.language()));
     }
     return prompt;
@@ -914,7 +914,7 @@ export class QuizEvidenceManager {
       .join("\n");
     const prompt = safeText(question.prompt?.dataset?.[this.language()] || activeLanguageNode(question.prompt, this.language())?.textContent);
     const selected = selectedOptionText(question, answer, this.language());
-    const drag = question.type === "drag-drop";
+    const drag = (question.type === "drag-drop" || question.type === "grid");
     const referenceSolution = safeText(question.solution?.textContent);
     const policy =
       "Review the submitted reasoning, not only the final answer. For a calculation, check the formula, substitution, algebra/arithmetic and units; accept valid alternative methods. For a conceptual choice, check the stated explanation. A correct option or number alone is not sufficient. Return feedback.status = correct only when the visible method supports the answer; use needs_revision for errors or incomplete work and unavailable if the evidence is unreadable or insufficient to judge. Include specific feedback in correct_so_far_th/en and issue_th/en. Do not change the deterministic answer score. Before Give Up, do not disclose the final correct option or exact answer.";
@@ -1297,8 +1297,8 @@ export class QuizEvidenceManager {
     note.querySelector("p").textContent = missing.length
       ? `${missingNumbers.slice(0, 60).join(", ")}${missingNumbers.length > 60 ? ` +${missingNumbers.length - 60}` : ""}`
       : this.language() === "en"
-        ? "Answered choice/numeric questions include working. Drag-fill questions do not require AI review."
-        : "ข้อกาและตัวเลขที่ตอบมีเหตุผลหรือวิธีทำ ส่วนลากวางไม่ต้องตรวจด้วย AI";
+        ? "Answered choice/numeric questions include working. Drag-fill and grid questions do not require AI review."
+        : "ข้อกาและตัวเลขที่ตอบมีเหตุผลหรือวิธีทำ ส่วนลากวางและตารางไม่ต้องตรวจด้วย AI";
     const meta = document.createElement("footer");
     meta.textContent = `${new Date().toLocaleString(this.language() === "en" ? "en-GB" : "th-TH")} · ${this.exportContext()}`;
     page.append(heading, stats, note, meta);
@@ -1311,7 +1311,7 @@ export class QuizEvidenceManager {
     const stamp = this.statusFor(question.id, result.status);
     const page = document.createElement("section");
     page.className = "quiz-evidence-export-page";
-    if (question.type === "drag-drop") page.classList.add("is-drag-evidence");
+    if ((question.type === "drag-drop" || question.type === "grid")) page.classList.add("is-drag-evidence");
     const header = document.createElement("header");
     header.innerHTML = `<div><small></small><h1></h1></div><span>Q${question.index + 1}</span>`;
     header.querySelector("small").textContent = "LEARNING HUB · " + this.exportContext();

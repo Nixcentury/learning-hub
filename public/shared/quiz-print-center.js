@@ -1,3 +1,4 @@
+import { gridDrawing } from './quiz-grid-view.js';
 // Quiz-only extensions to the shared print pipeline. Never write back to an attempt.
 const fonts = ['Playpen Sans Thai', 'Mali', 'Chotmai', 'Kodchasan', 'Itim',
   'Sriracha', 'Dek Noi', 'Charm', 'Charmonman', 'Srisakdi'];
@@ -136,6 +137,7 @@ export function createQuizPaper({ panel, label, read }) {
     const student = personal || kind === 'worksheet';
     const font = pick('[data-response-font]').value;
     const pages = [];
+    const questions = new Map(read().questions.map(q => [q.id,q]));
     let score = 0;
     // Make the paper labels follow TH / EN / both, including the workspace caption.
     for (const node of clone.querySelectorAll('.activity-print-mode-banner [data-th][data-en], .quiz-paper-workspace-caption [data-th][data-en], [data-activity-title][data-th][data-en]')) {
@@ -148,11 +150,17 @@ export function createQuizPaper({ panel, label, read }) {
       if (notebook) {
         if (!ink(id)) { question.remove(); continue; }
         question.replaceChildren(element('strong', '', label('ข้อ', 'Question') + ' ' + printIndex));
+      } else if (type === 'grid') {
+        const { grid } = questions.get(id);
+        const drawing = kind === 'answer' ? Object.fromEntries(grid.tools.map(t => [t.id,t.answer])) : answer;
+        const legend = grid.tools.map((t,i) => (i+1) + '. ' + label(t.label.th,t.label.en)).join(' · ');
+        const figure = gridDrawing(grid, drawing, document.documentElement.lang);
+        question.querySelector('[data-grid-board]').replaceWith(element('div','quiz-paper-instruction',legend),figure);
       } else if (type === 'drag-drop') {
         dragPaper(question, answer, kind === 'answer', label);
         question.querySelector('.quiz-paper-workspace-caption span:last-child')?.remove();
       }
-      if (kind === 'worksheet' && type !== 'drag-drop') {
+      if (kind === 'worksheet' && type !== 'drag-drop' && type !== 'grid') {
         const blank = question.querySelector('.quiz-paper-workspace-caption span:last-child');
         const unit = type === 'number' ? label(question.dataset.unitTh || '', question.dataset.unitEn || '') : '';
         if (blank) blank.textContent = label('ตอบ', 'Answer') + ' __________' + (unit ? ' ' + unit : '');
@@ -162,7 +170,7 @@ export function createQuizPaper({ panel, label, read }) {
       const working = element('div', 'quiz-paper-working', '');
       if (!notebook) {
         const entry = manager?.state.entries[id];
-        if (type !== 'drag-drop') {
+        if (type !== 'drag-drop' && type !== 'grid') {
           const options = [...question.querySelectorAll('[data-choice-id]')];
           const index = options.findIndex(item => item.dataset.choiceId === answer);
           const value = type === 'choice' ? (index < 0 ? '' : code(index)) : String(answer ?? '').trim();

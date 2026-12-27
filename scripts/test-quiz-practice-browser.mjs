@@ -436,6 +436,80 @@ try {
   assert.equal(await paper.locator('.quiz-paper-answer mjx-container').count(), 1);
   await restorePaper();
   console.log('PASS partial drag, distractors, key, multipage A4 identity and first-page score');
+  await page.setViewportSize({width:820,height:1180});
+  await page.goto(url('templates/quiz-grid-template.html'));
+  await page.waitForSelector('.grid-pad svg');
+  await mode('both');
+  const pad = page.locator('.grid-pad');
+  const gridPoint = async (x,y) => pad.evaluate((node,[x,y]) => {
+    const point = new DOMPoint(x*40,(9-y)*40).matrixTransform(node.querySelector('svg').getScreenCTM());
+    return [point.x,point.y];
+  },[x,y]);
+  const plot = async (x,y) => {
+    await pad.scrollIntoViewIfNeeded();
+    await page.touchscreen.tap(...await gridPoint(x,y));
+  };
+  const draw = async (x,y,u,v) => {
+    await pad.scrollIntoViewIfNeeded();
+    await page.mouse.move(...await gridPoint(x,y));
+    await page.mouse.down();
+    await page.mouse.move(...await gridPoint(u,v),{steps:6});
+    await page.mouse.up();
+  };
+  const gridAnswers = async () => (await state()).answers['parallel-ray'];
+  assert.equal(await page.locator('[data-reasoning-input]').count(),0);
+  await plot(7,4);
+  assert.deepEqual(await gridAnswers(),{focus:'p-7-4'});
+  await page.click('[data-grid-undo]');
+  assert.deepEqual(await gridAnswers(),{});
+  await plot(8,4);
+  await draw(4,6,14,6);
+  await page.evaluate(() => LearningHubQuiz.flushLocal());
+  await page.reload();
+  await page.waitForSelector('.grid-pad svg');
+  assert.deepEqual(await gridAnswers(),{focus:'p-8-4',incident:'p-4-6-14-6'});
+  await mode('en');
+  await page.click('[data-open-print]');
+  await format.selectOption('continue');
+  await page.selectOption('[data-progress-filter]','partial');
+  assert.deepEqual(await ids(), ['parallel-ray']);
+  for (const [kind,arrows] of [['worksheet',1],['continue',2],['answer',3]]) {
+    await buildPaper(kind);
+    assert.equal(await paper.locator('.quiz-grid-figure path').count(), arrows);
+    assert.equal(await paper.locator('[data-grid-board],[data-grid-tool]').count(),0);
+    if (kind !== 'answer') assert.equal(await paper.locator('[data-question-solution], [data-answer]').count(),0);
+    if (kind === 'worksheet') assert.equal(await paper.locator('.quiz-grid-figure').getByText('F',{exact:true}).count(),0);
+    const pages = await capture('grid-'+kind);
+    assert.equal(pages.length,1);
+    await restorePaper();
+  }
+  await page.click('[data-print-dialog-close]');
+  await mode('both');
+  await page.click('[data-grid-pick="reflected"]');
+  await plot(8,4);
+  await plot(14,6);
+  await page.click('[data-next-button]');
+  await page.waitForSelector('[data-navigation-dialog][open]');
+  assert.ok(await page.isHidden('[data-navigation-confirm]'));
+  await page.click('[data-navigation-back]');
+  await page.click('[data-grid-pick="reflected"]');
+  await page.click('[data-grid-remove]');
+  await plot(14,6);
+  await plot(8,4);
+  assert.equal((await gridAnswers()).reflected, 'p-14-6-8-4');
+  for (const width of [390,820]) {
+    await page.setViewportSize({width,height:1180});
+    await pad.scrollIntoViewIfNeeded();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),true);
+    await page.locator('.quiz-grid').screenshot({path:resolve(output,'quiz-variant-grid-'+width+'.png')});
+  }
+  await page.click('[data-next-button]');
+  await page.waitForSelector('[data-navigation-confirm]:visible');
+  await page.click('[data-navigation-back]');
+  await page.click('[data-submit-all]');
+  await page.waitForSelector('.quiz-results');
+  assert.equal((await state()).latestScore.score,1);
+  console.log('PASS grid TH/EN, touch, drag, undo, resume, paper, directed rays, all-or-nothing grading');
   assert.deepEqual(errors, []);
   console.log('PASS bilingual quiz and print, study, timer, confirmation, reload, scoring and retry');
 } finally {

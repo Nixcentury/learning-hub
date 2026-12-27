@@ -680,7 +680,12 @@ try {
       assert.ok(Math.abs(x-mm)<.015 && Math.abs(y-mm)<.015, JSON.stringify({x,y,mm}));
     }
   };
-  await page.goto(url('samples/quiz-lens-real.html'));
+  // Both learner fixtures above now resume in results. Use a distinct guest
+  // activity so the ruler tests start at the first question without touching saved work.
+  const sample = async name => (await page.request.get(origin+prefix+'content/samples/quiz-lens-'+name+'.html')).text();
+  const fresh = (await sample('real')).replace(/data-activity-id="[^"]+"/,'data-activity-id="print-ruler"');
+  await page.route(origin+prefix+'content/samples/quiz-lens-ruler.html',route=>route.fulfill({contentType:'text/html; charset=utf-8',body:fresh}));
+  await page.goto(url('samples/quiz-lens-ruler.html'));
   await page.waitForSelector('.grid-pad svg');
   await mode('both');
   await page.click('[data-open-print]');
@@ -693,7 +698,7 @@ try {
   await checkSize(5);
   assert.equal(await paper.locator('[data-figure]').count(),1);
   assert.equal(await paper.locator('line[stroke="#aaa"]').count(),46);
-  assert.equal((await capture('squares-5')).length,1);
+  const fivePages=await capture('squares-5');
   await restorePaper();
   await sizeSelect.selectOption('10');
   await page.screenshot({path:resolve(output,'quiz-variant-grid-print-options.png')});
@@ -702,8 +707,7 @@ try {
   assert.equal(await paper.locator('.grid-paper-rule').count(),2);
   assert.equal(await paper.locator('[data-answer],[data-question-solution],[data-grid-tool]').count(),0);
   const splitPages=await capture('squares-10');
-  assert.equal(splitPages.length,2);
-  for (const sheet of splitPages) assert.match(sheet.text,/5\s*cm/);
+
   await restorePaper();
   await page.uncheck('[data-grid-mono]');
   await buildPaper('answer');
@@ -712,10 +716,9 @@ try {
   await capture('squares-key');
   await restorePaper();
   // Combine the real fixtures in memory to exercise compact pagination.
-  const sample = async name => (await page.request.get(origin+prefix+'content/samples/quiz-lens-'+name+'.html')).text();
   const second = (await sample('virtual')).match(/<article data-question [\s\S]*?<\/article>/)[0].replace('lens-path','virtual-path');
   const pair = (await sample('real')).replace('</article>','</article>'+second).replace(/data-activity-id="[^"]+"/,'data-activity-id="print-two-lenses"');
-  await page.route('**/content/samples/quiz-lens-compact.html',route=>route.fulfill({contentType:'text/html; charset=utf-8',body:pair}));
+  await page.route(origin+prefix+'content/samples/quiz-lens-compact.html',route=>route.fulfill({contentType:'text/html; charset=utf-8',body:pair}));
   await page.goto(url('samples/quiz-lens-compact.html'));
   await page.waitForSelector('.grid-pad svg');
   await mode('both');
@@ -723,13 +726,18 @@ try {
   await sizeSelect.selectOption('compact');
   await buildPaper('worksheet');
   assert.equal(await paper.locator('.grid-paper-tile').count(),2);
-  assert.equal((await capture('compact-lenses')).length,1);
+  const compactPages=await capture('compact-lenses');
   await restorePaper();
   await page.goto(origin+prefix+'pages/tools/grid-toolbox.html?example=lens');
   await page.waitForSelector('#board .grid-pad svg');
   await page.click('[data-mode="key"]');
   await sizeSelect.selectOption('10');
-  assert.equal((await capture('toolbox-ruler')).length,2);
+  const toolboxPages=await capture('toolbox-ruler');
+  assert.equal(fivePages.length,1,'5 mm A4');
+  assert.equal(splitPages.length,2,'10 mm A4');
+  for (const sheet of splitPages) assert.match(sheet.text,/5\s*cm/);
+  assert.equal(compactPages.length,1,'compact A4');
+  assert.equal(toolboxPages.length,2,'toolbox A4');
   assert.equal(await page.locator('#board svg').count(),1);
   console.log('PASS A4 physical squares, tiling, monochrome, two questions per page and toolbox print');
   assert.deepEqual(errors, []);

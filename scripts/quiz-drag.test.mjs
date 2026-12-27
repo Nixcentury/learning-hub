@@ -381,3 +381,21 @@ test('lens templates grade two directed rays and an anchored image with the shar
   root.querySelector('[data-grid-fixed="lens"]').dataset.distance='4';
   assert.match(readQuizContent(root).errors.join(' '),/unreachable/);
 });
+
+test('an exact integer tap remains reachable beside a fractional lens ray',async()=>{
+  const {lensExample}=await import('../public/shared/quiz-grid-lens-examples.js');
+  const {snapPoint,decodePlacement}=await import('../public/shared/quiz-grid-model.js');
+  for (const params of [{focus:2,distance:7,objectHeight:1},{mode:'material',r1:6,r2:9,index:1.4},
+      {shape:'plano-concave',mode:'material',r2:15,index:1.3},{shape:'biconcave',objectHeight:1}]) {
+    const root=parseHTML(lensExample(params).html).document.querySelector('[data-learning-activity-content]');
+    const {questions:[{grid}],errors}=readQuizContent(root);
+    assert.deepEqual(errors,[]);
+    for(const tool of grid.tools) {
+      const coords=decodePlacement(tool.answer);
+      for(let i=0;i<coords.length;i+=2) {
+        const p=coords.slice(i,i+2);
+        assert.deepEqual(snapPoint(grid,...p),p);
+      }
+    }
+  }
+});

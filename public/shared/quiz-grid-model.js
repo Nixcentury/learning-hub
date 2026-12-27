@@ -51,14 +51,18 @@ export function validPoint(grid,x,y) {
 }
 
 export function snapPoint(grid,x,y) {
-  // Give the surface priority over the integer directly behind it.
+  // Preserve the existing surface priority on mirrors. A lens construction
+  // may require both an integer target and a fractional one right next to it.
   let best=null, distance=.44;
   for (const p of grid.snaps) {
     const d=Math.hypot(x-p[0],y-p[1]);
     if (d<distance && validPoint(grid,...p)) { best=p; distance=d; }
   }
   const cell=[Math.round(x),Math.round(y)];
-  return best || (validPoint(grid,...cell) ? cell : null);
+  if (!validPoint(grid,...cell)) return best;
+  if (best && grid.fixed?.some(obj=>obj.kind==='lens') &&
+      Math.hypot(x-cell[0],y-cell[1])<distance) return cell;
+  return best || cell;
 }
 export function validCoords(grid,tool,coords) {
   if (coords.length !== pointCount(tool)*2 || !validShape(tool,coords)) return false;

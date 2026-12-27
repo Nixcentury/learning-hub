@@ -3,7 +3,7 @@ import {arcGeometry, mirrorGeometry, mirrorKinds, roundCell, shapeKinds} from '.
 import { decodePlacement, encodePlacement, isLine, validPoint, validCoords, snapPoint, pointCount } from './quiz-grid-model.js?v=lenses1';
 
 const step = 40;
-const coord = (grid,[x,y]) => '(' + (x-grid.origin[0]) + ', ' + (y-grid.origin[1]) + ')';
+const coord = (grid,[x,y]) => '(' + roundCell(x-grid.origin[0]) + ', ' + roundCell(y-grid.origin[1]) + ')';
 const pair = (lang, both) => (th, en) => both && th !== en ? th + ' / ' + en : lang === 'en' ? en : th;
 const describe = (grid,value) => {
   const p = decodePlacement(value);
@@ -190,6 +190,28 @@ export function mountGrid(target, {question, value, disabled, language, bilingua
     pick('.grid-tools').append(button);
     return button;
   });
+  // Provide an exact tap alternative on small screens. Include all candidates,
+  // never information about whether a point belongs to the solution.
+  if (!disabled && grid.snaps.length && grid.fixed.some(obj=>obj.kind==='lens')) {
+    const picker=document.createElement('details');
+    const summary=document.createElement('summary');
+    summary.textContent=label('เลือกจุดที่อยู่ชิดกัน','Choose closely spaced points');
+    picker.append(summary);
+    const candidates=new Map();
+    for (const point of grid.snaps) {
+      for (const p of [point,point.map(Math.round)]) {
+        if (validPoint(grid,...p)) candidates.set(p.join(','),p);
+      }
+    }
+    for (const p of [...candidates.values()].sort(([x,y],[u,v])=>x-u || y-v)) {
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=coord(grid,p);
+      button.onclick=()=>{cursor=null; place(p);};
+      picker.append(button);
+    }
+    root.append(picker);
+  }
   function point(event) {
     const matrix = board.querySelector('svg').getScreenCTM();
     if (!matrix) return null;

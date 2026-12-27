@@ -1,5 +1,7 @@
 # สร้าง Quiz กลาง 4 แบบ
 
+[คู่มือเลนส์และวัตถุ P4](GRID-TOOLBOX.md) · [ตัวอย่างภาพจริง](../../public/content/samples/quiz-lens-real.html) · [ตัวอย่างภาพเสมือน](../../public/content/samples/quiz-lens-virtual.html)
+
 เริ่มจากทักษะที่อยากเห็นเด็กทำได้หนึ่งอย่าง เลือกชนิดข้อจากตาราง แล้วคัดลอกไฟล์ตัวอย่างทั้งชุดหรือเฉพาะบล็อก `<article data-question …>` ที่ต้องการ
 
 [ลองชุดการกระจัด 4 ข้อใน Quiz กลาง](https://nixcentury.github.io/learning-hub/pages/tools/quiz-player.html?content=../../content/samples/quiz-four-types.html) · [ดูโค้ดครบทั้งสี่ข้อ](../../public/content/samples/quiz-four-types.html) · [ลองกระจกเว้า 1 ข้อ](https://nixcentury.github.io/learning-hub/pages/tools/quiz-player.html?content=../../content/templates/quiz-grid-template.html)

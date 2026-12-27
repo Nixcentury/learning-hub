@@ -37,7 +37,7 @@ export function arcGeometry([x,y,a,b,u,v]) {
 export function pointCount(tool) {
   if (tool.kind === 'polygon') return tool.vertices;
   if (['triangle','arc','curve','angle'].includes(tool.kind)) return 3;
-  if (['ray','segment','vector','dashed','dimension','axis','mirror','circle','rectangle'].includes(tool.kind)) return 2;
+  if (['figure','ray','segment','vector','dashed','dimension','axis','mirror','circle','rectangle'].includes(tool.kind)) return 2;
   return 1;
 }
 export function validShape(tool,coords) {

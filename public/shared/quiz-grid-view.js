@@ -1,8 +1,9 @@
-import {arcGeometry, mirrorGeometry, mirrorKinds, roundCell, shapeKinds} from './quiz-grid-geometry.js';
-import { decodePlacement, encodePlacement, isLine, validPoint, validCoords, snapPoint, pointCount } from './quiz-grid-model.js?v=toolbox1';
+import {drawFigure,lensGeometry,lensPath} from './quiz-grid-lens.js';
+import {arcGeometry, mirrorGeometry, mirrorKinds, roundCell, shapeKinds} from './quiz-grid-geometry.js?v=lenses1';
+import { decodePlacement, encodePlacement, isLine, validPoint, validCoords, snapPoint, pointCount } from './quiz-grid-model.js?v=lenses1';
 
 const step = 40;
-const coord = (grid,[x,y]) => '(' + (x-grid.origin[0]) + ', ' + (y-grid.origin[1]) + ')';
+const coord = (grid,[x,y]) => '(' + roundCell(x-grid.origin[0]) + ', ' + roundCell(y-grid.origin[1]) + ')';
 const pair = (lang, both) => (th, en) => both && th !== en ? th + ' / ' + en : lang === 'en' ? en : th;
 const describe = (grid,value) => {
   const p = decodePlacement(value);
@@ -30,11 +31,15 @@ export function gridDrawing(grid, answer, lang, both = false) {
     class: 'quiz-grid-figure', role: 'img', 'font-family': 'system-ui, sans-serif',
     'aria-label': label('กระดานจุด', 'Dot grid') + ' ' + grid.width + ' × ' + grid.height,
   });
-  const add = (...args) => svg.append(svgNode(...args));
+  function add(tag,attrs,parent=svg) {
+    const node=svgNode(tag,attrs);
+    parent.append(node);
+    return node;
+  }
   const line = (x1,y1,x2,y2,stroke,width,extra = {}) =>
     add('line', { x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-linecap':'round',...extra });
-  const text = (x,y,value,fill,size) => add('text', { x,y,fill,'text-anchor':'middle',
-    'font-size':size,'font-weight':600,'paint-order':'stroke',stroke:'white','stroke-width':4 }, value);
+  const text = (x,y,value,fill,size) => svg.append(svgNode('text', { x,y,fill,'text-anchor':'middle',
+    'font-size':size,'font-weight':600,'paint-order':'stroke',stroke:'white','stroke-width':4 }, value));
   const dot = (cx,cy,r,fill) => add('circle',{cx,cy,r,fill});
   add('rect',{x:-44,y:-40,width:w+88,height:h+84,fill:'#fff',rx:12});
   if (grid.unit || grid.scale!==1) text(w/2,-17,label('1 ช่อง','1 square')+' = '+grid.scale+' '+grid.unit,'#435c70',15);
@@ -68,7 +73,14 @@ export function gridDrawing(grid, answer, lang, both = false) {
       add('image',{...box,href:obj.src,'aria-label':obj.alt});
       if (!obj.fixed) add('rect',{...box,rx:5,fill:'none',stroke:color,'stroke-width':2,'stroke-dasharray':'6 5'});
     }
-    if (mirrorKinds.has(obj.kind)) {
+    if (obj.kind==='lens') {
+      const {outline}=lensGeometry(obj);
+      add('path',{'data-lens':obj.shape,transform:'translate('+x+' '+y+')',d:lensPath(outline,step),
+        fill:'#93d7ec','fill-opacity':.36,stroke:'#226582','stroke-width':2.4});
+      line(x,y-outline.half*step,x,y+outline.half*step,'#41768d',1.6,{'stroke-dasharray':'4 4'});
+    } else if (obj.kind==='figure') {
+      drawFigure(add,obj.icon,x,y,u,v,color);
+    } else if (mirrorKinds.has(obj.kind)) {
       const {front,sign,top,bottom} = mirrorGeometry(obj);
       const X=top[0]*step, Y=h-top[1]*step, H=h-bottom[1]*step;
       const r=obj.radius*step;
@@ -131,7 +143,7 @@ export function gridDrawing(grid, answer, lang, both = false) {
     }
     if (obj.mark) {
       const end = isLine(obj);
-      const dy = obj.kind === 'label' ? 6 : (obj.fixed ? -13 : 24);
+      const dy = obj.kind === 'label' ? 6 : (obj.fixed && !obj.below ? -13 : 24);
       text(end ? u : x,(end ? v : y)+dy,obj.mark,color,size);
     }
   }
@@ -178,6 +190,28 @@ export function mountGrid(target, {question, value, disabled, language, bilingua
     pick('.grid-tools').append(button);
     return button;
   });
+  // Provide an exact tap alternative on small screens. Include all candidates,
+  // never information about whether a point belongs to the solution.
+  if (!disabled && grid.snaps.length && grid.fixed.some(obj=>obj.kind==='lens')) {
+    const picker=document.createElement('details');
+    const summary=document.createElement('summary');
+    summary.textContent=label('เลือกจุดที่อยู่ชิดกัน','Choose closely spaced points');
+    picker.append(summary);
+    const candidates=new Map();
+    for (const point of grid.snaps) {
+      for (const p of [point,point.map(Math.round)]) {
+        if (validPoint(grid,...p)) candidates.set(p.join(','),p);
+      }
+    }
+    for (const p of [...candidates.values()].sort(([x,y],[u,v])=>x-u || y-v)) {
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=coord(grid,p);
+      button.onclick=()=>{cursor=null; place(p);};
+      picker.append(button);
+    }
+    root.append(picker);
+  }
   function point(event) {
     const matrix = board.querySelector('svg').getScreenCTM();
     if (!matrix) return null;

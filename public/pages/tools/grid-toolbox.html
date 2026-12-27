@@ -5,23 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grid Toolbox · Learning Hub</title>
   <link rel="stylesheet" href="../../shared/quiz-grid.css?v=toolbox1">
-  <link rel="stylesheet" href="../../shared/grid-toolbox.css">
+  <link rel="stylesheet" href="../../shared/grid-toolbox.css?v=lenses1">
 </head>
 <body>
   <main>
     <header>
       <div><small>LEARNING HUB　/　PHYSICS</small><h1>Grid Toolbox</h1></div>
-      <a href="quiz-player.html?content=../../content/samples/quiz-curved-mirror.html">ลองกระจกเว้าใน Quiz ↗</a>
-      <a href="quiz-player.html?content=../../content/samples/quiz-grid-fish.html">ลองลึกจริง–ลึกปรากฏใน Quiz ↗</a>
+      <a href="quiz-player.html?content=../../content/samples/quiz-curved-mirror.html">กระจกเว้า ↗</a>
+      <a href="quiz-player.html?content=../../content/samples/quiz-lens-real.html">เลนส์นูน ↗</a>
+      <a href="quiz-player.html?content=../../content/samples/quiz-lens-virtual.html">เลนส์เว้า ↗</a>
+      <a href="quiz-player.html?content=../../content/samples/quiz-grid-fish.html">ลึกจริง–ลึกปรากฏ ↗</a>
     </header>
     <div class="layout">
       <form id="settings">
         <h2>เลือกเครื่องมือ</h2>
-        <label class="wide">ตัวอย่าง<select name="example"><option value="mirror">กระจก · Mirrors</option></select></label>
+        <label class="wide">ตัวอย่าง<select name="example"><option value="mirror">กระจก · Mirrors</option><option value="lens">เลนส์ · Lenses</option><option value="figure">วัตถุ · Objects</option></select></label>
         <label>ชนิดกระจก<select name="kind"><option value="concave">กระจกเว้า · Concave</option><option value="convex">กระจกนูน · Convex</option><option value="plane">กระจกราบ · Plane</option></select></label>
         <label>ผิวสะท้อนหันไปทาง<select name="facing"><option value="left">ซ้าย</option><option value="right">ขวา</option></select></label>
         <label>สเกลต่อช่อง<select name="scale"><option value="1">1 cm</option><option value="2">2 cm</option><option value="5">5 cm</option></select></label>
         <label>พื้นกระดาน<select name="style"><option value="both">จุดและเส้นตาราง</option><option value="dots">จุด</option><option value="lines">เส้นตาราง</option><option value="blank">พื้นว่าง</option></select></label>
+        <label>รูปวัตถุ<select name="icon"><option value="candle">เทียน · Candle</option><option value="arrow">ลูกศร · Arrow</option><option value="person">คน · Person</option><option value="tree">ต้นไม้ · Tree</option><option value="lamp">หลอดไฟ · Lamp</option><option value="eye">ตา · Eye</option><option value="screen">ฉากรับภาพ · Screen</option></select></label>
+        <label>ชนิดเลนส์<select name="shape"><option value="biconvex">นูนสองด้าน</option><option value="biconcave">เว้าสองด้าน</option><option value="plano-convex">นูนแกมระนาบ</option><option value="plano-concave">เว้าแกมระนาบ</option></select></label>
+        <label>วิธีกำหนดโฟกัส<select name="mode"><option value="direct">กำหนด |f| เอง</option><option value="material">คำนวณจากผิวและ n</option></select></label>
+        <label>ขนาด |f| <output id="value-focus"></output><input name="focus" type="range" min="2" max="7" value="4"></label>
+        <label>รัศมีผิวซ้าย <output id="value-r1"></output><input name="r1" type="range" min="6" max="18" value="8"></label>
+        <label>รัศมีผิวขวา <output id="value-r2"></output><input name="r2" type="range" min="6" max="18" value="8"></label>
+        <label>ดัชนีหักเห n <output id="value-index"></output><input name="index" type="range" min="1.3" max="1.8" value="1.5" step=".05"></label>
+        <label>ความหนาต่ำสุด <output id="value-thickness"></output><input name="thickness" type="range" min=".2" max="1" step=".1" value=".4"></label>
+        <label>ความสูงเลนส์ <output id="value-aperture"></output><input name="aperture" type="range" min="6" max="10" step="2" value="8"></label>
+        <label>ตำแหน่ง O <output id="value-centre"></output><input name="centre" type="range" min="12" max="16" value="14"></label>
+        <label>ระยะวัตถุ u <output id="value-distance"></output><input name="distance" type="range" min="4" max="11" value="8"></label>
+        <label>ความสูงวัตถุ <output id="value-objectHeight"></output><input name="objectHeight" type="range" min="1" max="3" value="2"></label>
+        <label><input name="marks" type="checkbox" checked> แสดง F₁ และ F₂</label>
+        <label><input name="twice" type="checkbox" checked> แสดง 2F₁ และ 2F₂</label>
         <label>รัศมี R <output id="value-radius"></output><input name="radius" type="range" min="6" max="16" step="2" value="12"></label>
         <label>ความสูง <output id="value-height"></output><input name="height" type="range" min="4" max="10" step="2" value="8"></label>
         <label>ตำแหน่ง P <output id="position"></output><input name="pole" type="range" min="13" max="17" value="16"></label>
@@ -34,6 +50,7 @@
       <section>
         <nav><button data-mode="try">ลองทำ</button><button data-mode="blank">ใบงาน</button><button data-mode="key">เฉลย</button>
         <select id="lang" aria-label="ภาษาของโจทย์"><option value="th">ไทย</option><option value="en">English</option><option value="both">ไทย + EN</option></select></nav>
+        <div id="metrics" hidden></div>
         <h2 id="prompt"></h2>
         <div id="board"></div>
         <div class="actions"><button id="check">ตรวจคำตอบ</button><output id="score" aria-live="polite"></output><button id="print">พิมพ์</button></div>
@@ -41,13 +58,13 @@
         <aside id="info"></aside>
         <details>
           <summary>โค้ดสำหรับ Quiz กลาง</summary>
-          <p>เปลี่ยน data-activity-id ให้ไม่ซ้ำกับชุดอื่นก่อนนำไปใช้ การปรับกระจกจะเริ่มการลองทำใหม่</p>
+          <p>เปลี่ยน data-activity-id ให้ไม่ซ้ำกับชุดอื่นก่อนนำไปใช้ การเปลี่ยนพารามิเตอร์จะเริ่มการลองทำใหม่</p>
           <textarea id="source" rows="8" readonly aria-label="Quiz HTML"></textarea>
           <button id="copy">คัดลอก HTML</button>
         </details>
       </section>
     </div>
   </main>
-  <script type="module" src="../../shared/grid-toolbox.js"></script>
+  <script type="module" src="../../shared/grid-toolbox.js?v=lenses1"></script>
 </body>
 </html>

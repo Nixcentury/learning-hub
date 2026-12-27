@@ -28,7 +28,7 @@
   let catalog = null, catalogRequest = null, hubContext = {}, bankMetadata = {}, bankMetadataKey = '';
   let configuredTitle = null;
   let configuredContent = null;
-  let prepareQuizCopy, getResource;
+  let prepareQuizCopy, getResource, quizPaper;
   let selectedQuestionIds = new Set();
   let activeMode = null;
   let preparingPrint = false;
@@ -135,6 +135,7 @@
     modeButtons.forEach((button) => {
       button.disabled = !isReady || (button.dataset.printMode !== "summary" && !hasSelection);
     });
+    quizPaper?.selection([...selectedQuestionIds]);
   }
 
   function renderQuestionSelector() {
@@ -282,7 +283,7 @@
   function decorateAnswerKey(question) {
     const answer = question.dataset.answer || "";
     const correctAnswer = answerText(question);
-    if (question.dataset.questionType === "drag-drop") {
+    if (!quizPaper && question.dataset.questionType === "drag-drop") {
       question.querySelectorAll("[data-drop-slot]").forEach(slot => {
         const item = [...question.querySelectorAll("[data-item-id]")].find(item => item.dataset.itemId === slot.dataset.answer);
         if (item) slot.replaceChildren(...[...item.childNodes].map(node => node.cloneNode(true)));
@@ -339,7 +340,7 @@
     const authored = Number(question.dataset.printColumns);
     const columns = question.querySelector('[data-choice-id] .quiz-translation') ? 1 : authored >= 1 && authored <= 5 && Number.isInteger(authored) ? authored : longest <= 24 ? 5 : longest <= 65 ? 2 : 1;
     question.style.setProperty('--quiz-paper-columns', String(columns));
-    if (mode !== 'worksheet') return;
+    if (mode !== 'worksheet' && mode !== 'continue') return;
     const workspaceChoice = document.querySelector('[data-print-workspace]')?.value;
     const automatic = question.dataset.questionType === 'number' ? 67 :
       Number(question.dataset.timeLimit || 120) >= 120 ? 40 : 25;
@@ -365,7 +366,8 @@
     const clone = cloneContent();
     if (!clone) return null;
     clone.querySelectorAll('[data-study-card], [data-study-formula], [data-study-note], [data-study-example]').forEach(node => node.remove());
-    if (!supportedModes.has(mode)) {
+    const personal = quizPaper?.allowed(mode);
+    if (!supportedModes.has(mode) && !personal) {
       const paper = getResource?.(mode);
       if (!paper) return null;
       const intro = clone.querySelector('[data-activity-intro]');
@@ -378,7 +380,7 @@
       prepareQuizCopy?.(clone);
       return clone;
     }
-    clone.querySelectorAll('[data-question-type="drag-drop"]').forEach(question => {
+    if (!quizPaper) clone.querySelectorAll('[data-question-type="drag-drop"]').forEach(question => {
       question.querySelectorAll("[data-th][data-en]").forEach(node => { if (!node.children.length) node.textContent = node.dataset[language()]; });
       question.querySelectorAll("[data-question-body]").forEach(body => body.classList.add("quiz-drag-body"));
       question.querySelectorAll("[data-drop-slot]").forEach(slot => {
@@ -413,7 +415,10 @@
 
     const intro = clone.querySelector("[data-activity-intro]");
     const selectedCount = mode === "summary" ? 0 : clone.querySelectorAll("[data-question]").length;
-    intro?.after(createModeBanner(mode, selectedCount));
+    const banner = createModeBanner(personal ? 'worksheet' : mode, selectedCount);
+    if (intro) intro.after(banner);
+    else clone.prepend(banner);
+    if (quizPaper && mode !== 'summary') quizPaper.decorate(clone, mode, banner, [...clone.querySelectorAll('[data-question]')]);
     return clone;
   }
 
@@ -424,7 +429,7 @@
   }
 
   function prepare(mode = activeMode || "worksheet") {
-    if (!supportedModes.has(mode) && !(getResource && ['cards', 'formulas', 'notes', 'examples'].includes(mode))) return false;
+    if (!supportedModes.has(mode) && !quizPaper?.allowed(mode) && !(getResource && ['cards', 'formulas', 'notes', 'examples'].includes(mode))) return false;
     const documentClone = buildPrintDocument(mode);
     if (!documentClone) return false;
 
@@ -448,6 +453,7 @@
   }
 
   async function typesetPrint() {
+    const validate = await quizPaper?.hydrate(printHost);
     if (window.MathJax?.startup?.promise) await window.MathJax.startup.promise;
     if (window.MathJax?.typesetPromise) await window.MathJax.typesetPromise([printHost]);
     if (printHost.querySelector('.quiz-print-content')) {
@@ -457,6 +463,7 @@
       }));
     }
     await document.fonts?.ready;
+    validate?.();
   }
 
   async function print(mode = "worksheet") {
@@ -469,7 +476,7 @@
       window.print();
     } catch {
       restore();
-      window.alert(localized('เตรียมรูปหรือสมการสำหรับพิมพ์ไม่สำเร็จ กรุณาลองอีกครั้ง', 'Could not prepare images or equations for printing. Please retry.'));
+      window.alert(localized('เตรียมเอกสารไม่สำเร็จ โปรดตรวจรูป สมุดทด และฟอนต์แล้วลองอีกครั้ง', 'Could not prepare the paper. Check images, notebook and fonts, then retry.'));
     } finally { preparingPrint = false; }
   }
 
@@ -515,7 +522,8 @@
     } finally { preparingPrint = false; }
   }
 
-  function configure({ getTitle, getContent, prepareQuizCopy: prepareCopy, getResource: resource } = {}) {
+  function configure({ getTitle, getContent, prepareQuizCopy: prepareCopy, getResource: resource, quizPaper: paper } = {}) {
+    quizPaper = paper;
     getResource = resource;
     prepareQuizCopy = prepareCopy;
     bankMetadata = {}; bankMetadataKey = '';

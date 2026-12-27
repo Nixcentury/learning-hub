@@ -1,3 +1,4 @@
+export { createQuizPaper } from './quiz-print-center.js?v=print-center-1';
 // Optional practice aids. No answer keys, scores or deadlines are sent to the grader.
 export function emptyPractice() {
   return { clocks: {}, confirmed: [], history: [] };
@@ -281,20 +282,21 @@ export function pairTranslations(root) {
 
 // Keep the handout selection independent of both the question picker and the
 // live card deck. Unlocked solutions are never used to build printable cards.
-export function mountExport(panel, { root, label, mode, current, practice, summary, changeMode }) {
+export function mountExport(panel, { root, label, mode, current, practice, summary, changeMode, quizPaper }) {
   const pick = selector => panel.querySelector(selector);
   const format = pick('[data-export-format]');
   const locale = pick('[data-export-language]');
   const list = pick('[data-resource-list]');
   const print = pick('[data-print-resource]');
   const entries = practice ? studyItems(root) : [];
+  const personal = quizPaper.titles();
   const titles = {
     worksheet: ['โจทย์นักเรียน', 'Worksheet'],
     answer: ['โจทย์พร้อมเฉลย', 'Questions with solutions'],
-    ...resources, summary: ['สรุปประจำชุด', 'Quiz summary'],
+    ...personal, ...resources, summary: ['สรุปประจำชุด', 'Quiz summary'],
   };
   const available = Object.keys(titles).filter(key =>
-    key === 'worksheet' || key === 'answer' || (key === 'summary' ? summary : entries.some(e => e.kind === key)));
+    key === 'worksheet' || key === 'answer' || Object.hasOwn(personal, key) || (key === 'summary' ? summary : entries.some(e => e.kind === key)));
   const previous = format.value;
   const checked = [...list.querySelectorAll('input')].map(input => input.checked);
   format.replaceChildren(...available.map(key => new Option(label(...titles[key]), key)));
@@ -310,10 +312,12 @@ export function mountExport(panel, { root, label, mode, current, practice, summa
   }
   function draw() {
     const key = format.value;
-    const isQuestion = ['worksheet', 'answer'].includes(key);
+    const isQuestion = ['worksheet', 'answer'].includes(key) || Object.hasOwn(personal, key);
+    quizPaper.controls(key);
+    quizPaper.selection(window.LearningHubPrint.getSelectedQuestionIds());
     const items = entries.filter(e => e.kind === key);
     pick('[data-question-settings]').hidden = !isQuestion;
-    pick('[data-print-workspace]').parentElement.hidden = key !== 'worksheet';
+    pick('[data-print-workspace]').parentElement.hidden = !['worksheet', 'continue'].includes(key);
     pick('[data-resource-settings]').hidden = !items.length;
     pick('[data-print-mode="worksheet"]').hidden = key !== 'worksheet';
     pick('[data-print-mode="answer"]').hidden = key !== 'answer';

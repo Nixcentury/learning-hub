@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="../../shared/notebook-backup.css?v=6c-backup-2" />
     <link rel="stylesheet" href="../../shared/hub-ui.css?v=hub-1" />
     <link rel="stylesheet" href="../../shared/hub-engine.css?v=hub-1" />
-    <link rel="stylesheet" href="../../shared/quiz-paper.css?v=quiz-labels-1" />
+    <link rel="stylesheet" href="../../shared/quiz-paper.css?v=print-center-1" />
     <title>Quiz Engine · Learning Hub</title>
     <script>
       window.MathJax = {
@@ -161,6 +161,16 @@
           <div data-resource-list></div>
         </section>
         <section data-question-settings>
+        <div class="quiz-response-settings" data-response-settings hidden>
+          <label><input type="checkbox" data-include-reasoning checked> <span data-th="วิธีทำที่พิมพ์ไว้" data-en="Typed working">วิธีทำที่พิมพ์ไว้</span></label>
+          <label><input type="checkbox" data-include-ink checked> <span data-th="รอยทดใต้วิธีทำ" data-en="Handwriting below working">รอยทดใต้วิธีทำ</span></label>
+          <label><span data-th="ฟอนต์คำตอบ" data-en="Response font">ฟอนต์คำตอบ</span>
+            <select data-response-font></select>
+          </label>
+          <output data-response-preview>แรงลัพธ์ F = 12 N</output>
+        </div>
+        <small data-print-local-note hidden data-th="วิธีทำและรอยทดมาจากเครื่องนี้เท่านั้น" data-en="Typed working and handwriting are local to this device.">วิธีทำและรอยทดมาจากเครื่องนี้เท่านั้น</small>
+        <small data-print-result-note hidden data-th="แสดงผลตรวจคำตอบ หากต้องการผลตรวจ AI ให้ดาวน์โหลดหลักฐานที่หน้าผลสอบ" data-en="Shows answer marks. For AI review use Download evidence on the results page.">แสดงผลตรวจคำตอบ หากต้องการผลตรวจ AI ให้ดาวน์โหลดหลักฐานที่หน้าผลสอบ</small>
         <label class="quiz-print-space-setting">
           <span data-th="พื้นที่เขียนต่อข้อ" data-en="Writing space per question">พื้นที่เขียนต่อข้อ</span>
           <select data-print-workspace>
@@ -181,10 +191,26 @@
             ล้างทั้งหมด
           </button>
         </div>
+        <div class="quiz-paper-selection">
+          <select data-progress-filter aria-label="เลือกตามสถานะ / Select by progress"></select>
+          <output data-paper-count aria-live="polite"></output>
+        </div>
         <div class="activity-print-question-list" data-print-question-list></div>
         </section>
       </div>
       <footer class="quiz-dialog-footer is-print">
+        <button class="quiz-print-action is-worksheet" type="button" data-personal-mode data-print-mode="continue" hidden disabled>
+          <span data-th="พิมพ์ / บันทึก PDF" data-en="Print / Save PDF">พิมพ์ / บันทึก PDF</span>
+        </button>
+        <button class="quiz-print-action is-worksheet" type="button" data-personal-mode data-print-mode="work" hidden disabled>
+          <span data-th="พิมพ์ / บันทึก PDF" data-en="Print / Save PDF">พิมพ์ / บันทึก PDF</span>
+        </button>
+        <button class="quiz-print-action is-worksheet" type="button" data-personal-mode data-print-mode="notebook" hidden disabled>
+          <span data-th="พิมพ์ / บันทึก PDF" data-en="Print / Save PDF">พิมพ์ / บันทึก PDF</span>
+        </button>
+        <button class="quiz-print-action is-worksheet" type="button" data-personal-mode data-print-mode="reviewed" hidden disabled>
+          <span data-th="พิมพ์ / บันทึก PDF" data-en="Print / Save PDF">พิมพ์ / บันทึก PDF</span>
+        </button>
         <button class="quiz-print-action is-worksheet" type="button" data-print-resource hidden>
           <span data-th="พิมพ์ / บันทึก PDF" data-en="Print / Save PDF">พิมพ์ / บันทึก PDF</span>
         </button>
@@ -238,10 +264,10 @@
     <div data-evidence-export-host aria-hidden="true"></div>
 
     <script src="../../shared/learning-hub-tools.js"></script>
-    <script src="../../shared/print-names.js?v=print-names-20261227"></script>
-    <script src="../../shared/print-core.js?v=quiz-paper-20261227"></script>
+    <script src="../../shared/print-names.js?v=print-center-1"></script>
+    <script src="../../shared/print-core.js?v=print-center-1"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-    <script type="module" src="../../shared/quiz-core.js?v=quiz-labels-1"></script>
+    <script type="module" src="../../shared/quiz-core.js?v=print-center-1"></script>
   </body>
 </html>

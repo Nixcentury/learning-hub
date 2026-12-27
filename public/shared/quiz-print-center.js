@@ -1,0 +1,213 @@
+// Quiz-only extensions to the shared print pipeline. Never write back to an attempt.
+const fonts = ['Playpen Sans Thai', 'Mali', 'Chotmai', 'Kodchasan', 'Itim',
+  'Sriracha', 'Dek Noi', 'Charm', 'Charmonman', 'Srisakdi'];
+const formats = {
+  continue: ['พิมพ์เพื่อทำต่อ', 'Continue on paper'],
+  work: ['ผลงานของฉัน', 'My work'],
+  notebook: ['สมุดทดของฉัน', 'My notebook'],
+  reviewed: ['ผลงานพร้อมผลตรวจ', 'My graded work'],
+};
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
+function code(index) {
+  let letters = '';
+  for (let n = index + 1; n > 0; n = Math.floor((n - 1) / 26)) {
+    letters = String.fromCharCode(65 + (n - 1) % 26) + letters;
+  }
+  return letters;
+}
+
+function dragPaper(question, answer, key, label) {
+  const codes = new Map();
+  const bank = question.querySelector('[data-drag-items]');
+  if (!bank) return;
+  bank.hidden = false;
+  bank.querySelectorAll('[data-item-id]').forEach((item, index) => {
+    codes.set(item.dataset.itemId, code(index));
+    item.prepend(element('b', 'quiz-paper-letter', code(index) + '. '));
+  });
+  const repeat = question.dataset.dragReuse === 'repeat';
+  bank.before(element('div', 'quiz-paper-instruction', repeat
+    ? label('เขียนตัวอักษรลงในช่อง ใช้ซ้ำได้', 'Write a letter in each blank. Letters may repeat.')
+    : label('เขียนตัวอักษรลงในช่อง ใช้ตัวละหนึ่งครั้ง', 'Write a letter in each blank. Use each at most once.')));
+  question.querySelectorAll('[data-drop-slot]').forEach(slot => {
+    const value = key ? slot.dataset.answer : answer?.[slot.dataset.dropSlot];
+    slot.classList.add('quiz-drag-paper-slot');
+    slot.textContent = codes.get(value) || '______';
+    if (!key && codes.has(value)) slot.classList.add('quiz-paper-response');
+  });
+}
+
+// A repeating table head keeps detachable sheets identifiable, even in browsers
+// without CSS page-margin boxes. Only the first page gets the score field.
+function identify(clone, label) {
+  const table = document.createElement('table');
+  table.className = 'quiz-paper-pages';
+  table.setAttribute('role', 'presentation');
+  const line = element('div', 'quiz-paper-identity', '');
+  line.append(element('span', '', label('ชื่อ', 'Name')), element('span', '', label('ชั้น', 'Class')));
+  table.createTHead().insertRow().insertCell().append(line);
+  table.createTBody().insertRow().insertCell().append(...clone.childNodes);
+  clone.append(table);
+}
+
+export function createQuizPaper({ panel, label, read }) {
+  const pick = selector => panel.querySelector(selector);
+  const ink = id => read().manager?.state.entries[id]?.notebook?.strokeCount > 0;
+  const allowed = kind => Object.hasOwn(formats, kind) &&
+    (kind !== 'reviewed' || read().graded) && (kind !== 'notebook' || read().questions.some(q => ink(q.id)));
+  const titles = () => Object.fromEntries(Object.entries(formats).filter(([key]) => allowed(key)));
+
+  function controls(kind) {
+    const personal = allowed(kind);
+    const writing = personal && kind !== 'notebook';
+    const { questions, graded, manager, matches } = read();
+    const font = pick('[data-response-font]');
+    if (!font.options.length) {
+      font.add(new Option('', ''));
+      for (const family of fonts) font.add(new Option(family, family.replaceAll(' ', '').toLowerCase()));
+    }
+    font.options[0].textContent = label('มาตรฐาน', 'Standard');
+    font.onchange = () => {
+      pick('[data-response-preview]').style.fontFamily = font.value ? 'lh-' + font.value : '';
+    };
+    font.onchange();
+    pick('[data-response-settings]').hidden = !writing;
+    pick('[data-include-reasoning]').parentElement.hidden = !manager;
+    pick('[data-include-ink]').parentElement.hidden = !manager;
+    pick('[data-print-local-note]').hidden = !manager || !personal;
+    pick('[data-print-result-note]').hidden = kind !== 'reviewed';
+    for (const button of panel.querySelectorAll('[data-personal-mode]')) button.hidden = button.dataset.printMode !== kind;
+    const select = pick('[data-progress-filter]');
+    const filters = {
+      answered: ['ตอบครบแล้ว', 'Answered'], unfinished: ['ยังไม่ครบ', 'Unfinished'],
+      partial: ['ตอบบางส่วน', 'Partial'], empty: ['ยังไม่เริ่ม', 'Not started'],
+      skipped: ['ข้ามไว้', 'Skipped'], giveup: ['ยอมแพ้', 'Gave up'],
+      ...(graded ? { incorrect: ['ตอบผิด', 'Incorrect'] } : {}),
+      ...(manager ? { ink: ['มีรอยทด', 'With handwriting'] } : {}),
+    };
+    select.replaceChildren(new Option(label('เลือกตามสถานะ', 'Select by progress'), ''));
+    for (const [key, names] of Object.entries(filters)) {
+      if (kind === 'notebook' && key !== 'ink') continue;
+      const count = questions.filter(q => matches(q, key)).length;
+      const option = new Option(label(...names) + ' (' + count + ')', key);
+      option.disabled = !count;
+      select.add(option);
+    }
+    select.onchange = () => {
+      if (!select.value) return;
+      const ids = new Set(questions.filter(q => matches(q, select.value)).map(q => q.id));
+      window.LearningHubPrint.selectQuestions(id => ids.has(id));
+      select.value = '';
+    };
+  }
+
+  function selection(ids) {
+    const count = ids.filter(ink).length;
+    const kind = pick('[data-export-format]').value;
+    const onlyInk = kind === 'notebook';
+    pick('[data-print-mode="notebook"]').disabled = !count;
+    pick('[data-paper-count]').textContent = onlyInk
+      ? label('ข้อที่มีรอยทด', 'Questions with handwriting') + ' ' + count
+      : label('เลือก', 'Selected') + ' ' + ids.length + ' / ' + read().questions.length +
+        ' · ' + label('คะแนนเต็ม', 'Total marks') + ' ' + ids.length;
+  }
+
+  const jobs = new WeakMap();
+  function decorate(clone, kind, banner, selected) {
+    const { manager, answers, result, graded, token } = read();
+    const personal = allowed(kind);
+    const notebook = kind === 'notebook';
+    const reviewed = kind === 'reviewed' && graded;
+    const student = personal || kind === 'worksheet';
+    const font = pick('[data-response-font]').value;
+    const pages = [];
+    let score = 0;
+    clone.querySelectorAll('[data-activity-print-meta], [data-question-hint], [data-question-hints]').forEach(node => node.remove());
+    for (const question of selected) {
+      const { questionId: id, questionType: type, printIndex } = question.dataset;
+      const answer = personal ? answers[id] : undefined;
+      if (notebook) {
+        if (!ink(id)) { question.remove(); continue; }
+        question.replaceChildren(element('strong', '', label('ข้อ', 'Question') + ' ' + printIndex));
+      } else if (type === 'drag-drop') {
+        dragPaper(question, answer, kind === 'answer', label);
+        question.querySelector('.quiz-paper-workspace-caption span:last-child')?.remove();
+      }
+      if (!personal) continue;
+      const workspace = question.querySelector('.quiz-paper-workspace');
+      const working = element('div', 'quiz-paper-working', '');
+      if (!notebook) {
+        const entry = manager?.state.entries[id];
+        if (type !== 'drag-drop') {
+          const options = [...question.querySelectorAll('[data-choice-id]')];
+          const index = options.findIndex(item => item.dataset.choiceId === answer);
+          const value = type === 'choice' ? (index < 0 ? '' : code(index)) : String(answer ?? '').trim();
+          const unit = type === 'number' ? label(question.dataset.unitTh || '', question.dataset.unitEn || '') : '';
+          const line = element('div', 'quiz-paper-answer', label('ตอบ', 'Answer') + '  ');
+          line.append(element('span', 'quiz-paper-response', value || '__________'), ' ' + unit);
+          working.append(line);
+          workspace?.querySelector('.quiz-paper-workspace-caption span:last-child')?.remove();
+        }
+        if (pick('[data-include-reasoning]').checked && entry?.reasoning?.trim()) {
+          working.append(element('strong', '', label('วิธีทำ', 'Working')),
+            element('div', 'quiz-paper-response quiz-paper-reasoning', entry.reasoning));
+        }
+      }
+      if (ink(id) && (notebook || pick('[data-include-ink]').checked)) {
+        const image = element('img', 'quiz-paper-ink', '');
+        image.alt = label('รอยทด', 'Notebook') + ' ' + printIndex;
+        working.append(image);
+        pages.push({ id, image });
+      }
+      if (reviewed) {
+        const row = result(id);
+        if (row.correct) score++;
+        const status = { correct: ['ถูก', 'Correct'], incorrect: ['ผิด', 'Incorrect'],
+          giveup: ['ยอมแพ้', 'Gave up'], unanswered: ['ไม่ได้ตอบ', 'Unanswered'] };
+        working.append(element('strong', 'quiz-paper-grade', label(...status[row.status]) + (row.correct ? '  1/1' : '  0/1')));
+      }
+      if (workspace) workspace.before(working);
+      else question.append(working);
+    }
+    if (personal) {
+      banner.replaceChildren(element('strong', '', label(...formats[kind])),
+        element('span', '', label('จาก Quiz ออนไลน์', 'Digital quiz copy')));
+      if (!notebook && font) clone.style.setProperty('--response-font', 'lh-' + font);
+      jobs.set(clone, { pages, manager, token, font: !notebook && font, reviewed });
+    }
+    if (student) {
+      if (!notebook) banner.append(element('b', 'quiz-paper-score',
+        label('คะแนน', 'Score') + '  ' + (reviewed ? score : '_______') + ' / ' + selected.length));
+      identify(clone, label);
+    }
+  }
+
+  async function hydrate(host) {
+    const clone = host.querySelector('.quiz-print-content');
+    const job = jobs.get(clone);
+    if (!job) return;
+    const check = () => {
+      const current = read();
+      if (!host.contains(clone) || current.manager !== job.manager || current.token !== job.token ||
+          (job.reviewed && !current.graded)) throw Error('Quiz attempt changed');
+    };
+    check();
+    if (job.font) await document.fonts.load('14pt lh-' + job.font);
+    for (const { id, image } of job.pages) {
+      check();
+      const url = await job.manager.paperInk(id);
+      if (!url) throw Error('Notebook unavailable');
+      image.src = url;
+    }
+    check();
+    return check;
+  }
+  return { allowed, titles, controls, selection, decorate, hydrate };
+}

@@ -139,20 +139,7 @@ try {
   assert.ok(await page.isDisabled('[data-print-resource]'));
   await page.click('[data-resource-all]');
   await page.screenshot({path: resolve(output, 'quiz-variant-print-picker.png')});
-  const expected = {cards:'Newton', formulas:'F = ma', notes:'Net force', examples:'Example',
-    summary:'Content-only quiz structure', worksheet:'Which part', answer:'Answer B'};
-  for (const [kind, phrase] of Object.entries(expected)) {
-    await page.selectOption('[data-export-format]',kind);
-    await page.evaluate(async kind => {
-      if (!LearningHubPrint.prepare(kind)) throw Error('Could not build ' + kind);
-      await LearningHubPrint.typesetPrint();
-    },kind);
-    await page.emulateMedia({media:'print'});
-    const host = page.locator('[data-print-host]');
-    assert.ok((await host.innerText()).includes(phrase),kind);
-    if (kind !== 'answer') assert.equal(await host.locator('[data-question-solution]').count(),0);
-    if (kind === 'examples') assert.ok(await host.locator('mjx-container').count());
-    if (kind === 'cards') assert.equal(await host.locator('.study-paper-cards article').count(),2);
+  async function capture(kind) {
     const base = resolve(output, 'quiz-variant-paper-' + kind);
     const pdf = await page.pdf({path:base+'.pdf', preferCSSPageSize:true, printBackground:true});
     assert.ok(pdf.length > 1000 && pdf.toString('ascii',0,5)==='%PDF-');
@@ -172,7 +159,7 @@ try {
         canvas.width = viewport.width;
         canvas.height = viewport.height;
         await sheet.render({canvas, viewport}).promise;
-        images.push({width: viewport.width, height: viewport.height, png: canvas.toDataURL().split(',')[1]});
+        images.push({text: (await sheet.getTextContent()).items.map(item => item.str).join(' '), width: viewport.width, height: viewport.height, png: canvas.toDataURL().split(',')[1]});
       }
       await task.destroy();
       return images;
@@ -182,6 +169,23 @@ try {
       assert.ok(Math.abs(sheet.width - 595) < 3 && Math.abs(sheet.height - 842) < 3, 'A4 ' + kind);
       await writeFile(base + '-' + (i + 1) + '.png', Buffer.from(sheet.png,'base64'));
     }
+    return pages;
+  }
+  const expected = {cards:'Newton', formulas:'F = ma', notes:'Net force', examples:'Example',
+    summary:'Content-only quiz structure', worksheet:'Which part', answer:'Answer B'};
+  for (const [kind, phrase] of Object.entries(expected)) {
+    await page.selectOption('[data-export-format]',kind);
+    await page.evaluate(async kind => {
+      if (!LearningHubPrint.prepare(kind)) throw Error('Could not build ' + kind);
+      await LearningHubPrint.typesetPrint();
+    },kind);
+    await page.emulateMedia({media:'print'});
+    const host = page.locator('[data-print-host]');
+    assert.ok((await host.innerText()).includes(phrase),kind);
+    if (kind !== 'answer') assert.equal(await host.locator('[data-question-solution]').count(),0);
+    if (kind === 'examples') assert.ok(await host.locator('mjx-container').count());
+    if (kind === 'cards') assert.equal(await host.locator('.study-paper-cards article').count(),2);
+    await capture(kind);
     await page.evaluate(() => LearningHubPrint.restore());
     await page.emulateMedia({media:'screen'});
   }
@@ -229,6 +233,11 @@ try {
   await page.waitForSelector('.quiz-results');
   assert.match(await page.innerText("[data-round-history]"), /1[/]2/);
   await page.click('[data-open-print]');
+  await page.selectOption('[data-export-format]', 'reviewed');
+  await page.evaluate(() => { LearningHubPrint.selectAll(); LearningHubPrint.prepare('reviewed'); });
+  assert.match(await paper.locator('.quiz-paper-score').textContent(), /1 \/ 2$/);
+  await page.evaluate(() => LearningHubPrint.restore());
+  await page.selectOption('[data-export-format]', 'worksheet');
   await page.click('[data-print-remaining]');
   assert.deepEqual(await ids(), ['q2']);
   await page.click('[data-print-dialog-close]');
@@ -247,7 +256,7 @@ try {
     const expected = keep === 'none' ? [] : [keep];
     assert.deepEqual(await page.locator('[data-study-kind]').evaluateAll(nodes => nodes.map(n => n.dataset.studyKind)), expected);
     await page.click('[data-open-print]');
-    assert.deepEqual(await page.locator('[data-export-format] option').evaluateAll(nodes => nodes.map(n => n.value)), ['worksheet','answer',...expected]);
+    assert.deepEqual(await page.locator('[data-export-format] option').evaluateAll(nodes => nodes.map(n => n.value)), ['worksheet','answer','continue','work',...expected]);
     await page.click('[data-print-dialog-close]');
   }
   await mode('both');
@@ -300,6 +309,104 @@ try {
     await page.screenshot({path:resolve(output,'quiz-variant-y12-quiz.png')});
     console.log('PASS Kru Nix past paper picker, Y12 quiz, parallel set, cards and figures');
   }
+
+  // Local-only test attempt. Write in a real notebook, then reload from storage.
+  await page.goto('about:blank');
+  const url = name => origin + prefix + 'pages/tools/quiz-player.html?content=../../content/' + name;
+  await page.goto(url('templates/quiz-template.html'));
+  await page.waitForSelector('[data-confirm-answer]');
+  await page.evaluate(() => localStorage.removeItem('learning-hub-quiz:v1:guest:quiz-template-test-v1'));
+  await page.reload();
+  await page.waitForSelector('[data-reasoning-input]');
+  await mode('both');
+  await page.locator('.quiz-option').first().click();
+  await page.fill('[data-reasoning-input]', 'วิธีของฉัน <b>student</b> 12 N');
+  await page.click('[data-notebook-panel] summary');
+  const canvas = page.locator('[data-notebook-panel] canvas[data-notebook-canvas]');
+  await canvas.waitFor();
+  await page.waitForFunction(() => !document.querySelector('[data-notebook-panel] canvas').closest('[inert]'));
+  await canvas.scrollIntoViewIfNeeded();
+  const area = await canvas.boundingBox();
+  await page.mouse.move(area.x + area.width * .2, area.y + area.height * .3);
+  await page.mouse.down();
+  await page.mouse.move(area.x + area.width * .45, area.y + area.height * .55, { steps: 12 });
+  await page.mouse.up();
+  await page.waitForTimeout(900);
+  await page.evaluate(() => LearningHubQuiz.flushLocal());
+  await page.reload();
+  await page.waitForSelector('[data-open-print]');
+  await mode('both');
+  await page.click('[data-open-print]');
+  const format = page.locator('[data-export-format]');
+  assert.equal(await format.locator('[value=reviewed]').count(), 0);
+  await format.selectOption('continue');
+  await page.selectOption('[data-progress-filter]', 'unfinished');
+  assert.deepEqual(await ids(), ['q2']);
+  await page.click('[data-print-select-all]');
+  assert.equal(await page.locator('[data-response-font] option').count(), 11);
+  await page.selectOption('[data-response-font]', 'mali');
+  await page.screenshot({path:resolve(output,'quiz-variant-work-picker.png')});
+  const buildPaper = async kind => {
+    await format.selectOption(kind);
+    await page.evaluate(async kind => {
+      if (!LearningHubPrint.prepare(kind)) throw Error('Invalid paper ' + kind);
+      await LearningHubPrint.typesetPrint();
+    }, kind);
+    await page.emulateMedia({media:'print'});
+  };
+  const restorePaper = async () => {
+    await page.evaluate(() => LearningHubPrint.restore());
+    await page.emulateMedia({media:'screen'});
+  };
+  const saved = (await state()).answers;
+  for (const kind of ['continue','work','notebook','worksheet','answer']) {
+    await buildPaper(kind);
+    const writing = ['continue','work'].includes(kind);
+    assert.equal(await paper.locator('.quiz-paper-ink').count(), Number(writing || kind === 'notebook'), kind);
+    assert.equal(await paper.locator('.quiz-paper-reasoning').count(), Number(writing), kind);
+    assert.equal(await paper.locator('.quiz-paper-grade').count(), 0);
+    if (writing) {
+      assert.match(await paper.innerText(), /<b>student<\/b>/);
+      assert.equal(await paper.locator('.quiz-paper-answer .quiz-paper-response').first().innerText(), 'A');
+      assert.ok(await page.evaluate(() => document.fonts.check('14pt lh-mali')));
+      assert.equal(await paper.locator('[data-question-solution], [data-question-hint]').count(), 0);
+      assert.match(await paper.locator('.quiz-paper-score').innerText(), /\/ 2$/);
+      assert.ok(await paper.locator('.quiz-paper-ink').evaluate(img => img.naturalHeight > 0 && img.naturalHeight < 900));
+    }
+    if (kind === 'notebook') assert.equal(await paper.locator('[data-question-prompt]').count(), 0);
+    if (kind === 'continue') await capture('continue');
+    await restorePaper();
+  }
+  assert.deepEqual((await state()).answers, saved);
+  console.log('PASS saved answers, handwriting, notebook crop, font and worksheet privacy');
+
+  await page.goto(url('physics/ipst/equilibrium/4-1-forces-and-equilibrium-review.html'));
+  await page.waitForSelector('button[data-item-id="p1"]');
+  await mode('en');
+  await page.click('button[data-item-id="p1"]');
+  await page.click('button[data-slot-id="s1"]');
+  await page.click('[data-open-print]');
+  await format.selectOption('continue');
+  await page.selectOption('[data-progress-filter]','partial');
+  assert.deepEqual(await ids(), ['book-forces']);
+  await page.evaluate(() => LearningHubPrint.selectQuestions(id =>
+    ['book-forces','single-rope-forces','two-rope-forces','sliding-incline-forces'].includes(id)));
+  for (const [kind, values] of [['worksheet',['______','______']],['continue',['C','______']],['answer',['C','A']]]) {
+    await buildPaper(kind);
+    const first = paper.locator('[data-question]').first();
+    assert.deepEqual(await first.locator('[data-drop-slot]').allTextContents(), values);
+    assert.equal(await first.locator('[data-item-id]').count(), 4);
+    if (kind === 'continue') {
+      const pages = await capture('drag');
+      assert.ok(pages.length > 1);
+      for (const [index, sheet] of pages.entries()) {
+        assert.match(sheet.text, /Name.*Class/s);
+        assert.equal(sheet.text.includes('Score'), index === 0);
+      }
+    }
+    await restorePaper();
+  }
+  console.log('PASS partial drag, distractors, key, multipage A4 identity and first-page score');
   assert.deepEqual(errors, []);
   console.log('PASS bilingual quiz and print, study, timer, confirmation, reload, scoring and retry');
 } finally {

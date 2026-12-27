@@ -1,5 +1,5 @@
-import { readGrid } from "./quiz-grid-model.js?v=toolbox1";
-import { normalizeQuestion } from "./quiz-question-model.js?v=toolbox1";
+import { readGrid } from "./quiz-grid-model.js?v=lenses1";
+import { normalizeQuestion } from "./quiz-question-model.js?v=lenses1";
 
 function richText(node) {
   if (!node) return null;

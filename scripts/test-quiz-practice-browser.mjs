@@ -611,6 +611,64 @@ try {
   await page.waitForSelector('.quiz-results');
   assert.equal((await state()).latestScore.score,1);
   console.log('PASS toolbox controls, curved snap points, redo, resume, print, reverse and score');
+  await page.goto(origin+prefix+'pages/tools/grid-toolbox.html?example=lens');
+  await page.waitForSelector('#board [data-lens="biconvex"]');
+  await page.click('[data-mode="key"]');
+  await page.setViewportSize({width:1280,height:1024});
+  await page.screenshot({path:resolve(output,'quiz-variant-lens-toolbox.png'),fullPage:true});
+  await page.selectOption('[name="mode"]','material');
+  assert.match(await page.locator('#metrics').innerText(),/∞/);
+  await page.selectOption('[name="shape"]','plano-concave');
+  assert.match(await page.locator('#metrics').innerText(),/-16 cm/);
+  assert.equal(await page.locator('[name=r1]').isVisible(),false);
+  await page.selectOption('[name=example]','figure');
+  await page.selectOption('[name=icon]','eye');
+  await page.waitForSelector('#board [data-figure="eye"]');
+  await page.setViewportSize({width:820,height:1180});
+  for (const type of ['real','virtual']) {
+    const real=type==='real';
+    await page.goto(url('samples/quiz-lens-'+type+'.html'));
+    await page.waitForSelector('.grid-pad [data-lens]');
+    await mode('both');
+    const x=real?6:10;
+    await draw(x,10,14,10);
+    await page.evaluate(()=>LearningHubQuiz.flushLocal());
+    await page.reload();
+    await page.waitForSelector('.grid-pad svg');
+    assert.equal((await state()).answers['lens-path'].incident,'p-'+x+'-10-14-10');
+    await mode('both');
+    await page.click('[data-open-print]');
+    for(const kind of ['worksheet','continue','answer']){
+      await buildPaper(kind);
+      assert.equal(await paper.locator('[data-lens]').count(),1);
+      assert.equal(await paper.locator('[data-figure]').count(),kind==='answer'?2:1);
+      assert.equal(await paper.locator('.quiz-grid-figure path[transform]:not([data-lens])').count(),kind==='worksheet'?0:kind==='continue'?1:3);
+      if(kind!=='answer')assert.equal(await paper.locator('[data-grid-tool],[data-answer],[data-question-solution]').count(),0);
+      assert.equal((await capture('lens-'+type+'-'+kind)).length,1);
+      await restorePaper();
+    }
+    await page.click('[data-print-dialog-close]');
+    await draw(14,10,real?22:18,real?6:12);
+    await draw(x,10,real?22:18,6);
+    if(!real) await draw(14,10,12,9);
+    const foot=real?22:12,tip=real?6:9;
+    await plot(foot,8);
+    await plot(foot,16-tip);
+    await page.click('[data-next-button]');
+    await page.waitForSelector('[data-navigation-dialog][open]');
+    assert.ok(await page.isHidden('[data-navigation-confirm]'));
+    await page.click('[data-navigation-back]');
+    await page.click('[data-grid-pick="picture"]');
+    await page.setViewportSize({width:390,height:844});
+    await plot(foot,8);
+    await plot(foot,tip);
+    await page.locator('.quiz-grid').screenshot({path:resolve(output,'quiz-variant-lens-'+type+'-mobile.png')});
+    await page.click('[data-submit-all]');
+    await page.waitForSelector('.quiz-results');
+    assert.equal((await state()).latestScore.score,1);
+    await page.setViewportSize({width:820,height:1180});
+  }
+  console.log('PASS lens geometry, presets, virtual extensions, print, touch, inverted image, resume and grading');
   assert.deepEqual(errors, []);
   console.log('PASS bilingual quiz and print, study, timer, confirmation, reload, scoring and retry');
 } finally {

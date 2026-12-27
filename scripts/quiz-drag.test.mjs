@@ -298,3 +298,86 @@ test('toolbox sampler and apparent depth use the central question and scoring mo
     }
   }
 });
+
+test('lens power, aperture, magnification, focal boundary and virtual rays use grid units',async()=>{
+  const {lensGeometry,lensPath}=await import('../public/shared/quiz-grid-lens.js');
+  const lens={shape:'biconvex',coords:[14,8],height:8,thickness:.4,distance:8,objectHeight:2,focal:4};
+  const real=lensGeometry(lens);
+  assert.deepEqual([real.v,real.m,real.imageHeight],[8,-1,-2]);
+  assert.deepEqual(real.points.I,[22,6]);
+  assert.deepEqual(real.points.L,[10,8]);
+  assert.deepEqual(real.points.R2,[22,8]);
+  const negative=lensGeometry({...lens,shape:'biconcave',distance:4});
+  assert.deepEqual([negative.f,negative.v,negative.m],[-4,-2,.5]);
+  assert.deepEqual(negative.points.I,[12,9]);
+  assert.deepEqual(negative.points.H,[18,12]);
+  const magnifier=lensGeometry({...lens,distance:2});
+  assert.deepEqual([magnifier.v,magnifier.m],[-4,2]);
+  const parallel=lensGeometry({...lens,distance:4});
+  assert.equal(parallel.infinite,true);
+  assert.equal(parallel.points.I,undefined);
+  assert.equal(parallel.points.H[1]-parallel.points.B[1],parallel.points.T[1]-parallel.points.O[1]);
+  const material={...lens,focal:undefined,radii:[6,12],index:1.5};
+  for(const [shape,expected] of [['biconvex',8],['biconcave',-8],['plano-convex',24],['plano-concave',-24]]) {
+    const config={...material,shape,radii:shape.startsWith('plano')?[12]:[6,12]};
+    const model=lensGeometry(config);
+    assert.equal(model.f,expected);
+    assert.doesNotMatch(lensPath(model.outline,40),/NaN|Infinity/);
+    assert.equal(lensGeometry({...config,thickness:.8}).f,expected);
+    assert.notEqual(lensGeometry({...config,index:1.6}).f,expected);
+  }
+  for(const bad of [{index:1},{radii:[3,8]},{focal:4},{thickness:0},{objectHeight:5}]) {
+    assert.throws(()=>lensGeometry({...material,...bad}));
+  }
+});
+
+test('lens templates grade two directed rays and an anchored image with the shared quiz player',async()=>{
+  const {lensExample,figureExample}=await import('../public/shared/quiz-grid-lens-examples.js');
+  const {figureNames,lensNames}=await import('../public/shared/quiz-grid-lens.js');
+  const {gradeHomework}=await import('../public/shared/classroom-submission-model.js');
+  const parse=html=>{
+    const root=parseHTML(html).document.querySelector('[data-learning-activity-content]');
+    const {questions,errors}=readQuizContent(root);
+    assert.deepEqual(errors,[]);
+    return questions[0];
+  };
+  for(const icon of Object.keys(figureNames)) {
+    const q=parse(figureExample(icon,1,'both'));
+    assert.equal(isCorrectAnswer(q,{draw:'p-10-3-10-9'}),true);
+    assert.equal(isCorrectAnswer(q,{draw:'p-10-9-10-3'}),false);
+  }
+  for(const [name,params] of [['real',{}],['virtual',{shape:'biconcave',distance:4,icon:'tree'}]]) {
+    const url=new URL('../public/content/samples/quiz-lens-'+name+'.html',import.meta.url);
+    const html=readFileSync(url,'utf8');
+    assert.equal(html,lensExample(params).html);
+    const validator=createContentValidator({read:async()=>html});
+    await validator.validateFile(fileURLToPath(url));
+    assert.deepEqual(validator.errors,[]);
+    const q=parse(html);
+    const right=name==='real'
+      ? {incident:'p-6-10-14-10',outgoing:'p-14-10-22-6',central:'p-6-10-22-6',picture:'p-22-8-22-6'}
+      : {incident:'p-10-10-14-10',outgoing:'p-14-10-18-12',central:'p-10-10-18-6',extension:'p-12-9-14-10',picture:'p-12-8-12-9'};
+    const score=a=>gradeHomework([q],{[q.id]:a}).score;
+    assert.equal(score(right),1);
+    for(const key of Object.keys(right)){
+      const partial={...right};delete partial[key];
+      assert.ok(isStoredAnswer(q,partial));
+      assert.equal(score(partial),0);
+    }
+    for(const picture of ['p-22-8-22-10','p-22-8-22-5','p-12-9-12-8','p-11-8-11-9']) assert.equal(score({...right,picture}),0);
+    assert.equal(score({...right,incident:'p-14-10-6-10'}),0);
+  }
+  for(const shape of Object.keys(lensNames)) for(const mode of ['direct','material']) {
+    for(const distance of [4,8,11]) {
+      const {html,image}=lensExample({shape,mode,distance});
+      const q=parse(html);
+      assert.equal(q.grid.tools.some(t=>t.id==='picture'),image);
+      assert.ok(isCorrectAnswer(q,Object.fromEntries(q.grid.tools.map(t=>[t.id,t.answer]))));
+    }
+  }
+  assert.equal(lensExample({distance:4}).image,false);
+  assert.equal(lensExample({distance:6,focus:5}).image,false);
+  const root=parseHTML(lensExample().html).document.querySelector('[data-learning-activity-content]');
+  root.querySelector('[data-grid-fixed="lens"]').dataset.distance='4';
+  assert.match(readQuizContent(root).errors.join(' '),/unreachable/);
+});

@@ -53,7 +53,7 @@ export function mirrorExample({kind='concave',facing='left',radius=12,height=8,s
   return fragment({id,title,prompt,solution,pieces,style,scale});
 }
 
-function fragment({id,title,prompt,solution,pieces,style,scale}) {
+export function fragment({id,title,prompt,solution,pieces,style,scale,board="20 12",snaps="",qid}) {
   return `<article data-learning-activity-content data-activity-version="1" data-activity-kind="quiz" data-activity-id="${id}" data-quiz-content-version="1" data-quiz-mode="grid">
   <header data-activity-intro data-quiz-intro>
     <h1 data-activity-title data-quiz-title data-th="${title[0]}" data-en="${title[1]}">${title[0]}</h1>
@@ -65,9 +65,9 @@ function fragment({id,title,prompt,solution,pieces,style,scale}) {
     </div>
   </section>
   <section data-activity-questions data-quiz-questions>
-    <article data-question data-quiz-question data-question-id="${id.startsWith('mirror-') ? 'mirror-path' : 'construct'}" data-question-type="grid">
+    <article data-question data-quiz-question data-question-id="${qid || (id.startsWith('mirror-') ? 'mirror-path' : 'construct')}" data-question-type="grid">
       <header data-question-prompt data-th="${prompt[0]}" data-en="${prompt[1]}">${prompt[0]}</header>
-      <ul data-grid-board="20 12" data-grid-scale="${scale}" data-grid-unit="cm" data-grid-style="${style}" hidden>
+      <ul data-grid-board="${board}"${snaps ? ' data-grid-snaps="'+snaps+'"' : ''} data-grid-scale="${scale}" data-grid-unit="cm" data-grid-style="${style}" hidden>
         ${pieces.join('\n        ')}
       </ul>
       <section data-question-solution hidden data-th="${solution[0]}" data-en="${solution[1]}">${solution[0]}</section>

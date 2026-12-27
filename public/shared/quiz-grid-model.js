@@ -1,8 +1,9 @@
-import { inside, mirrorGeometry, mirrorKinds, pointCount, shapeKinds, validShape } from './quiz-grid-geometry.js';
+import {figureNames,lensFits,lensGeometry} from './quiz-grid-lens.js';
+import { inside, mirrorGeometry, mirrorKinds, pointCount, shapeKinds, validShape } from './quiz-grid-geometry.js?v=lenses1';
 export {pointCount};
-const lineKinds = new Set(['ray','vector','segment','dashed','dimension','axis','mirror']);
+const lineKinds = new Set(['figure','ray','vector','segment','dashed','dimension','axis','mirror']);
 export const isLine = tool => lineKinds.has(tool.kind);
-const kinds = new Set(['point','ray','vector','segment','dashed','dimension','image','label',...shapeKinds]);
+const kinds = new Set(['figure','point','ray','vector','segment','dashed','dimension','image','label',...shapeKinds]);
 const idPattern = /^[a-z][a-z0-9-]{0,63}$/;
 const list = raw => raw?.trim() ? raw.trim().split(/\s+/) : [];
 const numbers = raw => list(raw).map(Number);
@@ -23,6 +24,14 @@ export function readGrid(element) {
       label:{th:d.th?.trim(),en:d.en?.trim()},
       ...(mirrorKinds.has(kind) ? {name:d.name, height:Number(d.height),radius:Number(d.radius),
         facing:d.facing || 'left',hits:numbers(d.hits)} : {}),
+      ...(d.markSide==='below' ? {below:true} : {}),
+      ...(kind === 'lens' ? {name:d.name,shape:d.shape,height:Number(d.height),thickness:Number(d.thickness ?? 0.4),
+        focal:d.focal===undefined ? undefined : Number(d.focal),
+        radii:d.radii===undefined ? undefined : numbers(d.radii),
+        index:d.index===undefined ? undefined : Number(d.index),
+        distance:d.distance===undefined ? undefined : Number(d.distance),
+        objectHeight:d.objectHeight===undefined ? undefined : Number(d.objectHeight)} : {}),
+      ...(kind === 'figure' ? {icon:d.icon} : {}),
       ...(kind === 'polygon' ? {vertices:Number(d.vertices)} : {}),
       ...(kind === 'image' ? {src:image?.getAttribute('src'),alt:image?.getAttribute('alt'),
         box:d.box === undefined ? null : numbers(d.box),anchor:numbers(d.anchor ?? '0.5 0.5')} : {}),
@@ -92,17 +101,25 @@ export function validateGrid(input) {
   };
   if (input?.snaps?.length>100) errors.push('Too many custom snap points.');
   else input?.snaps?.forEach(addSnap);
+  const devices=new Set();
+  // Only add fractional construction points that a question actually uses.
+  const usedRefs=new Set(objects.flatMap(o=>o.coords).filter(c=>typeof c==='string'));
   for (const obj of objects) {
-    if (!mirrorKinds.has(obj.kind)) continue;
-    if (!obj.fixed || !idPattern.test(obj.name || '') || refs.has(obj.name+'.P') ||
+    const isLens=obj.kind==='lens';
+    if (!isLens && !mirrorKinds.has(obj.kind)) continue;
+    if (!obj.fixed || !idPattern.test(obj.name || '') || devices.has(obj.name) ||
         obj.coords.length!==2 || !obj.coords.every(Number.isInteger)) {
-      errors.push('Mirror needs a unique data-name and integer pole.'); continue;
+      errors.push('Lens or mirror needs a unique data-name and integer position.'); continue;
     }
+    devices.add(obj.name);
     try {
-      const {points,top,bottom}=mirrorGeometry(obj);
-      if (![top,bottom].every(p=>inside(grid,...p))) errors.push('Mirror extends outside the grid.');
-      for (const [key,p] of Object.entries(points)) {
-        refs.set(obj.name+'.'+key,p);
+      const device=isLens ? lensGeometry(obj) : mirrorGeometry(obj);
+      if (isLens && !lensFits(grid,device)) errors.push('Lens extends outside the grid.');
+      if (!isLens && ![device.top,device.bottom].every(p=>inside(grid,...p))) errors.push('Mirror extends outside the grid.');
+      for (const [key,p] of Object.entries(device.points)) {
+        const ref=obj.name+'.'+key;
+        refs.set(ref,p);
+        if (isLens && !usedRefs.has(ref)) continue;
         if (inside(grid,...p) && !p.every(Number.isInteger)) addSnap(p);
       }
     } catch (error) { errors.push(error.message); }
@@ -113,7 +130,8 @@ export function validateGrid(input) {
   const ids=new Set();
   for (const source of objects) {
     const obj={...source,coords:source.coords.flatMap(c=>typeof c==='string' ? refs.get(c) || [NaN] : [c])};
-    if (!kinds.has(obj.kind) && !(obj.fixed && (mirrorKinds.has(obj.kind) || ['axis','mirror'].includes(obj.kind)))) errors.push('Invalid grid object kind.');
+    if (!kinds.has(obj.kind) && !(obj.fixed && (mirrorKinds.has(obj.kind) || ['axis','mirror','lens'].includes(obj.kind)))) errors.push('Invalid grid object kind.');
+    if (obj.kind==='figure' && !Object.hasOwn(figureNames,obj.icon)) errors.push('Unknown figure icon.');
     if (obj.kind==='polygon' && !(Number.isInteger(obj.vertices) && obj.vertices>=3 && obj.vertices<=8)) errors.push('Use 3–8 polygon vertices.');
     if (!validCoords(obj.fixed ? {...grid,targets:null} : grid,obj,obj.coords)) errors.push('Invalid or unreachable coordinates for '+(obj.id || obj.kind));
     if (obj.kind==='mirror' && obj.coords[0]!==obj.coords[2]) errors.push('Mirror must be vertical.');

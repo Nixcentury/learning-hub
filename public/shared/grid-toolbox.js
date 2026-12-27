@@ -1,8 +1,9 @@
-import {mirrorExample,examples,geometryExample} from './quiz-grid-examples.js';
-import {mirrorGeometry} from './quiz-grid-geometry.js';
-import {gridDrawing,mountGrid} from './quiz-grid-view.js';
-import {readQuizContent} from './quiz-content-adapter.js';
-import {isCorrectAnswer} from './quiz-question-model.js';
+import {lensExample,figureExample} from './quiz-grid-lens-examples.js';
+import {mirrorExample,examples,geometryExample} from './quiz-grid-examples.js?v=lenses1';
+import {mirrorGeometry} from './quiz-grid-geometry.js?v=lenses1';
+import {gridDrawing,mountGrid} from './quiz-grid-view.js?v=lenses1';
+import {readQuizContent} from './quiz-content-adapter.js?v=lenses1';
+import {isCorrectAnswer} from './quiz-question-model.js?v=lenses1';
 
 const el=id=>document.getElementById(id);
 const settings=el('settings'), fields=settings.elements;
@@ -24,8 +25,20 @@ function render() {
 }
 function rebuild() {
   const optics=fields.example.value==='mirror';
+  const lens=fields.example.value==='lens', figure=fields.example.value==='figure';
+  const material=fields.mode.value==='material';
+  for (const field of ['shape','mode','thickness','aperture','centre','distance','objectHeight','marks','twice']) fields[field].disabled=!lens;
+  fields.focus.disabled=!lens || material;
+  fields.index.disabled=fields.r2.disabled=!lens || !material;
+  fields.r1.disabled=fields.r2.disabled || fields.shape.value.startsWith('plano-');
+  fields.icon.disabled=!lens && !figure;
+  for (const option of fields.icon.options) {
+    option.hidden=lens ? ['eye','screen'].includes(option.value) : option.value==='arrow';
+  }
+  if (fields.icon.selectedOptions[0].hidden) fields.icon.value='candle';
+  fields.axis.disabled=!lens && !optics;
   const flat=fields.kind.value==='plane';
-  for (const field of ['kind','facing','height','pole','offset','axis']) fields[field].disabled=!optics;
+  for (const field of ['kind','facing','height','pole','offset']) fields[field].disabled=!optics;
   for (const input of [fields.radius,fields.showCenter,fields.showFocus]) input.disabled=!optics || flat;
   fields.pole.min=flat ? 10 : Math.max(10,+fields.radius.value+1);
   const config={};
@@ -34,18 +47,36 @@ function rebuild() {
       (input.type==='range' || input.name==='scale') ? +input.value : input.value;
   }
   for (const field of ['radius','height','offset']) el('value-'+field).textContent=config[field]*config.scale+' cm';
-  const html=optics ? mirrorExample(config) : geometryExample(config.example,config.scale,config.style);
+  for (const name of ['r1','r2','thickness','aperture','distance','objectHeight','focus']) {
+    el('value-'+name).textContent=+(config[name]*config.scale).toFixed(3)+' cm';
+  }
+  el('value-centre').textContent='('+config.centre+', 8)';
+  el('value-index').textContent=config.index.toFixed(2);
+  const task=lens ? lensExample(config) : null;
+  const html=optics ? mirrorExample(config) : lens ? task.html :
+    figure ? figureExample(config.icon,config.scale,config.style) : geometryExample(config.example,config.scale,config.style);
   const root=new DOMParser().parseFromString(html,'text/html').querySelector('[data-learning-activity-content]');
   const {questions,errors}=readQuizContent(root);
   if (errors.length) throw Error(errors.join(' '));
   q=questions[0];
-  if (optics) {
+  el('metrics').hidden=!lens;
+  if (lens) {
+    const {f,v,m,infinite,centreThickness}=task.model;
+    const cm=n=>+(n*config.scale).toFixed(3)+' cm';
+    el('metrics').textContent='f ≈ '+cm(f)+'　·　v ≈ '+(infinite?'∞':cm(v))+
+      (infinite?'　·　รังสีขนาน':'　·　m ≈ '+(+m.toFixed(3))+'　·　'+(v>0?'ภาพจริงหัวกลับ':'ภาพเสมือนหัวตั้ง'));
+    el('info').textContent=(material ? 'คำนวณ f จากรัศมีและดัชนีหักเห' : 'กำหนด f เอง ผิวเลนส์เป็นภาพสัญลักษณ์')+
+      ' · ความหนากลาง '+cm(centreThickness)+' · แบบจำลองเลนส์บางในอากาศใช้ระนาบ O ความหนามีผลเฉพาะรูป'+
+      (!task.image ? (infinite?' · ภาพที่อนันต์':' · ภาพอยู่นอกช่วงที่วาดได้')+' จึงตรวจเฉพาะรังสี':'')+
+      (q.grid.snaps.length ? ' · มีจุดเสริมสำหรับพิกัดเศษส่วนและจุดลวง':'');
+  } else if (optics) {
     const mirror=q.grid.fixed.find(obj=>obj.name==='m');
     const {points}=mirrorGeometry(mirror);
     el('position').textContent='('+points.P.join(', ')+')';
     el('info').textContent='จุด B บนผิวกระจก ('+points[1].join(', ')+')'+(flat ? '' :
       ' · R = '+config.radius+' ช่อง · ระยะโฟกัสโดยประมาณ '+config.radius*config.scale/2+' cm');
-  } else el('info').textContent=config.example==='image'
+  } else if (figure) el('info').textContent='ลากจากจุดล่างไปจุดบนเพื่อกำหนดตำแหน่ง ความสูง และทิศของรูป';
+  else el('info').textContent=config.example==='image'
     ? 'จุดยึดอยู่ที่ตาปลา ภาพกว้าง 4 ช่อง สูง 2 ช่อง หากย้ายไฟล์ให้แก้เส้นทาง grid-fish.svg ด้วย'
     : 'เลือกจุดตามลำดับในโจทย์ ใช้ปุ่มย้อนกลับเพื่อลบจุดล่าสุด';
   el('source').value=html;
@@ -63,4 +94,5 @@ el('copy').onclick=async()=>{
   try { await navigator.clipboard.writeText(el('source').value); el('copy').textContent='คัดลอกแล้ว'; }
   catch { el('source').select(); el('copy').textContent='เลือกโค้ดไว้แล้ว กดคัดลอกได้เลย'; }
 };
+if (new URLSearchParams(location.search).get('example')==='lens') fields.example.value='lens';
 rebuild();

@@ -1,3 +1,4 @@
+import { gridDrawing, gridText, mountGrid } from "./quiz-grid-view.js";
 import { placeDragItem, dragAnswerSummary, describeDragAnswer } from "./quiz-drag-model.js";
 
 function fragment(html, lang) {
@@ -21,10 +22,12 @@ function textOf(html, lang) {
 }
 
 export function dragAnswerText(question, answer, lang) {
+  if (question.grid) return gridText(question.grid, answer, lang);
   return describeDragAnswer(question, answer, lang, html => textOf(html, lang));
 }
 
 export function dragQuestionText(question, lang) {
+  if (question.grid) return gridText(question.grid, {}, lang);
   const body = fragment(question.body[lang], lang);
   body.querySelectorAll("[data-drop-slot]").forEach(slot => {
     const model = question.slots.find(item => item.id === slot.dataset.dropSlot);
@@ -36,6 +39,7 @@ export function dragQuestionText(question, lang) {
 
 // Also used for PDF evidence: render the whole task without interactive controls.
 export function createDragEvidenceBody(question, answer, lang, { labels = true } = {}) {
+  if (question.grid) return gridDrawing(question.grid, answer, lang);
   const body = document.createElement("div");
   body.className = "quiz-drag-body";
   body.append(fragment(question.body[lang], lang));
@@ -52,6 +56,7 @@ export function createDragEvidenceBody(question, answer, lang, { labels = true }
 }
 
 export function mountDragAnswer(target, { question, value, disabled, language: lang, bilingual = false, onChange, canEdit = () => true, typeset = () => {} }) {
+  if (question.grid) return mountGrid(target, {question,value,disabled,language:lang,bilingual,onChange,canEdit});
   const abort = new AbortController();
   const listen = (node, type, handler, options = {}) => node.addEventListener(type, handler, { ...options, signal: abort.signal });
   const label = (th, en) => lang === "en" ? en : th;

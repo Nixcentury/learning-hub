@@ -1,6 +1,8 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { extname, join, relative, sep, resolve } from "node:path";
+import { parseHTML } from "linkedom";
+import { readGrid, validateGrid } from "../public/shared/quiz-grid-model.js";
 import { parseNumericAnswer } from "../public/shared/quiz-question-model.js";
 import { createPdfManifest, createInlinePdfManifest, inlinePdfSources } from "../public/shared/pdf-content-model.js";
 import { readMetadata, metadataNodes } from "./route-html-metadata.mjs";
@@ -10,7 +12,7 @@ import { lineAt, withoutComments, reportContentDiagnostics } from './content-dia
 
 export function createContentValidator({ root = fileURLToPath(new URL('../', import.meta.url)), read = readFile } = {}) {
 const contentDirectory = join(root, 'public', 'content');
-const allowedQuestionTypes = new Set(["choice", "number", "drag-drop"]);
+const allowedQuestionTypes = new Set(["choice", "number", "drag-drop", "grid"]);
 const allowedActivityKinds = new Set(["practice", "quiz"]);
 const errors = [];
 const diagnostics = [], sources = new Map(), offsets = new Map();
@@ -264,7 +266,7 @@ function validateQuestion(file, openingTag, body, index, seenIds) {
   if (!allowedQuestionTypes.has(type)) {
     addError(file, `${label} has unsupported type "${type || "missing"}".`);
   }
-  if (!answer && type !== "drag-drop") addError(file, `${label} is missing data-answer.`);
+  if (!answer && type !== "drag-drop" && type !== "grid") addError(file, `${label} is missing data-answer.`);
 
   const prompt = findOpeningTag(body, "data-question-prompt");
   if (!prompt || !hasBilingualText(prompt)) {
@@ -309,6 +311,13 @@ function validateQuestion(file, openingTag, body, index, seenIds) {
     if (parseNumericAnswer(answer) === null) addError(file, `${label} needs a numeric answer.`);
     if (tolerance === null || tolerance < 0) {
       addError(file, `${label} needs a non-negative data-tolerance.`);
+    }
+  }
+  if (type === "grid") {
+    const {document} = parseHTML('<section>' + body + '</section>');
+    for (const error of validateGrid(readGrid(document)).errors) addError(file, label + ': ' + error);
+    if (answer || document.querySelector('[data-choice-id]') || !solutionTags.length) {
+      addError(file, label + ': grid needs a solution, no choices, and answers on tools only.');
     }
   }
   if (type === "drag-drop") {
@@ -430,10 +439,12 @@ async function validateFile(file) {
 
   const seenIds = new Set();
   const mode = rootAttributes.get("data-quiz-mode") || "standard";
-  if (!["standard", "drag-drop", "mixed"].includes(mode)) addError(file, "Quiz mode must be standard, drag-drop or mixed.");
+  if (!["standard", "drag-drop", "grid", "mixed"].includes(mode)) addError(file, "Quiz mode must be standard, drag-drop, grid or mixed.");
   questionBlocks.forEach((match, index) => {
     offsets.set(file, match.index);
     const isDrag = readAttributes(`<article ${match[1]}>`).get("data-question-type") === "drag-drop";
+    const isGrid = readAttributes(`<article ${match[1]}>`).get("data-question-type") === "grid";
+    if (mode !== "mixed" && isGrid !== (mode === "grid")) addError(file, "Use grid for grid sets or mixed for combined sets.");
     if (mode !== "mixed" && isDrag !== (mode === "drag-drop")) addError(file, "Drag-drop must be a separate data-quiz-mode=drag-drop set, without choice/number questions.");
     validateQuestion(file, `<article ${match[1]}>`, match[2], index, seenIds);
   });

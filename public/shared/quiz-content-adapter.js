@@ -1,4 +1,5 @@
-import { normalizeQuestion } from "./quiz-question-model.js?v=mixed-reasoning-20261030";
+import { readGrid } from "./quiz-grid-model.js";
+import { normalizeQuestion } from "./quiz-question-model.js?v=grid-1";
 
 function richText(node) {
   if (!node) return null;
@@ -13,7 +14,7 @@ export function readQuizContent(root) {
   if (!root) return { errors: ["Missing data-learning-activity-content."], questions: [] };
   if (root.dataset.activityKind !== "quiz") errors.push("Content is not a quiz.");
   const mode = root.dataset.quizMode || "standard";
-  if (!["standard", "drag-drop", "mixed"].includes(mode)) errors.push("Quiz mode must be standard, drag-drop or mixed.");
+  if (!["standard", "drag-drop", "grid", "mixed"].includes(mode)) errors.push("Quiz mode must be standard, drag-drop, grid or mixed.");
   if (!/^[a-z][a-z0-9-]*$/.test(root.dataset.activityId || "")) errors.push("Missing stable quiz id.");
   const seen = new Set();
   const questions = [...root.querySelectorAll("[data-question]")].map((element, index) => {
@@ -24,6 +25,8 @@ export function readQuizContent(root) {
     const solution = element.querySelector("[data-question-solution]");
     const body = element.querySelector("[data-question-body]");
     const isDrag = element.dataset.questionType === "drag-drop";
+    const isGrid = element.dataset.questionType === "grid";
+    if (mode !== "mixed" && (mode === "grid") !== isGrid) errors.push(`Question ${index + 1}: use grid mode for grid sets or mixed for combined sets.`);
     if (mode !== "mixed" && (mode === "drag-drop") !== isDrag) errors.push(`Question ${index + 1}: drag-drop questions need a separate data-quiz-mode=drag-drop set.`);
     const items = isDrag ? [...element.querySelectorAll("[data-item-id]")].map(item => ({ id: item.dataset.itemId, text: richText(item) })) : [];
     const slotNodes = isDrag && body ? [...body.querySelectorAll("[data-drop-slot]")] : [];
@@ -41,6 +44,7 @@ export function readQuizContent(root) {
       hints: hints.map(richText), solution: richText(solution),
       unit: { th: element.dataset.unitTh, en: element.dataset.unitEn },
       topicIds: list("topicIds"), examIds: list("examIds"),
+      ...(isGrid ? { grid: readGrid(element) } : {}),
       ...(isDrag ? { body: richText(body), items, slots, reuse: element.dataset.dragReuse } : {}),
     });
     if (seen.has(element.dataset.questionId)) errors.push(`Duplicate question ID: ${element.dataset.questionId}.`);

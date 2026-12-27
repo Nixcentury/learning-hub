@@ -1,3 +1,5 @@
+import { isStoredGridAnswer } from "./quiz-grid-model.js";
+
 // Answer pieces and slots are identified by stable IDs, never by screen position.
 // This module has no browser, storage, or AI dependencies.
 const idPattern = /^[a-z][a-z0-9-]{0,63}$/;
@@ -32,6 +34,7 @@ export function validateDragQuestion(input) {
 }
 
 export function isStoredDragAnswer(question, answer) {
+  if (question.type === "grid") return isStoredGridAnswer(question.grid, answer);
   if (!isMap(answer) || Object.keys(answer).length > question.slots.length) return false;
   const slots = new Set(question.slots.map(slot => slot.id));
   const items = new Set(question.items.map(item => item.id));

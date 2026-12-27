@@ -64,7 +64,9 @@ export function gridDrawing(grid, answer, lang, both = false) {
       const side = 48*scale;
       const [width,height] = obj.box ? obj.box.map(n=>n*step) : [side,side];
       const [ax,ay] = obj.anchor;
-      add('image',{href:obj.src,x:x-width*ax,y:y-height*ay,width,height,'aria-label':obj.alt});
+      const box={x:x-width*ax,y:y-height*ay,width,height};
+      add('image',{...box,href:obj.src,'aria-label':obj.alt});
+      if (!obj.fixed) add('rect',{...box,rx:5,fill:'none',stroke:color,'stroke-width':2,'stroke-dasharray':'6 5'});
     }
     if (mirrorKinds.has(obj.kind)) {
       const {front,sign,top,bottom} = mirrorGeometry(obj);

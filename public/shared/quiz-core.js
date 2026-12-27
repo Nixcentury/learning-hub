@@ -2135,7 +2135,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   const quizPaper = practiceTools.createQuizPaper({
     panel: printPanel, label,
     read: () => ({
-      manager: evidenceManager, answers: state.answers, questions: state.questions,
+      manager: evidenceManager, answers: state.answers, questions: state.questions, bilingual,
       token: [identityEpoch, contentLoadVersion, state.attempt, languageMode()].join('/'),
       graded: state.view === 'results' && Boolean(state.latestScore),
       validNumber: value => parseNumericAnswer(value) !== null,

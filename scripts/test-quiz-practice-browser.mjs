@@ -540,6 +540,37 @@ try {
   await page.setViewportSize({width:1280,height:1024});
   await page.screenshot({path:resolve(output,'quiz-variant-toolbox.png'),fullPage:true});
   await page.setViewportSize({width:820,height:1180});
+  await page.click('[data-mode="try"]');
+  await page.selectOption('[name="example"]','arc');
+  await plot(4,4);
+  await plot(10,10);
+  await plot(16,4);
+  await page.click('#check');
+  assert.match(await page.locator('#score').innerText(),/1\/1/);
+  await page.selectOption('[name="example"]','image');
+  await plot(8,2);
+  await page.click('#check');
+  assert.match(await page.locator('#score').innerText(),/0\/1/);
+  await plot(8,4);
+  await page.click('#check');
+  assert.match(await page.locator('#score').innerText(),/1\/1/);
+  await page.goto(url('samples/quiz-grid-fish.html'));
+  await page.waitForSelector('.grid-pad image');
+  await mode('both');
+  await page.evaluate(async()=>{
+    const img=new Image();
+    img.src=document.querySelector('.grid-pad image').getAttribute('href');
+    await img.decode();
+  });
+  await plot(8,4);
+  assert.deepEqual((await state()).answers.construct,{draw:'p-8-4'});
+  await page.click('[data-open-print]');
+  for (const [kind,num] of [['worksheet',1],['answer',2]]) {
+    await buildPaper(kind);
+    assert.equal(await paper.locator('.quiz-grid-figure image').count(),num);
+    assert.equal((await capture('fish-'+kind)).length,1);
+    await restorePaper();
+  }
   await page.goto(url('samples/quiz-curved-mirror.html'));
   await page.waitForSelector('.grid-pad [data-mirror]');
   await mode('both');
@@ -552,6 +583,7 @@ try {
   await page.evaluate(()=>LearningHubQuiz.flushLocal());
   await page.reload();
   await page.waitForSelector('.grid-pad svg');
+  await mode('both');
   assert.deepEqual(await curved(),{focus:'p-10-6',incident:'p-2-8-15d83216-8'});
   await page.click('[data-open-print]');
   for (const [kind,count] of [['worksheet',0],['continue',1],['answer',2]]) {

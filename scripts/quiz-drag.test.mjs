@@ -275,3 +275,26 @@ test('grid geometry, anchors, custom snap points and multiple vertices are valid
   board.querySelector('[data-kind="image"]').dataset.anchor='1.1 0';
   assert.match(readQuizContent(root).errors.join(' '),/anchor/);
 });
+
+test('toolbox sampler and apparent depth use the central question and scoring model',async()=>{
+  const {examples,geometryExample}=await import('../public/shared/quiz-grid-examples.js');
+  const {gradeHomework}=await import('../public/shared/classroom-submission-model.js');
+  for (const kind of Object.keys(examples)) {
+    const html=geometryExample(kind);
+    const {questions,errors}=readQuizContent(parseHTML(html).document.querySelector('[data-learning-activity-content]'));
+    assert.deepEqual(errors,[]);
+    const q=questions[0];
+    assert.equal(gradeHomework(questions,{[q.id]:{draw:q.grid.tools[0].answer}}).score,1);
+    assert.equal(gradeHomework(questions,{}).score,0);
+    if (kind==='image') {
+      const url=new URL('../public/content/samples/quiz-grid-fish.html',import.meta.url);
+      assert.equal(readFileSync(url,'utf8'),html);
+      assert.deepEqual(q.grid.tools[0].anchor,[.25,.5]);
+      const accepted=[];
+      for(let x=0;x<=20;x++) for(let y=0;y<=12;y++) {
+        if(isCorrectAnswer(q,{draw:'p-'+x+'-'+y})) accepted.push([x,y]);
+      }
+      assert.deepEqual(accepted,[[8,4]]);
+    }
+  }
+});

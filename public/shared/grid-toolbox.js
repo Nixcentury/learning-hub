@@ -1,4 +1,4 @@
-import {mirrorExample} from './quiz-grid-examples.js';
+import {mirrorExample,examples,geometryExample} from './quiz-grid-examples.js';
 import {mirrorGeometry} from './quiz-grid-geometry.js';
 import {gridDrawing,mountGrid} from './quiz-grid-view.js';
 import {readQuizContent} from './quiz-content-adapter.js';
@@ -6,6 +6,7 @@ import {isCorrectAnswer} from './quiz-question-model.js';
 
 const el=id=>document.getElementById(id);
 const settings=el('settings'), fields=settings.elements;
+for (const [kind,[th,en]] of Object.entries(examples)) fields.example.add(new Option(th+' · '+en,kind));
 let mode='try', answer={}, q;
 const key=()=>Object.fromEntries(q.grid.tools.map(t=>[t.id,t.answer]));
 function render() {
@@ -22,8 +23,10 @@ function render() {
   } else el('board').replaceChildren(gridDrawing(q.grid,mode==='key' ? key() : {},language,both));
 }
 function rebuild() {
+  const optics=fields.example.value==='mirror';
   const flat=fields.kind.value==='plane';
-  for (const input of [fields.radius,fields.showCenter,fields.showFocus]) input.disabled=flat;
+  for (const field of ['kind','facing','height','pole','offset','axis']) fields[field].disabled=!optics;
+  for (const input of [fields.radius,fields.showCenter,fields.showFocus]) input.disabled=!optics || flat;
   fields.pole.min=flat ? 10 : Math.max(10,+fields.radius.value+1);
   const config={};
   for (const input of settings.querySelectorAll('[name]')) {
@@ -31,16 +34,20 @@ function rebuild() {
       (input.type==='range' || input.name==='scale') ? +input.value : input.value;
   }
   for (const field of ['radius','height','offset']) el('value-'+field).textContent=config[field]*config.scale+' cm';
-  const html=mirrorExample(config);
+  const html=optics ? mirrorExample(config) : geometryExample(config.example,config.scale,config.style);
   const root=new DOMParser().parseFromString(html,'text/html').querySelector('[data-learning-activity-content]');
   const {questions,errors}=readQuizContent(root);
   if (errors.length) throw Error(errors.join(' '));
   q=questions[0];
-  const mirror=q.grid.fixed.find(obj=>obj.name==='m');
-  const {points}=mirrorGeometry(mirror);
-  el('position').textContent='('+points.P.join(', ')+')';
-  el('info').textContent='จุด B บนผิวกระจก ('+points[1].join(', ')+')'+(flat ? '' :
-    ' · R = '+config.radius+' ช่อง · ระยะโฟกัสโดยประมาณ '+config.radius*config.scale/2+' cm');
+  if (optics) {
+    const mirror=q.grid.fixed.find(obj=>obj.name==='m');
+    const {points}=mirrorGeometry(mirror);
+    el('position').textContent='('+points.P.join(', ')+')';
+    el('info').textContent='จุด B บนผิวกระจก ('+points[1].join(', ')+')'+(flat ? '' :
+      ' · R = '+config.radius+' ช่อง · ระยะโฟกัสโดยประมาณ '+config.radius*config.scale/2+' cm');
+  } else el('info').textContent=config.example==='image'
+    ? 'จุดยึดอยู่ที่ตาปลา ภาพกว้าง 4 ช่อง สูง 2 ช่อง หากย้ายไฟล์ให้แก้เส้นทาง grid-fish.svg ด้วย'
+    : 'เลือกจุดตามลำดับในโจทย์ ใช้ปุ่มย้อนกลับเพื่อลบจุดล่าสุด';
   el('source').value=html;
   el('copy').textContent='คัดลอก HTML';
   answer={};

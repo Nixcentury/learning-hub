@@ -53,6 +53,9 @@ export function snapPoint(grid,x,y) {
 }
 export function validCoords(grid,tool,coords) {
   if (coords.length !== pointCount(tool)*2 || !validShape(tool,coords)) return false;
+  const [x,y,u,v]=coords;
+  // Either diagonal may be the authored one when the allowed targets are restricted.
+  if (tool.kind==='rectangle' && validPoint(grid,x,v) && validPoint(grid,u,y)) return true;
   for (let i=0;i<coords.length;i+=2) if (!validPoint(grid,coords[i],coords[i+1])) return false;
   return true;
 }

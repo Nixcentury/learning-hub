@@ -318,7 +318,7 @@ try {
   await page.evaluate(() => {
     localStorage.removeItem('learning-hub-quiz:v1:guest:quiz-template-test-v1');
     localStorage.setItem('learning-hub-quiz:v1:guest:physics-ipst-equilibrium-4-1-visual-review',
-      JSON.stringify({version:2, answers:{'ruler-cm-distance':'32.5'}}));
+      JSON.stringify({version:2, answers:{'ruler-cm-distance':'32.5','horizontal-component-value':'\\frac{65}{2}'}}));
   });
   await page.goto(url('templates/quiz-template.html'));
   await page.waitForSelector('[data-reasoning-input]');
@@ -388,6 +388,12 @@ try {
     if (kind === 'continue') await capture('continue');
     await restorePaper();
   }
+  await format.selectOption('work');
+  await page.uncheck('[data-include-ink]');
+  await page.uncheck('[data-include-reasoning]');
+  await buildPaper('work');
+  assert.equal(await paper.locator('.quiz-paper-ink, .quiz-paper-reasoning, [data-answer]').count(), 0);
+  await restorePaper();
   assert.deepEqual((await state()).answers, saved);
   console.log('PASS saved answers, handwriting, notebook crop, font and worksheet privacy');
 
@@ -424,6 +430,10 @@ try {
   await buildPaper('worksheet');
   assert.match(await paper.locator('.quiz-paper-workspace-caption').innerText(), /____ cm/);
   assert.equal(await paper.locator('.quiz-paper-response').count(), 0);
+  await restorePaper();
+  await page.evaluate(() => LearningHubPrint.selectQuestions(id => id === 'horizontal-component-value'));
+  await buildPaper('work');
+  assert.equal(await paper.locator('.quiz-paper-answer mjx-container').count(), 1);
   await restorePaper();
   console.log('PASS partial drag, distractors, key, multipage A4 identity and first-page score');
   assert.deepEqual(errors, []);

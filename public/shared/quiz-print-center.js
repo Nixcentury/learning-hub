@@ -137,6 +137,10 @@ export function createQuizPaper({ panel, label, read }) {
     const font = pick('[data-response-font]').value;
     const pages = [];
     let score = 0;
+    // Make the paper labels follow TH / EN / both, including the workspace caption.
+    for (const node of clone.querySelectorAll('.activity-print-mode-banner [data-th][data-en], .quiz-paper-workspace-caption [data-th][data-en], [data-activity-title][data-th][data-en]')) {
+      if (!node.children.length) node.textContent = label(node.dataset.th, node.dataset.en);
+    }
     clone.querySelectorAll('[data-activity-print-meta], [data-question-hint], [data-question-hints]').forEach(node => node.remove());
     for (const question of selected) {
       const { questionId: id, questionType: type, printIndex } = question.dataset;
@@ -147,6 +151,11 @@ export function createQuizPaper({ panel, label, read }) {
       } else if (type === 'drag-drop') {
         dragPaper(question, answer, kind === 'answer', label);
         question.querySelector('.quiz-paper-workspace-caption span:last-child')?.remove();
+      }
+      if (kind === 'worksheet' && type !== 'drag-drop') {
+        const blank = question.querySelector('.quiz-paper-workspace-caption span:last-child');
+        const unit = type === 'number' ? label(question.dataset.unitTh || '', question.dataset.unitEn || '') : '';
+        if (blank) blank.textContent = label('ตอบ', 'Answer') + ' __________' + (unit ? ' ' + unit : '');
       }
       if (!personal) continue;
       const workspace = question.querySelector('.quiz-paper-workspace');
@@ -159,7 +168,10 @@ export function createQuizPaper({ panel, label, read }) {
           const value = type === 'choice' ? (index < 0 ? '' : code(index)) : String(answer ?? '').trim();
           const unit = type === 'number' ? label(question.dataset.unitTh || '', question.dataset.unitEn || '') : '';
           const line = element('div', 'quiz-paper-answer', label('ตอบ', 'Answer') + '  ');
-          line.append(element('span', 'quiz-paper-response', value || '__________'), ' ' + unit);
+          // MathLive stores fractions and roots in TeX. Leave unfinished input literal.
+          const math = type === 'number' && /[\\^]/.test(value) && read().validNumber(value);
+          const text = math ? '\\(' + value + '\\)' : value;
+          line.append(element('span', 'quiz-paper-response', text || '__________'), ' ' + unit);
           working.append(line);
           workspace?.querySelector('.quiz-paper-workspace-caption span:last-child')?.remove();
         }
@@ -214,6 +226,10 @@ export function createQuizPaper({ panel, label, read }) {
       const url = await job.manager.paperInk(id);
       if (!url) throw Error('Notebook unavailable');
       image.src = url;
+      await image.decode();
+      // A 1400 px notebook spans the printable width. Cropping a tiny mark
+      // should never magnify it into a full-page drawing.
+      image.style.setProperty('--ink-width', Math.max(12, image.naturalWidth * 174 / 1400) + 'mm');
     }
     check();
     return check;

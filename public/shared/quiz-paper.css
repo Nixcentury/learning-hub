@@ -304,6 +304,7 @@
   .quiz-paper-reasoning { white-space: pre-wrap; }
   .quiz-paper-grade { display: block; text-align: right; border-top: .5pt solid #999; }
   .quiz-print-content .activity-question .quiz-paper-working img.quiz-paper-ink {
+    max-width: min(100%, var(--ink-width, 100%)) !important;
     max-height: 116mm !important; margin: 1.5mm 0; break-inside: avoid;
   }
   .quiz-print-content [data-question-body] p { margin: 1mm 0; }

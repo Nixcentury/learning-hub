@@ -342,7 +342,9 @@
     question.style.setProperty('--quiz-paper-columns', String(columns));
     if (mode !== 'worksheet' && mode !== 'continue') return;
     const workspaceChoice = document.querySelector('[data-print-workspace]')?.value;
-    const automatic = question.dataset.questionType === 'number' ? 67 :
+    // Drag questions already provide a writing blank for each slot.
+    const automatic = question.dataset.questionType === 'drag-drop' ? 12 :
+      question.dataset.questionType === 'number' ? 67 :
       Number(question.dataset.timeLimit || 120) >= 120 ? 40 : 25;
     const choice = workspaceChoice === 'auto' ? automatic : Number(workspaceChoice) || 40;
     const custom = Number(question.dataset.printWorkspaceMm);

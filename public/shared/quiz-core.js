@@ -2127,6 +2127,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       manager: evidenceManager, answers: state.answers, questions: state.questions,
       token: [identityEpoch, contentLoadVersion, state.attempt, languageMode()].join('/'),
       graded: state.view === 'results' && Boolean(state.latestScore),
+      validNumber: value => parseNumericAnswer(value) !== null,
       result: id => resultFor(state.questions.find(q => q.id === id)),
       matches(question, filter) {
         const { id, type } = question;

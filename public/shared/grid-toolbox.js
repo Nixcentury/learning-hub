@@ -1,3 +1,4 @@
+import {gridPaperOptions,paperBoards} from './quiz-grid-paper.js';
 import {lensExample,figureExample} from './quiz-grid-lens-examples.js';
 import {mirrorExample,examples,geometryExample} from './quiz-grid-examples.js?v=lenses1';
 import {mirrorGeometry} from './quiz-grid-geometry.js?v=lenses1';
@@ -10,7 +11,22 @@ const settings=el('settings'), fields=settings.elements;
 for (const [kind,[th,en]] of Object.entries(examples)) fields.example.add(new Option(th+' · '+en,kind));
 let mode='try', answer={}, q;
 const key=()=>Object.fromEntries(q.grid.tools.map(t=>[t.id,t.answer]));
+const paperLabel=(th,en)=>el('lang').value==='both' ? th+' / '+en : el('lang').value==='en' ? en : th;
+const printOptions=gridPaperOptions(document.querySelector('[data-grid-options]'),paperLabel);
+window.addEventListener('beforeprint',()=>{
+  if (!q) return;
+  const lang=el('lang').value;
+  const drawing=mode==='key' ? key() : mode==='try' ? answer : {};
+  const svg=gridDrawing(q.grid,drawing,lang==='en'?'en':'th',lang==='both');
+  el('board-paper').replaceChildren(...paperBoards(svg,q.grid,printOptions.options(),paperLabel));
+  el('board-paper').classList.add('ready');
+});
+window.addEventListener('afterprint',()=>{
+  el('board-paper').replaceChildren();
+  el('board-paper').classList.remove('ready');
+});
 function render() {
+  printOptions.update([q.grid]);
   const lang=el('lang').value, both=lang==='both', language=both ? 'th' : lang;
   const text=node=>both ? node.dataset.th+' / '+node.dataset.en : node.dataset[language];
   for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed',String(mode===b.dataset.mode));

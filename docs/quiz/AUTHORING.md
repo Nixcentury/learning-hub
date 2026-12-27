@@ -1,6 +1,6 @@
 # สร้าง Quiz กลาง 4 แบบ
 
-[คู่มือเลนส์และวัตถุ P4](GRID-TOOLBOX.md) · [ตัวอย่างภาพจริง](../../public/content/samples/quiz-lens-real.html) · [ตัวอย่างภาพเสมือน](../../public/content/samples/quiz-lens-virtual.html)
+[คู่มือเลนส์ P4 และพิมพ์กริด A4 ขนาดจริง P5](GRID-TOOLBOX.md) · [ตัวอย่างภาพจริง](../../public/content/samples/quiz-lens-real.html) · [ตัวอย่างภาพเสมือน](../../public/content/samples/quiz-lens-virtual.html)
 
 เริ่มจากทักษะที่อยากเห็นเด็กทำได้หนึ่งอย่าง เลือกชนิดข้อจากตาราง แล้วคัดลอกไฟล์ตัวอย่างทั้งชุดหรือเฉพาะบล็อก `<article data-question …>` ที่ต้องการ
 

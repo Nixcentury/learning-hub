@@ -399,3 +399,23 @@ test('an exact integer tap remains reachable beside a fractional lens ray',async
     }
   }
 });
+
+test('A4 grid tiles preserve scale and cover every cell with one square of overlap',async()=>{
+  const {gridSheets}=await import('../public/shared/quiz-grid-paper.js');
+  for (let width=2;width<=30;width++) for (let height=2;height<=30;height++) {
+    for(const size of ['fit','compact','5','10']) {
+      const tiles=gridSheets({width,height},size);
+      assert.equal(tiles.length,size==='10'?(width>15?2:1)*(height>16?2:1):1);
+      for(const t of tiles) {
+        if(t.exact) assert.equal(t.mm,Number(size));
+        assert.ok(t.width*t.mm<=178.01 && t.height*t.mm<=181.01);
+        if(t.left) assert.ok(tiles.some(a=>a.top===t.top && a.right===t.left+1));
+        if(t.top) assert.ok(tiles.some(a=>a.left===t.left && a.bottom===t.top+1));
+      }
+      assert.equal(tiles[0].left,0);
+      assert.equal(tiles[0].top,0);
+      assert.equal(tiles.at(-1).right,width);
+      assert.equal(tiles.at(-1).bottom,height);
+    }
+  }
+});

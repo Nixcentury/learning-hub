@@ -1,10 +1,10 @@
-import * as practiceTools from './quiz-practice.js?v=resources-1';
+import * as practiceTools from './quiz-practice.js?v=print-center-1';
 import { assistLive } from './classroom-assist-model.js';
 import { configureQuizReviewLink } from './quiz-review-link.js?v=sheet-review-20261102';
 import { gradeHomework, homeworkStorageKey } from './classroom-submission-model.js?v=emergency-work-20261102';
 import { readHomeworkQuiz } from './classroom-submission-quiz.js';
 import { captureVariantSource, receiveTemporaryQuiz } from './quiz-variant-model.js?v=practice-20261028';
-import { QuizEvidenceManager } from "./quiz-evidence.js?v=quiz-labels-1";
+import { QuizEvidenceManager } from "./quiz-evidence.js?v=print-center-1";
 import { createNotebookBackupUi } from "./notebook-backup-ui.js?v=6c-backup-2";
 import { readQuizContent } from "./quiz-content-adapter.js?v=mixed-reasoning-20261030";
 import { hasAnswer, isCorrectAnswer, isStoredAnswer, parseNumericAnswer, requiresReasoning } from "./quiz-question-model.js?v=mixed-reasoning-20261030";
@@ -1951,7 +1951,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
 
       window.LearningHubPrint?.configure({
         getTitle: () => contentRoot.querySelector("[data-activity-title]")?.dataset[language()],
-        getContent: () => contentRoot,
+        getContent: () => contentRoot, quizPaper,
         getResource: kind => practiceMode && printPanel
           ? practiceTools.resourcePaper(contentRoot, kind, printPanel, label) : null,
         prepareQuizCopy: node => { if (bilingual) practiceTools.pairTranslations(node); },
@@ -2121,9 +2121,38 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   document.querySelector('[data-print-current]')?.addEventListener('click', () => selectForPrint((_, i) => i === state.currentIndex));
   document.querySelector('[data-print-remaining]')?.addEventListener('click', () => selectForPrint(q => !state.masteredIds.includes(q.id)));
   document.querySelector('[data-print-parallel]')?.addEventListener('click', () => selectForPrint(parallel));
+  const quizPaper = practiceTools.createQuizPaper({
+    panel: printPanel, label,
+    read: () => ({
+      manager: evidenceManager, answers: state.answers, questions: state.questions,
+      token: [identityEpoch, contentLoadVersion, state.attempt, languageMode()].join('/'),
+      graded: state.view === 'results' && Boolean(state.latestScore),
+      validNumber: value => parseNumericAnswer(value) !== null,
+      result: id => resultFor(state.questions.find(q => q.id === id)),
+      matches(question, filter) {
+        const { id, type } = question;
+        const answer = state.answers[id];
+        const started = hasAnswer(answer);
+        const complete = started && (type === 'drag-drop' ? dragAnswerSummary(question, answer).complete
+          : type !== 'number' || parseNumericAnswer(answer) !== null);
+        switch (filter) {
+          case 'answered': return complete;
+          case 'partial': return started && !complete;
+          case 'empty': return !started && !state.giveUps[id] && !state.skippedIds.includes(id);
+          case 'unfinished': return !complete && !state.giveUps[id] && !state.masteredIds.includes(id);
+          case 'skipped': return state.skippedIds.includes(id);
+          case 'giveup': return Boolean(state.giveUps[id]);
+          case 'incorrect': return state.view === 'results' && resultFor(question).status === 'incorrect';
+          case 'ink': return evidenceManager?.state.entries[id]?.notebook?.strokeCount > 0;
+          default: return false;
+        }
+      },
+    }),
+  });
+
   function showExportOptions() {
     practiceTools.mountExport(printPanel, {
-      root: contentRoot, label, mode: languageMode, practice: practiceMode,
+      root: contentRoot, label, mode: languageMode, practice: practiceMode, quizPaper,
       current: state.view === 'exam' ? currentQuestion()?.id : null,
       summary: practiceMode && !bankSelection && practiceTools.hasContent(contentRoot.querySelector('[data-quiz-summary-content]')),
       changeMode: mode => document.querySelector('[data-language-button="' + mode + '"]').click(),

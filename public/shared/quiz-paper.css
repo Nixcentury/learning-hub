@@ -257,3 +257,66 @@
     }
   }
 }
+
+/* Paper copies of student work. Fonts are fetched only when selected. */
+@font-face { font-family: lh-charm; src: url('../vendor/quiz-handwriting/charm.woff') format('woff'); font-display: swap; }
+@font-face { font-family: lh-charmonman; src: url('../vendor/quiz-handwriting/charmonman.woff') format('woff'); font-display: swap; }
+@font-face { font-family: lh-chotmai; src: url('../vendor/quiz-handwriting/chotmai.woff') format('woff'); font-display: swap; }
+@font-face { font-family: lh-deknoi; src: url('../vendor/quiz-handwriting/deknoi.woff') format('woff'); font-display: swap; }
+@font-face { font-family: lh-itim; src: url('../vendor/quiz-handwriting/itim.woff') format('woff'); font-display: swap; }
+@font-face { font-family: lh-kodchasan; src: url('../vendor/quiz-handwriting/kodchasan.woff') format('woff'); font-display: swap; }
+@font-face { font-family: lh-mali; src: url('../vendor/quiz-handwriting/mali.woff') format('woff'); font-display: swap; }
+@font-face { font-family: lh-playpensansthai; src: url('../vendor/quiz-handwriting/playpensansthai.woff') format('woff'); font-display: swap; }
+@font-face { font-family: lh-sriracha; src: url('../vendor/quiz-handwriting/sriracha.woff') format('woff'); font-display: swap; }
+@font-face { font-family: lh-srisakdi; src: url('../vendor/quiz-handwriting/srisakdi.woff') format('woff'); font-display: swap; }
+
+@media screen {
+  .quiz-print-dialog [hidden] { display: none !important; }
+  .quiz-response-settings, .quiz-paper-selection {
+    display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-block: 10px;
+    font-size: .9rem;
+  }
+  .quiz-response-settings { padding: 12px; background: #f6f6f6; border-radius: 8px; }
+  .quiz-response-settings label { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .quiz-response-settings input { width: 18px; height: 18px; accent-color: #222; }
+  .quiz-response-settings select, .quiz-paper-selection select { max-width: 100%; }
+  [data-response-preview] { font-size: 1.15rem; }
+  .quiz-paper-selection { justify-content: space-between; font-variant-numeric: tabular-nums; }
+  .quiz-print-dialog-body small { display: block; color: #555; margin-block: 8px; }
+}
+@media print {
+  .quiz-paper-pages { table-layout: fixed; width: 100%; border-collapse: collapse; break-inside: auto; }
+  .quiz-paper-pages > :is(thead,tbody) > tr > td {
+    padding: 0 !important; border: 0 !important; background: white; text-align: start;
+  }
+  .quiz-paper-pages > thead { display: table-header-group; break-inside: avoid; }
+  .quiz-paper-identity {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 8mm; padding: 1mm 0 3mm;
+    font: 10pt/1.6 system-ui, "Noto Sans Thai", sans-serif;
+  }
+  .quiz-paper-identity span { display: flex; gap: 2mm; }
+  .quiz-paper-identity span::after { content: ""; flex: 1; border-bottom: .6pt dotted #555; }
+  .quiz-paper-score { font-size: 10pt; white-space: nowrap; }
+  .quiz-print-content .activity-print-mode-banner { gap: 3mm; flex-wrap: wrap; }
+  .quiz-paper-working { margin: 2mm 0 0 8mm; overflow-wrap: anywhere; }
+  .quiz-paper-answer { margin-bottom: 1mm; }
+  .quiz-paper-response { font: 14pt/1.6 var(--response-font, system-ui), "Noto Sans Thai", sans-serif; }
+  .quiz-paper-reasoning { white-space: pre-wrap; }
+  .quiz-paper-grade { display: block; text-align: right; border-top: .5pt solid #999; }
+  .quiz-print-content .activity-question .quiz-paper-working img.quiz-paper-ink {
+    max-width: min(100%, var(--ink-width, 100%)) !important;
+    max-height: 116mm !important; margin: 1.5mm 0; break-inside: avoid;
+  }
+  .quiz-print-content [data-question-body] p { margin: 1mm 0; }
+  .quiz-print-content [data-drag-grid] { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3mm; }
+  .quiz-print-content [data-drag-grid] figure { margin: 0; font-size: 8pt; break-inside: avoid; }
+  .quiz-print-content .quiz-drag-paper-slot {
+    display: inline-block; min-width: 12mm; text-align: center; font-weight: 650;
+  }
+  .quiz-paper-instruction { font-size: 9pt; margin-top: 2mm; break-after: avoid; }
+  .quiz-print-content [data-drag-items] {
+    list-style: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1mm 4mm;
+    border: .6pt solid #aaa; padding: 2mm; margin: 1mm 0; font-size: 10pt;
+  }
+  .quiz-print-content [data-item-id] { break-inside: avoid; overflow-wrap: anywhere; }
+}

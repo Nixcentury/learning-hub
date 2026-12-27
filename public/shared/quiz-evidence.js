@@ -1216,6 +1216,32 @@ export class QuizEvidenceManager {
     return configs[reviewStatus] || configs.awaiting;
   }
 
+  // Use the live page or the saved snapshot without flushing or marking it exported.
+  async paperInk(questionId) {
+    const page = this.current?.questionId === questionId && this.current.notebookReady && this.current.notebook
+      ? this.current.notebook.exportSnapshot() : await this.readNotebook(questionId);
+    if (!page?.strokes?.length) return '';
+    const canvas = drawNotebookSnapshot(page);
+    let left = canvas.width, top = canvas.height, right = 0, bottom = 0;
+    for (const stroke of page.strokes) {
+      const pad = 16 + (Number(stroke.width) || 4);
+      for (const { x, y } of stroke.points) {
+        left = Math.min(left, x - pad);
+        right = Math.max(right, x + pad);
+        top = Math.min(top, y - pad);
+        bottom = Math.max(bottom, y + pad);
+      }
+    }
+    left = Math.max(0, Math.floor(left));
+    top = Math.max(0, Math.floor(top));
+    if (left >= right || top >= bottom || left >= canvas.width || top >= canvas.height) return '';
+    const crop = document.createElement('canvas');
+    crop.width = Math.min(canvas.width, Math.ceil(right)) - left;
+    crop.height = Math.min(canvas.height, Math.ceil(bottom)) - top;
+    crop.getContext('2d').drawImage(canvas, -left, -top);
+    return crop.toDataURL('image/png');
+  }
+
   async snapshotImageUrl(questionId) {
     const snapshot = await this.evidenceSnapshot(questionId);
     if (!snapshot?.strokes?.length) return "";

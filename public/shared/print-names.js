@@ -62,6 +62,7 @@ function buildPrintFilename({ subjectId = '', subject = '', chapter = '', work =
   const labelKey = String(subject).trim().toLowerCase();
   const code = subjectCodes[subjectKey] || subjectCodes[subjectAliases[labelKey] || labelKey] || 'HUB';
   const suffixes = { worksheet: ['โจทย์','Questions'], answer: ['เฉลย','Answers'], summary: ['สรุป','Summary'],
+    continue: ['ทำต่อ','Continue'], work: ['ผลงานของฉัน','My work'], notebook: ['สมุดทด','Notebook'], reviewed: ['ผลตรวจ','Graded'],
     cards: ['แฟลชการ์ด','Flashcards'], formulas: ['ใบสูตร','Formulas'], notes: ['สรุปเข้มข้น','Revision'],
     examples: ['ตัวอย่างวิธีทำ','Examples'], blank: ['ฉบับว่าง','Blank'], answers: ['เฉลย','Answers'], evidence: ['หลักฐานวิธีทำ','Reasoning'], 'topic-review': ['ทบทวน','Review'] };
   const section = zone === 'learning' ? 'Learning' : zone === 'problem' ? 'Problem' : zone === 'recall' ? 'Knowledge Recall' : '';

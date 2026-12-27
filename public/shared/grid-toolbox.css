@@ -45,3 +45,12 @@ textarea { resize:vertical; border:1px solid #b5c9d4; padding:10px; border-radiu
 #metrics { background:#e2f4f3; color:#095963; padding:10px 14px; border-radius:8px; margin:0 0 14px; font-weight:650 }
 @media(min-width:851px) { .layout > section { position:sticky; top:8px } }
 @media print { #metrics {display:none} }
+
+#board-paper { display:none }
+@media print {
+  .layout > section { position:static; padding:0; border:0 }
+  #board:has(+ #board-paper.ready) { display:none }
+  #board-paper.ready { display:block }
+  #prompt { font-size:11pt; break-after:avoid }
+  #solution { font-size:10pt; margin-top:3mm }
+}

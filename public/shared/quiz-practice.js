@@ -1,4 +1,4 @@
-export { createQuizPaper } from './quiz-print-center.js?v=lenses1';
+export { createQuizPaper } from './quiz-print-center.js?v=gridpaper1';
 // Optional practice aids. No answer keys, scores or deadlines are sent to the grader.
 export function emptyPractice() {
   return { clocks: {}, confirmed: [], history: [] };
@@ -317,7 +317,6 @@ export function mountExport(panel, { root, label, mode, current, practice, summa
     quizPaper.selection(window.LearningHubPrint.getSelectedQuestionIds());
     const items = entries.filter(e => e.kind === key);
     pick('[data-question-settings]').hidden = !isQuestion;
-    pick('[data-print-workspace]').parentElement.hidden = !['worksheet', 'continue'].includes(key);
     pick('[data-resource-settings]').hidden = !items.length;
     pick('[data-print-mode="worksheet"]').hidden = key !== 'worksheet';
     pick('[data-print-mode="answer"]').hidden = key !== 'answer';

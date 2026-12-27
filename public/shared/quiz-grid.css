@@ -30,6 +30,9 @@
 }
 
 @media screen {
+  #quiz-print-selection .quiz-dialog-footer .quiz-print-action:not(:disabled) {
+    color:white; background:#171717; border-color:#171717; transition:none;
+  }
   .grid-paper-settings:not([hidden]) {
     display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px;
     margin:10px 0; padding:12px; background:#f4f6f7; border-radius:9px; color:#202b32;

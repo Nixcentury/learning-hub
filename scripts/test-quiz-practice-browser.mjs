@@ -166,8 +166,9 @@ try {
     }, pdf.toString('base64'));
     assert.ok(pages.length);
     for (const [i, sheet] of pages.entries()) {
-      assert.ok(Math.abs(sheet.width - 595) < 3 && Math.abs(sheet.height - 842) < 3, 'A4 ' + kind);
       await writeFile(base + '-' + (i + 1) + '.png', Buffer.from(sheet.png,'base64'));
+      assert.ok(Math.abs(sheet.width - 595) < 3 && Math.abs(sheet.height - 842) < 3,
+        'A4 ' + kind + ' page ' + (i+1) + ' measured ' + sheet.width + ' x ' + sheet.height);
     }
     return pages;
   }
@@ -732,7 +733,10 @@ try {
   await page.waitForSelector('#board .grid-pad svg');
   await page.click('[data-mode="key"]');
   await sizeSelect.selectOption('10');
+  // restorePaper explicitly forces screen media. Release it for native print.
+  await page.emulateMedia({media:'print'});
   const toolboxPages=await capture('toolbox-ruler');
+  await page.emulateMedia({media:'screen'});
   assert.equal(fivePages.length,1,'5 mm A4');
   assert.equal(splitPages.length,2,'10 mm A4');
   for (const sheet of splitPages) assert.match(sheet.text,/5\s*cm/);

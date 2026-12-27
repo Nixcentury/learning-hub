@@ -26,7 +26,7 @@ export function gridSheets(grid, size) {
   const exact = size === '5' || size === '10';
   const compact = size === 'compact';
   const mm = exact ? Number(size) :
-    Math.min((compact ? 112 : 178)/(w+2.2), (compact ? 62 : 145)/(h+2.1));
+    Math.min((compact ? 130 : 178)/(w+2.2), (compact ? 74 : 145)/(h+2.1));
   const cols = spans(w, size === '10' ? 15 : 30);
   const rows = spans(h, size === '10' ? 16 : 30);
   return rows.flatMap(([top,bottom]) => cols.map(([left,right]) => {
@@ -71,7 +71,7 @@ export function gridPaperOptions(host, label) {
       size === 'fit' ? label('ปรับขนาดตามพื้นที่โดยคงช่องจัตุรัส','Fits the page with square cells.') :
       label('พิมพ์ A4 ที่ 100% ปิดการย่อให้พอดี แล้ววัดแถบ 5 ซม.','Use A4 at 100%, turn off Fit and check the 5 cm bar.');
     hint.textContent = note + (split ? ' ' + label('แบ่งกระดาน '+split+' ข้อ ให้ซ้อนกัน 1 ช่อง',
-      split+' board(s) split across sheets. Overlap one square.') : '');
+      split+(split===1?' board':' boards')+' split across sheets. Overlap one square.') : '');
   }
   box.hidden = true;
   return {options,update};
@@ -101,6 +101,13 @@ export function paperBoards(source, grid, {size,mono}, label, index) {
   const sheets = gridSheets(grid,size);
   const step = source.viewBox.baseVal.width / (grid.width+2.2);
   if (mono) contrast(source);
+  // Keep tick labels legible on small prints, without changing the geometry.
+  if (sheets[0].mm < 6) {
+    for (const text of source.querySelectorAll('text[font-size="15"]')) {
+      text.setAttribute('font-size','18');
+      if (text.getAttribute('x')==='-25') text.setAttribute('x','-23');
+    }
+  }
   if (sheets.length>1) {
     // A title centred across the seam would be cut in two. Repeat it in the caption.
     source.querySelector('text[y="-17"]')?.remove();

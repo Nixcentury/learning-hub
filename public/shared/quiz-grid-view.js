@@ -1,15 +1,16 @@
-import { decodePlacement, encodePlacement, isLine, validPoint } from './quiz-grid-model.js';
+import {arcGeometry, mirrorGeometry, mirrorKinds, roundCell, shapeKinds} from './quiz-grid-geometry.js';
+import { decodePlacement, encodePlacement, isLine, validPoint, validCoords, snapPoint, pointCount } from './quiz-grid-model.js?v=toolbox1';
 
 const step = 40;
-const coord = ([x,y]) => '(' + x + ', ' + y + ')';
+const coord = (grid,[x,y]) => '(' + (x-grid.origin[0]) + ', ' + (y-grid.origin[1]) + ')';
 const pair = (lang, both) => (th, en) => both && th !== en ? th + ' / ' + en : lang === 'en' ? en : th;
-const describe = value => {
+const describe = (grid,value) => {
   const p = decodePlacement(value);
-  return coord(p) + (p.length === 4 ? ' → ' + coord(p.slice(2)) : '');
+  return Array.from({length:p.length/2},(_,i)=>coord(grid,p.slice(2*i))).join(' → ');
 };
 
 export function gridText(grid, answer, lang) {
-  return grid.tools.map(tool => tool.label[lang] + ' ' + (answer?.[tool.id] ? describe(answer[tool.id]) : '—')).join('; ');
+  return grid.tools.map(tool => tool.label[lang] + ' ' + (answer?.[tool.id] ? describe(grid,answer[tool.id]) : '—')).join('; ');
 }
 
 function svgNode(tag, attrs, text) {
@@ -36,29 +37,77 @@ export function gridDrawing(grid, answer, lang, both = false) {
     'font-size':size,'font-weight':600,'paint-order':'stroke',stroke:'white','stroke-width':4 }, value);
   const dot = (cx,cy,r,fill) => add('circle',{cx,cy,r,fill});
   add('rect',{x:-44,y:-40,width:w+88,height:h+84,fill:'#fff',rx:12});
+  if (grid.unit || grid.scale!==1) text(w/2,-17,label('1 ช่อง','1 square')+' = '+grid.scale+' '+grid.unit,'#435c70',15);
+  const lines = ['both','lines'].includes(grid.style);
+  const dots = ['both','dots'].includes(grid.style);
   for (let x=0; x<=grid.width; x++) {
-    line(x*step,0,x*step,h,'#e5ebef',1);
-    text(x*step,h+27,x.toString(),'#4b5e6e',15);
+    if (lines) line(x*step,0,x*step,h,'#e5ebef',1);
+    text(x*step,h+27,String(x-grid.origin[0]),'#4b5e6e',15);
   }
   for (let y=0; y<=grid.height; y++) {
     const cy = h-y*step;
-    line(0,cy,w,cy,'#e5ebef',1);
-    text(-25,cy+5,y.toString(),'#4b5e6e',15);
+    if (lines) line(0,cy,w,cy,'#e5ebef',1);
+    text(-25,cy+5,String(y-grid.origin[1]),'#4b5e6e',15);
     for (let x=0; x<=grid.width; x++) {
       const active = validPoint(grid,x,y);
-      dot(x*step,cy,active ? (grid.targets ? 5 : 2.5) : 1.7,active ? '#718498' : '#c6d1db');
+      if (dots || (grid.targets && active)) dot(x*step,cy,active ? (grid.targets ? 5 : 2.5) : 1.7,active ? '#718498' : '#c6d1db');
     }
   }
-  function draw(obj, [a,b,c,d], color) {
+  for (const [x,y] of grid.snaps) if (validPoint(grid,x,y)) dot(x*step,h-y*step,4,'#718498');
+  function draw(obj, coords, color) {
+    const [a,b,c,d] = coords;
     const x=a*step, y=h-b*step, u=c*step, v=h-d*step;
     const scale = {small:.75,normal:1,large:1.35}[obj.size];
     const size = 17 * scale;
     if (obj.kind === 'point') dot(x,y,7*scale,color);
     if (obj.kind === 'image') {
       const side = 48*scale;
-      add('image',{href:obj.src,x:x-side/2,y:y-side/2,width:side,height:side,'aria-label':obj.alt});
+      const [width,height] = obj.box ? obj.box.map(n=>n*step) : [side,side];
+      const [ax,ay] = obj.anchor;
+      const box={x:x-width*ax,y:y-height*ay,width,height};
+      add('image',{...box,href:obj.src,'aria-label':obj.alt});
+      if (!obj.fixed) add('rect',{...box,rx:5,fill:'none',stroke:color,'stroke-width':2,'stroke-dasharray':'6 5'});
     }
-    if (obj.kind === 'mirror') {
+    if (mirrorKinds.has(obj.kind)) {
+      const {front,sign,top,bottom} = mirrorGeometry(obj);
+      const X=top[0]*step, Y=h-top[1]*step, H=h-bottom[1]*step;
+      const r=obj.radius*step;
+      const edge=sign ? 'A '+r+' '+r+' 0 0 '+Number(sign<0)+' '+X+' '+H : 'L '+X+' '+H;
+      add('path',{'data-mirror':obj.kind,d:'M '+X+' '+Y+' '+edge,fill:'none',stroke:color,'stroke-width':4});
+      // Backing strokes follow the local normal, including near the rim.
+      const span=sign ? Math.asin(obj.height/(2*obj.radius)) : 0;
+      const n=Math.ceil((sign ? 2*span*r : H-Y)/14);
+      for (let i=0;i<n;i++) {
+        const t=(i+.5)/n, theta=(2*t-1)*span;
+        const px=sign ? x+sign*r*(1-Math.cos(theta)) : x;
+        const py=sign ? y+r*Math.sin(theta) : Y+t*(H-Y);
+        const nx=-front*Math.cos(theta), ny=front*sign*Math.sin(theta);
+        line(px,py,px+nx*10+ny*5,py+ny*10-nx*5,color,1.6);
+      }
+    } else if (shapeKinds.has(obj.kind)) {
+      const pts=[];
+      for (let i=0;i<coords.length;i+=2) pts.push([coords[i]*step,h-coords[i+1]*step]);
+      const style={stroke:color,'stroke-width':3*scale,fill:'none','stroke-linejoin':'round'};
+      const [l,k]=pts[2] || [];
+      if (obj.kind==='circle') add('circle',{...style,cx:x,cy:y,r:Math.hypot(u-x,v-y)});
+      if (obj.kind==='rectangle') add('rect',{...style,x:Math.min(x,u),y:Math.min(y,v),width:Math.abs(x-u),height:Math.abs(y-v)});
+      if (obj.kind==='polygon' || obj.kind==='triangle') add('polygon',{...style,points:pts.join(' ')});
+      if (obj.kind==='curve') {
+        const cx=2*u-(x+l)/2, cy=2*v-(y+k)/2;
+        add('path',{...style,d:['M',x,y,'Q',cx,cy,l,k].join(' ')});
+      }
+      if (obj.kind==='arc') {
+        const {radius,large,sweep}=arcGeometry(pts.flat());
+        add('path',{...style,d:['M',x,y,'A',radius,radius,0,large,sweep,l,k].join(' ')});
+      }
+      if (obj.kind==='angle') {
+        add('polyline',{...style,points:pts.join(' ')});
+        const r=Math.min(22,Math.hypot(x-u,y-v)/2,Math.hypot(l-u,k-v)/2);
+        const tip=([px,py])=>[u+r*(px-u)/Math.hypot(px-u,py-v),v+r*(py-v)/Math.hypot(px-u,py-v)];
+        const sweep=Number((x-u)*(k-v)>(y-v)*(l-u));
+        add('path',{...style,d:['M',...tip(pts[0]),'A',r,r,0,0,sweep,...tip(pts[2])].join(' ')});
+      }
+    } else if (obj.kind === 'mirror') {
       const top=Math.min(y,v), bottom=Math.max(y,v);
       // Paraxial mirror plane, silvered on the right.
       line(x,top,x,bottom,color,4);
@@ -67,8 +116,14 @@ export function gridDrawing(grid, answer, lang, both = false) {
     } else if (obj.kind === 'axis') line(x,y,u,v,'#485865',1.8,{'stroke-dasharray':'9 5'});
     else if (isLine(obj)) {
       const angle = Math.atan2(v-y,u-x)*180/Math.PI;
-      line(x,y,u,v,color,3.5*scale);
-      if (obj.kind !== 'segment') {
+      line(x,y,u,v,color,3.5*scale,obj.kind==='dashed' ? {'stroke-dasharray':'8 6'} : {});
+      if (obj.kind==='dimension') {
+        for (const [px,py,rot] of [[x,y,angle+180],[u,v,angle]]) {
+          add('path',{d:'M0 0 L-13 -6 L-13 6 Z',fill:color,transform:'translate('+px+' '+py+') rotate('+rot+')'});
+        }
+        text((x+u)/2,(y+v)/2-10,roundCell(Math.hypot(a-c,b-d)*grid.scale)+' '+grid.unit,color,size);
+      }
+      if (obj.kind === 'ray' || obj.kind === 'vector') {
         const t = obj.kind === 'ray' ? .62 : 1;
         add('path', {d:'M0 0 L-16 -7 L-13 0 L-16 7 Z',fill:color,
           transform:'translate('+(x+t*(u-x))+' '+(y+t*(v-y))+') rotate('+angle+') scale('+scale+')'});
@@ -90,20 +145,22 @@ export function gridDrawing(grid, answer, lang, both = false) {
 export function mountGrid(target, {question, value, disabled, language, bilingual, onChange, canEdit}) {
   const grid = question.grid;
   const label = pair(language,bilingual);
-  let answer = {...value}, start = null, drag = null, cursor = null;
+  let answer = {...value}, pending = [], drag = null, cursor = null;
   const nextTool = () => grid.tools.find(obj => !answer[obj.id]);
   let tool = nextTool() || grid.tools[0];
-  const history = [];
+  const history = [], future = [];
   const root = document.createElement('section');
   root.className = 'quiz-grid';
-  root.innerHTML = '<div class="grid-tools"></div><div class="grid-actions"><span></span><button type="button" data-grid-zoom></button><button type="button" data-grid-undo></button><button type="button" data-grid-remove></button></div><div class="grid-scroll"><div class="grid-pad" tabindex="0" role="application"></div></div><div class="grid-status" aria-live="polite"></div>';
+  root.innerHTML = '<div class="grid-tools"></div><div class="grid-actions"><span></span><button type="button" data-grid-zoom></button><button type="button" data-grid-undo></button><button type="button" data-grid-redo></button><button type="button" data-grid-remove></button></div><div class="grid-scroll"><div class="grid-pad" tabindex="0" role="application"></div></div><div class="grid-status" aria-live="polite"></div>';
   const pick = selector => root.querySelector(selector);
   const board = pick('.grid-pad'), status = pick('.grid-status');
   const undo = pick('[data-grid-undo]'), remove = pick('[data-grid-remove]');
+  const redo=pick('[data-grid-redo]');
+  redo.textContent=label('ทำซ้ำ','Redo');
   undo.textContent = label('ย้อนกลับ','Undo');
   remove.textContent = label('ลบชิ้นนี้','Remove');
   const editable = () => !disabled && canEdit();
-  board.setAttribute('aria-label',label('ใช้ปุ่มลูกศรเลือกจุด Enter เพื่อวาง Escape เพื่อยกเลิก','Arrow keys move, Enter places, Escape cancels'));
+  board.setAttribute('aria-label',label('ใช้ปุ่มลูกศรเลือกจุด Enter เพื่อวาง Escape เพื่อยกเลิก','Arrow keys move, Enter places, Escape cancels') + (grid.snaps.length ? label(' S เลือกจุดพิเศษ',' S cycles snap points') : ''));
   const zoom = pick('[data-grid-zoom]');
   zoom.textContent = label('ขยาย','Zoom');
   zoom.onclick = () => {
@@ -117,7 +174,7 @@ export function mountGrid(target, {question, value, disabled, language, bilingua
     button.type='button';
     button.dataset.gridPick = obj.id;
     button.textContent = (i+1) + '. ' + label(obj.label.th,obj.label.en);
-    button.onclick = () => { if (editable()) { tool = obj; start = drag = null; render(); } };
+    button.onclick = () => { if (editable()) { tool = obj; pending=[]; drag = cursor = null; render(); } };
     pick('.grid-tools').append(button);
     return button;
   });
@@ -125,8 +182,7 @@ export function mountGrid(target, {question, value, disabled, language, bilingua
     const matrix = board.querySelector('svg').getScreenCTM();
     if (!matrix) return null;
     const p = new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
-    const x = Math.round(p.x/step), y = grid.height-Math.round(p.y/step);
-    return validPoint(grid,x,y) ? [x,y] : null;
+    return snapPoint(grid,p.x/step,grid.height-p.y/step);
   }
   function render() {
     buttons.forEach((btn,i) => {
@@ -134,48 +190,64 @@ export function mountGrid(target, {question, value, disabled, language, bilingua
       btn.setAttribute('aria-pressed', String(grid.tools[i] === tool));
       const placed = answer[grid.tools[i].id];
       btn.dataset.placed = String(Boolean(placed));
-      btn.title = placed ? describe(placed) : '';
+      btn.title = placed ? describe(grid,placed) : '';
     });
-    undo.disabled = disabled || (!start && !history.length);
+    undo.disabled = disabled || (!pending.length && !history.length);
+    redo.disabled = disabled || !future.length || !!pending.length;
     remove.disabled = disabled || !answer[tool.id];
     const count = Object.keys(answer).length + '/' + buttons.length;
     pick('.grid-actions span').textContent = label('วางแล้ว','Placed') + ' ' + count;
     const svg = gridDrawing(grid, answer, language, bilingual);
-    for (const pos of [start,cursor]) if (pos) svg.append(svgNode('circle', {
+    for (const pos of [...pending,cursor]) if (pos) svg.append(svgNode('circle', {
       cx:pos[0]*step,cy:(grid.height-pos[1])*step,r:12,fill:'none',stroke:'#b54a09','stroke-width':3,
     }));
     board.replaceChildren(svg);
-    const hint = !isLine(tool) ? label('แตะจุดที่จะวาง','Tap a point')
-      : start ? label('เลือกปลายจาก ','Choose the end from ') + coord(start)
+    const n=pointCount(tool);
+    const hint = n===1 ? label('แตะจุดที่จะวาง','Tap a point')
+      : n>2 ? label('แตะจุดที่','Tap point')+' '+(pending.length+1)+'/'+n
+      : pending.length ? label('เลือกปลายจาก ','Choose the end from ') + coord(grid,pending[0])
         : label('แตะต้นแล้วแตะปลาย หรือลากเชื่อมสองจุด','Tap start and end, or drag between dots');
     status.textContent = disabled ? gridText(grid,answer,language) :
-      label(tool.label.th,tool.label.en) + ' · ' + hint + (cursor ? ' · '+coord(cursor) : '');
+      label(tool.label.th,tool.label.en) + ' · ' + hint + (cursor ? ' · '+coord(grid,cursor) : '');
   }
   function save(next, {remember = true, advance = false} = {}) {
     if (!editable()) return;
     if (remember) {
+      future.length=0;
       history.push({answer,tool});
       if (history.length > 100) history.shift();
     }
     answer = next;
     if (advance) tool = nextTool() || tool;
-    start = drag = null;
+    pending=[]; drag=null;
     onChange(answer);
     render();
   }
   function place(pos) {
     if (!editable() || !pos || !validPoint(grid,...pos)) return;
-    if (isLine(tool) && !start) { start = pos; render(); return; }
-    if (start && start[0] === pos[0] && start[1] === pos[1]) { start=null; render(); return; }
-    const next = {...answer,[tool.id]:encodePlacement(tool,start ? [...start,...pos] : pos)};
-    save(next, {advance:true});
+    if (pending.some(p=>p[0]===pos[0] && p[1]===pos[1])) { pending=[]; render(); return; }
+    pending.push(pos);
+    if (pending.length < pointCount(tool)) {render();return;}
+    const coords=pending.flat();
+    if (!validCoords(grid,tool,coords)) {
+      pending=[];render();
+      status.textContent=label('รูปนี้สร้างไม่ได้ ลองเลือกจุดใหม่','Invalid shape. Choose the points again.');
+      return;
+    }
+    save({...answer,[tool.id]:encodePlacement(tool,coords)}, {advance:true});
+  }
+  function restore(from,to) {
+    if (!editable() || !from.length) return;
+    to.push({answer,tool});
+    const prev=from.pop();
+    tool=prev.tool;
+    save(prev.answer,{remember:false});
   }
   undo.onclick = () => {
-    if (!editable()) return;
-    if (start) { start=null; render(); return; }
-    const prev=history.pop();
-    if (prev) { tool=prev.tool; save(prev.answer, {remember:false}); }
+    if (pending.length) { pending.pop(); render(); return; }
+    restore(history,future);
   };
+  redo.onclick=()=>restore(future,history);
   remove.onclick = () => {
     const next={...answer};
     delete next[tool.id];
@@ -195,9 +267,9 @@ export function mountGrid(target, {question, value, disabled, language, bilingua
     svg.querySelector('[data-preview]')?.remove();
     const pos=point(event);
     if (!pos) return;
-    const [x,y]=start || drag.pos;
+    const [x,y]=pending.at(-1) || drag.pos;
     const preview = svgNode('g',{'data-preview':'',stroke:'#ba530a',fill:'none','stroke-width':3});
-    if (isLine(tool)) preview.append(svgNode('line',{x1:x*step,y1:(grid.height-y)*step,
+    if (pointCount(tool)>1) preview.append(svgNode('line',{x1:x*step,y1:(grid.height-y)*step,
       x2:pos[0]*step,y2:(grid.height-pos[1])*step,'stroke-dasharray':'7 4'}));
     preview.append(svgNode('circle',{cx:pos[0]*step,cy:(grid.height-pos[1])*step,r:10}));
     svg.append(preview);
@@ -208,21 +280,27 @@ export function mountGrid(target, {question, value, disabled, language, bilingua
     drag=null;
     board.querySelector('[data-preview]')?.remove();
     if (!pos) return;
-    if (isLine(tool) && !start && (origin[0] !== pos[0] || origin[1] !== pos[1])) start=origin;
+    if (pointCount(tool)===2 && !pending.length && (origin[0] !== pos[0] || origin[1] !== pos[1])) pending=[origin];
     place(pos);
   };
   board.onpointercancel = () => { drag=null; render(); };
   board.onkeydown = event => {
     if (!editable()) return;
     const moves = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};
-    if (event.key === 'Escape') { start = cursor = null; render(); return; }
+    if (event.key === 'Escape') { pending=[]; cursor=null; render(); return; }
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); place(cursor); return; }
+    if (event.key.toLowerCase()==='s' && grid.snaps.length) {
+      event.preventDefault();
+      const choices=grid.snaps.filter(p=>validPoint(grid,...p));
+      cursor=choices[(choices.indexOf(cursor)+1)%choices.length] || null;
+      render();return;
+    }
     if (!Object.hasOwn(moves,event.key)) return;
     event.preventDefault();
     const [dx,dy]=moves[event.key];
     if (!cursor) cursor=grid.targets?.[0] || [0,0];
     else {
-      let [x,y]=cursor;
+      let [x,y]=cursor.map(Math.round);
       x=Math.max(0,Math.min(grid.width,x+dx));
       y=Math.max(0,Math.min(grid.height,y+dy));
       cursor=[x,y];

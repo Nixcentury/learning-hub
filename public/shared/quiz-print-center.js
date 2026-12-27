@@ -1,4 +1,4 @@
-import { gridDrawing } from './quiz-grid-view.js';
+import { gridDrawing } from './quiz-grid-view.js?v=toolbox1';
 // Quiz-only extensions to the shared print pipeline. Never write back to an attempt.
 const fonts = ['Playpen Sans Thai', 'Mali', 'Chotmai', 'Kodchasan', 'Itim',
   'Sriracha', 'Dek Noi', 'Charm', 'Charmonman', 'Srisakdi'];
@@ -154,7 +154,7 @@ export function createQuizPaper({ panel, label, read }) {
         const { grid } = questions.get(id);
         const drawing = kind === 'answer' ? Object.fromEntries(grid.tools.map(t => [t.id,t.answer])) : answer;
         const legend = grid.tools.map((t,i) => (i+1) + '. ' + label(t.label.th,t.label.en)).join(' · ');
-        const figure = gridDrawing(grid, drawing, document.documentElement.lang);
+        const figure = gridDrawing(grid, drawing, document.documentElement.lang, read().bilingual);
         question.querySelector('[data-grid-board]').replaceWith(element('div','quiz-paper-instruction',legend),figure);
       } else if (type === 'drag-drop') {
         dragPaper(question, answer, kind === 'answer', label);

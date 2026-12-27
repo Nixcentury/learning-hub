@@ -1,4 +1,4 @@
-import { gridDrawing, gridText, mountGrid } from "./quiz-grid-view.js";
+import { gridDrawing, gridText, mountGrid } from "./quiz-grid-view.js?v=toolbox1";
 import { placeDragItem, dragAnswerSummary, describeDragAnswer } from "./quiz-drag-model.js";
 
 function fragment(html, lang) {

@@ -182,3 +182,119 @@ test('the displacement authoring sample grades all four published examples', asy
   answers['walk-resultant'] = {resultant:'p-6-4-1-1'};
   assert.equal(gradeHomework(questions,answers).score,3);
 });
+
+test('mirror templates keep surface, pole, centre and paraxial focus on one physical scale', async () => {
+  const {mirrorExample}=await import('../public/shared/quiz-grid-examples.js');
+  const {mirrorGeometry}=await import('../public/shared/quiz-grid-geometry.js');
+  const {snapPoint}=await import('../public/shared/quiz-grid-model.js');
+  const {gradeHomework}=await import('../public/shared/classroom-submission-model.js');
+  const url=new URL('../public/content/samples/quiz-curved-mirror.html',import.meta.url);
+  assert.equal(readFileSync(url,'utf8'),mirrorExample());
+  const validator=createContentValidator({read:async()=>mirrorExample()});
+  await validator.validateFile(fileURLToPath(url));
+  assert.deepEqual(validator.errors,[]);
+  for (const kind of ['concave','convex','plane']) for (const facing of ['left','right']) {
+    for (const radius of [6,9,12,16]) for (const showFocus of [false,true]) {
+      const html=mirrorExample({kind,facing,radius,showFocus,pole:17,height:10,scale:5});
+      const {questions:[q],errors}=readQuizContent(parseHTML(html).document.querySelector('[data-learning-activity-content]'));
+      assert.deepEqual(errors,[]);
+      const m=q.grid.fixed.find(obj=>obj.name==='m');
+      const {points,top,bottom}=mirrorGeometry(m);
+      const [bx,by]=points[1];
+      assert.equal(q.grid.scale,5);
+      assert.deepEqual(snapPoint(q.grid,bx+.02,by-.04),[bx,by]);
+      assert.equal(top[1]-bottom[1],10);
+      if (kind==='plane') {
+        assert.equal(points.F,undefined);
+        assert.equal(bx,points.P[0]);
+      } else {
+        const sign=(kind==='concave')===(facing==='left') ? -1 : 1;
+        assert.equal(points.C[0]-points.P[0],sign*radius);
+        assert.equal(points.F[0]-points.P[0],sign*radius/2);
+        for (const [x,y] of [points[1],top,bottom]) {
+          assert.ok(Math.abs(Math.hypot(x-points.C[0],y-points.C[1])-radius)<.00001);
+        }
+      }
+      const answers=Object.fromEntries(q.grid.tools.map(t=>[t.id,t.answer]));
+      assert.equal(gradeHomework([q],{[q.id]:answers}).score,1);
+      delete answers.incident;
+      assert.ok(isStoredAnswer(q,answers));
+      assert.equal(gradeHomework([q],{[q.id]:answers}).score,0);
+    }
+  }
+  const root=parseHTML(mirrorExample()).document.querySelector('[data-learning-activity-content]');
+  const {questions:[q]}=readQuizContent(root);
+  const right={focus:'p-10-6',incident:'p-2-8-15d83216-8',reflected:'p-15d83216-8-10-6'};
+  assert.ok(isCorrectAnswer(q,right));
+  assert.equal(isCorrectAnswer(q,{...right,reflected:'p-10-6-15d83216-8'}),false);
+  assert.equal(isCorrectAnswer(q,{...right,incident:'p-2-8-16-8'}),false);
+  assert.equal(isStoredAnswer(q,{...right,incident:'p-2-8-15d83215-8'}),false);
+  const mirror=root.querySelector('[data-name="m"]');
+  mirror.dataset.radius='3';
+  assert.match(readQuizContent(root).errors.join(' '),/aperture/);
+  mirror.dataset.radius='10';
+  const updated=readQuizContent(root);
+  assert.deepEqual(updated.errors,[]);
+  assert.equal(updated.questions[0].grid.tools[0].answer,'p-11-6');
+  assert.equal(isCorrectAnswer(updated.questions[0],right),false);
+});
+
+test('grid geometry, anchors, custom snap points and multiple vertices are validated', async () => {
+  const {gridDrawing}=await import('../public/shared/quiz-grid-view.js');
+  const {mirrorExample}=await import('../public/shared/quiz-grid-examples.js');
+  const {encodePlacement}=await import('../public/shared/quiz-grid-model.js');
+  const {document}=parseHTML(mirrorExample());
+  const root=document.querySelector('[data-learning-activity-content]');
+  const board=root.querySelector('[data-grid-board]');
+  board.dataset.gridOrigin='2 1';
+  board.dataset.gridSnaps='3.5 4';
+  const examples={circle:'4 4 5 5',arc:'1 2 3 4 5 2',curve:'1 1 3 4 4 5',triangle:'1 1 2 3 4 4',
+    rectangle:'4 5 2 2',polygon:'1 1 4 1 5 2 1 3',angle:'1 1 2 1 2 3',dashed:'4 4 1 1',dimension:'1 3 5 3'};
+  for (const [kind,at] of Object.entries(examples)) {
+    board.insertAdjacentHTML('beforeend','<li data-grid-tool="'+kind+'" data-kind="'+kind+'" data-vertices="4" data-answer="'+at+'" data-th="รูป" data-en="Shape"></li>');
+  }
+  board.insertAdjacentHTML('beforeend','<li data-grid-tool="fish" data-kind="image" data-answer="3.5 4" data-box="3 2" data-anchor="0.25 1" data-th="ปลา" data-en="Fish"><img src="fish.svg" alt="Fish"></li>');
+  const {questions:[q],errors}=readQuizContent(root);
+  assert.deepEqual(errors,[]);
+  const answers=Object.fromEntries(q.grid.tools.map(t=>[t.id,t.answer]));
+  assert.equal(isCorrectAnswer(q,answers),true);
+  assert.equal(encodePlacement({kind:'rectangle'},[2,5,4,2]),answers.rectangle);
+  assert.equal(isStoredAnswer(q,{arc:'p-1-2-2-2-3-2'}),false);
+  const old=globalThis.document;
+  try {
+    globalThis.document=document;
+    const svg=gridDrawing(q.grid,answers,'en');
+    assert.doesNotMatch(svg.outerHTML,/NaN|Infinity/);
+    const fish=svg.querySelector('image');
+    assert.equal(fish.getAttribute('x'),'110');
+    assert.equal(fish.getAttribute('y'),'240');
+    assert.equal(svg.querySelectorAll('polygon').length,2);
+  } finally {
+    if (old===undefined) delete globalThis.document; else globalThis.document=old;
+  }
+  board.querySelector('[data-kind="image"]').dataset.anchor='1.1 0';
+  assert.match(readQuizContent(root).errors.join(' '),/anchor/);
+});
+
+test('toolbox sampler and apparent depth use the central question and scoring model',async()=>{
+  const {examples,geometryExample}=await import('../public/shared/quiz-grid-examples.js');
+  const {gradeHomework}=await import('../public/shared/classroom-submission-model.js');
+  for (const kind of Object.keys(examples)) {
+    const html=geometryExample(kind);
+    const {questions,errors}=readQuizContent(parseHTML(html).document.querySelector('[data-learning-activity-content]'));
+    assert.deepEqual(errors,[]);
+    const q=questions[0];
+    assert.equal(gradeHomework(questions,{[q.id]:{draw:q.grid.tools[0].answer}}).score,1);
+    assert.equal(gradeHomework(questions,{}).score,0);
+    if (kind==='image') {
+      const url=new URL('../public/content/samples/quiz-grid-fish.html',import.meta.url);
+      assert.equal(readFileSync(url,'utf8'),html);
+      assert.deepEqual(q.grid.tools[0].anchor,[.25,.5]);
+      const accepted=[];
+      for(let x=0;x<=20;x++) for(let y=0;y<=12;y++) {
+        if(isCorrectAnswer(q,{draw:'p-'+x+'-'+y})) accepted.push([x,y]);
+      }
+      assert.deepEqual(accepted,[[8,4]]);
+    }
+  }
+});

@@ -1,4 +1,4 @@
-import { isStoredGridAnswer } from "./quiz-grid-model.js";
+import { isStoredGridAnswer } from "./quiz-grid-model.js?v=toolbox1";
 
 // Answer pieces and slots are identified by stable IDs, never by screen position.
 // This module has no browser, storage, or AI dependencies.

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80">
+  <title>Fish with reference eye at (40, 40)</title>
+  <g stroke="#1c3b50" stroke-width="3" stroke-linejoin="round" fill="#92d5d4">
+    <path d="M55 25 Q71 1 95 10 L86 26 M63 59 Q80 77 95 69 L87 54"/>
+    <path d="M108 40 L151 13 Q140 40 151 67 Z"/>
+    <path d="M10 42 Q49 -9 120 40 Q54 87 10 42Z" fill="#d5f4ef"/>
+    <path d="M51 24 Q70 40 51 57 M69 41 L92 35 L85 47 Z"/>
+  </g>
+  <circle cx="40" cy="40" r="8" fill="white" stroke="#1c3b50" stroke-width="2"/>
+  <circle cx="40" cy="40" r="4.5" fill="#132c40"/>
+</svg>

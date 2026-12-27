@@ -1,6 +1,6 @@
 .quiz-grid-figure {
   display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto;
-  overflow: visible; font-variant-numeric: tabular-nums;
+  overflow: hidden; font-variant-numeric: tabular-nums;
 }
 .quiz-grid { min-width: 0; max-width: 100%; color: #192b3b; }
 .quiz-options:has(.quiz-grid) { grid-template-columns: minmax(0,1fr); }

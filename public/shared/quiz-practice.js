@@ -1,4 +1,4 @@
-export { createQuizPaper } from './quiz-print-center.js?v=grid-1';
+export { createQuizPaper } from './quiz-print-center.js?v=toolbox1';
 // Optional practice aids. No answer keys, scores or deadlines are sent to the grader.
 export function emptyPractice() {
   return { clocks: {}, confirmed: [], history: [] };

@@ -2,8 +2,8 @@
  * HTML uses this now; a future Excel importer must produce the same records.
  * Keep canonical question IDs unchanged when grouping by exam or topic.
  */
-import { validateGrid } from "./quiz-grid-model.js";
-import { validateDragQuestion, isStoredDragAnswer, dragAnswerSummary } from "./quiz-drag-model.js?v=grid-1";
+import { validateGrid } from "./quiz-grid-model.js?v=toolbox1";
+import { validateDragQuestion, isStoredDragAnswer, dragAnswerSummary } from "./quiz-drag-model.js?v=toolbox1";
 export const QUESTION_MODEL_VERSION = 1;
 export const MAX_ANSWER_LENGTH = 160;
 const stableId = /^[a-z][a-z0-9-]*$/;

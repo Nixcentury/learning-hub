@@ -1,4 +1,4 @@
-import { gridDrawing } from './quiz-grid-view.js';
+import { gridDrawing } from './quiz-grid-view.js?v=toolbox1';
 // Quiz-only extensions to the shared print pipeline. Never write back to an attempt.
 const fonts = ['Playpen Sans Thai', 'Mali', 'Chotmai', 'Kodchasan', 'Itim',
   'Sriracha', 'Dek Noi', 'Charm', 'Charmonman', 'Srisakdi'];

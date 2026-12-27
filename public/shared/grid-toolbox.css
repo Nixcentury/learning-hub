@@ -1,0 +1,43 @@
+* { box-sizing:border-box }
+body { margin:0; background:#f1f5f7; color:#15324b; font:16px/1.55 system-ui,sans-serif }
+main { max-width:1270px; margin:auto; padding:18px 3vw 44px }
+header,nav,.actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+header { justify-content:space-between; margin-bottom:20px }
+small { color:#0d6971; font-weight:700; letter-spacing:.08em }
+h1,h2,p { margin:0 }
+h2 { font-size:1.12rem; margin-bottom:12px }
+a { color:#0a586d; text-underline-offset:4px }
+.layout { display:grid; grid-template-columns:268px minmax(0,1fr); gap:20px; align-items:start }
+form,section:not(.quiz-grid) { background:white; border:1px solid #d4e0e7; padding:20px; border-radius:16px; min-width:0 }
+label { display:block; margin:10px 0; font-size:.94rem; font-weight:550 }
+input,button,select { font:inherit; color:inherit; accent-color:#0c6873 }
+button,select { cursor:pointer; border:1px solid #b5c9d4; border-radius:8px; padding:7px 11px; background:white; min-height:42px }
+label select,input[type=range],textarea { display:block; width:100%; margin:3px 0 }
+input[type=checkbox] { width:18px; height:18px; vertical-align:middle }
+input[type=range] { height:26px }
+label output { float:right; color:#0d6971; font-variant-numeric:tabular-nums }
+label:has(:disabled) { display:none }
+nav { margin-bottom:18px }
+nav select,#print { margin-left:auto }
+button[aria-pressed=true],#check,#copy { background:#075e68; color:white; border-color:#075e68 }
+.actions { margin:16px 0 }
+#score { font-weight:700 }
+aside { margin-top:12px; padding:10px 14px; background:#edf6f7; color:#124e54; border-radius:10px; font-size:.94rem }
+details { border-top:1px solid #dde6ee; margin-top:18px; padding-top:12px }
+summary { cursor:pointer; font-weight:bold }
+textarea { resize:vertical; border:1px solid #b5c9d4; padding:10px; border-radius:6px }
+@media(max-width:850px) {
+  .layout { grid-template-columns:minmax(0,1fr) }
+  form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px }
+  form h2 { grid-column:1/-1 }
+  label { margin:0 }
+  nav select { margin-left:0 }
+  form,section:not(.quiz-grid) { padding:12px }
+}
+@media print {
+  @page { size:A4; margin:15mm }
+  body { background:white; color:black }
+  header,form,nav,aside,details,.actions,.grid-tools,.grid-status,.grid-actions { display:none }
+  main,section:not(.quiz-grid),.layout,.grid-scroll { display:block; padding:0; border:0 }
+  .grid-pad { min-width:0!important }
+}

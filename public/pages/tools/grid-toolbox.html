@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid Toolbox · Learning Hub</title>
+  <link rel="stylesheet" href="../../shared/quiz-grid.css?v=toolbox1">
+  <link rel="stylesheet" href="../../shared/grid-toolbox.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div><small>LEARNING HUB　/　PHYSICS</small><h1>Grid Toolbox</h1></div>
+      <a href="quiz-player.html?content=../../content/samples/quiz-curved-mirror.html">เปิดโจทย์ตัวอย่างใน Quiz ↗</a>
+    </header>
+    <div class="layout">
+      <form id="settings">
+        <h2>ตั้งค่ากระจก</h2>
+        <label>ชนิดกระจก<select name="kind"><option value="concave">กระจกเว้า · Concave</option><option value="convex">กระจกนูน · Convex</option><option value="plane">กระจกราบ · Plane</option></select></label>
+        <label>ผิวสะท้อนหันไปทาง<select name="facing"><option value="left">ซ้าย</option><option value="right">ขวา</option></select></label>
+        <label>สเกลต่อช่อง<select name="scale"><option value="1">1 cm</option><option value="2">2 cm</option><option value="5">5 cm</option></select></label>
+        <label>พื้นกระดาน<select name="style"><option value="both">จุดและเส้นตาราง</option><option value="dots">จุด</option><option value="lines">เส้นตาราง</option><option value="blank">พื้นว่าง</option></select></label>
+        <label>รัศมี R <output id="value-radius"></output><input name="radius" type="range" min="6" max="16" step="2" value="12"></label>
+        <label>ความสูง <output id="value-height"></output><input name="height" type="range" min="4" max="10" step="2" value="8"></label>
+        <label>ตำแหน่ง P <output id="position"></output><input name="pole" type="range" min="13" max="17" value="16"></label>
+        <label>ความสูง A จากแกน <output id="value-offset"></output><input name="offset" type="range" min="1" max="2" value="2"></label>
+        <label><input name="axis" type="checkbox" checked> แสดงแกนหลัก</label>
+        <label><input name="showCenter" type="checkbox" checked> แสดงจุด C</label>
+        <label><input name="showFocus" type="checkbox"> ให้จุด F มาในโจทย์</label>
+        <button type="reset">คืนค่าเริ่มต้น</button>
+      </form>
+      <section>
+        <nav><button data-mode="try">ลองทำ</button><button data-mode="blank">ใบงาน</button><button data-mode="key">เฉลย</button>
+        <select id="lang" aria-label="ภาษาของโจทย์"><option value="th">ไทย</option><option value="en">English</option><option value="both">ไทย + EN</option></select></nav>
+        <h2 id="prompt"></h2>
+        <div id="board"></div>
+        <div class="actions"><button id="check">ตรวจคำตอบ</button><output id="score" aria-live="polite"></output><button id="print">พิมพ์</button></div>
+        <p id="solution"></p>
+        <aside id="info"></aside>
+        <details>
+          <summary>โค้ดสำหรับ Quiz กลาง</summary>
+          <p>เปลี่ยน data-activity-id ให้ไม่ซ้ำกับชุดอื่นก่อนนำไปใช้ การปรับกระจกจะเริ่มการลองทำใหม่</p>
+          <textarea id="source" rows="8" readonly aria-label="Quiz HTML"></textarea>
+          <button id="copy">คัดลอก HTML</button>
+        </details>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="../../shared/grid-toolbox.js"></script>
+</body>
+</html>

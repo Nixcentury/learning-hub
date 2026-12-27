@@ -453,7 +453,8 @@ try {
   await mode('both');
   const pad = page.locator('.grid-pad');
   const gridPoint = async (x,y) => pad.evaluate((node,[x,y]) => {
-    const point = new DOMPoint(x*40,(9-y)*40).matrixTransform(node.querySelector('svg').getScreenCTM());
+    const svg=node.querySelector('svg');
+    const point = new DOMPoint(x*40,svg.viewBox.baseVal.height-84-y*40).matrixTransform(svg.getScreenCTM());
     return [point.x,point.y];
   },[x,y]);
   const plot = async (x,y) => {
@@ -521,6 +522,63 @@ try {
   await page.waitForSelector('.quiz-results');
   assert.equal((await state()).latestScore.score,1);
   console.log('PASS grid TH/EN, touch, drag, undo, resume, paper, directed rays, all-or-nothing grading');
+  await page.goto(origin+prefix+'pages/tools/grid-toolbox.html');
+  const previewMirror=page.locator('#board [data-mirror]');
+  await previewMirror.waitFor();
+  const initial=await previewMirror.getAttribute('d');
+  await page.locator('[name="radius"]').press('ArrowLeft');
+  assert.notEqual(await previewMirror.getAttribute('d'),initial);
+  await page.selectOption('[name="kind"]','convex');
+  assert.equal(await previewMirror.getAttribute('data-mirror'),'convex');
+  await page.selectOption('[name="facing"]','right');
+  await page.click('[data-mode="key"]');
+  assert.match(await page.locator('#source').inputValue(),/data-kind="dashed"/);
+  await page.selectOption('[name="kind"]','plane');
+  assert.equal(await previewMirror.getAttribute('data-mirror'),'plane');
+  await page.click('button[type="reset"]');
+  await page.waitForSelector('#board [data-mirror="concave"]');
+  await page.setViewportSize({width:1280,height:1024});
+  await page.screenshot({path:resolve(output,'quiz-variant-toolbox.png'),fullPage:true});
+  await page.setViewportSize({width:820,height:1180});
+  await page.goto(url('samples/quiz-curved-mirror.html'));
+  await page.waitForSelector('.grid-pad [data-mirror]');
+  await mode('both');
+  const curved=async()=>(await state()).answers['mirror-path'];
+  await plot(10,6);
+  await draw(2,8,15.83216,8);
+  await page.click('[data-grid-undo]');
+  assert.deepEqual(await curved(),{focus:'p-10-6'});
+  await page.click('[data-grid-redo]');
+  await page.evaluate(()=>LearningHubQuiz.flushLocal());
+  await page.reload();
+  await page.waitForSelector('.grid-pad svg');
+  assert.deepEqual(await curved(),{focus:'p-10-6',incident:'p-2-8-15d83216-8'});
+  await page.click('[data-open-print]');
+  for (const [kind,count] of [['worksheet',0],['continue',1],['answer',2]]) {
+    await buildPaper(kind);
+    assert.equal(await paper.locator('path[data-mirror]').count(),1);
+    assert.equal(await paper.locator('.quiz-grid-figure path:not([data-mirror])').count(),count);
+    if (kind!=='answer') assert.equal(await paper.locator('[data-grid-tool],[data-answer],[data-question-solution]').count(),0);
+    assert.equal((await capture('curved-'+kind)).length,1);
+    await restorePaper();
+  }
+  await page.click('[data-print-dialog-close]');
+  await page.setViewportSize({width:390,height:844});
+  await plot(10,6);
+  await plot(15.83216,8);
+  await page.click('[data-next-button]');
+  await page.waitForSelector('[data-navigation-dialog][open]');
+  assert.ok(await page.isHidden('[data-navigation-confirm]'));
+  await page.click('[data-navigation-back]');
+  await page.click('[data-grid-pick="reflected"]');
+  await plot(15.83216,8);
+  await plot(10,6);
+  assert.equal((await curved()).reflected,'p-15d83216-8-10-6');
+  await page.locator('.quiz-grid').screenshot({path:resolve(output,'quiz-variant-curved-mobile.png')});
+  await page.click('[data-submit-all]');
+  await page.waitForSelector('.quiz-results');
+  assert.equal((await state()).latestScore.score,1);
+  console.log('PASS toolbox controls, curved snap points, redo, resume, print, reverse and score');
   assert.deepEqual(errors, []);
   console.log('PASS bilingual quiz and print, study, timer, confirmation, reload, scoring and retry');
 } finally {

@@ -61,7 +61,8 @@ function identify(clone, label) {
 
 export function createQuizPaper({ panel, label, read }) {
   const pick = selector => panel.querySelector(selector);
-  const gridSettings = gridPaperOptions(pick('[data-grid-options]'), label);
+  const gridHost = panel?.querySelector('[data-grid-options]');
+  const gridSettings = gridHost && gridPaperOptions(gridHost, label);
   const ink = id => read().manager?.state.entries[id]?.notebook?.strokeCount > 0;
   const allowed = kind => Object.hasOwn(formats, kind) &&
     (kind !== 'reviewed' || read().graded) && (kind !== 'notebook' || read().questions.some(q => ink(q.id)));
@@ -126,7 +127,7 @@ export function createQuizPaper({ panel, label, read }) {
     const selected = new Set(ids);
     const items = read().questions.filter(q => selected.has(q.id));
     const grids = items.filter(q => q.grid).map(q => q.grid);
-    gridSettings.update(onlyInk ? [] : grids);
+    gridSettings?.update(onlyInk ? [] : grids);
     pick('[data-print-workspace]').parentElement.hidden =
       !['worksheet','continue'].includes(kind) || (grids.length>0 && grids.length===items.length);
     pick('[data-print-mode="notebook"]').disabled = !count;
@@ -163,7 +164,7 @@ export function createQuizPaper({ panel, label, read }) {
         const drawing = kind === 'answer' ? Object.fromEntries(grid.tools.map(t => [t.id,t.answer])) : answer;
         const legend = grid.tools.map((t,i) => (i+1) + '. ' + label(t.label.th,t.label.en)).join(' · ');
         const figure = gridDrawing(grid, drawing, document.documentElement.lang, read().bilingual);
-        const options = gridSettings.options();
+        const options = gridSettings?.options() ?? {size:'fit', mono:false};
         const tiles = paperBoards(figure,grid,options,label,printIndex);
         question.classList.toggle('grid-paper-split',tiles.length>1);
         question.classList.toggle('grid-paper-compact',options.size==='compact');

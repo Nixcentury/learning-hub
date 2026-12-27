@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-4-understanding",
+    "revision": "2026-12-27-1",
+    "sha256": "ac242def2bccb595b6b71c0182d15b5ba225bbe046441f5841378f9244c88642"
+  },
+  "title": {
+    "th": "คำถามตรวจสอบความเข้าใจ 6.4 · การอนุรักษ์โมเมนตัม",
+    "en": "6.4 Check Your Understanding · Conservation of Momentum"
+  },
+  "prerequisites": {
+    "th": "ทบทวนโมเมนตัม การดล และกฎการเคลื่อนที่ข้อที่สามของนิวตัน",
+    "en": "Review momentum, impulse and Newton’s third law."
+  },
+  "goal": {
+    "th": "บอกเงื่อนไขที่ทำให้โมเมนตัมรวมคงตัวและเขียนสมการของระบบได้",
+    "en": "State when total momentum is conserved and write the equation for a system."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "ขอบเขตของระบบ",
+        "en": "Choosing the system"
+      },
+      "summary": {
+        "th": "ระบุวัตถุในระบบ\nแยกแรงภายในออกจากแรงภายนอก",
+        "en": "Identify the objects in the system.\nDistinguish internal from external forces."
+      },
+      "story": {
+        "th": "เมื่อรถทดลองสองคันชนกัน รถแต่ละคันอาจเปลี่ยนความเร็ว",
+        "en": "When two trolleys collide, each may change velocity."
+      },
+      "action": {
+        "th": "วาดกรอบล้อมรถทั้งสองคัน แล้วพิจารณาว่าแรงใดมาจากภายนอกกรอบ",
+        "en": "Draw a boundary around both trolleys. Identify the forces exerted from outside it."
+      },
+      "after": {
+        "th": "อธิบายว่าทำไมโมเมนตัมของรถคันหนึ่งจึงเปลี่ยนได้แม้โมเมนตัมรวมคงตัว",
+        "en": "Explain how one trolley’s momentum can change while total momentum stays constant."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้าเลือกเฉพาะรถคันแรกเป็นระบบ แรงจากรถคันที่สองเป็นแรงชนิดใด",
+          "en": "If only the first trolley is the system, how is the force from the second classified?"
+        },
+        "answer": {
+          "th": "เป็นแรงภายนอก เพราะรถคันที่สองอยู่นอกระบบ",
+          "en": "It is external because the second trolley lies outside the system."
+        }
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "สมการของระบบ",
+        "en": "The system equation"
+      },
+      "summary": {
+        "th": "เขียนโมเมนตัมก่อนและหลัง\nรวมเวกเตอร์ของวัตถุทุกชิ้น",
+        "en": "Write the initial and final momenta.\nAdd the vectors for all objects."
+      },
+      "story": {
+        "th": "วัตถุสองชิ้นที่เคลื่อนที่สวนกันอาจมีโมเมนตัมรวมน้อยมาก",
+        "en": "Two oppositely moving objects can have very little total momentum."
+      },
+      "action": {
+        "th": "เลือกทิศบวก แล้วเขียนผลรวมโมเมนตัมทั้งสองเวลาโดยใช้ทิศบวกเดิม",
+        "en": "Choose a positive direction and keep it for both sums."
+      },
+      "after": {
+        "th": "ตรวจว่ารวมวัตถุชุดเดียวกันทั้งสองข้าง",
+        "en": "Check that both sums refer to the same objects."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "โมเมนตัมรวมคงตัวจำเป็นต้องมีค่าเป็นศูนย์หรือไม่",
+          "en": "Must conserved momentum be zero?"
+        },
+        "answer": {
+          "th": "ไม่ ค่าคงตัวขึ้นอยู่กับโมเมนตัมรวมเริ่มต้น",
+          "en": "No. Its value depends on the initial total momentum."
+        }
+      }
+    }
+  ],
+  "finish": {
+    "th": "อธิบายกฎด้วยคำพูดแล้วเขียนสมการให้สอดคล้องกัน",
+    "en": "State the law in words and write a matching equation."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "ปริมาณใดบอกการเปลี่ยนโมเมนตัมรวมของระบบ",
+      "en": "What gives the change in total momentum?"
+    },
+    "answer": {
+      "th": "การดลลัพธ์จากแรงภายนอก",
+      "en": "The net external impulse."
+    }
+  }
+}

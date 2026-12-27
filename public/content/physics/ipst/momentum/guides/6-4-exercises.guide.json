@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-4-exercises",
+    "revision": "2026-12-27-1",
+    "sha256": "8c9a3ad1b2c5ffee82b2a7f2f2046061cb766e30e1a5ac9e09454176168b73ab"
+  },
+  "title": {
+    "th": "แบบฝึกหัด 6.4 · การอนุรักษ์โมเมนตัม",
+    "en": "6.4 Exercises · Conservation of Momentum"
+  },
+  "prerequisites": {
+    "th": "ทบทวนการกำหนดทิศบวกและการคำนวณโมเมนตัมในหนึ่งมิติ",
+    "en": "Review signed velocities and momentum in one dimension."
+  },
+  "goal": {
+    "th": "หาขนาดและทิศทางของความเร็วหลังชนหรือหลังดีดตัวแยกจากกัน",
+    "en": "Determine speed and direction after a collision or separation."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "ชนแล้วติดกัน",
+        "en": "Sticking together"
+      },
+      "summary": {
+        "th": "เขียนโมเมนตัมก่อนชนแยกแต่ละชิ้น\nใช้ความเร็วร่วมหลังชน",
+        "en": "Write each initial momentum.\nUse one common final velocity."
+      },
+      "story": {
+        "th": "เมื่อวัตถุติดกัน ระยะห่างระหว่างวัตถุทั้งสองไม่เปลี่ยน",
+        "en": "Once the objects stick together their separation stays fixed."
+      },
+      "action": {
+        "th": "เขียนมวลและความเร็วก่อนชนของแต่ละชิ้น แล้วรวมมวลที่เคลื่อนที่ไปด้วยกันหลังชน",
+        "en": "List each mass and initial velocity, then combine the masses moving together after impact."
+      },
+      "after": {
+        "th": "ตรวจว่าอัตราเร็วหลังชนอยู่ระหว่างอัตราเร็วเริ่มต้นทั้งสองในข้อนี้",
+        "en": "Check that the final speed in this case lies between the two initial speeds."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "วัตถุที่อยู่นิ่งมีโมเมนตัมเท่าใด",
+          "en": "What is the momentum of a stationary object?"
+        },
+        "answer": {
+          "th": "ศูนย์ เพราะความเร็วเป็นศูนย์",
+          "en": "Zero, because its velocity is zero."
+        }
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "การดีดตัวแยกจากกัน",
+        "en": "Separation"
+      },
+      "summary": {
+        "th": "เปรียบเทียบสภาพเริ่มต้นของทั้งสองข้อ\nแยกเครื่องหมายบอกทิศออกจากขนาด",
+        "en": "Compare the two initial states.\nDistinguish direction from magnitude."
+      },
+      "story": {
+        "th": "ก่อนแยกตัว มวลที่อัดสปริงไว้อยู่นิ่ง แต่เมล็ดพืชกำลังตก",
+        "en": "The blocks start at rest, whereas the seed is already falling."
+      },
+      "action": {
+        "th": "วาดลูกศรก่อนและหลังแยกตัว ใส่มวลและความเร็วพร้อมเครื่องหมาย แล้วจัดสมการหาค่าที่ไม่ทราบ",
+        "en": "Sketch both states. Label masses and signed velocities, then isolate the unknown."
+      },
+      "after": {
+        "th": "แทนค่ากลับเพื่อตรวจโมเมนตัมรวมทั้งสองเวลา",
+        "en": "Substitute the result to check both momentum totals."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เมื่อใดที่โมเมนตัมของสองส่วนหลังแยกตัวจะมีขนาดเท่ากันและทิศตรงข้าม",
+          "en": "When are the two final momenta equal and opposite?"
+        },
+        "answer": {
+          "th": "เมื่อโมเมนตัมรวมหลังแยกตัวเป็นศูนย์",
+          "en": "When the total final momentum is zero."
+        }
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตอบขนาดพร้อมทิศและตรวจหน่วยของความเร็ว",
+    "en": "State speed and direction and check the units."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "ทำไมจึงใช้กฎการอนุรักษ์โมเมนตัมกับเมล็ดที่ตกได้ในช่วงแยกตัว",
+      "en": "Why can momentum conservation be used as the falling seed splits?"
+    },
+    "answer": {
+      "th": "ช่วงแยกตัวสั้นมากจนละการดลจากน้ำหนักได้",
+      "en": "The separation is so brief that the gravitational impulse is negligible."
+    }
+  }
+}

@@ -160,3 +160,25 @@ test("grid segment endpoints commute but vectors are directed, including in mixe
   assert.equal(isCorrectAnswer(q,{side:values[0],force:values[1]}),false);
   assert.equal(isCorrectAnswer(q,{side:values[0],force:'p-3-4-2-1'}),true);
 });
+
+test('the displacement authoring sample grades all four published examples', async () => {
+  const {gradeHomework} = await import('../public/shared/classroom-submission-model.js');
+  const url = new URL('../public/content/samples/quiz-four-types.html', import.meta.url);
+  const source = readFileSync(url, 'utf8');
+  const root = parseHTML(source).document.querySelector('[data-learning-activity-content]');
+  const {questions, errors} = readQuizContent(root);
+  assert.deepEqual(errors, []);
+  const validator = createContentValidator({read:async () => source});
+  await validator.validateFile(fileURLToPath(url));
+  assert.deepEqual(validator.errors, []);
+  assert.deepEqual(questions.map(q=>q.type), ['choice','number','drag-drop','grid']);
+  const answers = {
+    'walk-direction':'west',
+    'walk-length':'10/2',
+    'walk-quantities':{distance:'eight', magnitude:'four'},
+    'walk-resultant':{resultant:'p-1-1-6-4'},
+  };
+  assert.equal(gradeHomework(questions,answers).score,4);
+  answers['walk-resultant'] = {resultant:'p-6-4-1-1'};
+  assert.equal(gradeHomework(questions,answers).score,3);
+});

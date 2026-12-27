@@ -1,5 +1,11 @@
 งาน: สร้างไฟล์เนื้อหา Quiz ใหม่สำหรับ Learning Hub โดยใช้ Quiz Engine กลางที่มีอยู่แล้ว
 
+อ่าน docs/quiz/AUTHORING.md เลือกแม่แบบตามทักษะ ดูตัวอย่างทั้ง 4 แบบใน public/content/samples/quiz-four-types.html
+- choice และ number ใช้คำแนะนำด้านล่าง
+- drag-drop อ่าน quiz-drag-ai-prompt.txt และ quiz-drag-template.html
+- grid อ่าน quiz-grid-ai-prompt.txt และ quiz-grid-template.html
+- ถ้าผสมหลายชนิดให้ใช้ data-quiz-mode="mixed" และคง data-question-type ตามชนิดจริงของแต่ละข้อ
+
 ไฟล์แม่แบบ:
 LEARNING HUB/public/content/templates/quiz-template.html
 

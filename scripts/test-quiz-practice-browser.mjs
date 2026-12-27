@@ -437,6 +437,17 @@ try {
   await restorePaper();
   console.log('PASS partial drag, distractors, key, multipage A4 identity and first-page score');
   await page.setViewportSize({width:820,height:1180});
+  await page.goto(url('samples/quiz-four-types.html'));
+  await page.waitForSelector('[data-open-print]');
+  await mode('both');
+  await page.click('[data-open-print]');
+  await buildPaper('worksheet');
+  assert.equal(await paper.locator('[data-question]').count(),4);
+  assert.equal(await paper.locator('.quiz-grid-figure path').count(),2);
+  assert.equal(await paper.locator('[data-question-solution], [data-answer]').count(),0);
+  await capture('mixed-four');
+  await restorePaper();
+  console.log('PASS four-type authoring sample on bilingual A4');
   await page.goto(url('templates/quiz-grid-template.html'));
   await page.waitForSelector('.grid-pad svg');
   await mode('both');
@@ -485,7 +496,7 @@ try {
   }
   await page.click('[data-print-dialog-close]');
   await mode('both');
-  await page.click('[data-grid-pick="reflected"]');
+  assert.equal(await page.getAttribute('[data-grid-pick="reflected"]','aria-pressed'),'true');
   await plot(8,4);
   await plot(14,6);
   await page.click('[data-next-button]');

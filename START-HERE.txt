@@ -14,7 +14,11 @@ Repository: https://github.com/Nixcentury/learning-hub
 --------------
 ชื่อบท: public/pages/<วิชา>.html
 เรื่องย่อย/รายการเครื่องมือ/โจทย์: public/content/<วิชา>/
-แม่แบบข้อกา+เติมคำตอบ: public/content/templates/quiz-template.html
+คู่มือสร้าง Quiz ทั้ง 4 แบบและวิธีตรวจคำตอบ: docs/quiz/AUTHORING.md
+ตัวอย่างครบ 4 แบบอย่างละข้อ: public/content/samples/quiz-four-types.html
+แม่แบบข้อกา: public/content/templates/quiz-template.html
+ตัวอย่างข้อเติมตัวเลข: public/content/samples/numeric-input-demo.html
+แม่แบบกระดานจุดและพรอมป์ AI: public/content/templates/quiz-grid-template.html และ quiz-grid-ai-prompt.txt
 แม่แบบลากวาง: public/content/templates/quiz-drag-template.html
 พรอมป์สำหรับ AI: public/content/templates/quiz-ai-prompt.txt และ quiz-drag-ai-prompt.txt
 จอวิดีโอ YouTube กลางและปุ่มเรียกจากบทเรียน/Quiz/Simulation: VIDEO-PLAYER-START-HERE.md

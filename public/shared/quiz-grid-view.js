@@ -90,7 +90,9 @@ export function gridDrawing(grid, answer, lang, both = false) {
 export function mountGrid(target, {question, value, disabled, language, bilingual, onChange, canEdit}) {
   const grid = question.grid;
   const label = pair(language,bilingual);
-  let answer = {...value}, tool = grid.tools[0], start = null, drag = null, cursor = null;
+  let answer = {...value}, start = null, drag = null, cursor = null;
+  const nextTool = () => grid.tools.find(obj => !answer[obj.id]);
+  let tool = nextTool() || grid.tools[0];
   const history = [];
   const root = document.createElement('section');
   root.className = 'quiz-grid';
@@ -149,13 +151,14 @@ export function mountGrid(target, {question, value, disabled, language, bilingua
     status.textContent = disabled ? gridText(grid,answer,language) :
       label(tool.label.th,tool.label.en) + ' · ' + hint + (cursor ? ' · '+coord(cursor) : '');
   }
-  function save(next, remember = true) {
+  function save(next, {remember = true, advance = false} = {}) {
     if (!editable()) return;
     if (remember) {
       history.push({answer,tool});
       if (history.length > 100) history.shift();
     }
     answer = next;
+    if (advance) tool = nextTool() || tool;
     start = drag = null;
     onChange(answer);
     render();
@@ -165,15 +168,13 @@ export function mountGrid(target, {question, value, disabled, language, bilingua
     if (isLine(tool) && !start) { start = pos; render(); return; }
     if (start && start[0] === pos[0] && start[1] === pos[1]) { start=null; render(); return; }
     const next = {...answer,[tool.id]:encodePlacement(tool,start ? [...start,...pos] : pos)};
-    save(next);
-    tool = grid.tools.find(obj => !answer[obj.id]) || tool;
-    render();
+    save(next, {advance:true});
   }
   undo.onclick = () => {
     if (!editable()) return;
     if (start) { start=null; render(); return; }
     const prev=history.pop();
-    if (prev) { tool=prev.tool; save(prev.answer,false); }
+    if (prev) { tool=prev.tool; save(prev.answer, {remember:false}); }
   };
   remove.onclick = () => {
     const next={...answer};

@@ -81,15 +81,11 @@ learning-hub/
 
 ## การเพิ่ม Quiz หรือแบบฝึกหัดใหม่
 
-ไฟล์เนื้อหาใหม่ไม่สร้างหน้าเว็บทั้งระบบ ให้คัดลอก `templates/activity-content-template.html` แล้วแก้เฉพาะสรุป โจทย์ ตัวเลือก คำตอบ และข้อความสองภาษา จากนั้นวางใต้ `public/content/<subject>/`
+อ่าน [คู่มือสร้าง Quiz กลาง 4 แบบ](docs/quiz/AUTHORING.md) แล้วคัดลอก [ตัวอย่างข้อกา เติมตัวเลข ลากวาง และวาดเวกเตอร์](public/content/samples/quiz-four-types.html) หรือ [แม่แบบกระจกเว้า](public/content/templates/quiz-grid-template.html)
 
-ไฟล์เนื้อหาห้ามมี CSS, JavaScript, Firebase, ปุ่ม, ช่องกรอก หรือคำสั่งปริ้นของตัวเอง Activity Core จะสร้างช่องตอบและหน้าตา ส่วน Print Core จะจัดกระดาษ A4 ให้เหมือนกันทุกชุด
+วางไฟล์เนื้อหาใต้ `public/content/<subject>/` ใช้รหัสชุดใหม่และเปิดผ่าน `pages/tools/quiz-player.html?content=../../content/<subject>/<file>.html` ระบบกลางจัดการภาษา การตอบ คะแนนและการพิมพ์ A4 อ่าน [โครงสร้างข้อมูล](QUESTION-MODEL-V1.md) และ [การพิมพ์กับสื่อเสริม](docs/quiz/PRACTICE-AND-BILINGUAL-PRINT.md) เพิ่มเติม
 
-หน้า Preview หลังบ้านมีตัวเลือกข้อและปุ่มกลาง 3 แบบ: พิมพ์สรุป, ปริ้นโจทย์เปล่า และปริ้นเฉลย โดยไฟล์เนื้อหาใส่วิธีทำสองภาษาไว้ใน `data-question-solution` ได้ ปุ่มเฉลยไม่ใช่เครื่องมือในหน้าสำหรับนักเรียน
-
-พรีวิวไฟล์ใดก็ได้ด้วย `pages/tools/activity-preview.html?content=<โฟลเดอร์>/<ชื่อไฟล์>.html` โดย `<โฟลเดอร์>/<ชื่อไฟล์>.html` คือที่อยู่ต่อจาก `public/content/` จึงไม่ต้องแก้ไฟล์ Activity Core หรือ Print Core
-
-รายละเอียดสัญญาและตัวอย่างอยู่ใน [`ACTIVITY-CONTENT-V1.md`](ACTIVITY-CONTENT-V1.md)
+เอกสาร [Activity Content V1](ACTIVITY-CONTENT-V1.md) อธิบายหน้า Activity Preview รุ่นเดิม
 
 ## การเรียกตัวกันหน้าต่าง Copy จาก Quiz
 

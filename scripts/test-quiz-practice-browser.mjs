@@ -313,10 +313,14 @@ try {
   // Local-only test attempt. Write in a real notebook, then reload from storage.
   await page.goto('about:blank');
   const url = name => origin + prefix + 'pages/tools/quiz-player.html?content=../../content/' + name;
+  // Clear guest progress on an inert same-origin page. The player saves on unload.
+  await page.goto(origin + prefix + 'content/templates/quiz-template.html');
+  await page.evaluate(() => {
+    localStorage.removeItem('learning-hub-quiz:v1:guest:quiz-template-test-v1');
+    localStorage.setItem('learning-hub-quiz:v1:guest:physics-ipst-equilibrium-4-1-visual-review',
+      JSON.stringify({version:2, answers:{'ruler-cm-distance':'32.5'}}));
+  });
   await page.goto(url('templates/quiz-template.html'));
-  await page.waitForSelector('[data-confirm-answer]');
-  await page.evaluate(() => localStorage.removeItem('learning-hub-quiz:v1:guest:quiz-template-test-v1'));
-  await page.reload();
   await page.waitForSelector('[data-reasoning-input]');
   await mode('both');
   await page.locator('.quiz-option').first().click();
@@ -343,6 +347,13 @@ try {
   await page.selectOption('[data-progress-filter]', 'unfinished');
   assert.deepEqual(await ids(), ['q2']);
   await page.click('[data-print-select-all]');
+  await page.evaluate(async () => {
+    for (const option of document.querySelectorAll('[data-response-font] option')) {
+      if (!option.value) continue;
+      const faces = await document.fonts.load('14pt lh-' + option.value);
+      if (!faces.length || faces[0].status !== 'loaded') throw Error('Font unavailable ' + option.value);
+    }
+  });
   assert.equal(await page.locator('[data-response-font] option').count(), 11);
   await page.selectOption('[data-response-font]', 'mali');
   await page.screenshot({path:resolve(output,'quiz-variant-work-picker.png')});
@@ -406,6 +417,14 @@ try {
     }
     await restorePaper();
   }
+  await page.evaluate(() => LearningHubPrint.selectQuestions(id => id === 'ruler-cm-distance'));
+  await buildPaper('work');
+  assert.match(await paper.locator('.quiz-paper-answer').innerText(), /32[.]5 cm/);
+  await restorePaper();
+  await buildPaper('worksheet');
+  assert.match(await paper.locator('.quiz-paper-workspace-caption').innerText(), /____ cm/);
+  assert.equal(await paper.locator('.quiz-paper-response').count(), 0);
+  await restorePaper();
   console.log('PASS partial drag, distractors, key, multipage A4 identity and first-page score');
   assert.deepEqual(errors, []);
   console.log('PASS bilingual quiz and print, study, timer, confirmation, reload, scoring and retry');

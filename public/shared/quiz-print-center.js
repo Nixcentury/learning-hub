@@ -82,7 +82,15 @@ export function createQuizPaper({ panel, label, read }) {
     pick('[data-include-reasoning]').parentElement.hidden = !manager;
     pick('[data-include-ink]').parentElement.hidden = !manager;
     pick('[data-print-local-note]').hidden = !manager || !personal;
-    pick('[data-print-result-note]').hidden = kind !== 'reviewed';
+    const evidence = document.querySelector('[data-export-evidence]');
+    const download = pick('[data-print-evidence]');
+    download.hidden = !graded || !evidence || kind !== 'reviewed';
+    download.onclick = () => {
+      if (read().graded && evidence?.isConnected) {
+        pick('[data-print-dialog-close]').click();
+        evidence.click();
+      }
+    };
     for (const button of panel.querySelectorAll('[data-personal-mode]')) button.hidden = button.dataset.printMode !== kind;
     const select = pick('[data-progress-filter]');
     const filters = {
@@ -176,6 +184,7 @@ export function createQuizPaper({ panel, label, read }) {
       if (workspace) workspace.before(working);
       else question.append(working);
     }
+    if (student) clone.querySelectorAll('[data-answer]').forEach(node => node.removeAttribute('data-answer'));
     if (personal) {
       banner.replaceChildren(element('strong', '', label(...formats[kind])),
         element('span', '', label('จาก Quiz ออนไลน์', 'Digital quiz copy')));

@@ -1218,7 +1218,7 @@ export class QuizEvidenceManager {
 
   // Use the live page or the saved snapshot without flushing or marking it exported.
   async paperInk(questionId) {
-    const page = this.current?.questionId === questionId && this.current.notebook
+    const page = this.current?.questionId === questionId && this.current.notebookReady && this.current.notebook
       ? this.current.notebook.exportSnapshot() : await this.readNotebook(questionId);
     if (!page?.strokes?.length) return '';
     const canvas = drawNotebookSnapshot(page);
@@ -1234,6 +1234,7 @@ export class QuizEvidenceManager {
     }
     left = Math.max(0, Math.floor(left));
     top = Math.max(0, Math.floor(top));
+    if (left >= right || top >= bottom || left >= canvas.width || top >= canvas.height) return '';
     const crop = document.createElement('canvas');
     crop.width = Math.min(canvas.width, Math.ceil(right)) - left;
     crop.height = Math.min(canvas.height, Math.ceil(bottom)) - top;

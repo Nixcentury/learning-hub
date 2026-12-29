@@ -1,0 +1,290 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    15px/1.5 system-ui,
+    'Noto Sans Thai',
+    sans-serif;
+  color: #172d45;
+  background: #f3f6f8;
+  --active: #155e62;
+  --edge: #c7d5dc;
+}
+body,
+h1 {
+  margin: 0;
+}
+main {
+  max-width: 1460px;
+  margin: auto;
+  padding: clamp(9px, 1.6vw, 22px);
+}
+header,
+#transport,
+#legend,
+.pair,
+.control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+header,
+#legend,
+.control {
+  justify-content: space-between;
+}
+header {
+  margin-bottom: 12px;
+}
+h1 {
+  font-size: clamp(17px, 2.4vw, 23px);
+  line-height: 1.3;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--active);
+}
+button,
+select {
+  font-weight: 600;
+  line-height: 1.25;
+  font-size: 14px;
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 7px 11px;
+  min-height: 40px;
+  cursor: pointer;
+}
+button:hover {
+  border-color: #477680;
+}
+button[aria-pressed='true'],
+#play {
+  background: var(--active);
+  color: white;
+  border-color: var(--active);
+}
+:focus-visible {
+  outline: 3px solid #e6942e;
+  outline-offset: 2px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(258px, 27vw, 324px);
+  gap: 15px;
+  align-items: start;
+}
+.experiment {
+  min-width: 0;
+}
+#tank {
+  position: relative;
+  height: clamp(310px, 58vh, 740px);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #17292d;
+  box-shadow: 0 1px 3px #14233238;
+}
+canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#ink {
+  touch-action: none;
+  cursor: crosshair;
+}
+#transport {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+#transport .pair {
+  margin-left: auto;
+}
+#transport button {
+  padding-inline: 10px;
+  min-width: 40px;
+}
+small {
+  display: block;
+  color: #415b6a;
+  margin: 6px 0 12px;
+}
+#readings {
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#readings span {
+  background: #deebee;
+  border-radius: 5px;
+  padding: 4px 8px;
+}
+aside,
+details {
+  border: 1px solid #d7e0e5;
+  background: white;
+  border-radius: 12px;
+  padding: 13px;
+}
+summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+#math {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+#math b {
+  color: #195b5c;
+}
+#math small {
+  margin: 0;
+}
+#math div {
+  border-top: 1px solid #dde4ea;
+  padding-top: 7px;
+}
+aside .pair button {
+  flex: 1;
+  padding-inline: 4px;
+}
+#phase button {
+  min-height: 48px;
+}
+.control {
+  margin-top: 10px;
+  font-weight: 550;
+}
+.control input {
+  width: 75px;
+  padding: 4px 3px 4px 6px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: #f8fafb;
+  text-align: center;
+}
+input[type='range'] {
+  margin: 0;
+  width: 100%;
+  display: block;
+  height: 30px;
+}
+.sources {
+  margin: 7px 0 12px;
+}
+#legend {
+  border-top: 1px solid #d6e0e5;
+  padding-top: 8px;
+}
+#clear {
+  font-size: 13px;
+  min-height: 33px;
+}
+#layers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 7px;
+  margin-top: 7px;
+}
+#layers label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+  min-height: 37px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+input[type='checkbox'] {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+label:has(input:disabled) {
+  opacity: 0.48;
+}
+@media (max-width: 740px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  #tank {
+    height: clamp(245px, 75vw, 49vh);
+  }
+  #phase {
+    position: relative;
+  }
+  #layers {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  aside {
+    padding: 10px;
+  }
+  #transport {
+    gap: 4px;
+  }
+  #transport button,
+  select {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  #transport .pair {
+    gap: 3px;
+  }
+  #step {
+    min-width: 32px;
+  }
+}
+@media (min-width: 741px) and (max-height: 620px) {
+  main {
+    padding: 9px;
+  }
+  header {
+    margin-bottom: 7px;
+  }
+  header button,
+  #transport button,
+  #transport select {
+    min-height: 35px;
+  }
+  #tank {
+    height: clamp(210px, calc(100vh - 163px), 430px);
+  }
+  aside {
+    padding: 9px;
+  }
+  .control {
+    margin-top: 3px;
+    font-size: 14px;
+  }
+  .control input {
+    padding: 2px;
+    width: 67px;
+  }
+  input[type='range'] {
+    height: 23px;
+  }
+  #phase button,
+  .sources button {
+    min-height: 35px;
+  }
+  #layers label {
+    min-height: 29px;
+  }
+  .sources {
+    margin: 5px 0;
+  }
+}

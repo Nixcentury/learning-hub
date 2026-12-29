@@ -21,6 +21,11 @@ Repository: https://github.com/Nixcentury/learning-hub
 - รายงานแยกให้ชัดว่าแก้ไฟล์แล้ว, ทดสอบแล้ว, commit แล้ว, push แล้ว หรือ deploy แล้ว
 - ห้ามอ้างว่าทดสอบเปิดเว็บ/PDF/iPad/บัญชีจริงแล้ว ถ้าไม่ได้ทดสอบจริง
 
+การเรียก Simulation จาก Quiz หรือปุ่มในงานอื่น
+เปิด SIMULATION-LIBRARY.md และค้น ID ใน public/shared/simulation-catalog.js
+บนข้อที่ต้องการ ใส่ data-sim-id="water-interference" ในแท็ก data-question เดิม
+สำหรับ HTML ใช้ <button type="button" data-hub-simulation data-sim-id="water-interference">เปิด Simulation</button>
+
 คู่มือหลักใน repo:
 START-HERE.txt
 public/content/chemistry/START-HERE.txt

@@ -773,7 +773,19 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     const readOnly = isMastered || isGivenUp || confirmed;
     cloneInto(promptTarget, question.prompt, true);
     cloneInto(contextTarget, question.context);
-    contextTarget.hidden = !question.context;
+    const { simId, simPreset } = question.element?.dataset || {};
+    if (simId && parent !== window) {
+      // Only the active card gets a launch button. The print source stays clean.
+      const launch = document.createElement("button");
+      launch.type = "button";
+      launch.className = "quiz-secondary-button";
+      launch.dataset.hubSimulation = "";
+      launch.dataset.simId = simId;
+      if (simPreset) launch.dataset.simPreset = simPreset;
+      launch.textContent = label("เปิด Simulation", "Open simulation");
+      contextTarget.append(launch);
+    }
+    contextTarget.hidden = !contextTarget.childElementCount;
     optionTarget.replaceChildren();
 
     question.options.forEach((option, index) => {

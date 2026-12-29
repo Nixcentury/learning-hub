@@ -308,6 +308,29 @@ try {
     });
     assert.equal(figures, 57);
     await page.screenshot({path:resolve(output,'quiz-variant-y12-quiz.png')});
+    await player.locator('[data-open-print]').click();
+    await player.locator('[data-export-format]').selectOption('worksheet');
+    await player.locator('[data-print-parallel]').click();
+    assert.match(await player.locator('[data-paper-count]').innerText(), /30$/);
+    const paper = await player.locator('body').evaluate(() => {
+      try {
+        if (!LearningHubPrint.prepare('worksheet')) throw Error('Could not build Paper B');
+        const copy = document.querySelector('.activity-print-document');
+        return {
+          ids: [...copy.querySelectorAll('[data-question]')].map(q => q.dataset.questionId),
+          marks: [...copy.querySelectorAll('.quiz-paper-number')].map(n => n.textContent.match(/\[(\d+)\]/)?.[1]),
+          banner: copy.querySelector('.activity-print-mode-banner').textContent,
+          answers: copy.querySelectorAll('[data-question-solution], [data-answer]').length
+        };
+      } finally { LearningHubPrint.restore(); }
+    });
+    assert.deepEqual(paper.ids, Array.from({length:20}, (_,i) => 'q' + (3*i + 2)));
+    assert.deepEqual(paper.marks, [...Array(15).fill('1'), ...Array(5).fill('3')]);
+    assert.match(paper.banner, /Paper B.*30$/);
+    assert.equal(paper.answers, 0);
+    await player.locator('[data-print-select-all]').click();
+    assert.match(await player.locator('[data-paper-count]').innerText(), /60$/);
+    await player.locator('[data-print-dialog-close]').click();
     console.log('PASS Kru Nix past paper picker, Y12 quiz, parallel set, cards and figures');
   }
 

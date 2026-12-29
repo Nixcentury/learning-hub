@@ -1,4 +1,4 @@
-import * as practiceTools from './quiz-practice.js?v=gridpaper1';
+import * as practiceTools from './quiz-practice.js?v=parallel-paper1';
 import { assistLive } from './classroom-assist-model.js';
 import { configureQuizReviewLink } from './quiz-review-link.js?v=sheet-review-20261102';
 import { gradeHomework, homeworkStorageKey } from './classroom-submission-model.js?v=emergency-work-20261102';

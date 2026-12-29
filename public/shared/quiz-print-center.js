@@ -68,7 +68,26 @@ export function createQuizPaper({ panel, label, read }) {
     (kind !== 'reviewed' || read().graded) && (kind !== 'notebook' || read().questions.some(q => ink(q.id)));
   const titles = () => Object.fromEntries(Object.entries(formats).filter(([key]) => allowed(key)));
 
+  // Exam marks belong only to the complete authored paper. Online progress
+  // and personal copies continue to count mastered questions.
+  function parallelPaper(kind, ids) {
+    if (kind !== 'worksheet' && kind !== 'answer') return null;
+    const items = read().questions.filter(q => Number(q.element?.dataset.parallelNumber) > 0);
+    const title = items[0]?.element.closest('[data-parallel-title]')?.dataset.parallelTitle;
+    if (!title || (ids && (items.length !== ids.size || !items.every(q => ids.has(q.id))))) return null;
+    const marks = items.map(q => Number(q.element.dataset.parallelMarks));
+    if (!marks.every(n => Number.isSafeInteger(n) && n > 0)) return null;
+    return { title, count: items.length, total: marks.reduce((sum, n) => sum + n, 0) };
+  }
+
   function controls(kind) {
+    const parallelButton = pick('[data-print-parallel]');
+    if (parallelButton) {
+      const paper = parallelPaper(kind);
+      parallelButton.textContent = paper
+        ? paper.title + ' · ' + label('คู่ขนาน ' + paper.count + ' ข้อ', paper.count + ' midterm questions')
+        : label('ชุดคู่ขนาน', 'Parallel set');
+    }
     const personal = allowed(kind);
     const writing = personal && kind !== 'notebook';
     const { questions, graded, manager, matches } = read();
@@ -125,6 +144,7 @@ export function createQuizPaper({ panel, label, read }) {
     const kind = pick('[data-export-format]').value;
     const onlyInk = kind === 'notebook';
     const selected = new Set(ids);
+    const paper = parallelPaper(kind, selected);
     const items = read().questions.filter(q => selected.has(q.id));
     const grids = items.filter(q => q.grid).map(q => q.grid);
     gridSettings?.update(onlyInk ? [] : grids);
@@ -134,7 +154,7 @@ export function createQuizPaper({ panel, label, read }) {
     pick('[data-paper-count]').textContent = onlyInk
       ? label('ข้อที่มีรอยทด', 'Questions with handwriting') + ' ' + count
       : label('เลือก', 'Selected') + ' ' + ids.length + ' / ' + read().questions.length +
-        ' · ' + label('คะแนนเต็ม', 'Total marks') + ' ' + ids.length;
+        ' · ' + label('คะแนนเต็ม', 'Total marks') + ' ' + (paper?.total ?? ids.length);
   }
 
   const jobs = new WeakMap();
@@ -144,6 +164,12 @@ export function createQuizPaper({ panel, label, read }) {
     const notebook = kind === 'notebook';
     const reviewed = kind === 'reviewed' && graded;
     const student = personal || kind === 'worksheet';
+    const paper = parallelPaper(kind, new Set(selected.map(q => q.dataset.questionId)));
+    if (paper) {
+      const detail = banner.querySelector('span');
+      detail?.replaceWith(element('span', '', paper.title + ' · ' + label(paper.count + ' ข้อ', paper.count + ' questions')));
+      if (kind === 'answer') banner.append(element('b', 'quiz-paper-score', label('คะแนนเต็ม', 'Total marks') + ' ' + paper.total));
+    }
     const font = pick('[data-response-font]').value;
     const pages = [];
     const questions = new Map(read().questions.map(q => [q.id,q]));
@@ -155,6 +181,14 @@ export function createQuizPaper({ panel, label, read }) {
     clone.querySelectorAll('[data-activity-print-meta], [data-question-hint], [data-question-hints]').forEach(node => node.remove());
     for (const question of selected) {
       const { questionId: id, questionType: type, printIndex } = question.dataset;
+      if (paper) {
+        const marks = question.dataset.parallelMarks;
+        question.querySelector('.quiz-paper-number')?.append(' [' + marks + ']');
+        if (kind === 'worksheet' && type === 'number' && question.dataset.parallelDecimals === '2') {
+          question.querySelector('.quiz-paper-workspace-caption span')?.append(
+            ' · ' + label('ตอบทศนิยม 2 ตำแหน่ง', 'Use 2 decimal places'));
+        }
+      }
       const answer = personal ? answers[id] : undefined;
       if (notebook) {
         if (!ink(id)) { question.remove(); continue; }
@@ -226,7 +260,7 @@ export function createQuizPaper({ panel, label, read }) {
     }
     if (student) {
       if (!notebook) banner.append(element('b', 'quiz-paper-score',
-        label('คะแนน', 'Score') + '  ' + (reviewed ? score : '_______') + ' / ' + selected.length));
+        label('คะแนน', 'Score') + '  ' + (reviewed ? score : '_______') + ' / ' + (paper?.total ?? selected.length)));
       identify(clone, label);
     }
   }

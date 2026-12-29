@@ -335,7 +335,10 @@ try {
     assert.equal(await player.locator('button[data-sim-id]').count(), 0);
     await player.locator('.quiz-navigator summary').click();
     await player.locator('[data-question-jump="4"]').click();
-    await player.locator('button[data-sim-id="water-interference"]').click();
+    const simulationButton = player.locator('[data-practice-actions] button[data-sim-id="water-interference"]');
+    assert.equal(await player.locator('button[data-sim-id]').count(), 1);
+    assert.equal(await simulationButton.evaluate(el => el.nextElementSibling?.hasAttribute('data-confirm-answer')), true);
+    await simulationButton.click();
     const tank = page.locator('[data-tool-id="content-simulation-water-interference--y12-q5"]');
     const ripple = tank.frameLocator('iframe');
     await ripple.locator('#opposite[aria-pressed="true"]').waitFor();
@@ -345,6 +348,8 @@ try {
     await tank.locator('.is-close').click();
     await tank.waitFor({state:'detached'});
     assert.equal(await player.locator('[data-question-position]').innerText(), 'Q5/60');
+    await player.locator('[data-question-jump="5"]').click();
+    assert.equal(await player.locator('button[data-sim-id]').count(), 0);
   }
 
   // Local-only test attempt. Write in a real notebook, then reload from storage.

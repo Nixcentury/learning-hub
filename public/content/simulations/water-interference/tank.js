@@ -1,4 +1,5 @@
 import { resolveSimulation } from '../../../shared/simulation-catalog.js';
+import { typesetSimulationMath } from '../../../shared/simulation-math.js';
 import { initialState, measure, loci, locusX } from './model.js';
 import { waterRenderer } from './water.js';
 
@@ -43,6 +44,11 @@ function controls() {
   $('speed').setAttribute('aria-label', t('ความเร็วการเล่น', 'Playback speed'));
   $('P').title = t('วัดที่ P · ใกล้แหล่งกำเนิด', 'P · Near sources');
   $('Q').title = t('วัดที่ Q · มุมมองไกล', 'Q · Wide view');
+  document.documentElement.lang = lang;
+  for (const el of $('math').querySelectorAll('[data-th]')) {
+    el.textContent = t(el.dataset.th, el.dataset.en);
+  }
+  $('wide').textContent = t('Q · มุมมองไกล', 'Q · Wide view');
   $('title').textContent = t('การแทรกสอดของคลื่นน้ำ', 'Water wave interference');
   $('reset').textContent = t('เริ่มใหม่', 'Reset');
   $('same').textContent = t('ตรงกัน', 'In phase') + ' 0°';
@@ -100,26 +106,26 @@ function controls() {
   update();
 }
 
-function formulas() {
+function formulas(g) {
+  const pair = wavePair();
   const opposite = s.phase === 180;
-  const m0 = 'Δr = mλ &nbsp; (m = 0, 1, 2, …)';
-  const m1 = 'Δr = (m − ½)λ &nbsp; (m = 1, 2, …)';
-  const g = measure(s, point());
-  const m = t('นับ m จากแนวกลางออกไปทั้งสองด้าน', 'Count m outwards on each side of the centre line');
-  $('math').innerHTML = `
-    <small>${t('แบบจำลองคลื่นวงกลม ความถี่และแอมพลิจูดเท่ากัน ไม่คิดการลดทอน', 'Equal frequency and amplitude, no attenuation')}</small>
-    <b>${opposite ? $('opposite').textContent : $('same').textContent}</b>
-    ${
-      wavePair()
-        ? `<small>${m}</small><div>${t('ปฏิบัพ · เสริมกัน', 'Antinodes · constructive')}<br>${opposite ? m1 : m0}</div>
-    <div>${t('บัพ · หักล้างกัน', 'Nodes · destructive')}<br>${opposite ? m0 : m1}</div>`
-        : t('เปิดทั้งสองแหล่งเพื่อดูเงื่อนไขการแทรกสอด', 'Enable both sources for interference conditions.')
-    }
-    <div>${t('ระยะจริง', 'Exact paths')}<br>r₁ = √[L² + (x + d/2)²]<br>r₂ = √[L² + (x − d/2)²]<br>Δr = |r₁ − r₂|</div>
-    <div>${t('บริเวณไกล', 'Far field')} (√[L² + x²] ≫ d)<br>Δr ≈ d |sin θ|<br>Δr ≈ d |x| / √[L² + x²]</div>
-    <div>${t('บริเวณไกลและมุมเล็ก', 'Far field and small angle')} (|x| ≪ L)<br>Δr ≈ d |x| / L</div>
-    <small>${t('x วัดจากแนวกลาง ขวามือเป็นบวก · L วัดตามแนวกลาง · θ วัดจากแนวกลาง', 'x is the signed offset, positive to the right. L is the axial distance. θ is measured from the centre line.')}</small>
-    ${enabled('delta') && wavePair() ? `<div>${s.probe} · Δr = ${num(g.delta)} cm<br>d |sin θ| = ${num(g.angular)} cm</div>` : ''}`;
+  $('phase-name').textContent = $(opposite ? 'opposite' : 'same').textContent;
+  $('conditions').hidden = !pair;
+  $('single').hidden = pair;
+  for (const [id, node] of [['integer', opposite], ['half', !opposite]]) {
+    const card = $(id);
+    card.classList.toggle('constructive', !node);
+    card.classList.toggle('destructive', node);
+    card.querySelector('h3').textContent = node
+      ? t('บัพ · หักล้างกัน', 'Nodes · destructive')
+      : t('ปฏิบัพ · เสริมกัน', 'Antinodes · constructive');
+  }
+  $('comparison').hidden = !pair || !enabled('delta');
+  if (!$('comparison').hidden) {
+    $('probe-title').textContent = t('เปรียบเทียบที่จุด', 'Compare at') + ' ' + s.probe;
+    $('exact').textContent = reading(g.delta);
+    $('estimate').textContent = reading(g.angular);
+  }
 }
 
 function update() {
@@ -148,30 +154,29 @@ function update() {
   schedule();
 }
 
+function reading(value, unit = ' cm') {
+  const rounded = num(value);
+  return (Math.abs(Number(rounded) - value) < 1e-9 ? '= ' : '≈ ') + rounded + unit;
+}
+
 function readings() {
-  const g = measure(s, point()),
-    values = [];
-  if (s.probe === 'Q') values.push(t('Q · มุมมองไกล', 'Q · Wide view'));
-  if (enabled('lengths'))
-    values.push(
-      'x = ' + num(point().x) + ' cm',
-      'L = ' + num(point().L) + ' cm',
-      'd = ' + num(s.separation) + ' cm',
-    );
-  if (enabled('paths')) values.push('r₁ = ' + num(g.r1) + ' cm', 'r₂ = ' + num(g.r2) + ' cm');
-  if (enabled('angle')) values.push('θ = ' + num(g.theta) + '°');
-  if (enabled('delta') && wavePair()) {
-    const sign = (value) => (Math.abs(Number(num(value)) - value) < 1e-9 ? ' = ' : ' ≈ ');
-    values.push('Δr' + sign(g.delta) + num(g.delta) + ' cm', 'Δr/λ' + sign(g.ratio) + num(g.ratio));
-  }
-  $('readings').replaceChildren(
-    ...values.map((value) => {
-      const tag = document.createElement('span');
-      tag.textContent = value;
-      return tag;
-    }),
-  );
-  if ($('formulas').open) formulas();
+  const g = measure(s, point());
+  $('wide').hidden = s.probe !== 'Q';
+  const delta = enabled('delta') && wavePair();
+  const show = (id, visible, value, unit) => {
+    const output = $(id);
+    output.parentElement.hidden = !visible;
+    if (visible) output.textContent = reading(value, unit);
+  };
+  show('rx', enabled('lengths'), point().x);
+  show('rL', enabled('lengths'), point().L);
+  show('rd', enabled('lengths'), s.separation);
+  show('r1', enabled('paths'), g.r1);
+  show('r2', enabled('paths'), g.r2);
+  show('theta', enabled('angle'), g.theta, '°');
+  show('diff', delta, g.delta);
+  show('ratio', delta, g.ratio, '');
+  if ($('formulas').open) formulas(g);
 }
 
 function overlay() {
@@ -412,7 +417,9 @@ $('clear').onclick = () => {
   update();
 };
 $('formulas').ontoggle = () => {
-  if ($('formulas').open) formulas();
+  if (!$('formulas').open) return;
+  formulas(measure(s, point()));
+  typesetSimulationMath($('math'));
 };
 function reset() {
   s = initialState(settings);
@@ -450,4 +457,5 @@ new IntersectionObserver(([entry]) => {
 }).observe(ink);
 document.addEventListener('visibilitychange', schedule);
 reset();
+typesetSimulationMath($('readings'));
 if (parent !== window) parent.postMessage({ type: 'learning-hub-tool-ready' }, location.origin);

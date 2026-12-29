@@ -773,18 +773,6 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     const readOnly = isMastered || isGivenUp || confirmed;
     cloneInto(promptTarget, question.prompt, true);
     cloneInto(contextTarget, question.context);
-    const { simId, simPreset } = question.element?.dataset || {};
-    if (simId && parent !== window) {
-      // Only the active card gets a launch button. The print source stays clean.
-      const launch = document.createElement("button");
-      launch.type = "button";
-      launch.className = "quiz-secondary-button";
-      launch.dataset.hubSimulation = "";
-      launch.dataset.simId = simId;
-      if (simPreset) launch.dataset.simPreset = simPreset;
-      launch.textContent = label("เปิด Simulation", "Open simulation");
-      contextTarget.append(launch);
-    }
     contextTarget.hidden = !contextTarget.childElementCount;
     optionTarget.replaceChildren();
 
@@ -913,6 +901,24 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     const editable = () => !navigationBusy() && currentQuestion() === question && canAnswerQuestion(id);
     const repaint = () => { renderNavigation(); renderQuestion(); renderStats(); };
     controls.hidden = !practiceMode || (readOnly && !confirmed);
+    app.querySelector(".quiz-sim-launch")?.remove();
+    const { simId, simPreset } = question.element?.dataset || {};
+    if (simId && parent !== window) {
+      // Only the active card gets a launch button. The print source stays clean.
+      const launch = document.createElement("button");
+      launch.type = "button";
+      launch.className = "quiz-secondary-button quiz-sim-launch";
+      launch.dataset.hubSimulation = "";
+      launch.dataset.simId = simId;
+      if (simPreset) launch.dataset.simPreset = simPreset;
+      launch.innerHTML = `<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M2 6q5-4 10 0t10 0M2 12q5-4 10 0t10 0M2 18q5-4 10 0t10 0"/>
+      </svg><span></span>`;
+      launch.lastElementChild.textContent = label("เปิด Simulation", "Open simulation");
+      // Homework and completed questions can hide the whole confirmation row.
+      (controls.hidden ? controls : toggle).before(launch);
+    }
     clock.hidden = !practiceMode || readOnly;
     if (!clock.hidden) tickQuestion = practiceTools.mountClock(clock, question, practice, label, persistLocalOnly, editable);
     if (practiceMode) app.querySelector('[data-skip-button]').disabled = readOnly;

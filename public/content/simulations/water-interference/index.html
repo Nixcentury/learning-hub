@@ -4,7 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>การแทรกสอดของคลื่นน้ำ · Ripple tank</title>
-    <link rel="stylesheet" href="tank.css" />
+    <link rel="stylesheet" href="../../../shared/simulation-math.css" />
+    <link rel="stylesheet" href="tank.css?v=math1" />
   </head>
   <body>
     <main>
@@ -27,11 +28,74 @@
             </select>
             <div class="pair"><button id="P">P</button><button id="Q">Q</button></div>
           </div>
-          <div id="readings" aria-live="off"></div>
+          <div id="readings" aria-live="off">
+            <span id="wide" hidden></span>
+            <span class="sim-measure" hidden><span data-tex="x">x</span><span id="rx"></span></span>
+            <span class="sim-measure" hidden><span data-tex="L">L</span><span id="rL"></span></span>
+            <span class="sim-measure" hidden><span data-tex="d">d</span><span id="rd"></span></span>
+            <span class="sim-measure" hidden><span data-tex="r_1">r₁</span><span id="r1"></span></span>
+            <span class="sim-measure" hidden><span data-tex="r_2">r₂</span><span id="r2"></span></span>
+            <span class="sim-measure" hidden><span data-tex="\theta">θ</span><span id="theta"></span></span>
+            <span class="sim-measure" hidden><span data-tex="\Delta r">Δr</span><span id="diff"></span></span>
+            <span class="sim-measure" hidden><span data-tex="\dfrac{\Delta r}{\lambda}">Δr/λ</span><span id="ratio"></span></span>
+          </div>
           <small id="help"></small>
           <details id="formulas">
             <summary id="formula-title"></summary>
-            <div id="math"></div>
+            <div id="math" class="sim-formulas">
+              <p data-th="คลื่นวงกลมทั้งสองมีความถี่และแอมพลิจูดเท่ากัน ไม่คิดการลดทอน" data-en="Two circular waves of equal frequency and amplitude, without attenuation."></p>
+              <h2 id="phase-name"></h2>
+              <p id="single" data-th="เปิดทั้งสองแหล่งเพื่อดูเงื่อนไขการแทรกสอด" data-en="Enable both sources to see interference conditions."></p>
+              <div id="conditions">
+                <div class="sim-formula-grid">
+                  <section class="sim-formula-card" id="integer">
+                    <h3></h3>
+                    <div class="sim-equation" data-tex="\Delta r = m\lambda">Δr = mλ</div>
+                    <div class="orders" data-tex="m = 0,1,2,\ldots">m = 0, 1, 2, …</div>
+                  </section>
+                  <section class="sim-formula-card" id="half">
+                    <h3></h3>
+                    <div class="sim-equation" data-tex="\Delta r = \left(m-\frac{1}{2}\right)\lambda">Δr = (m − ½)λ</div>
+                    <div class="orders" data-tex="m = 1,2,3,\ldots">m = 1, 2, 3, …</div>
+                  </section>
+                </div>
+                <small data-th="แนวกลางมีอันดับ 0 นับอันดับถัดไปจากแนวกลางออกไปทั้งสองด้าน" data-en="The centre line is order 0. Count outwards on each side."></small>
+              </div>
+              <section id="comparison" hidden>
+                <h3 id="probe-title"></h3>
+                <div class="sim-formula-grid">
+                  <div>
+                    <small data-th="ผลต่างจากระยะจริง" data-en="Exact path difference"></small>
+                    <div class="sim-measure"><span data-tex="\Delta r">Δr</span><span id="exact"></span></div>
+                  </div>
+                  <div>
+                    <small data-th="ค่าประมาณบริเวณไกล" data-en="Far-field estimate"></small>
+                    <div class="sim-measure"><span data-tex="d\lvert\sin\theta\rvert">d |sin θ|</span><span id="estimate"></span></div>
+                  </div>
+                </div>
+              </section>
+              <h2 data-th="ระยะทางจากแหล่งกำเนิด" data-en="Distances from the sources"></h2>
+              <p data-th="r₁ และ r₂ วัดจาก S₁ และ S₂ ถึงจุดวัด ตามลำดับ d คือระยะระหว่างแหล่งกำเนิด" data-en="r₁ and r₂ are distances from S₁ and S₂ to the probe. d is the source separation."></p>
+              <div class="sim-formula-grid">
+                <div class="sim-equation" data-tex="r_1 = \sqrt{L^2+\left(x+\frac{d}{2}\right)^2}">r₁ = √[L² + (x + d/2)²]</div>
+                <div class="sim-equation" data-tex="r_2 = \sqrt{L^2+\left(x-\frac{d}{2}\right)^2}">r₂ = √[L² + (x − d/2)²]</div>
+              </div>
+              <div class="sim-equation" data-tex="\Delta r = \lvert r_1-r_2\rvert">Δr = |r₁ − r₂|</div>
+              <small data-th="x วัดจากแนวกลาง ทางขวาเป็นบวก L วัดตามแนวกลางจากเส้นเชื่อมแหล่งกำเนิด θ วัดจากแนวกลาง λ คือความยาวคลื่น" data-en="x is the signed offset, positive to the right. L is the axial distance from the source line. θ is measured from the centre line. λ is the wavelength."></small>
+              <div class="sim-formula-grid">
+                <section class="sim-formula-card">
+                  <h3 data-th="บริเวณไกล" data-en="Far field"></h3>
+                  <div class="orders" data-tex="\sqrt{L^2+x^2}\gg d">√(L² + x²) ≫ d</div>
+                  <div class="sim-equation" data-tex="\Delta r \approx d\lvert\sin\theta\rvert">Δr ≈ d |sin θ|</div>
+                  <div class="sim-equation" data-tex="\Delta r \approx \frac{d\lvert x\rvert}{\sqrt{L^2+x^2}}">Δr ≈ d |x| / √(L² + x²)</div>
+                </section>
+                <section class="sim-formula-card">
+                  <h3 data-th="บริเวณไกลและมุมเล็ก" data-en="Far field and small angle"></h3>
+                  <div class="orders" data-tex="\sqrt{L^2+x^2}\gg d,\quad \lvert x\rvert\ll L">√(L² + x²) ≫ d, |x| ≪ L</div>
+                  <div class="sim-equation" data-tex="\Delta r \approx \frac{d\lvert x\rvert}{L}">Δr ≈ d |x| / L</div>
+                </section>
+              </div>
+            </div>
           </details>
         </section>
         <aside>
@@ -43,6 +107,6 @@
         </aside>
       </div>
     </main>
-    <script type="module" src="tank.js"></script>
+    <script type="module" src="tank.js?v=math1"></script>
   </body>
 </html>

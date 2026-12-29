@@ -59,9 +59,57 @@ data-sim-id="water-interference" data-sim-preset="y12-q5"
 - สมมติคลื่นวงกลมแอมพลิจูดเท่ากัน ไม่มีการลดทอนหรือการสะท้อนจากขอบ ภาพแสงเงาเป็นการจำลองเพื่อสังเกตลวดลาย ใช้เส้น N/A และค่าที่วัดได้ตรวจตำแหน่งบัพและปฏิบัพ การเปิดแหล่งเดียวจะซ่อนแนวแทรกสอด
 - WebGL2 ใช้ความลาดเอียงและความโค้งผิวน้ำทำแสงเงา อุปกรณ์ที่ไม่มี WebGL2 ใช้ Canvas 2D แบบลดรายละเอียด
 
+## แม่แบบสมการสำหรับซิมใหม่ · MathJax / LaTeX
+
+ใช้ [ซิมคลื่นน้ำ](public/content/simulations/water-interference/index.html) เป็นต้นแบบทุกครั้งที่ซิมมีสูตร ใช้ [ตัวแสดงสมการ](public/shared/simulation-math.js) และ [รูปแบบกลาง](public/shared/simulation-math.css) ร่วมกัน ตัวอย่างสำหรับไฟล์ `public/content/simulations/<id>/index.html` กับโมดูลที่อยู่ในโฟลเดอร์เดียวกัน
+
+```html
+<!-- ใน head -->
+<link rel="stylesheet" href="../../../shared/simulation-math.css" />
+
+<!-- ใน main แปลหัวข้อและคำอธิบายตามภาษา Hub โดยคงสมการชุดเดียว -->
+<details id="formulas">
+  <summary>สูตรที่เกี่ยวข้อง</summary>
+  <div class="sim-formulas">
+    <section class="sim-formula-card">
+      <h3>คาบของคลื่น</h3>
+      <p>f คือความถี่ในหน่วยเฮิรตซ์ โดย f มากกว่า 0</p>
+      <div class="sim-equation" data-tex="T = \frac{1}{f}">T = 1/f</div>
+      <div class="sim-measure">
+        <span data-tex="T">T</span><span id="period"></span>
+      </div>
+    </section>
+  </div>
+</details>
+```
+
+```js
+import { typesetSimulationMath } from '../../../shared/simulation-math.js';
+
+const panel = document.getElementById('formulas');
+panel.addEventListener('toggle', () => {
+  if (panel.open) typesetSimulationMath(panel);
+});
+if (panel.open) typesetSimulationMath(panel);
+
+// เรียกเมื่อเริ่มต้นและเมื่อปรับความถี่ อัปเดตเฉพาะตัวเลข
+function updatePeriod(f) {
+  const seconds = 1 / f;
+  const label = seconds.toFixed(2);
+  const sign = Number(label) === seconds ? '=' : '≈';
+  document.getElementById('period').textContent = sign + ' ' + label + ' s';
+}
+```
+
+- เขียน LaTeX ใน `data-tex` โดยไม่ต้องใส่ตัวครอบ ใช้ `sim-equation` สำหรับสูตรแยกบรรทัด และใช้ `span` สำหรับตัวแปรในแถวค่าที่วัด ใส่ข้อความที่อ่านได้ในแท็กเสมอเพื่อเป็นคำอ่านและใช้แทนเมื่อโหลด MathJax ไม่สำเร็จ
+- ให้หนึ่งบรรทัดมีความสัมพันธ์เดียว ใช้เศษส่วนซ้อน ตัวห้อย ราก และหน่วยให้ถูกต้อง เช่น `r_1`, `\frac{1}{2}`, `\sqrt{L^2+x^2}`, `\mathrm{cm}` ระบุความหมายตัวแปร เงื่อนไข และอันดับเริ่มต้น แยกค่าจริงออกจากค่าประมาณด้วย `=` และ `\approx`
+- ใช้ `sim-formula-grid` ครอบหลายการ์ดเมื่อต้องเปรียบเทียบกัน เรียกตัวแสดงสมการครั้งแรกที่เปิดแผง ส่วนค่าที่แสดงตั้งแต่ต้นให้เรียกเมื่อสร้างแถวเสร็จ ใช้ MathJax ที่มากับ Hub เพียงชุดเดียวต่อซิม
+- เมื่อลากจุด ปรับสไลเดอร์ สลับภาษา หรือสลับเฟส ให้เปลี่ยนตัวเลข หัวข้อ หรือซ่อนและแสดงสูตรที่เตรียมไว้ คงโหนดสมการเดิมและค่าที่ผู้ใช้ตั้งไว้ หลีกเลี่ยงการแปลง LaTeX ในลูปวาดภาพ
+- ก่อนส่ง PR ตรวจเศษส่วนและรากบนจอแคบ สูตรไม่ซ้ำ ไม่ล้น ไม่มีข้อความ LaTeX ดิบ ทดสอบเมื่อปิดเครือข่ายภายนอกและเมื่อสลับ TH / EN / ไทย + EN
+
 ## เพิ่มซิมเรื่องต่อไป
 
-1. เพิ่มหน้า HTML ใต้ `public/content/` พร้อม `data-learning-simulation` และ `data-activity-id` บน html ใช้รหัสคงที่ตัวพิมพ์เล็ก a–z ตัวเลขและขีดกลาง สงวนขีดกลางคู่ไว้แยก preset
+1. ถ้ามีสมการ ให้ใช้แม่แบบ MathJax ด้านบน เพิ่มหน้า HTML ใต้ `public/content/` พร้อม `data-learning-simulation` และ `data-activity-id` บน html ใช้รหัสคงที่ตัวพิมพ์เล็ก a–z ตัวเลขและขีดกลาง สงวนขีดกลางคู่ไว้แยก preset
 2. เพิ่มรายการเดียวในทะเบียน ระบุ id, subject, th, en และ path จากราก Hub เช่น `content/simulations/water-interference/index.html` แยกไฟล์แบบจำลองจากตัว Quiz
 3. หากรองรับชุดค่า ให้รับข้อความ `learning-hub-context` จาก parent ที่ origin เดียวกัน อ่าน `content.contentId` รูปแบบ `id--preset` และใช้ resolveSimulation เฉพาะค่าในทะเบียน ดู [ตัวอย่าง](public/content/simulations/water-interference/tank.js) อย่าล้างค่าที่ปรับไว้เมื่อสลับภาษา
 4. ทดสอบด้วย `node --test scripts/content-tool.test.mjs` และ `node scripts/build-route-catalog.mjs` แล้วทดสอบผ่าน Hub ตรวจการสลับภาษา เปิดซ้ำ กลับสู่ Quiz และพิมพ์ ตรวจหน้าจอแคบกับการแตะบนอุปกรณ์จริงด้วย

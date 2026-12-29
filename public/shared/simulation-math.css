@@ -1,0 +1,51 @@
+/* Formula panels can be narrower than the viewport in the Hub workspace. */
+.sim-formulas {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.sim-formulas :where(h2, h3, p) {
+  margin: 0;
+}
+.sim-formulas :where(h2, h3) {
+  font-size: 1rem;
+  color: var(--active, #155e62);
+}
+.sim-formulas [hidden] {
+  display: none;
+}
+.sim-formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 10px;
+}
+.sim-formula-card {
+  min-width: 0;
+  border: 1px solid var(--edge, #c7d5dc);
+  border-radius: 9px;
+  padding: 12px;
+  background: #f8fafb;
+}
+.sim-equation {
+  display: block;
+  text-align: center;
+  font-size: 1.12rem;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.sim-equation svg {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+}
+.sim-measure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

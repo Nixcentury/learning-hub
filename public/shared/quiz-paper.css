@@ -320,3 +320,17 @@
   }
   .quiz-print-content [data-item-id] { break-inside: avoid; overflow-wrap: anywhere; }
 }
+
+@media print {
+  /* Let each language travel with its worked steps and closing answer. */
+  .quiz-print-content[data-parallel-title] [data-question-solution] > div {
+    break-inside: avoid-page;
+  }
+  .quiz-print-content[data-parallel-title] [data-question-solution] p {
+    margin-block: 1.2mm;
+    line-height: 1.45;
+  }
+  .quiz-print-content[data-parallel-title] [data-question-solution] figure {
+    margin-block: 1.5mm;
+  }
+}

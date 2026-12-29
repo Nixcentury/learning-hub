@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th" data-learning-simulation data-activity-id="water-interference">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>การแทรกสอดของคลื่นน้ำ · Ripple tank</title>
+    <link rel="stylesheet" href="tank.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1 id="title"></h1>
+        <button id="reset"></button>
+      </header>
+      <div class="layout">
+        <section class="experiment">
+          <div id="tank">
+            <canvas id="water" aria-hidden="true"></canvas>
+            <canvas id="ink" tabindex="0"></canvas>
+          </div>
+          <div id="transport">
+            <button id="play"></button><button id="step"></button>
+            <select id="speed" aria-label="Playback speed">
+              <option value=".25">0.25×</option>
+              <option value=".5">0.5×</option>
+              <option value="1" selected>1×</option>
+            </select>
+            <div class="pair"><button id="P">P</button><button id="Q">Q</button></div>
+          </div>
+          <div id="readings" aria-live="off"></div>
+          <small id="help"></small>
+          <details id="formulas">
+            <summary id="formula-title"></summary>
+            <div id="math"></div>
+          </details>
+        </section>
+        <aside>
+          <div class="pair" id="phase"><button id="same"></button><button id="opposite"></button></div>
+          <div id="adjust"></div>
+          <div class="pair sources"><button id="s1">S₁</button><button id="s2">S₂</button></div>
+          <div id="legend"><strong id="layer-title"></strong><button id="clear"></button></div>
+          <div id="layers"></div>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="tank.js"></script>
+  </body>
+</html>

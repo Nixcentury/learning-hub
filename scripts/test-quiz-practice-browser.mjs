@@ -332,6 +332,19 @@ try {
     assert.match(await player.locator('[data-paper-count]').innerText(), /60$/);
     await player.locator('[data-print-dialog-close]').click();
     console.log('PASS Kru Nix past paper picker, Y12 quiz, parallel set, cards and figures');
+    assert.equal(await player.locator('button[data-sim-id]').count(), 0);
+    await player.locator('.quiz-navigator summary').click();
+    await player.locator('[data-question-jump="4"]').click();
+    await player.locator('button[data-sim-id="water-interference"]').click();
+    const tank = page.locator('[data-tool-id="content-simulation-water-interference--y12-q5"]');
+    const ripple = tank.frameLocator('iframe');
+    await ripple.locator('#opposite[aria-pressed="true"]').waitFor();
+    assert.equal(await ripple.locator('#delta').isChecked(), false);
+    await ripple.locator('#delta').check();
+    assert.match(await ripple.locator('#readings').textContent(), /Δr\/λ = 1\.50/);
+    await tank.locator('.is-close').click();
+    await tank.waitFor({state:'detached'});
+    assert.equal(await player.locator('[data-question-position]').innerText(), 'Q5/60');
   }
 
   // Local-only test attempt. Write in a real notebook, then reload from storage.

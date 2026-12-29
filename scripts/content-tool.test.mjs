@@ -69,3 +69,63 @@ test("read-only HTML opens directly in the shared workspace under the new Pages 
     assert.equal(createContentTool({ ...summary, source }, hub), null);
   }
 });
+
+test("registered simulation IDs open local pages and isolate named presets", async () => {
+  const { simulations, resolveSimulation } = await import("../public/shared/simulation-catalog.js");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const base = new URL("../public/", import.meta.url);
+  const seen = new Set();
+  for (const sim of simulations) {
+    const file = new URL(sim.path, base);
+    const root = parseHTML(readFileSync(file, "utf8")).document.documentElement;
+    assert.ok(root.hasAttribute("data-learning-simulation"), sim.id);
+    assert.equal(root.dataset.activityId, sim.id);
+    for (const preset of ["", ...Object.keys(sim.presets || {})]) {
+      const ref = simulationLinkEntry({ dataset: { simId: sim.id, simPreset: preset } }, hub);
+      const tool = createContentTool(ref, hub);
+      assert.equal(tool.page, new URL(sim.path, hub).href);
+      assert.equal(tool.context.toolKind, "simulation");
+      assert.ok(!seen.has(tool.id), tool.id);
+      seen.add(tool.id);
+    }
+  }
+  for (const path of readdirSync(new URL("content/", base), {recursive:true})) {
+    if (!path.endsWith(".html")) continue;
+    const html = readFileSync(new URL("content/"+path,base),"utf8");
+    if (/<html\b[^>]*\bdata-learning-simulation\b/i.test(html))
+      assert.ok(simulations.some(sim => sim.path === "content/"+path.replaceAll("\\","/")), path);
+  }
+  assert.equal(resolveSimulation("water-interference","constructor"),null);
+  assert.equal(simulationLinkEntry({dataset:{simId:"missing"}},hub),null);
+});
+
+test("Y12 Q5 starts opposite, then swaps the centre line without moving P", async () => {
+  const { resolveSimulation } = await import("../public/shared/simulation-catalog.js");
+  const { initialState, measure, loci, locusX } = await import("../public/content/simulations/water-interference/model.js");
+  const { readFileSync } = await import("node:fs");
+  const quiz = new URL("../public/content/physics/kru-nix/y12-ay26-t2-01/quiz.html",import.meta.url);
+  const { document } = parseHTML(readFileSync(quiz,"utf8"));
+  const { simId,simPreset } = document.querySelector('[data-question-id="q5"]').dataset;
+  const state = initialState(resolveSimulation(simId,simPreset).settings);
+  assert.equal(state.running,false);
+  assert.equal(state.phase,180);
+  assert.equal(state.separation/state.wavelength,4);
+  const p = measure(state,state.points.P), q = measure(state,state.points.Q);
+  assert.ok(Math.abs(p.r1/state.wavelength-3)<1e-9);
+  assert.ok(Math.abs(p.r2/state.wavelength-4.5)<1e-9);
+  assert.ok(Math.abs(q.theta-30)<1e-9 && Math.abs(q.ratio-2)<.002);
+  for (const phase of [180,0]) {
+    state.phase = phase;
+    const curves = loci(state);
+    assert.equal(curves[0].node,phase===180);
+    assert.equal(curves[0].order,0);
+    assert.equal(curves[3].node,phase===0);
+    assert.equal(curves[3].order,2);
+    for (const {delta} of curves) {
+      const L = 8, x = locusX(state.separation,delta,L);
+      assert.ok(Math.abs(measure(state,{x,L}).delta-delta)<1e-9);
+    }
+  }
+  state.s1 = false;
+  assert.deepEqual(loci(state),[]);
+});

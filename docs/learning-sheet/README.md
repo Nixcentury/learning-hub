@@ -83,6 +83,39 @@
 
 ใช้ขนาดเดิมที่ตกลง: ชื่อ–ห้อง 8 pt เฉพาะหน้าแรก, เนื้อหา 10 pt, หัวข้อ 11 pt ตรวจหน้า A4 และพื้นที่เขียน/สมการตามการใช้จริง การอัปเดตคู่มือครั้งนี้ยังไม่แก้ใบงานปัจจุบันหรือสร้าง PDF ใหม่
 
+## ทำใบเรียนรู้ให้ใช้ TH+EN ได้
+
+ปุ่ม **TH+EN** ในหน้าต่างใบเรียนรู้แสดงคำแปลไว้กับโจทย์ที่ตรงกัน ครูกด **+** ครั้งเดียวเพื่อเปิดทั้งสองเฉลย เมื่อเปลี่ยนภาษา ช่องที่เปิดไว้ยังเปิดอยู่ ลองที่ [ฟิสิกส์ 6.1](https://nixcentury.github.io/learning-hub/#content/physics-ipst-6-1-understanding) หรือ [เคมี 11.1](https://nixcentury.github.io/learning-hub/#chemistry/bank/b-17b9ff06fc91389451904a6f/ipst-exercise-11-1)
+
+- เขียนเนื้อหาให้ครบสองชุดในไฟล์เดียว ใช้แท็กชนิดเดียวกันสองบล็อกใต้ parent เดียวกัน กำกับ `data-content-lang` และ `lang` เป็น `th` และ `en` ตามลำดับ Hub ใช้คำแปลที่เขียนไว้
+- จัดโครงสร้างจากบล็อกภาษาถึงช่องเฉลยให้ตรงกัน รวมทั้งลำดับข้อ แถวและคอลัมน์ตาราง และค่า `data-problem` ถ้าใช้ กำหนด `data-sheet-slot` เดียวกันให้คำตอบคู่กัน ส่วน HTML/SVG `id` ต้องไม่ซ้ำกันทั้งไฟล์
+- ใส่วิธีทำทุกขั้นไว้ใน `data-sheet-answer` ทั้งสองภาษา ปุ่มและการซ่อนเฉลยเป็นหน้าที่ของ Hub หากโครงสร้างจับคู่ไม่ได้ ระบบคงภาษาหลักไว้ ให้ลองเปิด EN แล้วตรวจโครงสร้างและรหัสช่องเทียบกับ TH
+
+ตัวอย่างหนึ่งข้อสำหรับวางใน `body` ของแม่แบบใบเรียนรู้
+
+```html
+<main data-content-lang="th" lang="th">
+  <article data-problem="1">
+    <p class="prompt"><strong>1.</strong> รถเข็นมวล 2 kg เคลื่อนที่ไปทางขวาด้วยอัตราเร็ว 3 m/s มีโมเมนตัมเท่าใด</p>
+    <div data-sheet-slot="cart-1" data-sheet-layout="block"
+         data-sheet-label-th="ข้อ 1" data-sheet-label-en="Question 1">
+      <div data-sheet-answer>โมเมนตัมเท่ากับมวลคูณความเร็ว จึงได้ 2 × 3 = 6 kg·m/s ไปทางขวา</div>
+    </div>
+  </article>
+</main>
+<main data-content-lang="en" lang="en">
+  <article data-problem="1">
+    <p class="prompt"><strong>1.</strong> A 2 kg cart moves to the right at 3 m/s. What is its momentum?</p>
+    <div data-sheet-slot="cart-1" data-sheet-layout="block"
+         data-sheet-label-th="ข้อ 1" data-sheet-label-en="Question 1">
+      <div data-sheet-answer>Multiply mass by velocity to get 2 × 3 = 6 kg·m/s to the right.</div>
+    </div>
+  </article>
+</main>
+```
+
+**พิมพ์ฉบับว่างและฉบับเฉลย** เลือก TH หรือ EN ก่อนกดพิมพ์เพื่อระบุภาษา เมื่ออยู่ใน TH+EN ระบบพิมพ์ฉบับไทยของใบสองภาษา ตรวจว่าไม่มีเฉลยหลุดในฉบับว่าง และเมื่อปิดตัวอย่างพิมพ์ หน้าจอยังแสดงสองภาษาเหมือนเดิม
+
 ## ไกด์ประจำใบ
 
 ใบใหม่ให้มีไกด์ผ่านปุ่มกลาง **ไกด์ใบนี้ / Sheet guide** สำหรับทุกคน ทำตาม [สัญญาไกด์](LEARNING-GUIDE.md) แต่ละช่วงต้องดึงสาระจากส่วนจริงมาสรุปสั้น 2–4 บรรทัด พร้อมแนวเล่า งานขั้นต่ำ ปุ่มไปยังหัวข้อ/ข้อจริง และคำถามพร้อมแนวคำตอบ ห้ามเหลือเพียงลิงก์หรือชื่อหัวข้อ ไกด์ผูกกับ contentId และฉบับของแต่ละใบ โดยคงใบฉบับเต็มและหน้าพิมพ์ไว้

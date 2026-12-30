@@ -196,3 +196,48 @@ test('equilibrium calculations: preserve six questions, figures and workings whi
     assert.equal(source.querySelectorAll('[data-sheet-answer]').length,12,'printing preserves live full workings');
   }
 });
+
+test('6.1 uses one problem and answer area per pair and restores the original English nodes', async () => {
+  const { parseHTML } = await import('linkedom');
+  const { pairLearningSheet } = await import('../js/bilingual-sheet.js');
+  const { applyContentLanguage } = await import('../js/content-language.js');
+  const { buildHtmlPrintSnapshot } = await import('../js/html-print.js');
+  const { findGuideTarget } = await import('../js/learning-guide-model.js');
+  const file = 'content/physics/ipst/momentum/6-1-understanding.html';
+  const { document: doc } = parseHTML(await readFile(new URL('../public/' + file, import.meta.url), 'utf8'));
+  Object.defineProperty(doc, 'URL', { value: 'https://example.test/' + file });
+  Object.defineProperty(doc, 'defaultView', { value: undefined });
+  applyContentLanguage(doc, 'both');
+  const th = doc.querySelector('[data-content-lang="th"]');
+  const en = doc.querySelector('[data-content-lang="en"]');
+  const original = en.innerHTML;
+  const english = en.querySelector('[data-sheet-answer] p');
+  for (let round = 0; round < 2; round++) {
+    const restore = pairLearningSheet(doc);
+    const first = th.querySelector('[data-problem="1"]');
+    assert.equal(th.querySelectorAll('[data-sheet-slot]').length, 4);
+    assert.match(first.querySelector('.practice-prompt').textContent, /อนุภาค.*Two particles/s);
+    assert.equal(first.querySelectorAll('.prompt strong').length, 1);
+    assert.equal(first.querySelector('[data-sheet-answer] [lang="en"] p'), english);
+    assert.equal(findGuideTarget(doc, { kind: 'slot', key: 'momentum-1' }, 'both'), first.querySelector('[data-sheet-slot]'));
+    const print = parseHTML(buildHtmlPrintSnapshot(doc, 'Momentum')).document;
+    assert.equal(print.querySelectorAll('[data-sheet-slot]').length, 4);
+    assert.equal(print.querySelector('[data-hub-sheet-translation]'), null);
+    assert.doesNotMatch(print.body.textContent, /Two particles/);
+    restore();
+    assert.equal(en.innerHTML, original);
+    assert.equal(en.querySelector('[data-sheet-answer] p'), english);
+  }
+});
+
+test('sheet pairing checks problem and slot identities before moving any content', async () => {
+  const { parseHTML } = await import('linkedom');
+  const { pairLearningSheet } = await import('../js/bilingual-sheet.js');
+  const view = (language, id, key) => `<main data-content-lang="${language}"><article data-problem="${id}"><p>${language}</p>${slot(key)}</article></main>`;
+  for (const en of [view('en', 2, 'one'), view('en', 1, 'two')]) {
+    const { document: doc } = parseHTML(sheet(view('th', 1, 'one') + en));
+    const original = doc.body.innerHTML;
+    assert.equal(pairLearningSheet(doc), null);
+    assert.equal(doc.body.innerHTML, original);
+  }
+});

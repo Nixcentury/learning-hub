@@ -100,6 +100,16 @@ try {
 
   const sheetFrame = page.frames().find(frame => frame.url().includes('/learning-sheet-demo.html'));
   const formulaCount = await sheet.locator('[data-hub-math]').count();
+  await win.locator('[data-window-language="both"]').click();
+  await sheet.locator('html[data-hub-language-mode="both"][lang="th"]').waitFor();
+  assert.equal(await slot.getByRole('button').getAttribute('aria-expanded'), 'true');
+  assert.equal(await sheet.getByRole('button', { name: 'เปิดทั้งหมด / Reveal all', exact: true }).count(), 1);
+  assert.equal(await win.locator('iframe').elementHandle().then(handle => handle.contentFrame()), sheetFrame);
+  assert.equal(await sheet.locator('[data-hub-sheet-toggle]:visible').count(), 8);
+  assert.equal(await th.locator('table').count(), 1);
+  assert.match(await slot.locator('[data-sheet-answer]').innerText(), /proton donor/);
+  assert.equal(await th.locator('[data-sheet-slot="base-role"] [data-hub-sheet-translation]').isVisible(), false);
+  console.log('PASS TH+EN pairs inline and table answers without replacing the frame or resetting answers');
   await win.locator('[data-window-language="en"]').click();
   await en.waitFor({ state: 'visible' });
   assert.equal(await en.locator('[data-sheet-slot="acid-role"] [data-hub-sheet-toggle]').getAttribute('aria-expanded'), 'true');
@@ -222,6 +232,63 @@ try {
   await weight.getByRole('button').scrollIntoViewIfNeeded();
   await page.screenshot({ path: resolve(output, `learning-sheet-${browserName}-equilibrium-touch.png`) });
   console.log(`PASS ${browserName} touch on the reported 4.1 worksheet, reveal/hide all and TH/EN state`);
+
+  await page.goto(origin + prefix + '#content/physics-ipst-6-1-understanding');
+  const momentumWindow = page.locator('[data-tool-id="content-html-physics-ipst-6-1-understanding"]');
+  const momentum = momentumWindow.frameLocator('iframe');
+  await momentum.locator('html[data-hub-sheet-ready]').waitFor();
+  const first = momentum.locator('[data-content-lang="th"] [data-problem="1"]');
+  const paired = momentumWindow.locator('[data-window-language="both"]');
+  await paired.click();
+  await momentum.locator('html[data-hub-sheet-paired]').waitFor();
+  assert.match(await first.locator('.practice-prompt').innerText(), /อนุภาค.*Two particles/s);
+  assert.equal(await momentum.locator('[data-hub-sheet-toggle]:visible').count(), 4);
+  await first.locator('[data-hub-sheet-toggle]').tap();
+  await first.locator('[data-sheet-answer] [lang="en"]').waitFor();
+  assert.match(await first.locator('[data-sheet-answer]').innerText(), /Not necessarily/);
+  await momentumWindow.locator('[data-window-language="en"]').click();
+  await momentum.locator('[data-content-lang="en"] [data-sheet-slot="momentum-1"][data-hub-sheet-open="true"]').waitFor();
+  await paired.click();
+  await first.locator('[data-sheet-answer] [lang="en"]').waitFor();
+  assert.equal(await momentum.locator('[data-sheet-slot="momentum-2"][data-hub-sheet-open="true"]').count(), 0);
+  await momentumWindow.locator('.window-sheet-guide').click();
+  await momentumWindow.locator('.learning-guide-links button').first().click();
+  await momentum.locator('[data-problem].hub-guide-target').waitFor();
+  if (await momentumWindow.locator('.learning-guide-close').isVisible()) await momentumWindow.locator('.learning-guide-close').click();
+  // TH+EN uses the primary print language. Preview both editions from
+  // the paired reader without changing the open solution or printing it twice.
+  await momentumWindow.locator('.window-html-print').click();
+  const preview = page.frameLocator('[data-html-print-frame]');
+  const ready = page.locator('[data-html-print-dialog][data-print-state="ready"]');
+  await ready.waitFor({ timeout: 45000 });
+  assert.equal(await preview.locator('[data-sheet-slot]').count(), 4);
+  assert.equal(await preview.locator('[data-sheet-answer], [data-hub-sheet-translation]').count(), 0);
+  await page.locator('[data-html-print-dialog] [data-sheet-print-edition]').selectOption('answers');
+  await ready.waitFor({ timeout: 45000 });
+  assert.equal(await preview.locator('[data-sheet-answer]').count(), 4);
+  assert.doesNotMatch(await preview.locator('body').innerText(), /Two particles|Not necessarily/);
+  await page.locator('[data-html-print-dialog] [data-print-close]').click();
+  assert.equal(await first.locator('[data-sheet-answer] [lang="en"]').isVisible(), true);
+
+  console.log('PASS 6.1 shows paired prompts and solutions, preserves the open answer and targets the full question');
+
+  // A newly opened sheet inherits TH+EN. The number column of a grid
+  // subquestion must not receive the English paragraph as a third cell.
+  await page.goto(origin + prefix + '#chemistry/bank/b-17b9ff06fc91389451904a6f/ipst-exercise-11-1');
+  const redoxWindow = page.locator('[data-tool-id="content-html-chemistry-electrochemistry-ipst-exercise-11-1"]');
+  const redox = redoxWindow.frameLocator('iframe');
+  await redox.locator('html[data-hub-sheet-paired][data-hub-math-state="ready"]').waitFor({ timeout: 45000 });
+  assert.equal(await redox.locator('[data-hub-sheet-toggle]:visible').count(), 5);
+  const sub = redox.locator('[data-content-lang="th"] .part').first();
+  assert.equal(await sub.locator(':scope > span').count(), 2);
+  assert.match(await sub.locator('span').nth(1).innerText(), /แคลเซียม.*Calcium/s);
+  const redoxSlot = redox.locator('[data-content-lang="th"] [data-sheet-slot="redox-1"]');
+  await redoxSlot.getByRole('button').tap();
+  await redoxSlot.locator('[data-sheet-answer] [data-hub-sheet-translation]').waitFor();
+  assert.match(await redoxSlot.locator('[data-sheet-answer]').innerText(), /required oxidation number/);
+  await redoxWindow.locator('[data-window-language="th"]').click();
+  assert.equal(await redox.locator('[data-hub-sheet-translation]').count(), 0);
+  console.log('PASS 11.1 opens in TH+EN with five shared controls and aligned subquestions');
 
   await page.goto(origin + prefix + '#content/chemistry-chapter-10-overview');
   const normalWindow = page.locator('[data-tool-id="content-html-chemistry-chapter-10-overview"]');

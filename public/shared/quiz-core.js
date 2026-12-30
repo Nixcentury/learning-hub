@@ -1,4 +1,4 @@
-import * as practiceTools from './quiz-practice.js?v=parallel-paper1';
+import * as practiceTools from './quiz-practice.js?v=paper-score1';
 import { assistLive } from './classroom-assist-model.js';
 import { configureQuizReviewLink } from './quiz-review-link.js?v=sheet-review-20261102';
 import { gradeHomework, homeworkStorageKey } from './classroom-submission-model.js?v=emergency-work-20261102';
@@ -813,7 +813,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
 
     if (isPlacement(question)) {
       dragAnswerUi = mountDragAnswer(optionTarget, {
-        question, value: state.answers[question.id], disabled: isMastered || isGivenUp,
+        question, value: state.answers[question.id], disabled: readOnly,
         language: language(), bilingual, typeset, canEdit: () => canAnswerQuestion(question.id),
         onChange(value) {
           if (!canAnswerQuestion(question.id)) return;
@@ -923,8 +923,8 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     if (!clock.hidden) tickQuestion = practiceTools.mountClock(clock, question, practice, label, persistLocalOnly, editable);
     if (practiceMode) app.querySelector('[data-skip-button]').disabled = readOnly;
     if (!controls.hidden) {
-      // Drag-fill retains its existing check-and-reread gate.
-      toggle.hidden = isPlacement(question);
+      // Only separately scored slots defer feedback until submission.
+      toggle.hidden = isPlacement(question) && !practiceTools.markPerSlot(question);
       toggle.textContent = confirmed ? label('แก้คำตอบ', 'Edit answer') : label('ยืนยันคำตอบข้อนี้', 'Confirm answer');
       const note = controls.querySelector('[role=status]');
       note.textContent = confirmed ? label('ยืนยันแล้ว · รอตรวจเมื่อส่งทั้งชุด', 'Confirmed · graded on submission') : '';
@@ -936,7 +936,8 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
           if (timer) { timer.end = Date.now() + (timer.left ?? practiceTools.secondsLeft(timer)) * 1000; delete timer.left; }
         } else {
           if (!editable()) return;
-          if (!hasAnswer(state.answers[id]) || (question.type === 'number' && parseNumericAnswer(state.answers[id]) === null)) {
+          if (!hasAnswer(state.answers[id]) || (question.type === 'number' && parseNumericAnswer(state.answers[id]) === null) ||
+              (practiceTools.markPerSlot(question) && !dragAnswerSummary(question, state.answers[id]).complete)) {
             note.textContent = label('กรุณาตอบให้ครบก่อนยืนยัน', 'Enter a valid answer before confirming.');
             return;
           }
@@ -1021,6 +1022,22 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     return { question, answer, correct, status };
   }
 
+  // Optional exam marks are shown alongside mastery. Persisted progress remains per question.
+  function paperScore(results) {
+    if (!practiceMode || !contentRoot?.hasAttribute('data-paper-score')) return '';
+    let earned = 0, total = 0;
+    for (const { question, correct, status, answer } of results) {
+      const marks = Number(question.element.dataset.parallelMarks);
+      if (!Number.isSafeInteger(marks) || marks < 1) return '';
+      total += marks;
+      if (correct) earned += marks;
+      else if (status === 'incorrect' && practiceTools.markPerSlot(question) && marks === question.slots.length) {
+        earned += dragAnswerSummary(question, answer).correct;
+      }
+    }
+    return '<p data-paper-result>' + label('คะแนนสอบ', 'Paper score') + ' ' + earned + '/' + total + '</p>';
+  }
+
   function renderResults() {
     hideMathKeyboard();
     dragAnswerUi?.destroy(); dragAnswerUi = null;
@@ -1035,6 +1052,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
           <small>${perfect ? "MASTERY COMPLETE" : "MASTERY CHECK"}</small>
           <h1>${perfect ? label("ทำครบทุกข้อแล้ว!", "All questions mastered!") : label(`ผลการทำรอบที่ ${state.attempt}`, `Attempt ${state.attempt} results`)}</h1>
           <p>${label(`ได้ ${score} จาก ${results.length} ข้อ (${percent}%)`, `${score} of ${results.length} correct (${percent}%)`)}</p>
+          ${paperScore(results)}
         </header>
         <div class="quiz-result-stats">
           <article><strong>${score}/${results.length}</strong><span>${label("คะแนนล่าสุด", "Latest score")}</span></article>
@@ -1269,7 +1287,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   }
 
   function needsDragReview(question = currentQuestion()) {
-    return isPlacement(question) && !state.giveUps[question.id] &&
+    return isPlacement(question) && !practiceTools.markPerSlot(question) && !state.giveUps[question.id] &&
       !state.masteredIds.includes(question.id) && !(homeworkMode && (homeworkClosed || homeworkLocked));
   }
 

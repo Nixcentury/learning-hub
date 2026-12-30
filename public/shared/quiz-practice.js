@@ -4,6 +4,11 @@ export function emptyPractice() {
   return { clocks: {}, confirmed: [], history: [] };
 }
 
+// Paper statements are answered separately and marked only on submission.
+export function markPerSlot(question) {
+  return question?.type === 'drag-drop' && question.element?.dataset?.markPerSlot !== undefined;
+}
+
 export function restorePractice(saved, state) {
   const value = emptyPractice();
   if (!saved || typeof saved !== 'object') return value;
@@ -11,7 +16,7 @@ export function restorePractice(saved, state) {
   const editable = id => ids.has(id) && !state.giveUps[id] && !state.masteredIds.includes(id);
   if (Array.isArray(saved.confirmed)) {
     value.confirmed = [...new Set(saved.confirmed.filter(id => editable(id) &&
-      state.questions.some(q => q.id === id && !['drag-drop','grid'].includes(q.type)) && Object.hasOwn(state.answers, id)))];
+      state.questions.some(q => q.id === id && (markPerSlot(q) || !['drag-drop','grid'].includes(q.type))) && Object.hasOwn(state.answers, id)))];
   }
   for (const [id, clock] of Object.entries(saved.clocks || {})) {
     if (!editable(id) || !Number.isSafeInteger(clock?.seconds) || clock.seconds < 1 || clock.seconds > 3600 ||

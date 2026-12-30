@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "chemistry-electrochemistry-ipst-exercise-11-1",
+    "revision": "2026-12-31-1",
+    "sha256": "a039ec0721ac959ff953ba21eb0c40cf48d576bc9022f120f0ab31b980ed29dd"
+  },
+  "title": {
+    "th": "แบบฝึกหัด 11.1 · เลขออกซิเดชันและปฏิกิริยารีดอกซ์",
+    "en": "Exercise 11.1 · Oxidation Numbers and Redox Reactions"
+  },
+  "prerequisites": {
+    "th": "ทบทวนประจุไอออน เลขห้อยในสูตรเคมี และการดุลสมการ",
+    "en": "Review ionic charges, chemical subscripts and equation balancing."
+  },
+  "goal": {
+    "th": "ใช้เลขออกซิเดชันอธิบายการถ่ายโอนอิเล็กตรอนและเปรียบเทียบความสามารถของตัวรีดิวซ์และตัวออกซิไดส์",
+    "en": "Use oxidation numbers to explain electron transfer and compare reducing and oxidizing agents."
+  },
+  "steps": [
+    {
+      "id": "step-1",
+      "title": {
+        "th": "นับอะตอมให้ครบ",
+        "en": "Count every atom"
+      },
+      "summary": {
+        "th": "ผลรวมเลขออกซิเดชันเท่ากับประจุของสารหรือไอออน\nคูณเลขออกซิเดชันด้วยจำนวนอะตอมของธาตุนั้นก่อนบวก",
+        "en": "The oxidation numbers sum to the overall charge.\nMultiply each value by the number of atoms before adding."
+      },
+      "story": {
+        "th": "เลข 4 ใน ClO₄⁻ กับเลข 4 ใน S₄O₆²⁻ คูณพจน์เดียวกันหรือไม่",
+        "en": "Which term does the subscript 4 multiply in ClO₄⁻ and in S₄O₆²⁻?"
+      },
+      "action": {
+        "th": "วงธาตุที่โจทย์ถาม เขียนประจุรวมไว้ทางขวา แล้วตั้งสมการหา x",
+        "en": "Circle the requested element. Put the net charge on the right and solve for x."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ใน SO₄²⁻ ถ้า O แต่ละตัวมีค่า −2 แล้ว S มีค่าเท่าใด",
+          "en": "In SO₄²⁻, each O is −2. What is the oxidation number of S?"
+        },
+        "answer": {
+          "th": "S มีค่า +6 เพราะ +6 รวมกับ −8 ได้ −2",
+          "en": "It is +6 because +6 and −8 sum to −2."
+        }
+      },
+      "after": {
+        "th": "แทนค่ากลับแล้วตรวจประจุรวม โดยเฉพาะเมื่อ x เป็นค่าเฉลี่ย",
+        "en": "Substitute your result to recover the charge, especially when x is an average."
+      }
+    },
+    {
+      "id": "step-2",
+      "title": {
+        "th": "ติดตามธาตุทั้งสองข้าง",
+        "en": "Trace each element"
+      },
+      "summary": {
+        "th": "ออกซิเดชันทำให้เลขออกซิเดชันเพิ่ม รีดักชันทำให้ลด\nการเกิดตะกอนหรือแก๊สเพียงอย่างเดียวยังตัดสินไม่ได้",
+        "en": "Oxidation raises an oxidation number. Reduction lowers one.\nA precipitate or bubbles alone cannot establish electron transfer."
+      },
+      "story": {
+        "th": "เมื่อสารที่มีคาร์บอนเปลี่ยนเป็นแก๊ส คาร์บอนจำเป็นต้องเสียอิเล็กตรอนหรือไม่",
+        "en": "Must carbon lose electrons whenever a gas containing carbon forms?"
+      },
+      "action": {
+        "th": "เขียนเลขออกซิเดชันใต้สัญลักษณ์เดิมทั้งสองฝั่ง แล้วทำลูกศรขึ้นหรือลงเมื่อค่าเปลี่ยน",
+        "en": "Write values under matching symbols on both sides. Mark increases and decreases with arrows."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ออกซิเจนใน O₂ มีเลขออกซิเดชันเท่าใด",
+          "en": "What is the oxidation number of oxygen in O₂?"
+        },
+        "answer": {
+          "th": "ศูนย์ เพราะ O₂ เป็นธาตุอิสระ",
+          "en": "Zero, since O₂ is elemental oxygen."
+        }
+      },
+      "after": {
+        "th": "ระบุให้ได้ว่าธาตุใดมีค่าเพิ่มและธาตุใดมีค่าลด",
+        "en": "Name both the increase and the decrease for each redox reaction."
+      },
+      "review": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": {
+        "th": "จับคู่ผู้ให้และผู้รับ",
+        "en": "Match donor and acceptor"
+      },
+      "summary": {
+        "th": "ตัวรีดิวซ์ให้อิเล็กตรอนและถูกออกซิไดส์\nตัวออกซิไดส์รับอิเล็กตรอนและถูกรีดิวซ์",
+        "en": "The reducing agent loses electrons and is oxidized.\nThe oxidizing agent gains electrons and is reduced."
+      },
+      "story": {
+        "th": "ทำไมตัวรีดิวซ์จึงอยู่ในครึ่งปฏิกิริยาออกซิเดชัน",
+        "en": "Why does the reducing agent appear in the oxidation half-reaction?"
+      },
+      "action": {
+        "th": "แยกสมการตามธาตุ ดุลอะตอม แล้วเติมอิเล็กตรอนด้านที่มีประจุรวมเป็นบวกมากกว่า",
+        "en": "Separate the two changes, balance atoms and add electrons on the side with the higher net charge."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เมื่อโลหะ M กลายเป็น M²⁺ ต้องเติมอิเล็กตรอนที่ด้านใด",
+          "en": "When M becomes M²⁺, which side needs electrons?"
+        },
+        "answer": {
+          "th": "เติม 2e⁻ ทางขวา เพราะ M เสียอิเล็กตรอนสองตัว",
+          "en": "Add 2e⁻ on the right. The metal loses two electrons."
+        }
+      },
+      "after": {
+        "th": "บวกครึ่งปฏิกิริยาแล้วตรวจว่าไม่มีอิเล็กตรอนเหลือ",
+        "en": "Add the half-reactions and check that all electrons cancel."
+      },
+      "review": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": {
+        "th": "ตีความของแข็งที่เกิดขึ้น",
+        "en": "Interpret solid formation"
+      },
+      "summary": {
+        "th": "ของแข็งอาจเกิดจากไอออนรวมกันหรือไอออนโลหะรับอิเล็กตรอน\nสมการไอออนิกสุทธิช่วยแยกสองกรณีนี้",
+        "en": "A solid may form when ions combine or when a metal ion gains electrons.\nUse a net ionic equation to distinguish the two cases."
+      },
+      "story": {
+        "th": "สังเกตอะไรได้เพิ่มจากการที่ลวดโลหะกร่อนลง",
+        "en": "What extra evidence does the loss of metal from the wire provide?"
+      },
+      "action": {
+        "th": "เขียนสมการเต็ม ระบุสถานะ ตัดไอออนที่เหมือนกันทั้งสองข้าง แล้วตรวจเลขออกซิเดชัน",
+        "en": "Write the molecular equation with states. Cancel unchanged ions, then compare oxidation numbers."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ไอออนที่ปรากฏเหมือนกันทั้งสองข้างมีบทบาทอย่างไร",
+          "en": "What is the role of an ion that appears unchanged on both sides?"
+        },
+        "answer": {
+          "th": "เป็นไอออนผู้ชม จึงตัดออกจากสมการไอออนิกสุทธิได้",
+          "en": "It is a spectator ion and cancels from the net ionic equation."
+        }
+      },
+      "after": {
+        "th": "แยกสิ่งที่เห็นออกจากหลักฐานที่ใช้ตัดสินว่าเป็นรีดอกซ์",
+        "en": "Distinguish the observation from the evidence for electron transfer."
+      },
+      "review": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": {
+        "th": "เรียงลำดับจากการแทนที่",
+        "en": "Rank by displacement"
+      },
+      "summary": {
+        "th": "โลหะที่แทนที่อีกโลหะจากสารละลายได้เป็นตัวรีดิวซ์ที่แรงกว่า\nเมื่อต้องจัดอันดับตัวออกซิไดส์ ให้พิจารณาตัวรับอิเล็กตรอนของแต่ละคู่",
+        "en": "A metal that displaces another metal from solution is the stronger reducing agent.\nIdentify the electron acceptor in each pair to rank the oxidizing agents."
+      },
+      "story": {
+        "th": "ผลที่ไม่เกิดปฏิกิริยาช่วยยืนยันลำดับที่หาได้อย่างไร",
+        "en": "How does the absence of a reaction support your ranking?"
+      },
+      "action": {
+        "th": "เปรียบเทียบโลหะสองชนิดก่อน แล้วใช้ผลกับกรดเพื่อวาง H₂ ในลำดับเดียวกัน",
+        "en": "Compare the two metals first. Use their reactions with acid to place H₂ in the series."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-5"
+          },
+          "label": {
+            "th": "ข้อ 5",
+            "en": "Question 5"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้า A แทนที่ B จากสารละลาย B²⁺ ได้ ตัวใดให้อิเล็กตรอนได้ดีกว่า",
+          "en": "If A displaces B from a solution of B²⁺, which is the better electron donor?"
+        },
+        "answer": {
+          "th": "A ให้อิเล็กตรอนได้ดีกว่า B จึงเป็นตัวรีดิวซ์ที่แรงกว่า",
+          "en": "A donates electrons more readily than B and is the stronger reducing agent."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่าเรียงจากมากไปน้อยและแยกโลหะออกจากไอออนของมัน",
+        "en": "Check that both lists run from strongest to weakest and distinguish metals from their ions."
+      },
+      "review": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        }
+      ]
+    }
+  ],
+  "finish": {
+    "th": "ตรวจจำนวนอะตอม ประจุรวม และทิศทางการถ่ายโอนอิเล็กตรอน",
+    "en": "Check atoms, net charge and the direction of electron transfer."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "นักเรียนบอกว่าเห็นของแข็งเกิดขึ้นจึงต้องเป็นรีดอกซ์ จะใช้ข้อ 4 โต้แย้งอย่างไร",
+      "en": "A student says every reaction that forms a solid is redox. How does question 4 challenge this claim?"
+    },
+    "answer": {
+      "th": "ทั้งสองกรณีเกิดของแข็ง แต่เมื่อเกิด PbI₂ เลขออกซิเดชันคงเดิม ส่วนการเกิด Zn จาก Zn²⁺ ต้องรับอิเล็กตรอนจาก Mg",
+      "en": "Both reactions form solids. Oxidation numbers stay constant when PbI₂ forms, whereas Zn²⁺ gains electrons from Mg to form Zn."
+    }
+  }
+}

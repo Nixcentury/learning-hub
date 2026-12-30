@@ -219,7 +219,7 @@ export function openStudy(dialog, root, state, current, label, typeset, cloneInt
           q.options.forEach((option, i) => {
             add(option);
             const row = body.lastElementChild;
-            row.replaceChildren(String.fromCharCode(65 + i) + '. ', ...row.firstElementChild.childNodes);
+            row.replaceChildren((q.element.hasAttribute('data-numbered-choices') ? i + 1 : String.fromCharCode(65 + i)) + '. ', ...row.firstElementChild.childNodes);
           });
         }
       } else add(card.front);
@@ -278,8 +278,10 @@ export function pairTranslations(root) {
     if (th && en && th.trim() !== en.trim()) {
       const translation = document.createElement('span');
       translation.className = 'quiz-translation';
-      translation.lang = 'en';
-      translation.textContent = en;
+      const englishFirst = node.hasAttribute('data-en-first');
+      if (englishFirst) node.textContent = en;
+      translation.lang = englishFirst ? 'th' : 'en';
+      translation.textContent = englishFirst ? th : en;
       node.append(translation);
     }
   }

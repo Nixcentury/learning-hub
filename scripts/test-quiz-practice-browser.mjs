@@ -427,6 +427,30 @@ try {
   // Local-only test attempt. Write in a real notebook, then reload from storage.
   await page.goto('about:blank');
   const url = name => origin + prefix + 'pages/tools/quiz-player.html?content=../../content/' + name;
+  // Paper B uses numbered options to distinguish them from statements A–C.
+  // Q16 is numeric and worth all three marks, unlike Chemistry's partial credit.
+  for (const [force, expected] of [['17.001',27],['17',30]]) {
+    await page.goto(origin + prefix + 'content/templates/quiz-template.html');
+    await page.evaluate(force => {
+      const answers = Object.fromEntries([...'425135142324135'].map((a,i) => ['q'+(i+1),a]));
+      Object.assign(answers, {q16:force,q17:'75.0',q18:'45',q19:'70.00',q20:'5'});
+      localStorage.setItem('learning-hub-quiz:v1:guest:phy-y11-t2-paper-b', JSON.stringify({version:2,answers}));
+    }, force);
+    await page.goto(url('physics/kru-nix/y11-ay26-t2-01/quiz.html'));
+    await page.waitForSelector('[data-submit-all]');
+    assert.deepEqual(await page.locator('.quiz-option-letter').allTextContents(), ['1','2','3','4','5']);
+    const source = page.locator('[data-quiz-print-source]');
+    assert.equal(await source.locator('[data-study-card]').count(), 66);
+    assert.equal(await source.locator('[data-question-type="number"]').count(), 5);
+    assert.equal(await source.locator('[data-question-id="q20"] [data-question-context] img').count(), 1);
+    await page.click('[data-submit-all]');
+    await page.locator('.quiz-results, [data-evidence-warning-continue]:visible').first().waitFor();
+    if (await page.isVisible('[data-evidence-warning-continue]')) await page.click('[data-evidence-warning-continue]');
+    await page.waitForSelector('.quiz-results');
+    assert.ok((await page.innerText('[data-paper-result]')).endsWith(expected + '/30'));
+  }
+  console.log('PASS Physics Y11 Paper B numbered choices, study cards and scoring');
+
   // Check paper marks independently of the standard per-question mastery record.
   for (const [last, expected] of [['yes',29],['no',30]]) {
     await page.goto(origin + prefix + 'content/templates/quiz-template.html');

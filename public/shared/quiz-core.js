@@ -784,7 +784,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       button.dataset.selected = String(state.answers[question.id] === optionId);
       button.disabled = readOnly;
       button.setAttribute("aria-pressed", String(state.answers[question.id] === optionId));
-      button.innerHTML = `<span class="quiz-option-letter">${String.fromCharCode(65 + index)}</span><span class="quiz-option-copy"></span>`;
+      button.innerHTML = `<span class="quiz-option-letter">${question.element.hasAttribute("data-numbered-choices") ? index + 1 : String.fromCharCode(65 + index)}</span><span class="quiz-option-copy"></span>`;
       const optionCopy = button.querySelector(".quiz-option-copy");
       if (bilingual) {
         const copy = option.cloneNode(true);

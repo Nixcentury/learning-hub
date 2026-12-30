@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 420" width="740" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Opposite-phase wave sources and point P</title>
+  <desc id="desc">P marks the crossing of two solid wavefronts. Solid arcs are crests and dashed arcs are troughs.</desc>
+  <rect width="740" height="420" fill="white"/>
+  <g fill="none" stroke="#223d54" stroke-width="3">
+    <path d="M145 350a90 90 0 0 1 180 0 M55 350a180 180 0 0 1 360 0 M-35 350a270 270 0 0 1 540 0"/>
+    <path d="M460 350a45 45 0 0 1 90 0 M370 350a135 135 0 0 1 270 0 M280 350a225 225 0 0 1 450 0"/>
+    <g stroke="#718397" stroke-dasharray="9 7">
+      <path d="M190 350a45 45 0 0 1 90 0 M100 350a135 135 0 0 1 270 0 M10 350a225 225 0 0 1 450 0"/>
+      <path d="M415 350a90 90 0 0 1 180 0 M325 350a180 180 0 0 1 360 0 M235 350a270 270 0 0 1 540 0"/>
+      <path d="M290 31h75"/>
+    </g>
+    <path d="M22 31h75"/>
+  </g>
+  <g fill="#152f47" font-family="Arial, sans-serif" font-size="26">
+    <text x="109" y="40">Crest</text><text x="377" y="40">Trough</text><text x="542" y="40">Crest gap = λ</text>
+    <g text-anchor="middle" font-size="29">
+      <circle cx="235" cy="350" r="7"/><circle cx="505" cy="350" r="7"/>
+      <text x="235" y="393">S₁ (crest)</text><text x="505" y="393">S₂ (trough)</text>
+    </g>
+    <!-- lambda = 90 units. The two radii are 180 and 225 units. -->
+    <circle cx="336.25" cy="201.17649" r="12" fill="#bf3016" stroke="white" stroke-width="5"/>
+    <text x="336.25" y="173" text-anchor="middle" fill="#af250f" font-size="40" font-weight="bold" stroke="white" stroke-width="10" paint-order="stroke">P</text>
+  </g>
+</svg>

@@ -208,6 +208,34 @@ try {
   console.log('PASS chapter share links, fresh recipients with conflicting filters, Guest, TH/EN, history and missing chapters');
   await subject.locator('[data-bank-cards] button').first().click();
   console.log('PASS chapter-first menu, scoped/global search, TH/EN, empty topics and remembered filters after back/refresh/reload');
+  // A saved Sheet chapter must not make the local syllabus wait for Apps Script.
+  {
+    const slow = await makeContext();
+    const delayed = await slow.newPage();
+    const { promise, resolve: release } = Promise.withResolvers();
+    await delayed.addInitScript(title => sessionStorage.setItem('learning-hub:bank-menu:lower-science',
+      JSON.stringify({ chapter: 'chapter:' + title, query: 'Atoms' })), atoms);
+    await delayed.route('https://bank.test/**', async route => { await promise; await route.fallback(); });
+    try {
+      await delayed.goto(origin + prefix + '#lower-science/bank');
+      await delayed.locator('#guest-button').click();
+      const library = delayed.frameLocator('#hub-page-frame');
+      const picker = library.locator('[data-bank-chapter]');
+      await picker.selectOption('chapter:m3-b1-u03-c02', { timeout: 10000 });
+      const hash = await chapterHash('lower-science', 'm3-b1-u03-c02');
+      await delayed.waitForURL(url => url.hash === hash);
+      release();
+      await picker.locator('option[value="chapter:' + atoms + '"]').waitFor({ state: 'attached' });
+      assert.equal(await picker.inputValue(), 'chapter:m3-b1-u03-c02');
+      assert.equal(await library.locator('[data-bank-search]').inputValue(), '');
+      assert.equal(await library.locator('[data-bank-cards] button').count(), 4);
+      assert.equal(new URL(delayed.url()).hash, hash);
+    } finally {
+      release();
+      await slow.close();
+    }
+  }
+
   for (const width of [390, 820]) {
     await page.setViewportSize({width, height:1000});
     for (const subjectId of ['chemistry', 'physics', 'lower-math', 'lower-math-competition', 'math-ep', 'lower-science']) {

@@ -404,23 +404,29 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       if (version !== request) return false;
       if (science) {
         const fullCatalog = bankClient.catalog(subject.id, { force });
-        // Wait for SCI_JHC only when the requested link or remembered selection needs it.
+        // Only explicit legacy links wait for the Sheet. A remembered legacy filter
+        // must not lock the IPST menu while Apps Script starts up.
         const needsSheet = currentKey ? !value.sets.some(set => set.bankKey === currentKey)
-          : bankChapterId ? bankChapterId !== BANK_ALL_CHAPTERS && !chapterLinks.some(c => c.routeId === bankChapterId)
-          : selectedChapter && selectedChapter !== BANK_ALL_CHAPTERS && !chapterLinks.some(c => c.key === selectedChapter);
+          : bankChapterId && bankChapterId !== BANK_ALL_CHAPTERS && !chapterLinks.some(c => c.routeId === bankChapterId);
         if (needsSheet) {
           value = await fullCatalog;
           chapterLinks = await bankChapterLinks(value.sets);
           if (version !== request) return false;
         } else {
+          const remembered = !currentKey && !bankChapterId && selectedChapter !== BANK_ALL_CHAPTERS
+            && !chapterLinks.some(c => c.key === selectedChapter) ? selectedChapter : '';
           void fullCatalog.then(async merged => {
             if (version !== request || !merged.sets.some(set => !set.chapter)) return;
             const links = await bankChapterLinks(merged.sets);
             if (version !== request) return;
+            const restore = remembered && !selectedChapter && links.some(c => c.key === remembered);
+            if (restore) selectedChapter = remembered;
             catalog = merged;
             chapters = links;
             updateChapters();
-            render();
+            // Keep focus on local cards and tools when only the legacy list has changed.
+            if (restore || selectedChapter === BANK_ALL_CHAPTERS) render();
+            if (restore && canonicalizeChapter) requestNavigation(chapterSelection());
           });
         }
       }

@@ -47,8 +47,10 @@ export function createLearningGuide({ frame, stage, button, contentId, language 
     updateInert(); if (restoreFocus) button.focus();
   }
   function jump(target) {
-    const node = findGuideTarget(doc, target, hubLanguage(language).language);
-    if (!node) return;
+    const targetNode = findGuideTarget(doc, target, language);
+    if (!targetNode) return;
+    const node = language === 'both' && target.kind === 'slot'
+      ? targetNode.closest('[data-problem], .calc-problem') || targetNode : targetNode;
     clearHighlight();
     highlight = node; node.classList.add('hub-guide-target');
     node.scrollIntoView({ block: 'center', behavior: 'auto' });

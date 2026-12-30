@@ -1106,7 +1106,7 @@ export function createWorkspace({
         record.revisionAnswers.hidden = record.sheetAnswersInWindow || !isExitTicketRevision(doc);
         updateRecordText(record);
         void attachLearningSheet(doc, {
-          stylesheetUrl: new URL('shared/learning-sheet.css?v=sheet-touch-20261025', location.href).href,
+          stylesheetUrl: new URL('shared/learning-sheet.css?v=paired-20261230', location.href).href,
           language: mode(),
           isCurrent: () => record.frame.isConnected && record.frame.contentDocument === doc,
           mountToolbar: !record.sheetAnswersInWindow,

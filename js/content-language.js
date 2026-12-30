@@ -9,7 +9,8 @@ export function applyContentLanguage(doc, requested) {
   // Learning sheets own paired answer slots and have a separate renderer.
   const dual = languageMode === 'both' && doc.documentElement.hasAttribute('data-learning-html')
     && !doc.documentElement.hasAttribute('data-learning-sheet');
-  const blockMode = node => node.closest('[data-content-lang]')?.dataset.contentLang || languageMode;
+  const blockMode = node => node.closest('[data-hub-sheet-translation]') ? 'en'
+    : node.closest('[data-content-lang]')?.dataset.contentLang || languageMode;
   let changedText = false;
   const groups = new Map();
   for (const node of doc.querySelectorAll('[data-content-lang]')) {

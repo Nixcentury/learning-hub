@@ -61,8 +61,11 @@ export function guideLinks(guide) {
 export function findGuideTarget(doc, target, language) {
   if (!target || !keyPattern.test(target.key || '') || !['slot', 'anchor'].includes(target.kind)) return null;
   const attribute = target.kind === 'slot' ? 'data-sheet-slot' : 'data-guide-anchor';
-  const matches = [...doc.querySelectorAll(`[${attribute}="${target.key}"]`)].filter(node =>
-    !node.closest('[data-sheet-answer]') && node.closest('[data-content-lang]')?.getAttribute('data-content-lang') === language);
+  const matches = [...doc.querySelectorAll(`[${attribute}="${target.key}"]`)].filter(node => {
+    const source = node.closest('[data-hub-sheet-translation]') ? 'en'
+      : node.closest('[data-content-lang]')?.getAttribute('data-content-lang');
+    return !node.closest('[data-sheet-answer]') && source === (language === 'both' ? 'th' : language);
+  });
   return matches.length === 1 ? matches[0] : null;
 }
 

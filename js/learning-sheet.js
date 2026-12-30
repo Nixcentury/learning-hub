@@ -1,3 +1,4 @@
+import { pairLearningSheet } from './bilingual-sheet.js';
 import { hubLanguage, languageLabel } from "../public/shared/language-mode.js";
 import { learningSheetTree, validateLearningSheet } from './learning-sheet-model.js';
 
@@ -43,7 +44,7 @@ async function initialize(doc, { stylesheetUrl, language = 'th', isCurrent = () 
   if (!isCurrent()) return null;
   let currentLanguage = hubLanguage(language).languageMode, disposed = false;
   const shown = new Set(), entries = [];
-  let allShown = false;
+  let allShown = false, unpair = null;
   const controls = new Map();
   // WebKit blocks parent-installed click handlers in scripts-disabled frames.
   // Native disclosures still activate by touch/keyboard; their DOM changes are
@@ -121,11 +122,18 @@ async function initialize(doc, { stylesheetUrl, language = 'th', isCurrent = () 
       onAnswerStateChange();
     }
   }
-  render();
+  function setLanguage(value) {
+    if (disposed) return;
+    currentLanguage = hubLanguage(value).languageMode;
+    if (currentLanguage === 'both') unpair ??= pairLearningSheet(doc);
+    else if (unpair) { unpair(); unpair = null; }
+    render();
+  }
+  setLanguage(currentLanguage);
   if (mountToolbar) doc.body.prepend(toolbar);
   doc.documentElement.dataset.hubSheetReady = '';
   const controller = {
-    setLanguage(value) { currentLanguage = hubLanguage(value).languageMode; render(); },
+    setLanguage,
     get allAnswersShown() { return allShown; },
     toggleAllAnswers() {
       if (disposed) return;
@@ -135,7 +143,7 @@ async function initialize(doc, { stylesheetUrl, language = 'th', isCurrent = () 
     dispose() {
       if (disposed) return;
       disposed = true;
-      observer.disconnect(); controls.clear();
+      observer.disconnect(); controls.clear(); unpair?.();
       for (const { slot, answer, placeholder, placeholderAria, control, originalId, originalAria } of entries) {
         control.remove();
         delete slot.dataset.hubSheetOpen; answer.inert = false;

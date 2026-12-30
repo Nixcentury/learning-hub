@@ -17,6 +17,7 @@ export const learningSheetPrintCSS = `
 export function resetLearningSheetSnapshot(clone) {
   if (!clone.hasAttribute('data-learning-sheet')) return;
   delete clone.dataset.hubSheetReady;
+  delete clone.dataset.hubSheetPaired;
   clone.dataset.hubSheetMeasuring = '';
   clone.querySelectorAll('[data-hub-sheet-open]').forEach(node => node.removeAttribute('data-hub-sheet-open'));
   clone.querySelectorAll('[data-sheet-answer]').forEach(node => {

@@ -87,6 +87,10 @@ test('guide loads on demand, uses plain text and keeps language/check state with
   ui.body.querySelector('details').setAttribute('open', '');
   ui.control.setLanguage('en');
   assert.ok(ui.body.textContent.includes('Start with allowed orbits'));
+  ui.control.setLanguage('both');
+  assert.equal(ui.panel.lang, 'th');
+  assert.ok(ui.body.textContent.includes('K < U & E > 0'));
+  assert.ok(ui.body.textContent.includes('Start with allowed orbits'));
   assert.equal(ui.body.querySelector('details').hasAttribute('open'), true);
   assert.equal(ui.doc.body.innerHTML, before, 'Reading/revealing the guide does not reveal worksheet answers');
   ui.panel.querySelector('.learning-guide-close').click();

@@ -1,3 +1,4 @@
+import { setDocumentLanguage, languageLabel } from "../public/shared/language-mode.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ test('the shared review page labels the homework return in both languages and ca
   const listeners={},sent=[],parent={postMessage:value=>sent.push(value)},window={addEventListener:(name,fn)=>{listeners[name]=fn;}};
   let selection={subjectId:'chemistry',bankKey:key};
   const source=fs.readFileSync(new URL('../public/shared/topic-review-page.js',import.meta.url),'utf8').replace(/^import[^\n]+\n/gm,'');
-  vm.runInNewContext(source,{document,window,parent,location:{search:'?embedded=1',origin:'https://school.test'},URLSearchParams,
+  vm.runInNewContext(source,{setDocumentLanguage,languageLabel,document,window,parent,location:{search:'?embedded=1',origin:'https://school.test'},URLSearchParams,
     bankSubjects:{physics:{},chemistry:{}},createTopicReviewBrowser:()=>({getSelection:()=>selection,refreshLanguage(){},async open(value){selection={subjectId:value.subjectId,bankKey:value.preferred[0]||null};}})});
   const apply=async(data,extra={})=>listeners.message({source:parent,origin:'https://school.test',data:{type:'learning-hub-review-select',selection,commandId:1,language:'th',...data},...extra});
   await apply({returnToHomework:true});
@@ -24,6 +25,10 @@ test('the shared review page labels the homework return in both languages and ca
   await apply({commandId:3,language:'th',returnToHomework:false});
   assert.equal(back.textContent,'← กลับคลังข้อสอบ');assert.equal(back.getAttribute('href'),'../../index.html#chemistry/bank/'+key);
   await apply({commandId:4,returnToHomework:true},{source:{}});assert.equal(back.textContent,'← กลับคลังข้อสอบ');
+  await apply({commandId:4,language:'th',languageMode:'both',bilingual:true});
+  assert.equal(document.documentElement.lang,'th');
+  assert.equal(document.documentElement.dataset.hubLanguageMode,'both');
+  assert.equal(back.textContent,'← กลับคลังข้อสอบ / ← Back to question bank');
 });
 const catalog = { sets: [
   {bankKey:key,legacyId:'real-id-1',title:'ไอโซโทป(Isotopes)',path:['Chemistry','Hub','อะตอม(Atoms)','ไอโซโทป(Isotopes)'],questionCount:0},

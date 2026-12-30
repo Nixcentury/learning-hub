@@ -5,6 +5,8 @@ const initialLanguage = new URLSearchParams(location.search).get("lang");
 let activeContext = Object.freeze({
   version: 1,
   language: "th",
+  languageMode: "th",
+  bilingual: false,
   role: "student",
   identity: Object.freeze({ status: "signed-out", uid: null, isGuest: false }),
   content: null,
@@ -28,19 +30,22 @@ function ensureContextPreview() {
   shell.insertBefore(preview, note);
 }
 
-function setLanguage(language) {
+function setLanguage(language, bilingual = false) {
   const nextLanguage = supportedLanguages.has(language) ? language : "th";
   document.documentElement.lang = nextLanguage;
+  document.documentElement.dataset.hubLanguageMode = bilingual ? "both" : nextLanguage;
+  const label = (th, en) => bilingual && th && en && th !== en ? th + " / " + en
+    : nextLanguage === "en" ? en : th;
   document.querySelectorAll("[data-th][data-en]").forEach((element) => {
-    element.textContent = element.dataset[nextLanguage];
+    element.textContent = label(element.dataset.th, element.dataset.en);
   });
   document.querySelectorAll("[data-aria-th][data-aria-en]").forEach((element) => {
-    element.setAttribute("aria-label", element.dataset[`aria${nextLanguage === "en" ? "En" : "Th"}`]);
+    element.setAttribute("aria-label", label(element.dataset.ariaTh, element.dataset.ariaEn));
   });
   document
     .querySelectorAll("[data-placeholder-th][data-placeholder-en]")
     .forEach((element) => {
-      element.setAttribute("placeholder", element.dataset[`placeholder${nextLanguage === "en" ? "En" : "Th"}`]);
+      element.setAttribute("placeholder", label(element.dataset.placeholderTh, element.dataset.placeholderEn));
     });
 
   const summary = document.querySelector("[data-context-summary]");
@@ -61,7 +66,9 @@ function publishContext(message) {
 
   activeContext = Object.freeze({
     version: Number(message.version) || 1,
-    language: supportedLanguages.has(message.language) ? message.language : "th",
+    language: document.documentElement.lang,
+    languageMode: document.documentElement.dataset.hubLanguageMode,
+    bilingual: document.documentElement.dataset.hubLanguageMode === "both",
     role: ["student", "teacher", "admin"].includes(message.role)
       ? message.role
       : "student",
@@ -116,7 +123,7 @@ window.addEventListener("message", (event) => {
   const trustedOrigin = location.origin === "null" || event.origin === location.origin;
   if (!trustedOrigin || event.source !== parent) return;
   if (event.data?.type !== "learning-hub-context") return;
-  setLanguage(event.data.language);
+  setLanguage(event.data.language, event.data.bilingual === true);
   publishContext(event.data);
 });
 

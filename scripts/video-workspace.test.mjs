@@ -1,3 +1,4 @@
+import { hubLanguage, languageLabel } from "../public/shared/language-mode.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -43,7 +44,7 @@ function harness(initialIdentity = { status: 'guest', isGuest: true, uid: null }
   const window = { addEventListener: (name, fn) => { events[name] = fn; }, setInterval() {} };
   const location = new URL(document.URL);
   const vmContext = vm.createContext({ document, window, location, URL, Intl, Date, console,
-    createContentTool, createHubContextMessage, videoLinkEntry, htmlLinkEntry, pdfLinkEntry, applyContentLanguage, createLearningGuide, isExitTicketRevision,
+    hubLanguage, languageLabel, createContentTool, createHubContextMessage, videoLinkEntry, htmlLinkEntry, pdfLinkEntry, applyContentLanguage, createLearningGuide, isExitTicketRevision,
     createSimulationGuideTool, simulationGuideFor, mountSimulationGuide, createSimulationGuideHighlighter,
     toolCatalog: {}, requestAnimationFrame: fn => fn(),
     renderHtmlMath: async () => {}, attachLearningSheet: async () => null,
@@ -52,7 +53,7 @@ function harness(initialIdentity = { status: 'guest', isGuest: true, uid: null }
   const workspace = vmContext.makeWorkspace({
     windowLayer: document.getElementById('layer'), taskbar: document.getElementById('bar'),
     taskbarItems: document.getElementById('items'), countElement: document.getElementById('count'),
-    getLanguage: () => language, getIdentity: () => identity, getRole: () => 'student',
+    getLanguage: () => hubLanguage(language).language, getLanguageMode: () => language, getIdentity: () => identity, getRole: () => 'student',
     onToolActivated: tool => activated.push(tool),
     onToolClosed: lifecycle.onToolClosed,
     onWorkspaceIdle: lifecycle.onWorkspaceIdle,
@@ -404,4 +405,51 @@ test('only live simulation frames register for practice sync and flush before cl
  owner.querySelector('.window-simulation-guide').click();const reader=h.document.querySelector('[data-tool-id^="simulation-guide-"]');
  h.load(reader.querySelector('iframe'),dom(guideHtml,'pages/tools/simulation-guide-player.html'));assert.equal(h.simulationContentId(reader.querySelector('iframe').contentWindow),null);
  owner.querySelector('.is-close').click();assert.equal(flushed,1);assert.equal(h.simulationContentId(source),null);
+});
+
+test('shared mode keeps legacy locales, handles delayed loads and never sends identity to read-only frames', () => {
+  const h = harness({ status: 'signed-in', uid: 'private-student', isGuest: false });
+  h.language('both');
+  h.workspace.openContent({ ...context, toolKind: 'html', contentId: 'qa-two',
+    source: 'content/samples/learning-sheet-demo.html', titleTh: 'ใบเรียนรู้', titleEn: 'Learning sheet' });
+  const reader = h.document.querySelector('.workspace-window');
+  const frame = reader.querySelector('iframe');
+  const child = dom('<html><body><strong data-th="ชื่อ" data-en="Name"></strong><input value="42"></body></html>', 'content/samples/learning-sheet-demo.html');
+  const sent = h.load(frame, child);
+  const root = child.document.documentElement;
+  const input = child.document.querySelector('input');
+  assert.equal(root.dataset.hubLanguageMode, 'both');
+  assert.equal(root.lang, 'th');
+  assert.equal(child.document.querySelector('strong').textContent, 'ชื่อ / Name');
+  assert.equal(reader.querySelector('.window-title [lang="th"]').textContent, 'ใบเรียนรู้');
+  assert.equal(reader.querySelector('.window-title [lang="en"]').textContent, 'Learning sheet');
+  assert.equal(frame.title, 'ใบเรียนรู้ / Learning sheet');
+  assert.equal(reader.querySelector('[data-window-language="both"]').getAttribute('aria-pressed'), 'true');
+  h.language('en');
+  assert.equal(root.lang, 'en');
+  assert.equal(root.dataset.hubLanguageMode, 'en');
+  assert.equal(child.document.querySelector('strong').textContent, 'Name');
+  h.language('both'); h.language('both');
+  assert.equal(child.document.querySelector('strong').textContent, 'ชื่อ / Name');
+  h.language('th');
+  assert.equal(root.dataset.hubLanguageMode, 'th');
+  assert.equal(child.document.querySelector('input'), input);
+  assert.equal(input.value, '42');
+  assert.deepEqual(sent, []);
+});
+
+test('TH to TH+EN is a distinct context even though both use the Thai locale', () => {
+  const h = harness();
+  h.workspace.openContent(simulationEntry('mode'));
+  const frame = h.document.querySelector('iframe');
+  const sent = h.load(frame, dom('<html><body>Lab</body></html>', 'content/qa-guide-mode.html'));
+  for (const [mode, locale] of [['th', 'th'], ['both', 'th'], ['en', 'en'], ['both', 'th'], ['th', 'th']]) {
+    h.language(mode);
+    const message = sent.at(-1)[0];
+    assert.equal(message.languageMode, mode);
+    assert.equal(message.language, locale);
+    assert.equal(message.bilingual, mode === 'both');
+  }
+  assert.equal(createHubContextMessage({ languageMode: 'invalid' }).languageMode, 'th');
+  assert.equal(createHubContextMessage({ language: 'en' }).languageMode, 'en');
 });

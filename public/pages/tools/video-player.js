@@ -1,3 +1,4 @@
+import { languageLabel } from "../../shared/language-mode.js";
 import { createVideoManifest, videoEmbedUrl } from '../../shared/video-content-model.js';
 
 const params = new URLSearchParams(location.search);
@@ -7,9 +8,10 @@ const original = document.getElementById('video-original');
 const frame = document.getElementById('video-frame');
 let player, disposed = false, failed = false, visible = true, timeout;
 const language = () => document.documentElement.lang === 'en' ? 'en' : 'th';
+const mode = () => document.documentElement.dataset.hubLanguageMode || language();
 function message(th, en, error = false) {
   status.dataset.th = th; status.dataset.en = en;
-  status.textContent = language() === 'en' ? en : th;
+  status.textContent = languageLabel(mode(), th, en);
   status.classList.toggle('is-error', error); status.hidden = false;
 }
 function pause() { try { player?.pauseVideo?.(); } catch { /* The frame may still be loading. */ } }
@@ -22,7 +24,7 @@ function error() {
 try {
   const manifest = createVideoManifest(params.get('video') || '', params.get('id'));
   for (const lang of ['th', 'en']) title.dataset[lang] = (params.get(`title-${lang}`) || title.dataset[lang]).slice(0, 180);
-  title.textContent = title.dataset[language()];
+  title.textContent = languageLabel(mode(), title.dataset.th, title.dataset.en);
   if (!manifest.ready) {
     message('กำลังเตรียมวิดีโอ', 'Video in preparation.');
   } else {

@@ -1,3 +1,4 @@
+import { languageLabel } from "../public/shared/language-mode.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -7,7 +8,7 @@ import { createVideoManifest, videoEmbedUrl } from '../public/shared/video-conte
 import { applyContentLanguage } from '../js/content-language.js';
 
 const html = readFileSync(new URL('../public/pages/tools/video-player.html', import.meta.url), 'utf8');
-const source = readFileSync(new URL('../public/pages/tools/video-player.js', import.meta.url), 'utf8').replace(/^import .*;\n/, '');
+const source = readFileSync(new URL('../public/pages/tools/video-player.js', import.meta.url), 'utf8').replace(/^import .*;\n/gm, '');
 const video = 'https://www.youtube.com/watch?v=M7lc1UVf-VE';
 function harness(value = video) {
   const { document } = parseHTML(html), events = {}, messages = [], timers = new Map();
@@ -16,7 +17,7 @@ function harness(value = video) {
   parent.postMessage = (message, origin) => messages.push({ message, origin });
   const location = new URL('https://school.test/learning-hub/pages/tools/video-player.html');
   location.search = new URLSearchParams({ video: value, id: 'sound-video', 'title-th': 'คลิปเสียง', 'title-en': 'Sound video' }).toString();
-  const context = vm.createContext({ window, parent, document, location, URLSearchParams, createVideoManifest, videoEmbedUrl,
+  const context = vm.createContext({ window, parent, document, location, URLSearchParams, languageLabel, createVideoManifest, videoEmbedUrl,
     setTimeout(fn) { timers.set(++count, fn); return count; }, clearTimeout(id) { timers.delete(id); } });
   window.YT = { Player: class {
     constructor(id, options) { api = options.events; this.id = id; }
@@ -39,6 +40,8 @@ test('video player starts on user action, shows a fallback link and preserves it
   assert.equal(h.document.getElementById('video-original').getAttribute('href'), video);
   applyContentLanguage(h.document, 'en');
   assert.equal(h.document.getElementById('video-title').textContent, 'Sound video');
+  applyContentLanguage(h.document, 'both');
+  assert.equal(h.document.getElementById('video-title').textContent, 'คลิปเสียง / Sound video');
   assert.equal(frame.getAttribute('src'), initial);
   assert.equal(h.timers.size, 0);
   assert.ok(h.messages.every(row => !JSON.stringify(row).match(/uid|identity|role|token/)));

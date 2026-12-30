@@ -1,3 +1,4 @@
+import { languageLabel, setDocumentLanguage } from "./language-mode.js";
 import { createTopicReviewBrowser } from './topic-review.js?v=exam-review-20261031';
 import { bankSubjects } from './question-bank-model.js';
 
@@ -9,13 +10,13 @@ if (embedded) document.body.dataset.reviewEmbedded = '';
 let printing = false;
 let applying = false, applyVersion = 0, commandId = null, quizSignature = '', returnToHomework = false;
 function setLanguage(value, refresh = true) {
-  document.documentElement.lang = value === 'en' ? 'en' : 'th';
-  document.querySelectorAll('[data-th][data-en]').forEach(node => { if (!node.children.length) node.textContent = node.dataset[document.documentElement.lang]; });
-  document.querySelectorAll('[data-review-language]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.reviewLanguage === document.documentElement.lang)));
+  const { languageMode } = setDocumentLanguage(document, value);
+  document.querySelectorAll('[data-th][data-en]').forEach(node => { if (!node.children.length) node.textContent = languageLabel(languageMode, node.dataset.th, node.dataset.en); });
+  document.querySelectorAll('[data-review-language]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.reviewLanguage === languageMode)));
   const back = document.querySelector('[data-review-back]');
   back.dataset.th = returnToHomework ? '← กลับไปทำ Quiz' : '← กลับคลังข้อสอบ';
   back.dataset.en = returnToHomework ? '← Back to Quiz' : '← Back to question bank';
-  back.textContent = back.dataset[document.documentElement.lang];
+  back.textContent = languageLabel(languageMode, back.dataset.th, back.dataset.en);
   const selection = browser.getSelection();
   if (returnToHomework) back.href = '#';
   else if (Object.hasOwn(bankSubjects, selection.subjectId)) back.href = `../../index.html#${selection.subjectId}/bank${selection.bankKey ? '/' + selection.bankKey : ''}`;
@@ -39,7 +40,7 @@ const browser = createTopicReviewBrowser({ root: document.querySelector('[data-t
 document.querySelectorAll('[data-review-language]').forEach(button => button.addEventListener('click', () => {
   if (printing) return;
   setLanguage(button.dataset.reviewLanguage);
-  if (embedded) parent.postMessage({ type: 'learning-hub-language-request', language: document.documentElement.lang }, location.origin);
+  if (embedded) parent.postMessage({ type: 'learning-hub-language-request', language: button.dataset.reviewLanguage }, location.origin);
 }));
 document.querySelector('[data-review-back]').addEventListener('click', event => {
   if (!embedded || (!returnToHomework && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0))) return;
@@ -68,7 +69,7 @@ if (embedded) {
     quizSignature = nextQuizSignature;
     const changed = previous.subjectId !== selection.subjectId || previous.bankKey !== selection.bankKey || document.documentElement.lang !== data.language || quizChanged;
     applying = true;
-    setLanguage(data.language, false);
+    setLanguage(data.languageMode ?? (data.bilingual ? 'both' : data.language), false);
     try {
       if (changed) await browser.open({ subjectId: selection.subjectId,
         preferred: Array.isArray(data.preferred) && data.preferred.length ? data.preferred : selection.bankKey ? [selection.bankKey] : [],

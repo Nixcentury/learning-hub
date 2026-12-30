@@ -1739,6 +1739,16 @@ body.has-maximized-workspace .hub-taskbar {
   white-space: nowrap;
 }
 
+/* Each language keeps a visible line even when the title is truncated. */
+.window-title > span[lang] {
+  display: block;
+  overflow: hidden;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+
+.window-title > span[lang="en"] { font-weight: 600; }
+
 .window-drag-hint {
   color: #9cacbf;
   font-size: 12px;

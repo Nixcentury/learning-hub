@@ -18,6 +18,7 @@ import { htmlLinkEntry, simulationLinkEntry } from "./html-link.js";
 import { renderHtmlMath } from "./html-math.js";
 import { openHtmlPrint } from "./html-print.js";
 import { toolCatalog } from "./legacy-tool-catalog.js";
+import { hubLanguage, languageLabel } from "../public/shared/language-mode.js";
 import { applyContentLanguage } from "./content-language.js";
 import { attachLearningSheet } from "./learning-sheet.js";
 import { isExitTicketRevision } from "./exit-ticket-revision.js";
@@ -122,13 +123,10 @@ export function createWorkspace({
   let layoutOwner = null;
   let pendingBanner = null;
 
-  function language() {
-    return getLanguage() === "en" ? "en" : "th";
-  }
-
-  function label(thai, english) {
-    return language() === "th" ? thai : english;
-  }
+  const display = () => hubLanguage(getLanguageMode());
+  const language = () => display().language;
+  const mode = () => display().languageMode;
+  const label = (thai, english) => languageLabel(mode(), thai, english);
 
   function renderWindowTime(record, now = Date.now()) {
     const activeLanguage = language();
@@ -316,8 +314,8 @@ export function createWorkspace({
       pendingBanner.querySelector("button").addEventListener("click", () => cancelPendingSplit());
       document.body.append(pendingBanner);
     }
-    const title = language() === "th" ? pendingSplit.tool.titleTh : pendingSplit.tool.titleEn;
-    pendingBanner.querySelector("span").textContent = label(`เลือกงานอีกชิ้นจากเมนู เพื่อเปิดคู่กับ ${title}`, `Choose another activity from the menu to open beside ${title}`);
+    const { titleTh, titleEn } = pendingSplit.tool;
+    pendingBanner.querySelector("span").textContent = label(`เลือกงานอีกชิ้นจากเมนู เพื่อเปิดคู่กับ ${titleTh}`, `Choose another activity from the menu to open beside ${titleEn}`);
     pendingBanner.querySelector("button").textContent = label("ยกเลิก", "Cancel");
     pendingBanner.hidden = false;
   }
@@ -377,7 +375,7 @@ export function createWorkspace({
         const button = document.createElement("button");
         button.type = "button";
         button.dataset.layoutPartner = candidate.tool.id;
-        button.textContent = language() === "th" ? candidate.tool.titleTh : candidate.tool.titleEn;
+        button.textContent = label(candidate.tool.titleTh, candidate.tool.titleEn);
         choices.append(button);
       });
     const swap = layoutDialog.querySelector('[data-layout-action="swap"]');
@@ -390,11 +388,24 @@ export function createWorkspace({
   }
 
   function updateRecordText(record) {
-    const title = language() === "th" ? record.tool.titleTh : record.tool.titleEn;
+    const title = label(record.tool.titleTh, record.tool.titleEn);
     const isMaximized = record.element.classList.contains("is-maximized");
     updateCompactWindow(record);
 
-    record.title.textContent = title;
+    record.element.dataset.hubLanguageMode = mode();
+    record.frame.dataset.hubLanguageMode = mode();
+    if (display().bilingual && record.tool.titleTh && record.tool.titleEn && record.tool.titleTh !== record.tool.titleEn) {
+      const lines = ['th', 'en'].map(lang => {
+        const line = document.createElement('span');
+        line.lang = lang;
+        line.textContent = lang === 'th' ? record.tool.titleTh : record.tool.titleEn;
+        return line;
+      });
+      record.title.replaceChildren(...lines);
+    } else {
+      record.title.textContent = title;
+    }
+    record.title.title = title;
     record.frame.title = title;
     const isSplit = Boolean(splitPair?.includes(record));
     const splitLabel = isSplit ? label("จัดหน้าต่าง", "Arrange") : label("แบ่งจอ", "Split view");
@@ -410,8 +421,8 @@ export function createWorkspace({
     record.resizeHandle.title = label("ลากมุมเพื่อปรับขนาด หรือใช้ปุ่มลูกศรเมื่อเลือกมุมนี้", "Drag to resize, or use arrow keys when this handle is focused");
     record.resizeHandle.setAttribute("aria-label", record.resizeHandle.title);
     for (const [code, button] of [["th", record.languageTh], ["en", record.languageEn], ["both", record.languageBoth]]) {
-      button.setAttribute("aria-pressed", String(getLanguageMode() === code));
-      button.title = code === "both" ? "ไทย + EN · Hub / Quiz" : code === "th" ? "ภาษาไทย" : "English";
+      button.setAttribute("aria-pressed", String(mode() === code));
+      button.title = code === "both" ? "ไทยและอังกฤษ / Thai and English" : code === "th" ? "ภาษาไทย" : "English";
     }
     record.shareButton.title = label("แชร์ลิงก์งานนี้", "Share this activity");
     record.shareButton.setAttribute("aria-label", record.shareButton.title);
@@ -430,8 +441,8 @@ export function createWorkspace({
       record.revisionAnswers.textContent = shown ? label('ปิดเฉลย', 'Hide answers') : label('เปิดเฉลย', 'Show answers');
       record.revisionAnswers.setAttribute('aria-pressed', String(Boolean(shown)));
     }
-    record.guide?.setLanguage(language());
-    record.simulationGuide?.setLanguage(language());
+    record.guide?.setLanguage(mode());
+    record.simulationGuide?.setLanguage(mode());
     if (record.simulationGuideButton) {
       const guide = records.get(`simulation-guide-${record.tool.id}`);
       const active = Boolean(guide && !guide.minimized);
@@ -504,20 +515,20 @@ export function createWorkspace({
     record.taskButton.setAttribute(
       "aria-label",
       record.minimized
-        ? label(`เรียก ${title} กลับ`, `Restore ${title}`)
-        : label(`ย่อหรือเรียก ${title}`, `Minimize or focus ${title}`),
+        ? label(`เรียก ${record.tool.titleTh} กลับ`, `Restore ${record.tool.titleEn}`)
+        : label(`ย่อหรือเรียก ${record.tool.titleTh}`, `Minimize or focus ${record.tool.titleEn}`),
     );
   }
 
   function postContext(record) {
     if (record.tool.context.toolKind === 'review') {
       if (!record.reviewReady) return;
-      const signature = JSON.stringify([record.tool.reviewSelection, record.tool.reviewQuizContext, record.tool.reviewPreferred, Boolean(record.tool.reviewHomeworkId), language()]);
+      const signature = JSON.stringify([record.tool.reviewSelection, record.tool.reviewQuizContext, record.tool.reviewPreferred, Boolean(record.tool.reviewHomeworkId), mode()]);
       if (record.reviewLastSent === signature) return;
       record.reviewLastSent = signature;
       record.reviewCommand = (record.reviewCommand || 0) + 1;
       record.frame.contentWindow?.postMessage({ type: 'learning-hub-review-select',
-        commandId: record.reviewCommand, selection: record.tool.reviewSelection, language: language(),
+        commandId: record.reviewCommand, selection: record.tool.reviewSelection, ...display(),
         quizContext: record.tool.reviewQuizContext || null, preferred: record.tool.reviewPreferred || [],
         returnToHomework: Boolean(record.tool.reviewHomeworkId) }, location.origin);
       return;
@@ -527,11 +538,11 @@ export function createWorkspace({
     const targetOrigin = location.origin === "null" ? "*" : location.origin;
     record.frame.contentWindow?.postMessage(
       { ...createHubContextMessage({
-        language: language(),
+        languageMode: mode(),
         role: getRole(),
         identity: getIdentity(),
         content: record.tool.context,
-      }), bilingual: getLanguageMode() === "both", ...(record.tool.homework ? { homework: record.tool.homework, homeworkStatus: getHomeworkStatus(record.tool.homework) } : {}) },
+      }), ...(record.tool.homework ? { homework: record.tool.homework, homeworkStatus: getHomeworkStatus(record.tool.homework) } : {}) },
       targetOrigin,
     );
   }
@@ -615,8 +626,8 @@ export function createWorkspace({
     if (["quiz", "review", "simulation-guide"].includes(record.tool.context.toolKind)) return;
     try {
       const doc = record.frame.contentDocument;
-      const result = applyContentLanguage(doc, language());
-      record.sheet?.setLanguage(language());
+      const result = applyContentLanguage(doc, mode());
+      record.sheet?.setLanguage(mode());
       if (record.tool.context.toolKind === "html") void renderHtmlMath(doc, {
         refresh: result.changedText,
         isCurrent: () => record.frame.isConnected && record.frame.contentDocument === doc,
@@ -1020,7 +1031,7 @@ export function createWorkspace({
       record.guide = createLearningGuide({
         frame: record.frame, stage: element.querySelector('.sheet-reading-stage'),
         button: element.querySelector('.window-sheet-guide'),
-        contentId: tool.context.contentId, language: language(),
+        contentId: tool.context.contentId, language: mode(),
       });
     }
     record.closeButton.addEventListener("click", () => close(record));
@@ -1096,7 +1107,7 @@ export function createWorkspace({
         updateRecordText(record);
         void attachLearningSheet(doc, {
           stylesheetUrl: new URL('shared/learning-sheet.css?v=sheet-touch-20261025', location.href).href,
-          language: language(),
+          language: mode(),
           isCurrent: () => record.frame.isConnected && record.frame.contentDocument === doc,
           mountToolbar: !record.sheetAnswersInWindow,
           onAnswerStateChange: () => {
@@ -1105,7 +1116,7 @@ export function createWorkspace({
         }).then(controller => {
           if (!record.frame.isConnected || record.frame.contentDocument !== doc) { controller?.dispose(); return; }
           record.sheet = controller;
-          controller?.setLanguage(language());
+          controller?.setLanguage(mode());
           if (controller && record.sheetAnswersInWindow) {
             record.revisionAnswers.hidden = false;
             updateRecordText(record);
@@ -1177,7 +1188,7 @@ export function createWorkspace({
       record.simulationGuide = mountSimulationGuide({
         document: record.frame.contentDocument, contentId: owner.tool.context.contentId,
         title: { th: owner.tool.titleTh, en: owner.tool.titleEn },
-        state: owner.simulationGuideProgress, language: language(),
+        state: owner.simulationGuideProgress, language: mode(),
         guide: simulationGuideFor(owner.tool, location.href),
         onLocate: target => {
           if (!records.has(owner.tool.id) || !canOpen()) return 'missing';
@@ -1261,10 +1272,14 @@ export function createWorkspace({
           notice = doc.createElement("p"); notice.dataset.htmlLinkError = "";
           notice.setAttribute("role", "alert"); node.after(notice);
         }
-        notice.textContent = tool?.preparing ? (language() === "en" ? (isVideo ? "Video in preparation." : "Document in preparation.") : (isVideo ? "กำลังเตรียมวิดีโอ" : "กำลังเตรียมเอกสาร"))
-          : language() === "en"
-            ? (isVideo ? "Cannot open video. Check its content ID and YouTube link." : isPdf ? "Cannot open PDF. Check its content ID and PDF links." : "Cannot open HTML. Check the content ID and local HTML file path.")
-            : (isVideo ? "เปิดวิดีโอไม่ได้ กรุณาตรวจรหัสเนื้อหาและลิงก์ YouTube" : isPdf ? "เปิด PDF ไม่ได้ กรุณาตรวจรหัสเนื้อหาและลิงก์ PDF" : "เปิด HTML ไม่ได้ กรุณาตรวจรหัสเนื้อหาและลิงก์ไฟล์ HTML ภายในเว็บ");
+        const [th, en] = tool?.preparing
+          ? (isVideo ? ["กำลังเตรียมวิดีโอ", "Video in preparation."] : ["กำลังเตรียมเอกสาร", "Document in preparation."])
+          : isVideo ? ["เปิดวิดีโอไม่ได้ กรุณาตรวจรหัสเนื้อหาและลิงก์ YouTube", "Cannot open video. Check its content ID and YouTube link."]
+            : isPdf ? ["เปิด PDF ไม่ได้ กรุณาตรวจรหัสเนื้อหาและลิงก์ PDF", "Cannot open PDF. Check its content ID and PDF links."]
+              : ["เปิด HTML ไม่ได้ กรุณาตรวจรหัสเนื้อหาและลิงก์ไฟล์ HTML ภายในเว็บ", "Cannot open HTML. Check the content ID and local HTML file path."];
+        notice.dataset.th = th;
+        notice.dataset.en = en;
+        notice.textContent = label(th, en);
         return;
       }
       doc.querySelector("[data-html-link-error]")?.remove();
@@ -1397,7 +1412,7 @@ export function createWorkspace({
       if (record.tool.reviewHomeworkId) tool.reviewHomeworkId = record.tool.reviewHomeworkId;
       record.tool = tool;
       toolCatalog[tool.id] = tool;
-      record.reviewLastSent = JSON.stringify([tool.reviewSelection, language()]);
+      record.reviewLastSent = JSON.stringify([tool.reviewSelection, mode()]);
       updateRecordText(record);
       onToolActivated(tool);
       return;

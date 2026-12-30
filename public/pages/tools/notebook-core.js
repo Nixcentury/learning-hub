@@ -1,3 +1,4 @@
+import { languageLabel } from "../../shared/language-mode.js";
 const NOTEBOOK_SCHEMA = 'HUB_NOTEBOOK_CORE_V1';
 const PAGE_WIDTH = 1400;
 const PAGE_HEIGHT = 900;
@@ -173,7 +174,7 @@ export class NotebookCore {
   }
 
   label(thai, english) {
-    return this.language === 'en' ? english : thai;
+    return languageLabel(document.documentElement.dataset.hubLanguageMode || this.language, thai, english);
   }
 
   bindControls() {
@@ -241,13 +242,11 @@ export class NotebookCore {
     document
       .querySelectorAll('[data-label-th][data-label-en]')
       .forEach((element) => {
-        const label =
-          element.dataset[`label${this.language === 'en' ? 'En' : 'Th'}`];
+        const label = this.label(element.dataset.labelTh, element.dataset.labelEn);
         if (label) element.setAttribute('aria-label', label);
       });
     this.elements.colors.forEach((button) => {
-      const label =
-        button.dataset[`color${this.language === 'en' ? 'En' : 'Th'}`];
+      const label = this.label(button.dataset.colorTh, button.dataset.colorEn);
       if (label) button.setAttribute('aria-label', label);
     });
     this.updateFingerLabel();
@@ -333,8 +332,7 @@ export class NotebookCore {
 
   setStatus(message) {
     if (!this.elements.status || !message) return;
-    this.elements.status.textContent =
-      this.language === 'en' ? message.en : message.th;
+    this.elements.status.textContent = this.label(message.th, message.en);
   }
 
   canvasPoint(event) {

@@ -1,3 +1,4 @@
+import { hubLanguage, languageLabel } from "../public/shared/language-mode.js";
 import { learningSheetTree, validateLearningSheet } from './learning-sheet-model.js';
 
 const controllers = new WeakMap();
@@ -40,7 +41,7 @@ async function initialize(doc, { stylesheetUrl, language = 'th', isCurrent = () 
   if (errors.length) throw new Error(errors.join('\n'));
   await loadStyles(doc, stylesheetUrl);
   if (!isCurrent()) return null;
-  let currentLanguage = language === 'en' ? 'en' : 'th', disposed = false;
+  let currentLanguage = hubLanguage(language).languageMode, disposed = false;
   const shown = new Set(), entries = [];
   let allShown = false;
   const controls = new Map();
@@ -64,7 +65,7 @@ async function initialize(doc, { stylesheetUrl, language = 'th', isCurrent = () 
     if (changed) render();
   });
   const observe = () => observer.observe(doc.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
-  const text = (th, en) => currentLanguage === 'en' ? en : th;
+  const text = (th, en) => languageLabel(currentLanguage, th, en);
   const toolbar = doc.createElement('section');
   toolbar.dataset.hubSheetToolbar = ''; toolbar.dataset.noPrint = '';
   const title = doc.createElement('strong'), note = doc.createElement('p');
@@ -110,7 +111,7 @@ async function initialize(doc, { stylesheetUrl, language = 'th', isCurrent = () 
       if (placeholder) placeholder.setAttribute('aria-hidden', 'true');
       toggle.textContent = open ? '−' : '+';
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', `${open ? text('ปิดคำตอบ', 'Hide answer') : text('เปิดคำตอบ', 'Reveal answer')}: ${slot.getAttribute(`data-sheet-label-${currentLanguage}`)}`);
+      toggle.setAttribute('aria-label', `${open ? text('ปิดคำตอบ', 'Hide answer') : text('เปิดคำตอบ', 'Reveal answer')}: ${text(slot.dataset.sheetLabelTh, slot.dataset.sheetLabelEn)}`);
       toggle.title = toggle.getAttribute('aria-label');
     }
     observe();
@@ -124,7 +125,7 @@ async function initialize(doc, { stylesheetUrl, language = 'th', isCurrent = () 
   if (mountToolbar) doc.body.prepend(toolbar);
   doc.documentElement.dataset.hubSheetReady = '';
   const controller = {
-    setLanguage(value) { currentLanguage = value === 'en' ? 'en' : 'th'; render(); },
+    setLanguage(value) { currentLanguage = hubLanguage(value).languageMode; render(); },
     get allAnswersShown() { return allShown; },
     toggleAllAnswers() {
       if (disposed) return;

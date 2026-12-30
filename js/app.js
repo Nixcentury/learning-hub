@@ -1,3 +1,4 @@
+import { hubLanguage, setDocumentLanguage } from "../public/shared/language-mode.js";
 /* ==============================================================
    JavaScript ของ Learning Hub
    ดูแลภาษา หน้าหลัก แท็บ และนำสถานะจากระบบบัญชีกลางมาแสดง
@@ -117,7 +118,7 @@ const workspaceCount = document.querySelector("#workspace-count");
 const fallbackAvatar = accountAvatar.src;
 // Keep menus, accessibility metadata and single-language tools on a real locale.
 let languageMode = readSavedLanguage();
-let currentLanguage = languageMode === "en" ? "en" : "th";
+let currentLanguage = hubLanguage(languageMode).language;
 const companion = createCompanion({ language: currentLanguage });
 let subjectMenuCollapsed = readSubjectMenuCollapsed();
 let activeSession = { status: "loading", isGuest: false, user: null };
@@ -296,11 +297,10 @@ function postContextToPage() {
   pageFrame.contentWindow?.postMessage(
     {
       ...createHubContextMessage({
-        language: currentLanguage,
+        languageMode,
         role: getWorkspaceRole(),
         identity: getWorkspaceIdentity(),
       }),
-      bilingual: languageMode === "both",
       classroom: createClassroomAccess(activeSession, activeRole),
       classroomRooms: activeSectionId === "classroom" && classroomRooms?.uid === activeSession.user?.uid ? classroomRooms : null,
       classroomMonitor: activeSectionId === 'classroom' && classroomMonitorState?.uid === activeSession.user?.uid ? classroomMonitorState : null,
@@ -571,11 +571,10 @@ function renderSubjectMenu() {
   requestAnimationFrame(syncWorkspaceTop);
 }
 
-function setLanguage(mode) {
+function setLanguage(requested) {
+  const { languageMode: mode, language } = setDocumentLanguage(document, requested);
   languageMode = mode;
-  const language = mode === "en" ? "en" : "th";
   currentLanguage = language;
-  document.documentElement.lang = language;
 
   document.querySelectorAll("[data-th][data-en]").forEach((element) => {
     if (mode === "both" && window.LearningHubTools?.renderBilingualLabel && element.closest("#hub-subject-menu")) {
@@ -608,7 +607,7 @@ function setLanguage(mode) {
   renderRole(activeRole);
   renderSubjectMenu();
   postContextToPage();
-  workspace.setLanguage(language);
+  workspace.setLanguage();
   companion.setLanguage(language);
   monitorView?.refresh();
   assignmentNotice?.refresh();

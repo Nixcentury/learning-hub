@@ -4,6 +4,7 @@ const initialLanguage = new URLSearchParams(location.search).get("lang");
 function setLanguage(language, bilingual = false) {
   const nextLanguage = supportedLanguages.has(language) ? language : "th";
   document.documentElement.lang = nextLanguage;
+  document.documentElement.dataset.hubLanguageMode = bilingual ? "both" : nextLanguage;
   const both = bilingual && Boolean(window.LearningHubTools?.renderBilingualLabel) && !document.body.hasAttribute("data-classroom-page");
   document.documentElement.toggleAttribute("data-bilingual", both);
 

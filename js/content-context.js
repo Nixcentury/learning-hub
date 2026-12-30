@@ -1,3 +1,4 @@
+import { hubLanguage } from "../public/shared/language-mode.js";
 /* ==============================================================
    สัญญาบริบทกลางของ Learning Hub
    - กำหนดรหัสของเนื้อหาให้ Quiz, Simulation และ Notebook ใช้ร่วมกัน
@@ -6,7 +7,6 @@
 
 export const hubContextVersion = 1;
 
-const supportedLanguages = new Set(["th", "en"]);
 const supportedRoles = new Set(["student", "teacher", "admin"]);
 const safeContextIdPattern = /^[a-z0-9][a-z0-9_-]{0,127}$/;
 
@@ -53,6 +53,7 @@ export function createIdentityContext(session) {
 
 export function createHubContextMessage({
   language,
+  languageMode = language,
   role,
   identity,
   content = null,
@@ -62,7 +63,7 @@ export function createHubContextMessage({
   return {
     type: "learning-hub-context",
     version: hubContextVersion,
-    language: supportedLanguages.has(language) ? language : "th",
+    ...hubLanguage(languageMode),
     role: supportedRoles.has(role) ? role : "student",
     identity: {
       status: safeIdentity.status,

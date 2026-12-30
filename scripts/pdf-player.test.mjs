@@ -1,3 +1,4 @@
+import { languageLabel } from "../public/shared/language-mode.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,7 +9,7 @@ import * as model from '../public/shared/pdf-content-model.js';
 // authentication, external downloads or live services are touched by these tests.
 const hub = 'https://school.test/learning-hub/';
 const code = readFileSync(new URL('../public/pages/tools/pdf-player.js', import.meta.url), 'utf8')
-  .replace(/^import .*;\r?\n/m, '')
+  .replace(/^import .*;\r?\n/gm, '')
   .replace("await import(new URL('legacy/build/pdf.min.mjs', vendor).href)", 'await loadPdfJs()');
 
 function deferred() {
@@ -43,7 +44,7 @@ function harness(sources = {}, { auto = true, language = 'th', legacy = false } 
   for (const id of ['pdf-controls', 'pdf-viewport', 'pdf-page-stage', 'pdf-status', 'pdf-page', 'pdf-zoom',
     'pdf-prev', 'pdf-next', 'pdf-download', 'pdf-original', 'pdf-language-note', 'pdf-drive-frame', 'pdf-drive-note', 'pdf-total', 'pdf-resources']) nodes[id] = new Element();
   nodes['pdf-zoom'].value = 'page';
-  const document = { documentElement: { lang: language }, body: new Element('body'),
+  const document = { documentElement: { lang: language, dataset: {} }, body: new Element('body'),
     getElementById: id => nodes[id], createElement: tag => new Element(tag),
     querySelectorAll: () => Object.values(nodes).filter(node => node.dataset.th !== undefined && node.dataset.en !== undefined) };
   const params = new URLSearchParams({ id: 'sound-sheet' });
@@ -56,7 +57,7 @@ function harness(sources = {}, { auto = true, language = 'th', legacy = false } 
     static createObjectURL(blob) { blobs.push(blob); return `blob:pdf-${blobs.length}`; }
     static revokeObjectURL(url) { revoked.push(url); }
   }
-  const context = vm.createContext({ ...model, document, URL: PlayerURL, URLSearchParams, Blob, AbortController,
+  const context = vm.createContext({ ...model, languageLabel, document, URL: PlayerURL, URLSearchParams, Blob, AbortController,
     location: { href: new URL(`pages/tools/pdf-player.html?${params}`, hub).href, search: '?' + params },
     window: { devicePixelRatio: 1, addEventListener: (key, fn) => { listeners[key] = fn; } },
     MutationObserver: class { constructor(fn) { languageCallback = fn; } observe() {} disconnect() {} },
@@ -94,7 +95,11 @@ function harness(sources = {}, { auto = true, language = 'th', legacy = false } 
   vm.runInContext(code, context);
   const flush = async () => { for (let i = 0; i < 3; i++) await new Promise(resolve => setImmediate(resolve)); };
   return { nodes, tasks, renders, clicks, blobs, revoked, fetches, timers, flush,
-    async language(code) { document.documentElement.lang = code; languageCallback(); await flush(); },
+    async language(code) {
+      document.documentElement.lang = code === 'en' ? 'en' : 'th';
+      document.documentElement.dataset.hubLanguageMode = code;
+      languageCallback(); await flush();
+    },
     async page(number) { nodes['pdf-page'].value = number; nodes['pdf-page'].events.change(); await flush(); },
     async zoom(value) { nodes['pdf-zoom'].value = value; nodes['pdf-zoom'].events.change(); await flush(); },
     download() { return nodes['pdf-download'].events.click({ preventDefault() {} }); },
@@ -106,7 +111,12 @@ test('shared PDF keeps page and zoom on TH/EN changes without fetching or reload
   const h = harness({ common: new URL('content/p/shared.pdf', hub).href });
   await h.flush(); await h.page(7); await h.zoom('1.5');
   const renders = h.renders.length;
+  const next = h.nodes['pdf-next'];
+  next.dataset.th = 'ถัดไป'; next.dataset.en = 'Next';
+  await h.language('both');
+  assert.equal(next.textContent, 'ถัดไป / Next');
   await h.language('en');
+  assert.equal(next.textContent, 'Next');
   assert.equal(h.tasks.length, 1);
   assert.equal(h.renders.length, renders);
   assert.equal(h.nodes['pdf-page-stage'].dataset.pageNumber, 7);

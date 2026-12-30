@@ -1,3 +1,4 @@
+import { languageLabel } from "../../shared/language-mode.js";
 import { createPdfManifest, createInlinePdfManifest, safePdfLink, selectPdfVariant, pdfDownloadAction } from '../../shared/pdf-content-model.js';
 
 const byId = id => document.getElementById(id);
@@ -12,14 +13,15 @@ const readingPositions = new Map(), downloadUrls = new Map();
 const abort = new AbortController();
 
 function translate() {
-  const lang = document.documentElement.lang === 'en' ? 'en' : 'th';
-  document.querySelectorAll('[data-th][data-en]').forEach(node => { node.textContent = node.dataset[lang]; });
+  const { lang, dataset } = document.documentElement;
+  const mode = dataset.hubLanguageMode || lang;
+  document.querySelectorAll('[data-th][data-en]').forEach(node => { node.textContent = languageLabel(mode, node.dataset.th, node.dataset.en); });
 }
 const languageObserver = new MutationObserver(() => {
   translate();
   if (manifest) void selectDocument();
 });
-languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-hub-language-mode'] });
 function message(th, en, error = false) {
   if (!error) delete status.dataset.errorDetail;
   status.dataset.th = th; status.dataset.en = en;

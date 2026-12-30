@@ -100,6 +100,12 @@ try {
 
   const sheetFrame = page.frames().find(frame => frame.url().includes('/learning-sheet-demo.html'));
   const formulaCount = await sheet.locator('[data-hub-math]').count();
+  await win.locator('[data-window-language="both"]').click();
+  await sheet.locator('html[data-hub-language-mode="both"][lang="th"]').waitFor();
+  assert.equal(await slot.getByRole('button').getAttribute('aria-expanded'), 'true');
+  assert.equal(await sheet.getByRole('button', { name: 'เปิดทั้งหมด / Reveal all', exact: true }).count(), 1);
+  assert.equal(await win.locator('iframe').elementHandle().then(handle => handle.contentFrame()), sheetFrame);
+  console.log('PASS TH+EN reaches sheet controls without replacing the frame or resetting answers');
   await win.locator('[data-window-language="en"]').click();
   await en.waitFor({ state: 'visible' });
   assert.equal(await en.locator('[data-sheet-slot="acid-role"] [data-hub-sheet-toggle]').getAttribute('aria-expanded'), 'true');

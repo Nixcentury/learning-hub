@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-5-understanding",
+    "revision": "2026-12-27-1",
+    "sha256": "983d7e13ca3691e6b407279e9c47697649dbc2c808f4b5cdaeec995355debfb9"
+  },
+  "title": {
+    "th": "คำถามตรวจสอบความเข้าใจ 6.5 · การชนและการดีดตัวแยกจากกัน",
+    "en": "6.5 Check Your Understanding · Collisions and Separation of Objects"
+  },
+  "prerequisites": {
+    "th": "ทบทวนโมเมนตัม การดล และพลังงานจลน์",
+    "en": "Review momentum, impulse and kinetic energy."
+  },
+  "goal": {
+    "th": "จำแนกการชนโดยเปรียบเทียบปริมาณรวมของระบบ",
+    "en": "Classify collisions by comparing system totals."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "การอนุรักษ์",
+        "en": "Conservation"
+      },
+      "summary": {
+        "th": "กำหนดขอบเขตระบบ\nแยกโมเมนตัมออกจากพลังงานจลน์",
+        "en": "Choose a system.\nDistinguish momentum from kinetic energy."
+      },
+      "story": {
+        "th": "รถทดลองสองคันอาจเปลี่ยนความเร็วทั้งคู่เมื่อชนกัน",
+        "en": "Both trolleys can change velocity during a collision."
+      },
+      "action": {
+        "th": "เปรียบเทียบผลรวมของรถทั้งสองก่อนและหลังชน",
+        "en": "Compare totals for both trolleys before and after impact."
+      },
+      "after": {
+        "th": "อธิบายว่าพลังงานจลน์ที่ลดลงเปลี่ยนไปเป็นอะไร",
+        "en": "Explain what can happen to lost kinetic energy."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ควรคำนึงถึงทิศทางเมื่อรวมปริมาณใด",
+          "en": "Which total depends on direction?"
+        },
+        "answer": {
+          "th": "โมเมนตัมเป็นเวกเตอร์",
+          "en": "Momentum is a vector."
+        }
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "วัตถุแต่ละชิ้นกับระบบ",
+        "en": "Objects and systems"
+      },
+      "summary": {
+        "th": "ติดตามความเร็วหลังชน\nเปรียบเทียบการดลที่แต่ละชิ้นได้รับ",
+        "en": "Track final velocities.\nCompare the impulses on the objects."
+      },
+      "story": {
+        "th": "เมื่อวัตถุติดกัน ทั้งสองมีความเร็วเดียวกัน",
+        "en": "Objects that stick together share a common velocity."
+      },
+      "action": {
+        "th": "วาดลูกศรแรงที่วัตถุกระทำต่อกัน",
+        "en": "Sketch the forces the objects exert on each other."
+      },
+      "after": {
+        "th": "ตรวจว่าได้แยกผลต่อวัตถุหนึ่งชิ้นออกจากผลต่อระบบหรือยัง",
+        "en": "Distinguish changes for one object from changes for the whole system."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เมื่อมวลต่างกัน แรงคู่กิริยาและปฏิกิริยาต่างกันอย่างไร",
+          "en": "How do the contact forces compare for unequal masses?"
+        },
+        "answer": {
+          "th": "ขนาดเท่ากัน ทิศตรงข้าม",
+          "en": "Equal in magnitude and opposite in direction."
+        }
+      }
+    }
+  ],
+  "finish": {
+    "th": "สรุปเงื่อนไขการอนุรักษ์แต่ละปริมาณ",
+    "en": "State when each quantity is conserved."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "โมเมนตัมรวมคงตัวเพียงพอจะสรุปว่าเป็นการชนแบบยืดหยุ่นหรือไม่",
+      "en": "Does constant total momentum alone establish elasticity?"
+    },
+    "answer": {
+      "th": "ไม่ ต้องตรวจพลังงานจลน์รวมด้วย",
+      "en": "No. Check total kinetic energy as well."
+    }
+  }
+}

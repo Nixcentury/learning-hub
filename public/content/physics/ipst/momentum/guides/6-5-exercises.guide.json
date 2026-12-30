@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-5-exercises",
+    "revision": "2026-12-27-1",
+    "sha256": "7cb8f07a45ee25ab87209c5fc433cc6d5c0afd4c688fa2a6f79dbbe660da8349"
+  },
+  "title": {
+    "th": "แบบฝึกหัด 6.5 · การชนและการดีดตัวแยกจากกัน",
+    "en": "6.5 Exercises · Collisions and Separation of Objects"
+  },
+  "prerequisites": {
+    "th": "ทบทวนการกำหนดเครื่องหมายความเร็วและกฎการเคลื่อนที่ของนิวตัน",
+    "en": "Review signed velocities and Newton’s laws."
+  },
+  "goal": {
+    "th": "คำนวณโมเมนตัมและพลังงานจลน์เพื่อตรวจสอบชนิดของการชน",
+    "en": "Use momentum and kinetic energy to identify the type of collision."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "รถทดลองสองคัน",
+        "en": "Two trolleys"
+      },
+      "summary": {
+        "th": "กำหนดทิศบวก\nคำนวณแยกคันก่อนรวม",
+        "en": "Choose a positive direction.\nCalculate for each trolley before adding."
+      },
+      "story": {
+        "th": "รถคันหนึ่งอาจกลับทิศหรือทั้งคู่เคลื่อนที่ติดกันไป",
+        "en": "One trolley may reverse or the two may stick together."
+      },
+      "action": {
+        "th": "ทำตารางก่อนและหลังชน ใส่เครื่องหมายให้ความเร็วทุกค่า",
+        "en": "Tabulate signed velocities before and after impact."
+      },
+      "after": {
+        "th": "ตรวจว่าพลังงานจลน์ไม่ติดลบ",
+        "en": "Check that kinetic energies are non-negative."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เมื่อรถติดกัน ความเร็วหลังชนสัมพันธ์กันอย่างไร",
+          "en": "What happens to the velocities when the trolleys stick?"
+        },
+        "answer": {
+          "th": "มีความเร็วเดียวกัน",
+          "en": "They have a common velocity."
+        }
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "อ่านภาพและหาพลังงานที่ลดลง",
+        "en": "Diagrams and energy loss"
+      },
+      "summary": {
+        "th": "อ่านทิศจากหัวลูกศร\nเปรียบเทียบผลรวมก่อนและหลังชน",
+        "en": "Read the arrow directions.\nCompare the initial and final totals."
+      },
+      "story": {
+        "th": "ลูกศรบอกทิศ ส่วนตัวเลขในวงกลมบอกมวล",
+        "en": "Arrows indicate direction and circles show masses."
+      },
+      "action": {
+        "th": "ตรวจทั้งโมเมนตัมและพลังงานจลน์ในแต่ละกรณี",
+        "en": "Check momentum and kinetic energy for each case."
+      },
+      "after": {
+        "th": "ตรวจว่าพลังงานที่สูญเสียไปเป็นบวก",
+        "en": "Check that the amount lost is positive."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้าโมเมนตัมรวมเป็นศูนย์ พลังงานจลน์รวมต้องเป็นศูนย์ด้วยหรือไม่",
+          "en": "Does zero total momentum imply zero kinetic energy?"
+        },
+        "answer": {
+          "th": "ไม่ โมเมนตัมหักล้างกันได้แม้วัตถุยังเคลื่อนที่",
+          "en": "No. Opposite momenta can cancel while objects are moving."
+        }
+      }
+    },
+    {
+      "id": "part-5",
+      "title": {
+        "th": "ช่วงเวลาที่แรงกระทำ",
+        "en": "When the forces act"
+      },
+      "summary": {
+        "th": "ระบุช่วงที่วัตถุสัมผัสกัน\nเปรียบเทียบขนาดแรง",
+        "en": "Identify the contact interval.\nCompare force magnitudes."
+      },
+      "story": {
+        "th": "แรงสัมผัสมีอยู่เฉพาะตอนวัตถุสัมผัสกัน",
+        "en": "Contact forces act only while the bodies touch."
+      },
+      "action": {
+        "th": "แยกช่วงกำลังชนจากหลังแยกตัว แล้วเขียนกฎข้อที่สองให้แต่ละมวล",
+        "en": "Distinguish contact from separation and apply Newton’s second law to each mass."
+      },
+      "after": {
+        "th": "ตรวจว่าเงื่อนไขที่ใช้ตรงกับเวลาที่วัดความเร่งหรือไม่",
+        "en": "Check whether the assumption fits the time of measurement."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-5"
+          },
+          "label": {
+            "th": "ข้อ 5",
+            "en": "Question 5"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เมื่อแรงลัพธ์เท่ากัน มวลใดมีความเร่งมากกว่า",
+          "en": "For equal force magnitudes, which mass accelerates more?"
+        },
+        "answer": {
+          "th": "มวลที่น้อยกว่า",
+          "en": "The smaller mass."
+        }
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจทิศ หน่วย และเงื่อนไขที่ใช้ทุกข้อ",
+    "en": "Check directions, units and assumptions."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "หาขนาดพลังงานจลน์ที่ลดลงอย่างไร",
+      "en": "How do you find the kinetic energy lost?"
+    },
+    "answer": {
+      "th": "นำพลังงานจลน์รวมก่อนชนลบด้วยค่าหลังชน",
+      "en": "Subtract the final total from the initial total."
+    }
+  }
+}

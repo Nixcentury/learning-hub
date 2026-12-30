@@ -296,7 +296,7 @@ try {
     const player = page.frameLocator('.workspace-window iframe');
     await player.locator('[data-current-prompt]').waitFor();
     const source = player.locator('[data-quiz-print-source]');
-    assert.equal(await source.locator('[data-question]').count(), 60);
+    assert.equal(await source.locator('[data-question]').count(), 20);
     assert.equal(await source.locator('[data-question-type="number"]').count(), 5);
     assert.equal(await source.locator('[data-parallel-number]').count(), 20);
     assert.equal(await source.locator('[data-study-card]').count(), 73);
@@ -306,10 +306,12 @@ try {
       await Promise.all(urls.map(url => { const img = new Image(); img.src = url; return img.decode(); }));
       return urls.length;
     });
-    assert.equal(figures, 57);
+    assert.equal(figures, 57); // 29 study figures and 28 in Paper B.
+    assert.equal(await source.locator('[data-question] img').evaluateAll(images => new Set(images.map(img => img.src)).size), 28);
     await page.screenshot({path:resolve(output,'quiz-variant-y12-quiz.png')});
     await player.locator('[data-open-print]').click();
     await player.locator('[data-export-format]').selectOption('worksheet');
+    assert.match(await player.locator('[data-paper-count]').innerText(), /30$/);
     await player.locator('[data-print-parallel]').click();
     assert.match(await player.locator('[data-paper-count]').innerText(), /30$/);
     const paper = await player.locator('body').evaluate(() => {
@@ -328,13 +330,16 @@ try {
     assert.deepEqual(paper.marks, [...Array(15).fill('1'), ...Array(5).fill('3')]);
     assert.match(paper.banner, /Paper B.*30$/);
     assert.equal(paper.answers, 0);
+    assert.ok(await player.locator('[data-print-select-all]').isDisabled());
+    await player.locator('[data-print-current]').click();
+    assert.match(await player.locator('[data-paper-count]').innerText(), /1$/);
     await player.locator('[data-print-select-all]').click();
-    assert.match(await player.locator('[data-paper-count]').innerText(), /60$/);
+    assert.match(await player.locator('[data-paper-count]').innerText(), /30$/);
     await player.locator('[data-print-dialog-close]').click();
     console.log('PASS Kru Nix past paper picker, Y12 quiz, parallel set, cards and figures');
     assert.equal(await player.locator('button[data-sim-id]').count(), 0);
     await player.locator('.quiz-navigator summary').click();
-    await player.locator('[data-question-jump="4"]').click();
+    await player.locator('[data-question-jump="1"]').click();
     const simulationButton = player.locator('[data-practice-actions] button[data-sim-id="water-interference"]');
     assert.equal(await player.locator('button[data-sim-id]').count(), 1);
     assert.equal(await simulationButton.evaluate(el => el.nextElementSibling?.hasAttribute('data-confirm-answer')), true);
@@ -359,8 +364,8 @@ try {
     assert.ok(await equation.evaluate(el => el.isConnected), 'Probe and phase changes reuse the typeset formula');
     await tank.locator('.is-close').click();
     await tank.waitFor({state:'detached'});
-    assert.equal(await player.locator('[data-question-position]').innerText(), 'Q5/60');
-    await player.locator('[data-question-jump="5"]').click();
+    assert.equal(await player.locator('[data-question-position]').innerText(), 'Q2/20');
+    await player.locator('[data-question-jump="2"]').click();
     assert.equal(await player.locator('button[data-sim-id]').count(), 0);
   }
 

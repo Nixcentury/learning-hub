@@ -99,13 +99,23 @@ test("registered simulation IDs open local pages and isolate named presets", asy
   assert.equal(simulationLinkEntry({dataset:{simId:"missing"}},hub),null);
 });
 
-test("Y12 Q5 starts opposite, then swaps the centre line without moving P", async () => {
+test("Y12 Paper B Q2 starts opposite, then swaps the centre line without moving P", async () => {
   const { resolveSimulation } = await import("../public/shared/simulation-catalog.js");
   const { initialState, measure, loci, locusX } = await import("../public/content/simulations/water-interference/model.js");
   const { readFileSync } = await import("node:fs");
   const quiz = new URL("../public/content/physics/kru-nix/y12-ay26-t2-01/quiz.html",import.meta.url);
   const { document } = parseHTML(readFileSync(quiz,"utf8"));
-  const { simId,simPreset } = document.querySelector('[data-question-id="q5"]').dataset;
+  const questions = [...document.querySelectorAll('[data-question]')];
+  assert.equal(questions.length, 20);
+  assert.deepEqual(questions.map(q => Number(q.dataset.parallelNumber)), Array.from({length:20}, (_,i) => i + 1));
+  assert.deepEqual(questions.map(q => q.dataset.answer), [
+    ...'dcbeacedabcdeba', '24', '9', '680', '4', '2.25'
+  ]);
+  const ids = new Set(questions.map(q => q.dataset.questionId));
+  for (const item of document.querySelectorAll('[data-for-questions]')) {
+    assert.ok(ids.has(item.dataset.forQuestions));
+  }
+  const { simId,simPreset } = questions[1].dataset;
   const state = initialState(resolveSimulation(simId,simPreset).settings);
   assert.equal(state.running,false);
   assert.equal(state.phase,180);

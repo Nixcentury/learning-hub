@@ -357,3 +357,27 @@
     margin-block: 1.5mm;
   }
 }
+
+/* Compact data and working tables in authored papers. Keep longer cells scrollable. */
+@media screen {
+  .quiz-question-context [data-quiz-visual~="compact"] table,
+  .quiz-solution [data-quiz-visual~="compact"] table {
+    display: table;
+    min-width: 0;
+    font-size: .92rem;
+  }
+  [data-quiz-visual~="compact"] :is(td, th) {
+    padding: 6px;
+    line-height: 1.4;
+  }
+}
+@media print {
+  .quiz-print-content [data-quiz-visual~="compact"] :is(td, th) {
+    padding: .9mm 1.2mm !important;
+    line-height: 1.25 !important;
+  }
+  .quiz-print-content[data-paper-score] [data-question-solution] p {
+    margin-block: .65mm !important;
+    line-height: 1.32 !important;
+  }
+}

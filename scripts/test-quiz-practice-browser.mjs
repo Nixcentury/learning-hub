@@ -364,9 +364,82 @@ try {
     assert.equal(await player.locator('button[data-sim-id]').count(), 0);
   }
 
+  if (process.env.QA_BUILT === '1') {
+    await page.route('https://script.google.com/**', route => route.fulfill({
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: { ok: true, data: {schemaVersion: 1, subjectId: 'chemistry', sets: [{
+        bankKey: 'b-' + 'b'.repeat(24), legacyId: 'sample', title: 'Sample',
+        path: ['Chemistry', 'Learning hub', 'A-Level', 'Sample'], questionCount: 1,
+      }] } },
+    }));
+    await page.goto(origin + prefix + 'index.html#chemistry/bank');
+    if (await page.isVisible('#guest-button')) await page.click('#guest-button');
+    const bank = page.frameLocator('#hub-page-frame');
+    await bank.locator('[data-bank-chapter]').selectOption('chapter:kru-nix-past-papers');
+    await bank.locator('[data-bank-search]').fill('AY26');
+    await bank.locator('[data-bank-cards] button').filter({hasText:'Y12'}).click();
+    await page.waitForURL(url => url.hash === '#chemistry/bank/chapter/c-7cc99a9155286b0ac57649f4/y12-chemistry-ay26-t2-01');
+    const player = page.frameLocator('.workspace-window iframe[src*="chemistry"]');
+    await player.locator('[data-current-prompt]').waitFor();
+    const source = player.locator('[data-quiz-print-source]');
+    assert.equal(await source.locator('[data-question]').count(), 20);
+    assert.equal(await source.locator('[data-question-context] table').count(), 5);
+    assert.equal(await source.locator('[data-question-context] img').evaluateAll(async images => {
+      await Promise.all(images.map(img => { img.loading = 'eager'; return img.decode(); }));
+      return images.length;
+    }), 5);
+    await player.locator('.quiz-navigator summary').click();
+    await player.locator('[data-question-jump="15"]').click();
+    for (const [slot, value] of [['a','yes'],['b','no'],['c','no']]) {
+      await player.locator('button[data-item-id="' + value + '"]').click();
+      await player.locator('button[data-slot-id="' + slot + '"]').click();
+    }
+    await player.locator('[data-confirm-answer]').click();
+    assert.ok(await player.locator('button[data-slot-id="a"]').isDisabled());
+    await player.locator('[data-next-button]').click();
+    assert.equal(await player.locator('[data-question-position]').innerText(), 'Q17/20');
+    await player.locator('[data-open-print]').click();
+    await player.locator('[data-export-format]').selectOption('worksheet');
+    assert.match(await player.locator('[data-paper-count]').innerText(), /30$/);
+    const printed = await player.locator('body').evaluate(() => {
+      const output = [];
+      for (const kind of ['worksheet','answer']) {
+        try {
+          if (!LearningHubPrint.prepare(kind)) throw Error('No print output');
+          const copy = document.querySelector('.activity-print-document');
+          output.push([copy.querySelectorAll('[data-question]').length,
+            copy.querySelectorAll('[data-question-solution]').length,
+            copy.querySelectorAll('[data-question-solution] table').length,
+            [...copy.querySelectorAll('[data-drop-slot]')].map(el => el.textContent)]);
+        } finally { LearningHubPrint.restore(); }
+      }
+      return output;
+    });
+    assert.deepEqual(printed, [[20,0,0,['______','______','______']], [20,20,3,['A','B','B']]]);
+    console.log('PASS Chemistry Y12 Paper B chapter, repeatable answers, ICF and ICE print');
+  }
+
   // Local-only test attempt. Write in a real notebook, then reload from storage.
   await page.goto('about:blank');
   const url = name => origin + prefix + 'pages/tools/quiz-player.html?content=../../content/' + name;
+  // Check paper marks independently of the standard per-question mastery record.
+  for (const [last, expected] of [['yes',29],['no',30]]) {
+    await page.goto(origin + prefix + 'content/templates/quiz-template.html');
+    await page.evaluate(last => {
+      const answers = Object.fromEntries([...'cbbaadbdbbcdabe'].map((a,i) => ['q'+(i+1),a]));
+      Object.assign(answers, {q16:{a:'yes',b:'no',c:last},q17:'11',q18:'11.3',q19:'5.50',q20:'0.12'});
+      localStorage.setItem('learning-hub-quiz:v1:guest:chem-y12-t2-paper-b', JSON.stringify({version:2,answers}));
+    }, last);
+    await page.goto(url('chemistry/kru-nix/y12-ay26-t2-01/quiz.html'));
+    await page.waitForSelector('[data-submit-all]');
+    await page.click('[data-submit-all]');
+    await page.locator('.quiz-results, [data-evidence-warning-continue]:visible').first().waitFor();
+    if (await page.isVisible('[data-evidence-warning-continue]')) await page.click('[data-evidence-warning-continue]');
+    await page.waitForSelector('.quiz-results');
+    assert.ok((await page.innerText('[data-paper-result]')).endsWith(expected + '/30'));
+  }
+  console.log('PASS Chemistry Paper B marking including partial credit and equivalent decimals');
+
   // Clear guest progress on an inert same-origin page. The player saves on unload.
   await page.goto(origin + prefix + 'content/templates/quiz-template.html');
   await page.evaluate(() => {

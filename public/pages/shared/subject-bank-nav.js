@@ -13,6 +13,7 @@ const teacherPapers = {
 
 export function createSubjectBankNavigation({ root, subject, setStage, requestNavigation, backToChapters }) {
   if (!Object.hasOwn(bankSubjects, subject.id)) return null;
+  const hasTeacherPapers = ['physics', 'chemistry'].includes(subject.id);
   const bankHome = root.dataset.subjectHome === 'bank';
   const libraryTitle = bankHome
     ? [`คลังบทเรียน${subject.titleTh}`, `${subject.titleEn} learning library`]
@@ -305,7 +306,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
         card({ title: bankTitlePair(entry.title), detail: detail.map((text, index) => allChapters ? `${chapterTitle[index]} · ${text}` : text),
           action: () => requestNavigation({ bank: true, bankKey: entry.bankKey }) });
       }
-      if (subject.id === 'physics' && (selected?.localPapers || (allChapters && term))) {
+      if (hasTeacherPapers && (selected?.localPapers || (allChapters && term))) {
         const count = renderAuthoredTools(teacherPapers.routeId, toolKey =>
           requestNavigation({ bank: true, bankChapterId: teacherPapers.routeId, toolKey }), term);
         if (toolsState === 'loading') return status('กำลังโหลดข้อสอบ…', 'Loading papers…');
@@ -359,7 +360,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       if (version !== request) return false;
       const chapterLinks = await bankChapterLinks(value.sets);
       if (version !== request) return false;
-      if (subject.id === 'physics') chapterLinks.push({ ...teacherPapers });
+      if (hasTeacherPapers) chapterLinks.push({ ...teacherPapers });
       catalog = value; chapters = chapterLinks; sheetReady = true;
       if (currentKey) {
         const set = catalog.sets.find(entry => entry.bankKey === currentKey);

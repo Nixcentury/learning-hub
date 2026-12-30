@@ -336,7 +336,7 @@
       const active = option.querySelector(`[data-quiz-language="${language()}"]`) || option;
       longest = Math.max(longest, active.textContent.trim().length);
       if (active.querySelector('img, svg, table')) longest = Infinity;
-      prependPaperLabel(option, 'quiz-paper-letter', `${String.fromCharCode(65 + index)}.`);
+      prependPaperLabel(option, 'quiz-paper-letter', `${question.hasAttribute('data-numbered-choices') ? index + 1 : String.fromCharCode(65 + index)}.`);
     });
     const authored = Number(question.dataset.printColumns);
     const columns = question.querySelector('[data-choice-id] .quiz-translation') ? 1 : authored >= 1 && authored <= 5 && Number.isInteger(authored) ? authored : longest <= 24 ? 5 : longest <= 65 ? 2 : 1;

@@ -220,7 +220,7 @@ export function createQuizPaper({ panel, label, read }) {
         if (type !== 'drag-drop' && type !== 'grid') {
           const options = [...question.querySelectorAll('[data-choice-id]')];
           const index = options.findIndex(item => item.dataset.choiceId === answer);
-          const value = type === 'choice' ? (index < 0 ? '' : code(index)) : String(answer ?? '').trim();
+          const value = type === 'choice' ? (index < 0 ? '' : question.hasAttribute('data-numbered-choices') ? String(index + 1) : code(index)) : String(answer ?? '').trim();
           const unit = type === 'number' ? label(question.dataset.unitTh || '', question.dataset.unitEn || '') : '';
           const line = element('div', 'quiz-paper-answer', label('ตอบ', 'Answer') + '  ');
           // MathLive stores fractions and roots in TeX. Leave unfinished input literal.

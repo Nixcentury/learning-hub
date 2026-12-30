@@ -103,6 +103,8 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     }
   }
   const curriculum = bankHome && bankSubjects[subject.id].curriculum;
+  const science = subject.id === 'lower-science';
+  if (science) localize(panel.querySelector('[data-bank-chapter-label]'), 'เลือกหน่วยและบท', 'Choose a unit and chapter');
   const mathEP = subject.id === 'math-ep';
   const competition = subject.id === 'lower-math-competition';
   const levelNav = (gradeEnds || curriculum) && document.createElement('nav');
@@ -124,11 +126,19 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       const title = bankTitlePair(entry.title)[0];
       const number = levelNumbers.get(normalizeTitle(title));
       const paper = entry.localPapers || /^(a-level|คัดเลือกสอวน ค่าย 1)$/i.test(title);
-      const group = number ? (number <= gradeEnds[0] ? 4 : number <= gradeEnds[1] ? 5 : 6) : paper ? 'papers' : 'other';
+      const group = science ? 'legacy' : number ? (number <= gradeEnds[0] ? 4 : number <= gradeEnds[1] ? 5 : 6) : paper ? 'papers' : 'other';
       if (!groups.has(group)) groups.set(group, []);
       groups.get(group).push({ entry, number });
     }
     return groups;
+  }
+  function scienceCounts(items) {
+    const units = new Set(items.map(item => item.entry.unit)).size;
+    const parts = items.filter(item => item.number);
+    // Every numbered chapter ends with one activity. Introductory units have no numbered topics.
+    const topics = parts.reduce((sum, item) => sum + item.entry.count - 1, 0);
+    return [`${units} หน่วย · ${parts.length} บท · ${topics} เรื่อง`,
+      `${units} units · ${parts.length} chapters · ${topics} topics`];
   }
   function levelOptions(option) {
     levelNav.replaceChildren();
@@ -141,13 +151,28 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       const papers = id === 'papers', year = Boolean(local) || typeof id === 'number';
       if (year) { totals.chapters += items.length; totals.topics += count; }
       if (papers) totals.papers = count;
-      const names = local ? [local.th, local.en] : year ? [`ม.${id}`, `Year ${id + 7}`] : papers ? ['ข้อสอบเก่า', 'Past papers'] : ['อื่น ๆ', 'Other'];
-      const group = document.createElement('optgroup');
+      const names = local ? [local.th, local.en] : id === 'legacy' ? ['คลังเดิม', 'Original bank'] : year ? [`ม.${id}`, `Year ${id + 7}`] : papers ? ['ข้อสอบเก่า', 'Past papers'] : ['อื่น ๆ', 'Other'];
+      let group = document.createElement('optgroup');
       group.label = document.documentElement.hasAttribute('data-bilingual')
         ? [...new Set(names)].join(' / ') : names[document.documentElement.lang === 'en' ? 1 : 0];
-      chapter.append(group);
+      if (!(science && local)) chapter.append(group);
+      let lastUnit;
       for (const { entry, number } of items) {
         const [th, en] = entry.key === BANK_OTHER_CHAPTER ? ['หัวข้ออื่น ๆ', 'Other topics'] : bankTitlePair(entry.title);
+        if (entry.unit) {
+          const unit = entry.unit;
+          if (lastUnit !== unit) {
+            group = document.createElement('optgroup');
+            const labels = [`${local.th} เล่ม ${unit.book} · หน่วย ${unit.number} ${unit.th}`,
+              `${local.en} Book ${unit.book} · Unit ${unit.number} ${unit.en}`];
+            group.label = document.documentElement.hasAttribute('data-bilingual')
+              ? labels.join(' / ') : labels[document.documentElement.lang === 'en' ? 1 : 0];
+            chapter.append(group);
+            lastUnit = unit;
+          }
+          option(entry.key, th.split(' › ').at(-1), en.split(' › ').at(-1), group);
+          continue;
+        }
         const prefix = mathEP ? local.th + ' · ' + number + '. ' : number ? number + '. ' : '';
         const [book, part] = subject.id === 'lower-math' ? number.split('.') : [];
         const thPrefix = book ? `เล่ม ${book} บท ${part} · ` : prefix;
@@ -166,7 +191,8 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       if (active) link.setAttribute('aria-current', 'page');
       const label = document.createElement('strong'), detail = document.createElement('span');
       localize(label, ...names);
-      localize(detail, year ? `${items.length} บท · ${count} หัวข้อ` : papers ? `${count} ชุด` : `${count} หัวข้อ`,
+      if (science && local) localize(detail, ...scienceCounts(items));
+      else localize(detail, year ? `${items.length} บท · ${count} หัวข้อ` : papers ? `${count} ชุด` : `${count} หัวข้อ`,
         year ? `${items.length} chapters · ${count} topics` : papers ? `${count} papers` : `${count} topics`);
       link.append(label, detail);
       link.onclick = event => {
@@ -178,6 +204,11 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
         }
       };
       levelNav.append(link);
+    }
+    if (science) {
+      const [th, en] = scienceCounts([...groups.values()].flat().filter(item => item.entry.unit));
+      levelSummary = ['สสวท. ม.1–3 · 6 เล่ม · ' + th, 'IPST · 6 books · ' + en];
+      return;
     }
     if (curriculum) {
       const [summaryTh, summaryEn] = mathEP ? ['FS+ Mathematics · M1–M3', 'FS+ Mathematics · M1–M3']
@@ -209,7 +240,8 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     const option = (value, th, en, parent = chapter) => {
       const node = document.createElement('option'); node.value = value; localize(node, th, en); parent.append(node);
     };
-    if (gradeEnds) option('', 'เลือกบทหรือหมวดข้อสอบ', 'Choose a chapter or exam');
+    if (science) option('', 'เลือกหน่วยและบท', 'Choose a unit and chapter');
+    else if (gradeEnds) option('', 'เลือกบทหรือหมวดข้อสอบ', 'Choose a chapter or exam');
     else option('', `เลือกบท (${chapters.length} บท)`, `Choose a chapter (${chapters.length})`);
     option(BANK_ALL_CHAPTERS, 'ทุกบท · ค้นหาทั้งคลัง', 'All chapters · Search the bank');
     if (levelNav) levelOptions(option);
@@ -267,6 +299,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     if (set) panel.querySelector('[data-bank-id] p').replaceChildren(
       set.legacyId, document.createElement('br'), `bankKey: ${set.bankKey}`);
     if (currentKey && !set) {
+      if (catalog.sheetUnavailable) return status('โหลดคลังเดิมไม่ได้ ลองรีเฟรชคลัง', 'Could not load the original bank. Try refreshing.', true);
       status('ไม่พบชุดนี้ หรือครูยังไม่ได้เปิดให้ใช้งาน', 'This set was not found or has not been published.', true); return;
     }
     if (set) {
@@ -290,6 +323,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
             : 'Saved work resumes with its original question version.');
     } else {
       if (missingChapter) {
+        if (catalog.sheetUnavailable) return status('โหลดคลังเดิมไม่ได้ ลองรีเฟรชคลัง', 'Could not load the original bank. Try refreshing.', true);
         status('ไม่พบบทในลิงก์นี้ กรุณาเลือกบทจากรายการ', 'The linked chapter was not found. Choose a chapter from the list.', true);
         return;
       }
@@ -303,6 +337,10 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
         const chapterTitle = entry.path.length >= 4 ? bankTitlePair(entry.path[2]) : ['หัวข้ออื่น ๆ', 'Other topics'];
         const detail = entry.questionCount ? [`${entry.questionCount} ข้อ · เปิดเครื่องมือ`, `${entry.questionCount} questions · Open tools`]
           : ['ยังไม่มีข้อสอบ · เปิดเครื่องมือ', 'No questions yet · Open tools'];
+        if (entry.page) {
+          detail[0] = 'หนังสือเรียน หน้า ' + entry.page + ' · เปิดเครื่องมือ';
+          detail[1] = 'Textbook p. ' + entry.page + ' · Open tools';
+        }
         card({ title: bankTitlePair(entry.title), detail: detail.map((text, index) => allChapters ? `${chapterTitle[index]} · ${text}` : text),
           action: () => requestNavigation({ bank: true, bankKey: entry.bankKey }) });
       }
@@ -320,6 +358,10 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
           requestNavigation({ bank: true, bankChapterId: selected.routeId, toolKey }));
       }
       if (!catalog.sets.length) status('ยังไม่มีชุดข้อสอบที่เปิดให้ใช้งาน', 'No published sets yet.');
+      else if (science && selected?.unit && !term && selected.number) {
+        const topics = selected.count - 1;
+        status(`${topics} เรื่อง · 1 กิจกรรมท้ายบท`, `${topics} ${topics === 1 ? 'topic' : 'topics'} · 1 chapter activity`);
+      }
       else if (competition && !selectedChapter) status('เลือกหมวดเพื่อเริ่มที่บทแรก หรือเลือกบทจากรายการ', 'Choose a category to start at its first chapter, or choose a chapter from the list.');
       else if (levelSummary && !selectedChapter) status('เลือกชั้นเพื่อเริ่มที่บทแรก หรือเลือกบทจากรายการ', 'Choose a year to start at its first chapter, or choose a chapter from the list.');
       else if (!selectedChapter) status(`เลือกบทเพื่อดูหัวข้อ · ${chapters.length} บท · ${catalog.sets.length} หัวข้อ`, `Choose a chapter · ${chapters.length} chapters · ${catalog.sets.length} topics`);
@@ -356,10 +398,32 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
         });
       // Do not await the optional catalog: the original Quiz/Notebook can open
       // as soon as the live Sheet returns, even when media loading is offline.
-      const value = await bankClient.catalog(subject.id, { force });
+      let value = science ? await bankClient.outline(subject.id) : await bankClient.catalog(subject.id, { force });
       if (version !== request) return false;
-      const chapterLinks = await bankChapterLinks(value.sets);
+      let chapterLinks = await bankChapterLinks(value.sets);
       if (version !== request) return false;
+      if (science) {
+        const fullCatalog = bankClient.catalog(subject.id, { force });
+        // Wait for SCI_JHC only when the requested link or remembered selection needs it.
+        const needsSheet = currentKey ? !value.sets.some(set => set.bankKey === currentKey)
+          : bankChapterId ? bankChapterId !== BANK_ALL_CHAPTERS && !chapterLinks.some(c => c.routeId === bankChapterId)
+          : selectedChapter && selectedChapter !== BANK_ALL_CHAPTERS && !chapterLinks.some(c => c.key === selectedChapter);
+        if (needsSheet) {
+          value = await fullCatalog;
+          chapterLinks = await bankChapterLinks(value.sets);
+          if (version !== request) return false;
+        } else {
+          void fullCatalog.then(async merged => {
+            if (version !== request || !merged.sets.some(set => !set.chapter)) return;
+            const links = await bankChapterLinks(merged.sets);
+            if (version !== request) return;
+            catalog = merged;
+            chapters = links;
+            updateChapters();
+            render();
+          });
+        }
+      }
       if (hasTeacherPapers) chapterLinks.push({ ...teacherPapers });
       catalog = value; chapters = chapterLinks; sheetReady = true;
       if (currentKey) {

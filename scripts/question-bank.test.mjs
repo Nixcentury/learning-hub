@@ -332,3 +332,52 @@ test('saved legacy rows gain current review topics only when row number and full
   assert.equal(bankRowsWithReviewTopics(old,{...latest,subjectId:'physics'}),old.rows);
   assert.equal(bankRowsWithReviewTopics(old,{...latest,bankKey:topic}),old.rows);
 });
+
+test('IPST lower science follows six volumes, including unnumbered introductions and separate activities', async () => {
+  const client = createBankClient({ config: { endpoint: '' } });
+  const { sets, sheetUnavailable } = await client.catalog('lower-science');
+  assert.equal(sheetUnavailable, true);
+  assert.equal(new Set(sets.map(set => set.bankKey)).size, 118);
+  const links = await bankChapterLinks(sets);
+  assert.equal(new Set(links.map(link => link.routeId)).size, 36);
+  assert.equal(links.filter(link => !link.number).length, 3);
+  const expected = [[4,7,14], [2,4,14], [4,5,16], [4,7,14], [4,4,12], [3,6,10]];
+  for (const [i, counts] of expected.entries()) {
+    const volume = sets.filter(set => set.chapter.level.id === 'm' + (1 + Math.floor(i / 2)) && set.chapter.unit.book === 1 + i % 2);
+    const units = new Set(volume.map(set => set.chapter.unit.number));
+    const chapters = new Set(volume.filter(set => set.chapter.number).map(set => set.chapter.code));
+    const topics = volume.filter(set => /-t\d+$/.test(set.legacyId));
+    assert.deepEqual([units.size, chapters.size, topics.length], counts);
+    for (const code of chapters) assert.equal(volume.filter(set => set.legacyId === code + '-activity').length, 1);
+    for (const [j, set] of volume.entries()) {
+      assert.ok(set.page > (volume[j-1]?.page || 0));
+      for (const title of [set.title, set.path[2]]) {
+        const [th, en] = bankTitlePair(title);
+        assert.match(th, /[ก-๙]/);
+        assert.doesNotMatch(en, /[ก-๙]/);
+      }
+    }
+  }
+  assert.deepEqual(filterBankSets(sets, 'chapter:m3-b1-u03-c02').map(s => s.page), [105,133,160,164]);
+  assert.equal(filterBankSets(sets, 'all', 'Osmosis')[0].page, 115);
+  await assert.rejects(client.snapshot('lower-science', sets[0].bankKey), /No questions yet/);
+});
+
+test('the lower science outline and existing SCI_JHC sets coexist without changing snapshot keys', async () => {
+  const h = service();
+  h.properties.set('HUB_BANK_ENABLED_SUBJECTS', 'lower-science');
+  h.tables.Sitemap.push(h.menu('legacy', 'ALL', '', 'SCI_JHC'));
+  h.tables.SCI_JHC.push(['legacy', '', h.q('Atoms')]);
+  const config = { endpoint: 'https://example.org/bank', cacheMs: 60000 };
+  const client = createBankClient({ config, fetcher: async url =>
+    Response.json(h.get(Object.fromEntries(new URL(url).searchParams))) });
+  const local = await client.outline('lower-science');
+  assert.deepEqual(h.reads, []);
+  const { sets } = await client.catalog('lower-science');
+  assert.deepEqual(sets.slice(0, -1), local.sets);
+  const old = sets.at(-1);
+  assert.equal(old.legacyId, 'legacy');
+  const original = await client.snapshot('lower-science', old.bankKey);
+  const restored = await client.snapshot('lower-science', old.bankKey, original.revision);
+  assert.match(restored.rows[0].html, /Atoms/);
+});

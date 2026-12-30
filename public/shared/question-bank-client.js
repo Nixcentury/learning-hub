@@ -9,15 +9,15 @@ async function curriculumCatalog(subjectId) {
   const entries = [], chapters = new Set();
   for (const { id, th, en, chapters: rows } of groups) {
     const level = { id, th, en };
-    for (const [code, number, chapterTh, chapterEn, topics] of rows) {
+    for (const [code, number, chapterTh, chapterEn, topics, unit] of rows) {
       if (chapters.has(code) || !topics.length) throw Error('Invalid curriculum chapter');
       chapters.add(code);
-      const chapter = { code, number, level };
-      for (const [topic, titleTh, titleEn] of topics) {
+      const chapter = { code, number, level, unit };
+      for (const [topic, titleTh, titleEn, page] of topics) {
         const legacyId = code + '-' + topic;
         const title = titleTh + ' (' + titleEn + ')';
         const path = [subject.th + ' (' + subject.en + ')', 'Learning hub', chapterTh + ' (' + chapterEn + ')', title];
-        entries.push({ legacyId, title, path, chapter, questionCount: 0 });
+        entries.push({ legacyId, title, path, chapter, page, questionCount: 0 });
       }
     }
   }
@@ -25,12 +25,39 @@ async function curriculumCatalog(subjectId) {
     bankKey: 'b-' + (await sha256(subjectId + '\n' + entry.legacyId)).slice(0, 24),
   })));
   const catalog = normalizeBankCatalog({ schemaVersion: 1, subjectId, sets }, subjectId);
-  catalog.sets.forEach((set, i) => { set.chapter = entries[i].chapter; });
+  catalog.sets.forEach((set, i) => {
+    set.chapter = entries[i].chapter;
+    if (entries[i].page) set.page = entries[i].page;
+  });
   return catalog;
 }
 
 export function createBankClient({ config = questionBankConfig, fetcher = (...args) => fetch(...args) } = {}) {
   const cache = new Map(), pending = new Map();
+  const outlines = new Map();
+  function outline(subjectId) {
+    if (!outlines.has(subjectId)) outlines.set(subjectId, curriculumCatalog(subjectId).catch(error => {
+      outlines.delete(subjectId);
+      throw error;
+    }));
+    return outlines.get(subjectId);
+  }
+  async function loadCatalog(subjectId) {
+    const { curriculum, tab } = bankSubjects[subjectId];
+    const local = curriculum && await outline(subjectId);
+    if (!tab) return { ...local, fetchedAt: Date.now() };
+    let sheet;
+    try {
+      sheet = normalizeBankCatalog(await read({ action: 'catalog', subject: subjectId }), subjectId);
+    } catch (error) {
+      if (!local) throw error;
+      return { ...local, fetchedAt: Date.now(), sheetUnavailable: true };
+    }
+    if (!local) return sheet;
+    // Keep published Sheet keys authoritative, including pre-existing notebook links.
+    const keys = new Set(sheet.sets.map(set => set.bankKey));
+    return { ...sheet, sets: [...local.sets.filter(set => !keys.has(set.bankKey)), ...sheet.sets] };
+  }
   async function read(params) {
     if (!config.endpoint) throw Error('ยังไม่ได้เชื่อมบริการคลังข้อสอบ / Question bank is not connected yet');
     const url = new URL(config.endpoint);
@@ -63,23 +90,27 @@ export function createBankClient({ config = questionBankConfig, fetcher = (...ar
     } finally { clearTimeout(timer); }
   }
   return {
+    outline,
     async catalog(subjectId, { force = false } = {}) {
       bankContentId(subjectId, 'b-' + '0'.repeat(24));
       if (pending.has(subjectId)) return pending.get(subjectId);
       const previous = cache.get(subjectId);
       // A manual refresh is allowed every 3s. It never mutates an open quiz.
       if (previous && Date.now() - previous.fetchedAt < (force ? 3000 : config.cacheMs)) return previous;
-      const source = bankSubjects[subjectId].curriculum
-        ? curriculumCatalog(subjectId)
-        : read({ action: 'catalog', subject: subjectId }).then(value => normalizeBankCatalog(value, subjectId));
-      const request = source.then(catalog => {
+      const request = loadCatalog(subjectId).then(catalog => {
         cache.set(subjectId, catalog); return catalog;
       }).finally(() => pending.delete(subjectId));
       pending.set(subjectId, request); return request;
     },
     async snapshot(subjectId, bankKey, revision = '') {
       bankContentId(subjectId, bankKey);
-      if (bankSubjects[subjectId].curriculum) throw Error('ยังไม่มีข้อสอบในหัวข้อนี้ / No questions yet');
+      const subject = bankSubjects[subjectId];
+      if (subject.curriculum) {
+        const catalog = cache.get(subjectId) || await outline(subjectId);
+        if (!subject.tab || catalog.sets.some(set => set.chapter && set.bankKey === bankKey)) {
+          throw Error('ยังไม่มีข้อสอบในหัวข้อนี้ / No questions yet');
+        }
+      }
       if (revision && !bankRevisionPattern.test(revision)) throw Error('Invalid bank revision');
       const value = await read({ action: 'questions', subject: subjectId, key: bankKey, ...(revision ? { revision } : {}) });
       return validateBankSnapshot(value, subjectId, bankKey, revision);

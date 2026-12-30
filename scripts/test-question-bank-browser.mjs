@@ -212,11 +212,7 @@ try {
     await page.setViewportSize({width, height:1000});
     for (const subjectId of ['chemistry', 'physics', 'lower-math', 'lower-math-competition', 'math-ep', 'lower-science']) {
       const tab = page.locator(`[data-section="${subjectId}"]`);
-      if (subjectId === 'lower-science') {
-        // The legacy subject still supports shared links, but no longer has a visible tab.
-        assert.equal(await tab.isVisible(), false);
-        await page.evaluate(id => { location.hash = id + '/bank'; }, subjectId);
-      } else await tab.tap();
+      await tab.tap();
       await page.waitForURL(url => url.hash.startsWith(`#${subjectId}/bank`));
       const subjectRoot = subject.locator(`[data-subject-id="${subjectId}"]`);
       await subjectRoot.locator('[data-bank-chapter] option').nth(2).waitFor({state:'attached'});
@@ -233,6 +229,11 @@ try {
         const tab = subject.locator('.bank-levels a').first();
         assert.match(await tab.innerText(), /ม\.5|Year 12/);
         assert.equal(new URL(await tab.getAttribute('href')).hash, await chapterHash('chemistry', 'กรด–เบส(Acid–base)'));
+      }
+      if (subjectId === 'lower-science') {
+        assert.equal(await subjectRoot.locator('.bank-levels a').filter({hasText:/ม\.[123]|Year (8|9|10)/}).count(), 3);
+        assert.equal(await subjectRoot.locator('option[value^="chapter:m"]').count(), 36);
+        assert.match(await subjectRoot.locator('option[value="chapter:m3-b1-u03-c02"]').innerText(), /แสง|Light/);
       }
       if (width === 390) await page.screenshot({path:resolve(output, `${subjectId}-library-home-mobile.png`)});
       await subject.locator('[data-bank-chapter]').selectOption({index:2});
@@ -264,7 +265,7 @@ try {
       if (subjectId === 'lower-science') {
         assert.equal(await subject.getByRole('button', {name:/แสดงข้อสอบ|Open quiz/}).isDisabled(), true);
         assert.equal(await subject.getByRole('button', {name:/สมุดบันทึก|Notebook/}).isEnabled(), true);
-        assert.equal(await subject.locator('[data-bank-id] p').textContent(), 'science-qabankKey: ' + key);
+        assert.equal(await subject.locator('[data-bank-id] p').textContent(), 'm1-b1-u01-intro-importancebankKey: b-' + (await sha256('lower-science\nm1-b1-u01-intro-importance')).slice(0,24));
         if (width === 820) await page.screenshot({path:resolve(output, 'lower-science-library-tools.png')});
       }
       await subject.locator('[data-bank-back]').tap();

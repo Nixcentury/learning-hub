@@ -128,3 +128,28 @@ test('GitHub report annotates file/line and escapes values without converting wa
   await reportContentDiagnostics([item], { github: true, summary: null, log: value => messages.push(value) });
   assert.equal(messages[0].includes('\n'), false);assert.match(messages.at(-1), /0 error\(s\), 1 draft warning/);
 });
+
+test('quiz solutions can translate each step and table cell around shared math', async () => {
+  const pair = 'data-th="คำตอบ" data-en="Answer"';
+  const solution = (body, attrs = '') => check(`
+    <article data-learning-activity-content data-activity-kind="quiz" data-activity-id="quiz-one" data-activity-version="1">
+      <h1 data-activity-title ${pair}></h1>
+      <section data-activity-summary><h2 data-activity-summary-title ${pair}></h2></section>
+      <section data-activity-questions>
+        <article data-question data-question-id="q1" data-question-type="number" data-answer="2">
+          <p data-question-prompt ${pair}></p>
+          <section data-question-solution hidden ${attrs}>${body}</section>
+        </article>
+      </section>
+    </article>`);
+  const step = `<p ${pair}>คำตอบ</p>`;
+  const math = '<p data-quiz-visual="center">\\(1+1=2\\)</p>';
+  const table = `<table><tr><td ${pair}>คำตอบ</td></tr></table>`;
+  assert.deepEqual((await solution('คำตอบ', pair)).errors, []);
+  assert.deepEqual((await solution(step + math + table)).errors, []);
+  for (const invalid of [math, step + '<p>คำตอบ</p>', step + table.replace('data-en="Answer"', 'data-en=" "'),
+    step + '<p data-th="คำตอบ"></p>', step + math.replace('</p>', 'text \\(2\\)</p>')]) {
+    assert.match((await solution(invalid)).errors.join(), /q1 solution needs/);
+  }
+  assert.match((await solution(step, 'data-th="คำตอบ"')).errors.join(), /q1 solution needs/);
+});

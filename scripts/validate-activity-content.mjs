@@ -157,6 +157,25 @@ function hasBilingualText(openingTag) {
   return Boolean(attributes.get("data-th")?.trim() && attributes.get("data-en")?.trim());
 }
 
+// Rich solutions translate individual steps and table cells so switching
+// languages can preserve the surrounding markup and shared equations.
+function hasBilingualSolutionSteps(body) {
+  const { document } = parseHTML("<section>" + body + "</section>");
+  const solution = document.querySelector("[data-question-solution]");
+  if (!solution || solution.matches("[data-th], [data-en]")) return false;
+  const steps = solution.querySelectorAll("[data-th], [data-en]");
+  if (!steps.length) return false;
+  for (const step of steps) {
+    if (step.children.length || !step.getAttribute("data-th")?.trim() || !step.getAttribute("data-en")?.trim()) return false;
+    step.remove();
+  }
+  for (const visual of solution.querySelectorAll("[data-quiz-visual]")) {
+    const math = visual.textContent.trim();
+    if (!visual.children.length && math.startsWith("\\(") && math.indexOf("\\)") === math.length - 2) visual.remove();
+  }
+  return !solution.textContent.trim();
+}
+
 function addDiagnostic(level, file, message, line) {
   const item = { level, file: relative(root, file).replaceAll('\\', '/'), line: line || lineAt(sources.get(file) || '', offsets.get(file) || 0), message };
   diagnostics.push(item);
@@ -279,7 +298,7 @@ function validateQuestion(file, openingTag, body, index, seenIds) {
   if (solutionTags.length > 1) {
     addError(file, `${label} can contain only one data-question-solution.`);
   }
-  if (solutionTags[0] && !hasBilingualText(solutionTags[0])) {
+  if (solutionTags[0] && !hasBilingualText(solutionTags[0]) && !hasBilingualSolutionSteps(body)) {
     addError(file, `${label} solution needs data-th and data-en.`);
   }
 

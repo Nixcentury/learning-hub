@@ -208,15 +208,39 @@ try {
   console.log('PASS chapter share links, fresh recipients with conflicting filters, Guest, TH/EN, history and missing chapters');
   await subject.locator('[data-bank-cards] button').first().click();
   console.log('PASS chapter-first menu, scoped/global search, TH/EN, empty topics and remembered filters after back/refresh/reload');
+  // A saved Sheet chapter must not make the local syllabus wait for Apps Script.
+  {
+    const slow = await makeContext();
+    const delayed = await slow.newPage();
+    const { promise, resolve: release } = Promise.withResolvers();
+    await delayed.addInitScript(title => sessionStorage.setItem('learning-hub:bank-menu:lower-science',
+      JSON.stringify({ chapter: 'chapter:' + title, query: 'Atoms' })), atoms);
+    await delayed.route('https://bank.test/**', async route => { await promise; await route.fallback(); });
+    try {
+      await delayed.goto(origin + prefix + '#lower-science/bank');
+      await delayed.locator('#guest-button').click();
+      const library = delayed.frameLocator('#hub-page-frame');
+      const picker = library.locator('[data-bank-chapter]');
+      await picker.selectOption('chapter:m3-b1-u03-c02', { timeout: 10000 });
+      const hash = await chapterHash('lower-science', 'm3-b1-u03-c02');
+      await delayed.waitForURL(url => url.hash === hash);
+      release();
+      await picker.locator('option[value="chapter:' + atoms + '"]').waitFor({ state: 'attached' });
+      assert.equal(await picker.inputValue(), 'chapter:m3-b1-u03-c02');
+      assert.equal(await library.locator('[data-bank-search]').inputValue(), '');
+      assert.equal(await library.locator('[data-bank-cards] button').count(), 4);
+      assert.equal(new URL(delayed.url()).hash, hash);
+    } finally {
+      release();
+      await slow.close();
+    }
+  }
+
   for (const width of [390, 820]) {
     await page.setViewportSize({width, height:1000});
     for (const subjectId of ['chemistry', 'physics', 'lower-math', 'lower-math-competition', 'math-ep', 'lower-science']) {
       const tab = page.locator(`[data-section="${subjectId}"]`);
-      if (subjectId === 'lower-science') {
-        // The legacy subject still supports shared links, but no longer has a visible tab.
-        assert.equal(await tab.isVisible(), false);
-        await page.evaluate(id => { location.hash = id + '/bank'; }, subjectId);
-      } else await tab.tap();
+      await tab.tap();
       await page.waitForURL(url => url.hash.startsWith(`#${subjectId}/bank`));
       const subjectRoot = subject.locator(`[data-subject-id="${subjectId}"]`);
       await subjectRoot.locator('[data-bank-chapter] option').nth(2).waitFor({state:'attached'});
@@ -233,6 +257,11 @@ try {
         const tab = subject.locator('.bank-levels a').first();
         assert.match(await tab.innerText(), /ม\.5|Year 12/);
         assert.equal(new URL(await tab.getAttribute('href')).hash, await chapterHash('chemistry', 'กรด–เบส(Acid–base)'));
+      }
+      if (subjectId === 'lower-science') {
+        assert.equal(await subjectRoot.locator('.bank-levels a').filter({hasText:/ม\.[123]|Year (8|9|10)/}).count(), 3);
+        assert.equal(await subjectRoot.locator('option[value^="chapter:m"]').count(), 36);
+        assert.match(await subjectRoot.locator('option[value="chapter:m3-b1-u03-c02"]').innerText(), /แสง|Light/);
       }
       if (width === 390) await page.screenshot({path:resolve(output, `${subjectId}-library-home-mobile.png`)});
       await subject.locator('[data-bank-chapter]').selectOption({index:2});
@@ -264,7 +293,7 @@ try {
       if (subjectId === 'lower-science') {
         assert.equal(await subject.getByRole('button', {name:/แสดงข้อสอบ|Open quiz/}).isDisabled(), true);
         assert.equal(await subject.getByRole('button', {name:/สมุดบันทึก|Notebook/}).isEnabled(), true);
-        assert.equal(await subject.locator('[data-bank-id] p').textContent(), 'science-qabankKey: ' + key);
+        assert.equal(await subject.locator('[data-bank-id] p').textContent(), 'm1-b1-u01-intro-importancebankKey: b-' + (await sha256('lower-science\nm1-b1-u01-intro-importance')).slice(0,24));
         if (width === 820) await page.screenshot({path:resolve(output, 'lower-science-library-tools.png')});
       }
       await subject.locator('[data-bank-back]').tap();

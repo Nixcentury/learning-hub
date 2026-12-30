@@ -763,6 +763,7 @@ function showSection(sectionId, force = false) {
   pageUrl.searchParams.set("lang", currentLanguage);
   // Keep cached menu documents and their shared subject palette in sync.
   pageUrl.searchParams.set("v", sectionId === 'classroom' ? 'classroom-room-teachers-20261102'
+    : sectionId === 'lower-science' ? 'science-ipst-20261230'
     : Object.hasOwn(bankSubjects, sectionId) ? 'science-bank-20261107' : 'bank-chapter-links-20261027');
   pageFrameLoading.hidden = false;
   // Child-frame navigations must not add extra entries to the Hub's Back history.

@@ -8,7 +8,7 @@ import { bankContentId, bankQuestionId } from '../public/shared/question-bank-mo
 import { createBankTool } from '../js/question-bank-tools.js';
 import { authoredBankTools } from '../public/shared/question-bank-authored.js';
 import { discoverBankMenus } from './build-route-catalog.mjs';
-import { mkdtemp, mkdir, writeFile, symlink, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, symlink, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -297,5 +297,39 @@ test('math banks share the chapter, topic, notebook and authored tool routes wit
     const notebook = routeForSelection(catalog, { subjectId, bank: true, bankKey, toolKey: 'notebook' });
     assert.equal(activityForRoute(catalog, notebook, hub).tool.context.topicId, bankKey);
     await assert.rejects(client.snapshot(subjectId, bankKey), /No questions yet/);
+  }
+});
+
+test('lower science exposes the IPST bank without retiring earlier chapter and workspace links', async () => {
+  const source = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
+  const index = await source('index.html');
+  const tab = index.match(/<button\b[^>]*data-section="lower-science"[^>]*>/)?.[0];
+  assert.ok(tab && !/\bhidden\b/.test(tab));
+  const catalog = await buildRouteCatalog({ read: name => name === 'index.html' ? tab + '</button>' : source('public/' + name) });
+  assert.equal(resolveNavigation(catalog, '#lower-science').route.hash, '#lower-science/bank');
+  const { createBankClient } = await import('../public/shared/question-bank-client.js');
+  const { bankChapterLinks } = await import('../public/shared/question-bank-menu.js');
+  const { sets } = await createBankClient().outline('lower-science');
+  for (const { routeId } of await bankChapterLinks(sets)) {
+    const hash = '#lower-science/bank/chapter/' + routeId;
+    assert.equal(resolveNavigation(catalog, hash).route.bankChapterId, routeId);
+    assert.equal(createHubShareUrl(catalog, hash, hub), hub + hash);
+  }
+  for (const { bankKey } of sets) {
+    const route = routeForSelection(catalog, { subjectId: 'lower-science', bank: true, bankKey, toolKey: 'notebook' });
+    assert.equal(activityForRoute(catalog, route, hub).tool.context.topicId, bankKey);
+    assert.equal(menuForRoute(catalog, route).hash, '#lower-science/bank/' + bankKey);
+  }
+  for (const chapter of [1, 2, 3, 4]) {
+    const hash = '#lower-science/' + chapter;
+    assert.equal(resolveHubRoute(catalog, hash).route.kind, 'chapter');
+    for (const kind of ['simulation','notebook']) {
+      const id = 'lower-science-c' + chapter + '-' + kind;
+      for (const link of [hash + '/' + kind, '#tool/' + id]) {
+        const { route } = resolveHubRoute(catalog, link);
+        assert.equal(route.storageContentId, id);
+        assert.equal(activityForRoute(catalog, route, hub).tool.id, id);
+      }
+    }
   }
 });

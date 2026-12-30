@@ -59,7 +59,7 @@ try {
   await page.goto(origin + '/learning-hub/');
   await page.locator('#guest-button').click();
   await page.locator('#hub-view').waitFor({ state: 'visible' });
-  const visibleTabs = ['overview', 'classroom', 'physics', 'chemistry', 'lower-math', 'lower-math-competition'];
+  const visibleTabs = ['overview', 'classroom', 'physics', 'chemistry', 'lower-science', 'lower-math', 'lower-math-competition', 'math-ep'];
   assert.deepEqual(await page.locator('.nav-button[data-section]:visible').evaluateAll(
     tabs => tabs.map(tab => tab.dataset.section)), visibleTabs);
   for (const section of visibleTabs.slice(1)) {
@@ -71,6 +71,19 @@ try {
     assert.ok(await page.frameLocator('#hub-page-frame').locator('body').isVisible());
   }
   const hubFrame = page.frameLocator('#hub-page-frame');
+  await page.locator('[data-section="lower-science"]').click();
+  const science = hubFrame.locator('[data-subject-id="lower-science"]');
+  const picker = science.locator('[data-bank-chapter]');
+  await picker.locator('option[value="chapter:m3-b1-u03-c02"]').waitFor({ state: 'attached' });
+  assert.equal(await picker.locator('optgroup').count(), 21);
+  await picker.selectOption('chapter:m3-b1-u03-c02');
+  await page.waitForURL('**#lower-science/bank/chapter/c-*');
+  await science.locator('[data-bank-cards] button').nth(3).waitFor();
+  assert.equal(await science.locator('[data-bank-cards] button').count(), 4);
+  await page.locator('[data-language="both"]:visible').click();
+  await science.locator('[data-bank-cards] strong .hub-label-en').first().waitFor();
+  assert.match(await science.locator('[data-bank-cards] strong').first().textContent(), /การสะท้อนของแสง.*Reflection of light/);
+  await page.locator('[data-language="th"]:visible').click();
   for (const [id, counts] of [['lower-math-competition', [10, 10, 14, 7, 4, 3]], ['lower-math', [9, 11, 11]]]) {
     await page.locator(`[data-section="${id}"]`).click();
     const root = hubFrame.locator(`[data-subject-id="${id}"][data-subject-home="bank"]`);
@@ -87,12 +100,12 @@ try {
     await root.locator('[data-bank-back]').click();
     await page.waitForURL(`**#${id}/bank/chapter/c-*`);
   }
-  for (const section of ['biology', 'lower-science', 'science-ep', 'math-ep', 'upper-math']) {
+  for (const section of ['biology', 'science-ep', 'upper-math']) {
     await page.evaluate(id => { location.hash = id; }, section);
     await page.waitForFunction(id => document.querySelector('#hub-page-frame')?.contentDocument
       ?.location.pathname.endsWith('/pages/' + id + '.html'), section);
   }
-  console.log('PASS visible tabs, math bank navigation and hidden subject links under /learning-hub/');
+  console.log('PASS visible tabs, science and math bank navigation and hidden subject links under /learning-hub/');
 
   const quizUrl = (prefix, content) => `${origin}${prefix}pages/tools/quiz-player.html?content=../../content/${content}&lang=th`;
   await page.goto(quizUrl('/learning-hub/', 'templates/quiz-template.html'));

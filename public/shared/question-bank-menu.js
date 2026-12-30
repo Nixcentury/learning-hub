@@ -16,7 +16,7 @@ export function bankChapters(sets) {
   for (const set of sets) {
     const key = bankChapterKey(set);
     if (!chapters.has(key)) chapters.set(key, {
-      ...(set.chapter && { level: set.chapter.level, number: set.chapter.number }),
+      ...(set.chapter && { level: set.chapter.level, number: set.chapter.number, unit: set.chapter.unit }),
       key, title: key === BANK_OTHER_CHAPTER ? '' : set.path[2].trim(), count: 0,
     });
     chapters.get(key).count++;

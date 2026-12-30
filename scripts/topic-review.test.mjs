@@ -285,3 +285,34 @@ test('ordinary topic review remains the fallback when no exam content is publish
   assert.equal(ui.document.querySelector('[data-review-exam-tools]').hidden,true);
   assert.equal(ui.content.querySelector('[data-review-return-question]'),null);
 });
+
+test('TH+EN pairs exam questions by number with a single disclosure, even in a different order', async () => {
+  const question = (lang, n) => `<section data-review-question><h3>${lang === 'th' ? 'คำถาม' : 'Question'} ${n}</h3>
+    <p>prompt-${lang}-${n}</p><div data-review-answer hidden>answer-${lang}-${n}</div></section>`;
+  const block = (lang, nums) => `<section data-content-lang="${lang}" ${lang === 'en' ? 'hidden' : ''}>
+    <section data-review-exam-question="3"><h2>Exam 3 ${lang}</h2>${nums.map(n => question(lang, n)).join('')}</section></section>`;
+  const source = `<main data-topic-review-document data-review-quiz-bank="${other}">${block('th',[1,2])}${block('en',[2,1])}</main>`;
+  let reads = 0;
+  const ui = uiSetup(async url => {
+    if (url.endsWith('.json')) return response(authored);
+    reads++;
+    return response(source);
+  });
+  await ui.browser.open({subjectId:'chemistry',preferred:[other],quizContext:{bankKey:other,questionNumber:3}});
+  ui.setLang('both');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(ui.content.querySelectorAll('[data-review-exam-question]').length, 1);
+  assert.equal(ui.content.querySelectorAll('[data-review-answer-toggle]').length, 2);
+  const first = ui.content.querySelector('[data-review-question]');
+  assert.match(first.textContent, /prompt-en-1/);
+  assert.doesNotMatch(first.textContent, /prompt-en-2/);
+  const answer = first.querySelector('[data-review-answer]');
+  assert.ok(answer.hidden);
+  assert.match(answer.textContent, /answer-th-1.*answer-en-1/);
+  first.querySelector('button').click();
+  assert.equal(answer.hidden, false);
+  ui.setLang('en');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(ui.content.querySelector('[data-review-answer]:not([hidden])').textContent, 'answer-en-1');
+  assert.equal(reads, 1);
+});

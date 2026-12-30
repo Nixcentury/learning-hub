@@ -28,8 +28,8 @@ for (const [subjectId, topics] of Object.entries(sets)) for (const [i, topic] of
     subjectId, bankKey: topic.bankKey, toolKey: 'review', contentId: id, chapterId: 'bank', topicId: topic.bankKey,
     parentHash: `#${subjectId}/bank/${topic.bankKey}` });
   readings.set(source, `<html data-learning-html><body><main data-topic-review-document>
-    <section data-content-lang="th"><h1>QA ${id} TH</h1><p>ทบทวน \\(F=ma\\)</p><section data-review-question><h3>คำถามทบทวน</h3><p>อธิบายแนวคิด</p><div data-review-blank data-review-writing-space></div><div data-review-answer hidden>คำตอบ QA ${id}</div></section></section>
-    <section data-content-lang="en"><h1>QA ${id} EN</h1><p>Review \\(F=ma\\)</p><section data-review-question><h3>Recall question</h3><p>Explain the idea.</p><div data-review-blank data-review-writing-space></div><div data-review-answer hidden>Answer QA ${id}</div></section></section>
+    <section data-content-lang="th"><h1>QA ${id} TH</h1><p>ทบทวน \\(F=ma\\)</p><section data-review-question="recall"><h3>คำถามทบทวน</h3><p>อธิบายแนวคิด</p><div data-review-blank data-review-writing-space></div><div data-review-answer hidden>คำตอบ QA ${id}</div></section></section>
+    <section data-content-lang="en"><h1>QA ${id} EN</h1><p>Review \\(F=ma\\)</p><section data-review-question="recall"><h3>Recall question</h3><p>Explain the idea.</p><div data-review-blank data-review-writing-space></div><div data-review-answer hidden>Answer QA ${id}</div></section></section>
     </main></body></html>`);
 }
 const snapshots = new Map();
@@ -123,6 +123,17 @@ try {
   console.log('PASS topic selection, original chapter controls, share link, Back/Forward and one reused frame');
 
   const historyLength = await page.evaluate(() => history.length);
+  await reviewWindow.locator('[data-window-language="both"]').click();
+  const body = review.locator('[data-topic-review-content]');
+  await body.getByText('QA qa-chemistry-review-1 TH', { exact: true }).waitFor();
+  await body.getByText('QA qa-chemistry-review-1 EN', { exact: true }).waitFor();
+  assert.equal(await body.locator('[data-review-answer-toggle]').count(), 1);
+  assert.equal(await body.locator('[data-review-answer]:visible').count(), 0);
+  await body.locator('[data-review-answer-toggle]').click();
+  await body.getByText('Answer QA qa-chemistry-review-1', { exact: true }).waitFor();
+  assert.match(await body.locator('[data-review-answer]').innerText(), /คำตอบ QA/);
+  await body.locator('[data-review-answer-toggle]').click();
+  console.log('PASS TH+EN from the Hub renders paired prompts with one shared answer control');
   await review.locator('[data-review-language="en"]').click();
   await review.locator('[data-topic-review-content]').getByText('QA qa-chemistry-review-1 EN', { exact: true }).waitFor();
   assert.equal(await page.evaluate(() => history.length), historyLength);

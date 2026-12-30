@@ -1,11 +1,12 @@
+import { languageLabel } from './language-mode.js';
 import { bankClient } from './question-bank-client.js';
 import { bankSubjects } from './question-bank-model.js';
-import { reviewTopics, bankChapters, bankTitlePair, preferredReviewTopic, reviewContentUrl, reviewDocument, reviewExamNumber } from './topic-review-model.js?v=exam-review-20261031';
+import { reviewTopics, bankChapters, bankTitlePair, preferredReviewTopic, reviewContentUrl, reviewDocument, reviewExamNumber, reviewQuestionKeys } from './topic-review-model.js?v=bilingual-20261230';
 
 const siteUrl = new URL('../', import.meta.url);
 let reviewInstance = 0;
 
-export function createTopicReviewBrowser({ root, content, printButton, language = () => document.documentElement.lang,
+export function createTopicReviewBrowser({ root, content, printButton, language = () => document.documentElement.dataset.hubLanguageMode || document.documentElement.lang,
   allowEmptySubject = true,
   client = bankClient, fetcher = (...args) => fetch(...args), Parser = DOMParser, onChange = () => {}, onExamQuestion = null,
   typeset = async node => {
@@ -13,7 +14,7 @@ export function createTopicReviewBrowser({ root, content, printButton, language 
     if (node.isConnected) await window.MathJax?.typesetPromise?.([node]);
   } }) {
   const doc = root.ownerDocument;
-  const text = (th, en) => language() === 'en' ? en : th;
+  const text = (th, en) => languageLabel(language(), th, en);
   let subjectId = '', catalog = null, authored = null, topics = [], selected = '', chapter = '', version = 0, controller;
   let lastPreferred = [], opened = false, printing = false;
   let answers = [];
@@ -58,7 +59,7 @@ export function createTopicReviewBrowser({ root, content, printButton, language 
     examSelect.replaceChildren(); option(examSelect, '', text('ข้อที่จัดทำแล้วทั้งหมด', 'All available question reviews'));
     for (const section of examSections) {
       const number = reviewExamNumber(section.dataset.reviewExamQuestion);
-      option(examSelect, String(number), section.querySelector('h2')?.textContent || text(`ข้อ ${number}`, `Question ${number}`));
+      option(examSelect, String(number), text(section.querySelector('h2')?.textContent, section.querySelector('.review-translation h2')?.textContent) || text(`ข้อ ${number}`, `Question ${number}`));
       const action = doc.createElement(typeof onExamQuestion === 'function' ? 'button' : 'a');
       action.className = 'review-exam-return'; action.dataset.noPrint = ''; action.dataset.reviewReturnQuestion = String(number);
       if (typeof onExamQuestion === 'function') {
@@ -98,20 +99,22 @@ export function createTopicReviewBrowser({ root, content, printButton, language 
       button.disabled = printing;
     }
   }
-  function setupAnswers() {
+  function setupAnswers(openKeys) {
     answers = [];
+    const keys = reviewQuestionKeys(content);
     content.querySelectorAll('[data-review-question]').forEach((question, index) => {
       const answer = question.querySelector('[data-review-answer]');
       if (!answer) return;
       answer.id = `review-answer-${instance}-${index}`;
-      answer.hidden = true;
+      const key = keys.get(question);
+      answer.hidden = !key || !openKeys.has(key);
       const button = doc.createElement('button');
       button.type = 'button'; button.className = 'review-answer-toggle';
       button.setAttribute('data-review-answer-toggle', '');
       button.setAttribute('aria-controls', answer.id);
       const heading = question.querySelector('h3, h4');
       if (heading) heading.after(button); else question.prepend(button);
-      const entry = { answer, button, blanks: [...question.querySelectorAll('[data-review-blank]')] };
+      const entry = { key, answer, button, blanks: [...question.querySelectorAll('[data-review-blank]')] };
       answers.push(entry);
       button.addEventListener('click', () => {
         if (printing) return;
@@ -131,7 +134,7 @@ export function createTopicReviewBrowser({ root, content, printButton, language 
     if (detail) { const p = doc.createElement('p'); p.textContent = detail; content.append(p); }
   }
   function selectedTopic() { return topics.find(item => item.bankKey === selected); }
-  function localizedTitle(item) { return item.titlePair[language() === 'en' ? 1 : 0]; }
+  function localizedTitle(item) { return text(...item.titlePair); }
   function setPrint(enabled) { if (printButton) printButton.disabled = !enabled || printing; }
   function labels() {
     root.querySelector('[data-review-help]').textContent = text('ข้อเดียวอาจใช้หลายเรื่อง เลือกบทและหัวข้ออื่นเพื่อทวนต่อได้', 'A question may use several topics. Choose another chapter or topic to review.');
@@ -146,12 +149,12 @@ export function createTopicReviewBrowser({ root, content, printButton, language 
   function controls() {
     labels(); chapters.replaceChildren(); topic.replaceChildren();
     option(chapters, '', text('ทุกบท', 'All chapters'));
-    bankChapters(catalog?.sets || []).forEach(item => option(chapters, item.key, bankTitlePair(item.title)[language() === 'en' ? 1 : 0]));
+    bankChapters(catalog?.sets || []).forEach(item => option(chapters, item.key, text(...bankTitlePair(item.title))));
     chapters.value = chapter;
     option(topic, '', text('เลือกหัวข้อเพื่อทวน', 'Choose a review topic'));
     const matches = topics.filter(item => !chapter || item.chapterKey === chapter);
     for (const item of matches) {
-      const prefix = !chapter && item.path[2] ? `${bankTitlePair(item.path[2])[language() === 'en' ? 1 : 0]} · ` : '';
+      const prefix = !chapter && item.path[2] ? `${text(...bankTitlePair(item.path[2]))} · ` : '';
       option(topic, item.bankKey, `${prefix}${localizedTitle(item)}${item.source ? '' : text(' · กำลังเตรียม', ' · In preparation')}`);
     }
     topic.value = selected;
@@ -165,7 +168,11 @@ export function createTopicReviewBrowser({ root, content, printButton, language 
     if (body.length > 1_000_000) throw Error('Review too large');
     return json ? JSON.parse(body) : body;
   }
-  async function showTopic() {
+  let currentSource;
+  async function showTopic(refresh = false) {
+    const cached = refresh ? currentSource : null;
+    const openKeys = new Set(cached ? answers.filter(entry => !entry.answer.hidden).map(entry => entry.key) : []);
+    currentSource = null;
     const token = ++version;
     controller?.abort(); controller = new AbortController();
     const requestController = controller;
@@ -173,7 +180,7 @@ export function createTopicReviewBrowser({ root, content, printButton, language 
     const item = selectedTopic(); setPrint(false);
     if (!item) { status.textContent = ''; message(text('เลือกหัวข้อที่ต้องการทวน', 'Choose a topic to review'), text('เลือกได้ทั้งเรื่องในบทนี้และบทอื่น ๆ', 'You can review topics from this chapter or another chapter.')); onChange(null); return; }
     onChange({ subjectId, bankKey: selected, title: localizedTitle(item) });
-    status.textContent = item.path.slice(2).map(value => bankTitlePair(value)[language() === 'en' ? 1 : 0]).join(' › ');
+    status.textContent = item.path.slice(2).map(value => text(...bankTitlePair(value))).join(' › ');
     if (!authored) {
       message(localizedTitle(item), text('ยังตรวจสถานะบททวนไม่ได้ กรุณาลองโหลดอีกครั้ง', 'Review availability could not load. Please retry.'));
       retry.hidden = false; return;
@@ -186,11 +193,12 @@ export function createTopicReviewBrowser({ root, content, printButton, language 
     const timer = setTimeout(() => requestController.abort(), 12_000);
     try {
       const url = reviewContentUrl(item.source, siteUrl);
-      const html = await read(url, requestController.signal);
+      const html = cached?.url === url.href ? cached.html : await read(url, requestController.signal);
       if (token !== version) return;
-      const body = reviewDocument(html, url, { document: doc, Parser, language: language() === 'en' ? 'en' : 'th' });
+      const body = reviewDocument(html, url, { document: doc, Parser, language: language() });
       if (!body.textContent.trim() && !body.querySelector('img')) throw Error('Empty review');
-      message(localizedTitle(item)); content.append(...body.childNodes); setupAnswers(); setupExam(body);
+      currentSource = { url: url.href, html };
+      message(localizedTitle(item)); content.append(...body.childNodes); setupAnswers(openKeys); setupExam(body);
       await typeset(content);
       if (token === version) setPrint(true);
     } catch (error) {
@@ -266,12 +274,12 @@ export function createTopicReviewBrowser({ root, content, printButton, language 
       opened = true; subjectId = Object.hasOwn(bankSubjects, nextSubject) ? nextSubject : '';
       lastPreferred = preferred; await load();
     },
-    refreshLanguage() { if (opened) { controls(); void showTopic(); } },
+    refreshLanguage() { if (opened) { controls(); if (catalog) return showTopic(true); } },
     getSelection() { return { subjectId, bankKey: selected || null }; },
     getPrintMetadata() {
       const item = selectedTopic();
       const chapterTitle = item?.path?.length >= 4 ? item.path[2] : '';
-      return { subjectId, chapter: bankTitlePair(chapterTitle)[language() === 'en' ? 1 : 0], work: item ? localizedTitle(item) : '' };
+      return { subjectId, chapter: text(...bankTitlePair(chapterTitle)), work: item ? localizedTitle(item) : '' };
     },
     setPrinting(value) { printing = value; controls(); answerControls(); examSelect.disabled = value; setPrint(Boolean(selectedTopic())); },
     close() { ++version; controller?.abort(); },

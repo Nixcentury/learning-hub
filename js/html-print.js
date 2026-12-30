@@ -84,6 +84,14 @@ export function buildHtmlPrintSnapshot(source, title, zone) {
   clone.querySelectorAll('script, iframe, object, embed, form, button, input, textarea, select, base, template, [data-no-print], .no-print, [data-hub-html], [data-hub-math-notice], meta[http-equiv]').forEach(node => node.remove());
   // Print only the chosen language; do not paginate the hidden translation.
   clone.querySelectorAll('[data-content-lang][hidden]').forEach(node => node.remove());
+  if (clone.dataset.hubLanguageMode === 'both') {
+    // Until bilingual pagination is selected, keep the existing primary-language
+    // print contract. Never discard an unpaired translation.
+    clone.dataset.hubLanguageMode = clone.lang || 'th';
+    clone.querySelectorAll('[data-content-lang="en"]').forEach(node => {
+      if ([...node.parentElement.children].some(child => child.dataset.contentLang === 'th')) node.remove();
+    });
+  }
   const zones = sheetPrintZones(clone);
   if (zones.length === 3) {
     const selected = zone === 'learning' || zone === 'problem' || zone === 'recall' ? zone : 'all';

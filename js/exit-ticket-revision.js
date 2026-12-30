@@ -30,6 +30,13 @@ export function exitTicketPages(doc, range = 'all') {
   if (!isExitTicketRevision(doc)) throw Error('Not an exit ticket revision');
   if (!exitTicketRanges(doc).includes(range)) throw Error('Unknown revision print range');
   const views = [...doc.querySelectorAll('[data-content-lang]')].filter(view => !view.hasAttribute('hidden'));
+  // Counts in the print dialog refer to the primary edition, even while
+  // the live reader shows both. A detached snapshot must still be unambiguous.
+  if (views.length === 2 && doc.documentElement.dataset.hubLanguageMode === 'both'
+      && !doc.documentElement.hasAttribute('data-hub-print-snapshot')) {
+    const secondary = views.findIndex(view => view.dataset.contentLang === 'en');
+    if (secondary !== -1) views.splice(secondary, 1);
+  }
   if (views.length !== 1) throw Error('Choose exactly one revision language');
   if (doc.documentElement.getAttribute('data-exit-ticket-editions') === '1') {
     const edition = doc.body.classList.contains('answers-on') ? 'answers' : 'blank';

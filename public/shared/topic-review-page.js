@@ -1,5 +1,5 @@
 import { languageLabel, setDocumentLanguage } from "./language-mode.js";
-import { createTopicReviewBrowser } from './topic-review.js?v=exam-review-20261031';
+import { createTopicReviewBrowser } from './topic-review.js?v=bilingual-20261230';
 import { bankSubjects } from './question-bank-model.js';
 
 const params = new URLSearchParams(location.search);
@@ -67,13 +67,16 @@ if (embedded) {
     const nextQuizSignature = JSON.stringify(data.quizContext || null);
     const quizChanged = quizSignature !== nextQuizSignature;
     quizSignature = nextQuizSignature;
-    const changed = previous.subjectId !== selection.subjectId || previous.bankKey !== selection.bankKey || document.documentElement.lang !== data.language || quizChanged;
+    const changed = previous.subjectId !== selection.subjectId || previous.bankKey !== selection.bankKey || quizChanged;
+    const mode = data.languageMode ?? (data.bilingual ? 'both' : data.language);
+    const languageChanged = document.documentElement.dataset.hubLanguageMode !== mode;
     applying = true;
-    setLanguage(data.languageMode ?? (data.bilingual ? 'both' : data.language), false);
+    setLanguage(mode, false);
     try {
       if (changed) await browser.open({ subjectId: selection.subjectId,
         preferred: Array.isArray(data.preferred) && data.preferred.length ? data.preferred : selection.bankKey ? [selection.bankKey] : [],
         quizContext: quizChanged ? data.quizContext || null : undefined, clearSelection: !selection.bankKey });
+      else if (languageChanged) await browser.refreshLanguage();
     } finally { if (version === applyVersion) applying = false; }
   });
   parent.postMessage({ type: 'learning-hub-review-ready' }, location.origin);

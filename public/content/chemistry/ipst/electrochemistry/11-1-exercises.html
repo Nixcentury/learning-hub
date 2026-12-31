@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/11-1-exercises.guide.json" data-sheet-revision="2026-12-31-1"
+<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/11-1-exercises.guide.json" data-sheet-revision="2026-12-31-2"
  data-print-blank-sizing="preset" data-print-subject-th="เคมี" data-print-subject-en="Chemistry"
  data-print-chapter-th="เคมีไฟฟ้า" data-print-chapter-en="Electrochemistry"
  data-print-topic-th="เลขออกซิเดชันและปฏิกิริยารีดอกซ์" data-print-topic-en="Oxidation Numbers and Redox Reactions"
@@ -27,14 +27,11 @@
   .practice .mathline { margin: 5px 0; min-width: 0; }
   .mathline mjx-container[display="true"] { text-align: left !important; margin: .25em 0 !important; }
   .practice [data-hub-math] mjx-container > svg { max-width: 100% !important; height: auto !important; }
-  .practice [data-sheet-slot] { --sheet-width: 100%; --sheet-print-height: 19mm; margin-top: 7px; }
-  .practice [data-sheet-answer] { padding: 2px 2px 4px; min-width: 0; }
-  .practice .method { color: #154b48; font-weight: 650; }
   @media (max-width: 550px) {
     .practice { padding: 9px 8px 20px; }
     .practice-banner, .practice-problem { padding: 11px 10px; }
     .practice { font-size: 15px; }
-      }
+  }
   html[data-hub-print-snapshot] body { background: #fff; }
   html[data-hub-print-snapshot] .practice { width: auto; padding: 0; font-size: 10pt; line-height: 1.42; }
   html[data-hub-print-snapshot] .practice-banner { padding: 0 0 5px; border: 0; }
@@ -53,32 +50,60 @@
 html[data-hub-print-snapshot] .practice [data-hub-math="display"] {padding:1px 0;margin:0}
 html[data-hub-print-snapshot] .practice .mathline {margin:2px 0}
 html[data-hub-print-snapshot] .practice p {margin-block:2px}
-html[data-hub-print-snapshot] .practice [data-sheet-slot] {--sheet-print-height:0mm;margin-block:3px}
+
 html[data-hub-print-snapshot] .practice [data-sheet-answer] {padding:0}
-html[data-hub-print-snapshot] .practice .practice-problem {padding-top:4px}
 html[data-hub-print-snapshot] .practice .source {font-size:10pt;color:inherit}
 html[data-hub-print-snapshot] .practice .answer {color:inherit}
-html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-sheet-slot] {--sheet-print-height:var(--space)}
-@media(max-width:520px){.practice{padding:8px}.practice-problem,.practice-banner{padding:12px}}
 
-.practice .part {margin:.3em 0 .3em .3em;display:grid;grid-template-columns:2.2em minmax(0,1fr)}
-.practice .num,.practice .method {color:#155e55;font-weight:700;font-variant-numeric:tabular-nums}
-.practice .work {border-left:3px solid #b6ded5;padding:2px 0 2px 12px;margin:10px 0;break-inside:avoid}
-.practice .work p {margin:3px 0}
-.practice .mathline {overflow-wrap:normal;max-width:100%}
-.practice .mathline [data-hub-math] {max-width:100%}
-.practice .conclusion {background:#eff8f4;padding:6px 10px;color:#154b48}
-.practice .part > span,.practice .work {min-width:0}
-html[data-hub-print-snapshot] .practice .work {margin:4px 0;padding:0 0 0 8px;border-color:#aaa}
-html[data-hub-print-snapshot] .practice .conclusion {background:none;padding:1px 0;color:inherit}
-html[data-hub-print-snapshot] .practice .part {margin:2px 0}
-html[data-hub-print-snapshot] .practice .work p {margin:1px 0}
-@media(max-width:520px){.practice .part {margin-left:0;grid-template-columns:2em minmax(0,1fr)}.practice .work{padding-left:6px}}
-@media screen and (max-width:480px) {
-  html:not([data-hub-print-snapshot]) .practice .work [data-hub-math],
-  html:not([data-hub-print-snapshot]) .practice [data-problem="2"] .part [data-hub-math] {font-size:min(.92em,3.68vw)}
-  .practice [data-hub-math] mjx-container {display:inline-block;max-width:100%}
-}
+  /* These cells and prompts contain only the same formula in both languages. */
+  html[data-hub-sheet-paired] .practice tbody td:nth-child(2) > [data-hub-sheet-translation],
+  html[data-hub-sheet-paired] [data-problem="3"] .part [data-hub-sheet-translation],
+  html[data-hub-sheet-paired] .oxidation [data-hub-sheet-translation] > .value {display:none}
+  .practice table {width:100%; border-collapse:collapse; table-layout:fixed; margin:9px 0 0}
+  .practice :is(th,td) {border:1px solid #b7ccc7; padding:6px 8px; vertical-align:middle; text-align:left; overflow-wrap:anywhere}
+  .practice thead th {background:#e8f4f1; color:#154b48; font-size:.92em}
+  .practice tbody th {color:#155e55; font-weight:650}
+  .practice tr > :first-child {width:3.2em; text-align:center}
+  .oxidation tr > :nth-child(2) {width:24%}
+  .oxidation tr > :nth-child(3) {width:12%; text-align:center}
+  .reactions tr > :nth-child(2) {width:53%}
+  .practice [data-sheet-slot] {--sheet-width:100%; --sheet-height:44px; margin:0}
+  .practice .subitem {margin:10px 0 0}
+  .practice .subitem + .subitem {border-top:1px solid #d3dfdd; padding-top:9px}
+  .subitem [data-sheet-slot] {border-left:3px solid #b6ded5; padding-left:10px; margin-top:6px}
+  .practice [data-sheet-answer] {padding:0; min-width:0}
+  .practice .part {margin:.25em 0;display:grid;grid-template-columns:2.3em minmax(0,1fr)}
+  .practice .num, .practice .method {color:#155e55; font-weight:700; font-variant-numeric:tabular-nums}
+  .practice .conclusion {background:#eff8f4; padding:4px 8px; color:#154b48}
+  .practice .part > span {min-width:0}
+  .practice :is(td,th) p {margin:2px 0}
+  .practice .value {font-weight:700; color:#154b48}
+  .practice [data-hub-math] mjx-container {max-width:100%}
+  @media screen and (max-width:720px) {
+    html:not([data-hub-print-snapshot]) .practice :is(table,tbody) {display:block}
+    html:not([data-hub-print-snapshot]) .practice thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+    html:not([data-hub-print-snapshot]) .practice tbody tr {display:grid; grid-template-columns:2.5em minmax(0,1fr); border:1px solid #b7ccc7; margin-bottom:8px}
+    html:not([data-hub-print-snapshot]) .practice .oxidation tr {grid-template-columns:2.5em minmax(0,1fr) auto}
+    html:not([data-hub-print-snapshot]) .practice tr > * {width:auto; border:0; padding:5px; background:#eff8f4; align-content:center}
+    html:not([data-hub-print-snapshot]) .practice tr > td:last-child {grid-column:1/-1; border-top:1px solid #b7ccc7; background:white}
+    html:not([data-hub-print-snapshot]) .practice .target {display:inline}
+  }
+  .practice .target {display:none}
+  @media screen and (max-width:480px) {
+    html:not([data-hub-print-snapshot]) .practice .subitem [data-sheet-answer] [data-hub-math],
+    html:not([data-hub-print-snapshot]) .practice .reactions [data-hub-math] {font-size:min(.92em,3.5vw)}
+    .practice [data-hub-math] mjx-container {display:inline-block}
+  }
+  html[data-hub-print-snapshot] .practice table {margin-top:3px}
+  html[data-hub-print-snapshot] .practice :is(th,td) {padding:2px 5px; border-color:#9daaaa; font-size:9.5pt; line-height:1.28}
+  html[data-hub-print-snapshot] .practice .reactions tr > :nth-child(2) {width:51%}
+  html[data-hub-print-snapshot] .practice [data-sheet-slot] {--sheet-print-height:0mm; margin:0}
+  html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-sheet-slot] {--sheet-print-height:var(--space)}
+  html[data-hub-print-snapshot] .practice .subitem {margin-top:3px; padding-top:2px}
+  html[data-hub-print-snapshot] .practice .subitem [data-sheet-slot] {border:0; padding-left:2.3em}
+  html[data-hub-print-snapshot] .practice .conclusion {color:inherit; background:none; padding:0}
+  html[data-hub-print-snapshot] .practice .subitem p {margin:1px 0}
+  html[data-hub-print-snapshot] .practice .practice-problem {padding-top:5px}
 </style>
 </head>
 <body>
@@ -89,106 +114,131 @@ html[data-hub-print-snapshot] .practice .work p {margin:1px 0}
 <p class="source">ที่มา สสวท. หนังสือเรียนเคมี เล่ม 4 บทที่ 11 หน้า 93–94</p>
 </header>
 <article class="practice-problem" data-problem="1" data-print-keep>
-<div class="practice-prompt">
 <p class="prompt"><strong>1.</strong> คำนวณเลขออกซิเดชันของธาตุในสารที่กำหนดให้ต่อไปนี้</p>
-<p class="part"><span class="num">1.1</span><span>ธาตุแคลเซียม (Ca) ในแคลเซียมคลอไรด์ \(\ce{CaCl2}\)</span></p>
-<p class="part"><span class="num">1.2</span><span>ธาตุคลอรีน (Cl) ในเปอร์คลอเรตไอออน \(\ce{ClO4-}\)</span></p>
-<p class="part"><span class="num">1.3</span><span>ธาตุไนโตรเจน (N) ในแอมโมเนียมคลอไรด์ \(\ce{NH4Cl}\)</span></p>
-<p class="part"><span class="num">1.4</span><span>ธาตุกำมะถัน (S) ในเตตระไทโอเนตไอออน \(\ce{S4O6^2-}\)</span></p>
-</div>
-<div data-sheet-slot="redox-1" style="--space:65mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1" data-sheet-label-en="Question 1">
+<table class="oxidation">
+<thead><tr><th scope="col">ข้อ</th><th scope="col">สารหรือไอออน</th><th scope="col">ธาตุ</th><th scope="col">วิธีคิดและเลขออกซิเดชัน</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.1</th><td>\(\ce{CaCl2}\)</td><td><span class="target">หา </span><strong>Ca</strong></td><td><div data-sheet-slot="redox-1-1" data-sheet-layout="block" style="--space:8mm"
+     data-sheet-label-th="ข้อ 1.1" data-sheet-label-en="Question 1.1">
 <div data-sheet-answer>
-<p>ให้ \(x\) เป็นเลขออกซิเดชันที่ต้องการ ผลรวมของเลขออกซิเดชันทุกอะตอมเท่ากับประจุรวมของสารหรือไอออน</p>
-<div class="work">
-<p><strong class="method">1.1 &nbsp; Ca</strong></p>
-<p>Cl แต่ละอะตอมมีเลขออกซิเดชัน −1 สารนี้เป็นกลาง</p>
-<p class="answer">\(x+2(-1)=0\quad\Rightarrow\quad x=+2\)</p>
+<p class="value">\(x+2(-1)=0\quad\Rightarrow\quad x=+2\)</p>
+<p>Cl ทั้งสองอะตอมรวมกันได้ −2</p>
 </div>
-<div class="work">
-<p><strong class="method">1.2 &nbsp; Cl</strong></p>
-<p>O ทั้งสี่อะตอมมีผลรวม −8 ประจุของไอออนคือ −1</p>
-<p class="answer">\(x+4(-2)=-1\quad\Rightarrow\quad x=+7\)</p>
+</div></td></tr>
+<tr><th scope="row">1.2</th><td>\(\ce{ClO4-}\)</td><td><span class="target">หา </span><strong>Cl</strong></td><td><div data-sheet-slot="redox-1-2" data-sheet-layout="block" style="--space:8mm"
+     data-sheet-label-th="ข้อ 1.2" data-sheet-label-en="Question 1.2">
+<div data-sheet-answer>
+<p class="value">\(x+4(-2)=-1\quad\Rightarrow\quad x=+7\)</p>
+<p>ผลรวมต้องเท่ากับประจุ −1</p>
 </div>
-<div class="work">
-<p><strong class="method">1.3 &nbsp; N</strong></p>
-<p>ใน \(\ce{NH4+}\) แต่ละ H มีค่า +1 ส่วน \(\ce{Cl-}\) มีประจุ −1</p>
-<p class="answer">\(x+4(+1)+(-1)=0\quad\Rightarrow\quad x=-3\)</p>
+</div></td></tr>
+<tr><th scope="row">1.3</th><td>\(\ce{NH4Cl}\)</td><td><span class="target">หา </span><strong>N</strong></td><td><div data-sheet-slot="redox-1-3" data-sheet-layout="block" style="--space:8mm"
+     data-sheet-label-th="ข้อ 1.3" data-sheet-label-en="Question 1.3">
+<div data-sheet-answer>
+<p class="value">\(x+4(+1)=+1\quad\Rightarrow\quad x=-3\)</p>
+<p>ใช้ประจุของแอมโมเนียมไอออน +1</p>
 </div>
-<div class="work">
-<p><strong class="method">1.4 &nbsp; S</strong></p>
-<p>มี S สี่อะตอม จึงใช้ \(4x\) แทนผลรวมของ S ทั้งหมด</p>
-<p class="answer">\(4x+6(-2)=-2\quad\Rightarrow\quad x=+\frac{5}{2}\)</p>
+</div></td></tr>
+<tr><th scope="row">1.4</th><td>\(\ce{S4O6^2-}\)</td><td><span class="target">หา </span><strong>S</strong></td><td><div data-sheet-slot="redox-1-4" data-sheet-layout="block" style="--space:8mm"
+     data-sheet-label-th="ข้อ 1.4" data-sheet-label-en="Question 1.4">
+<div data-sheet-answer>
+<p class="value">\(4x+6(-2)=-2\quad\Rightarrow\quad x=+\frac{5}{2}\)</p>
+<p>ค่าเฉลี่ยต่ออะตอมของ S โดย S ที่ปลายทั้งสองมีค่า +5 และ S ตรงกลางทั้งสองมีค่า 0</p>
 </div>
-<p class="conclusion">ข้อ 1.4 ได้ +2.5 เป็นค่าเฉลี่ยของ S ทั้งสี่อะตอม ในโครงสร้างจริง S ที่ปลายทั้งสองมีค่า +5 ส่วน S สองอะตอมตรงกลางมีค่า 0</p>
-</div>
-</div>
+</div></td></tr>
+</tbody>
+</table>
 </article>
 <article class="practice-problem" data-problem="2" data-print-keep>
-<div class="practice-prompt">
 <p class="prompt"><strong>2.</strong> ปฏิกิริยาใดต่อไปนี้เป็นปฏิกิริยารีดอกซ์</p>
-<p class="part"><span class="num">2.1</span><span>\(\ce{Cu^2+(aq) + S^2-(aq) -> CuS(s)}\)</span></p>
-<p class="part"><span class="num">2.2</span><span>\(\ce{N2H4(aq) + O2(g) -> N2(g) + 2H2O(l)}\)</span></p>
-<p class="part"><span class="num">2.3</span><span>\(\ce{Cr2O7^2-(aq) + 2OH-(aq) -> 2CrO4^2-(aq) + H2O(l)}\)</span></p>
-<p class="part"><span class="num">2.4</span><span>\(\ce{2HCl(aq) + Na2CO3(aq) -> 2NaCl(aq) + H2O(l) + CO2(g)}\)</span></p>
-</div>
-<div data-sheet-slot="redox-2" style="--space:55mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Question 2">
+<table class="reactions">
+<thead><tr><th scope="col">ข้อ</th><th scope="col">สมการเคมี</th><th scope="col">เป็นรีดอกซ์หรือไม่ เพราะเหตุใด</th></tr></thead>
+<tbody>
+<tr><th scope="row">2.1</th><td>\(\ce{Cu^2+(aq) + S^2-(aq) -> CuS(s)}\)</td><td><div data-sheet-slot="redox-2-1" data-sheet-layout="block" style="--space:10mm"
+     data-sheet-label-th="ข้อ 2.1" data-sheet-label-en="Question 2.1">
 <div data-sheet-answer>
-<p>เปรียบเทียบเลขออกซิเดชันของธาตุชนิดเดียวกันทั้งสองข้าง ถ้ามีทั้งการเพิ่มและการลดจึงเป็นรีดอกซ์</p>
-<p><strong class="method">2.1 ไม่เป็นรีดอกซ์</strong> &nbsp; Cu คงค่า +2 และ S คงค่า −2 แม้จะเกิดตะกอน \(\ce{CuS}\)</p>
-<p><strong class="method">2.2 เป็นรีดอกซ์</strong> &nbsp; ใน \(\ce{N2H4}\) สมการ \(2x+4(+1)=0\) ให้เลขออกซิเดชันของ N เป็น −2 เมื่อเกิด \(\ce{N2}\) ค่านี้เพิ่มเป็น 0 ส่วน O ใน \(\ce{O2}\) ลดจาก 0 เป็น −2 ใน \(\ce{H2O}\)</p>
-<p><strong class="method">2.3 ไม่เป็นรีดอกซ์</strong> &nbsp; ในไดโครเมต \(2x+7(-2)=-2\) ในโครเมต \(x+4(-2)=-2\) ทั้งสองกรณี Cr มีค่า +6 ส่วน H และ O คงค่าเดิม</p>
-<p><strong class="method">2.4 ไม่เป็นรีดอกซ์</strong> &nbsp; C ใน \(\ce{CO3^2-}\) และ \(\ce{CO2}\) มีค่า +4 เท่ากัน ส่วน H, Na, Cl และ O คงค่า +1, +1, −1 และ −2 ตามลำดับ</p>
-<p class="conclusion">ตอบ เฉพาะข้อ 2.2 เพราะ N ถูกออกซิไดส์และ O ถูกรีดิวซ์</p>
+<p><strong class="method">ไม่เป็น</strong> · Cu คงค่า +2 และ S คงค่า −2 แม้เกิดตะกอน</p>
 </div>
+</div></td></tr>
+<tr><th scope="row">2.2</th><td>\(\ce{N2H4(aq) + O2(g) -> N2(g) + 2H2O(l)}\)</td><td><div data-sheet-slot="redox-2-2" data-sheet-layout="block" style="--space:10mm"
+     data-sheet-label-th="ข้อ 2.2" data-sheet-label-en="Question 2.2">
+<div data-sheet-answer>
+<p><strong class="method">เป็น</strong> · N เพิ่มจาก −2 เป็น 0 ส่วน O ลดจาก 0 เป็น −2</p>
 </div>
+</div></td></tr>
+<tr><th scope="row">2.3</th><td>\(\ce{Cr2O7^2-(aq) + 2OH-(aq) -> 2CrO4^2-(aq) + H2O(l)}\)</td><td><div data-sheet-slot="redox-2-3" data-sheet-layout="block" style="--space:10mm"
+     data-sheet-label-th="ข้อ 2.3" data-sheet-label-en="Question 2.3">
+<div data-sheet-answer>
+<p><strong class="method">ไม่เป็น</strong> · Cr มีค่า +6 ทั้งในไดโครเมตและโครเมต ส่วน H และ O คงค่าเดิม</p>
+</div>
+</div></td></tr>
+<tr><th scope="row">2.4</th><td>\(\ce{2HCl(aq) + Na2CO3(aq) -> 2NaCl(aq) + H2O(l) + CO2(g)}\)</td><td><div data-sheet-slot="redox-2-4" data-sheet-layout="block" style="--space:10mm"
+     data-sheet-label-th="ข้อ 2.4" data-sheet-label-en="Question 2.4">
+<div data-sheet-answer>
+<p><strong class="method">ไม่เป็น</strong> · C มีค่า +4 ทั้งในคาร์บอเนตและคาร์บอนไดออกไซด์ ธาตุอื่นคงค่าเดิม</p>
+</div>
+</div></td></tr>
+</tbody>
+</table>
 </article>
 <article class="practice-problem" data-problem="3" data-print-keep>
-<div class="practice-prompt">
 <p class="prompt"><strong>3.</strong> ระบุตัวรีดิวซ์และตัวออกซิไดส์ พร้อมทั้งเขียนสมการแสดงครึ่งปฏิกิริยาออกซิเดชันและครึ่งปฏิกิริยารีดักชัน จากปฏิกิริยารีดอกซ์ที่กำหนดให้ต่อไปนี้</p>
+<div class="subitem" data-print-keep>
 <p class="part"><span class="num">3.1</span><span>\(\ce{Ni(s) + 2H+(aq) -> Ni^2+(aq) + H2(g)}\)</span></p>
-<p class="part"><span class="num">3.2</span><span>\(\ce{Pb(s) + 2Ag+(aq) -> Pb^2+(aq) + 2Ag(s)}\)</span></p>
-<p class="part"><span class="num">3.3</span><span>\(\ce{2Br-(aq) + Cl2(aq) -> Br2(aq) + 2Cl-(aq)}\)</span></p>
-</div>
-<div data-sheet-slot="redox-3" style="--space:100mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3" data-sheet-label-en="Question 3">
+<div data-sheet-slot="redox-3-1" data-sheet-layout="block" style="--space:20mm"
+     data-sheet-label-th="ข้อ 3.1" data-sheet-label-en="Question 3.1">
 <div data-sheet-answer>
-<p>ตัวรีดิวซ์ให้อิเล็กตรอนจึงถูกออกซิไดส์ ตัวออกซิไดส์รับอิเล็กตรอนจึงถูกรีดิวซ์</p>
-<div class="work">
-<p><strong class="method">3.1 &nbsp; ตัวรีดิวซ์ \(\ce{Ni(s)}\) · ตัวออกซิไดส์ \(\ce{H+(aq)}\)</strong></p>
+<p><strong class="method">ตัวรีดิวซ์ \(\ce{Ni(s)}\) · ตัวออกซิไดส์ \(\ce{H+(aq)}\)</strong></p>
 <p>ออกซิเดชัน &nbsp; \(\ce{Ni(s) -> Ni^2+(aq) + 2e-}\)</p>
 <p>รีดักชัน &nbsp; \(\ce{2H+(aq) + 2e- -> H2(g)}\)</p>
 </div>
-<div class="work">
-<p><strong class="method">3.2 &nbsp; ตัวรีดิวซ์ \(\ce{Pb(s)}\) · ตัวออกซิไดส์ \(\ce{Ag+(aq)}\)</strong></p>
+</div>
+</div>
+<div class="subitem" data-print-keep>
+<p class="part"><span class="num">3.2</span><span>\(\ce{Pb(s) + 2Ag+(aq) -> Pb^2+(aq) + 2Ag(s)}\)</span></p>
+<div data-sheet-slot="redox-3-2" data-sheet-layout="block" style="--space:20mm"
+     data-sheet-label-th="ข้อ 3.2" data-sheet-label-en="Question 3.2">
+<div data-sheet-answer>
+<p><strong class="method">ตัวรีดิวซ์ \(\ce{Pb(s)}\) · ตัวออกซิไดส์ \(\ce{Ag+(aq)}\)</strong></p>
 <p>ออกซิเดชัน &nbsp; \(\ce{Pb(s) -> Pb^2+(aq) + 2e-}\)</p>
 <p>รีดักชัน &nbsp; \(\ce{2Ag+(aq) + 2e- -> 2Ag(s)}\)</p>
 </div>
-<div class="work">
-<p><strong class="method">3.3 &nbsp; ตัวรีดิวซ์ \(\ce{Br-(aq)}\) · ตัวออกซิไดส์ \(\ce{Cl2(aq)}\)</strong></p>
+</div>
+</div>
+<div class="subitem" data-print-keep>
+<p class="part"><span class="num">3.3</span><span>\(\ce{2Br-(aq) + Cl2(aq) -> Br2(aq) + 2Cl-(aq)}\)</span></p>
+<div data-sheet-slot="redox-3-3" data-sheet-layout="block" style="--space:20mm"
+     data-sheet-label-th="ข้อ 3.3" data-sheet-label-en="Question 3.3">
+<div data-sheet-answer>
+<p><strong class="method">ตัวรีดิวซ์ \(\ce{Br-(aq)}\) · ตัวออกซิไดส์ \(\ce{Cl2(aq)}\)</strong></p>
 <p>ออกซิเดชัน &nbsp; \(\ce{2Br-(aq) -> Br2(aq) + 2e-}\)</p>
 <p>รีดักชัน &nbsp; \(\ce{Cl2(aq) + 2e- -> 2Cl-(aq)}\)</p>
 </div>
-<p class="conclusion">ตรวจแต่ละคู่โดยบวกครึ่งปฏิกิริยา ตัดอิเล็กตรอน 2 ตัวที่ปรากฏทั้งสองข้าง แล้วเทียบกับสมการที่โจทย์ให้</p>
 </div>
 </div>
 </article>
 <article class="practice-problem" data-problem="4" data-print-keep>
-<div class="practice-prompt">
 <p class="prompt"><strong>4.</strong> เขียนสมการแสดงปฏิกิริยาที่เกิดขึ้นจากข้อความต่อไปนี้ และพิจารณาว่าเป็นปฏิกิริยารีดอกซ์หรือไม่ เพราะเหตุใด</p>
+<div class="subitem" data-print-keep>
 <p class="part"><span class="num">4.1</span><span>ผสมสารละลายเลด(II)ไนเทรต \(\ce{Pb(NO3)2}\) กับสารละลายโพแทสเซียมไอโอไดด์ \(\ce{KI}\) เกิดตะกอนสีเหลือง</span></p>
-<p class="part"><span class="num">4.2</span><span>จุ่มลวดแมกนีเซียม (Mg) ลงในสารละลายซิงค์ซัลเฟต \(\ce{ZnSO4}\) เกิดสารสีเทาเงินที่ลวดแมกนีเซียมตรงบริเวณที่จุ่มในสารละลาย เมื่อเคาะสารสีเทาเงินออกพบว่าลวดแมกนีเซียมกร่อนไป</span></p>
-</div>
-<div data-sheet-slot="redox-4" style="--space:72mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4" data-sheet-label-en="Question 4">
+<div data-sheet-slot="redox-4-1" data-sheet-layout="block" style="--space:44mm"
+     data-sheet-label-th="ข้อ 4.1" data-sheet-label-en="Question 4.1">
 <div data-sheet-answer>
-<div class="work">
-<p><strong class="method">4.1 &nbsp; ตะกอนสีเหลืองคือ \(\ce{PbI2}\)</strong></p>
+<p><strong class="method">ตะกอนสีเหลืองคือ \(\ce{PbI2}\)</strong></p>
 <p>ไอออนตะกั่วหนึ่งไอออนจับกับไอโอไดด์สองไอออน ส่วน \(\ce{K+}\) และ \(\ce{NO3-}\) ยังคงอยู่ในสารละลาย</p>
 <div class="mathline">\[\ce{Pb(NO3)2(aq) + 2KI(aq) -> PbI2(s) + 2KNO3(aq)}\]</div>
 <p>สมการไอออนิกสุทธิ</p>
 <div class="mathline">\[\ce{Pb^2+(aq) + 2I-(aq) -> PbI2(s)}\]</div>
 <p class="answer">ไม่เป็นรีดอกซ์ เพราะ Pb ยังคงมีเลขออกซิเดชัน +2 และ I ยังคงมีค่า −1</p>
 </div>
-<div class="work">
-<p><strong class="method">4.2 &nbsp; สารสีเทาเงินคือ Zn</strong></p>
+</div>
+</div>
+<div class="subitem" data-print-keep>
+<p class="part"><span class="num">4.2</span><span>จุ่มลวดแมกนีเซียม (Mg) ลงในสารละลายซิงค์ซัลเฟต \(\ce{ZnSO4}\) เกิดสารสีเทาเงินที่ลวดแมกนีเซียมตรงบริเวณที่จุ่มในสารละลาย เมื่อเคาะสารสีเทาเงินออกพบว่าลวดแมกนีเซียมกร่อนไป</span></p>
+<div data-sheet-slot="redox-4-2" data-sheet-layout="block" style="--space:44mm"
+     data-sheet-label-th="ข้อ 4.2" data-sheet-label-en="Question 4.2">
+<div data-sheet-answer>
+<p><strong class="method">สารสีเทาเงินคือ Zn</strong></p>
 <p>Mg ที่กร่อนกลายเป็น \(\ce{Mg^2+}\) ในสารละลาย ส่วน \(\ce{Zn^2+}\) รับอิเล็กตรอนแล้วเกาะบนลวดเป็นโลหะ Zn</p>
 <div class="mathline">\[\ce{Mg(s) + ZnSO4(aq) -> MgSO4(aq) + Zn(s)}\]</div>
 <p>ตัดซัลเฟตไอออนทั้งสองข้าง จะได้สมการไอออนิกสุทธิ</p>
@@ -199,23 +249,27 @@ html[data-hub-print-snapshot] .practice .work p {margin:1px 0}
 </div>
 </article>
 <article class="practice-problem" data-problem="5" data-print-keep>
-<div class="practice-prompt">
 <p class="prompt"><strong>5.</strong> โลหะแมกนีเซียม (Mg) ทำปฏิกิริยากับสารละลายกรดไฮโดรคลอริก (HCl) และสารละลายซิงค์ซัลเฟต \(\ce{ZnSO4}\) ส่วนโลหะสังกะสี (Zn) ทำปฏิกิริยากับสารละลายกรดไฮโดรคลอริก (HCl) แต่ไม่ทำปฏิกิริยากับสารละลายแมกนีเซียมซัลเฟต \(\ce{MgSO4}\)</p>
+<div class="subitem" data-print-keep>
 <p class="part"><span class="num">5.1</span><span>เขียนสมการแสดงปฏิกิริยารีดอกซ์ที่เกิดขึ้น</span></p>
-<p class="part"><span class="num">5.2</span><span>เรียงลำดับความสามารถในการเป็นตัวออกซิไดส์ของ \(\ce{H+(aq)}\), \(\ce{Mg^2+(aq)}\) และ \(\ce{Zn^2+(aq)}\) และความสามารถในการเป็นตัวรีดิวซ์ของ \(\ce{H2(g)}\), \(\ce{Mg(s)}\) และ \(\ce{Zn(s)}\)</span></p>
-</div>
-<div data-sheet-slot="redox-5" style="--space:65mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 5" data-sheet-label-en="Question 5">
+<div data-sheet-slot="redox-5-1" data-sheet-layout="block" style="--space:43mm"
+     data-sheet-label-th="ข้อ 5.1" data-sheet-label-en="Question 5.1">
 <div data-sheet-answer>
-<div class="work">
-<p><strong class="method">5.1 &nbsp; สมการไอออนิกสุทธิ</strong></p>
+<p><strong class="method">สมการไอออนิกสุทธิ</strong></p>
 <p>ตัด \(\ce{Cl-}\) และ \(\ce{SO4^2-}\) ซึ่งไม่เปลี่ยนแปลงออก เหลือปฏิกิริยาที่เกิดขึ้น 3 ปฏิกิริยา</p>
 <div class="mathline">\[\ce{Mg(s) + 2H+(aq) -> Mg^2+(aq) + H2(g)}\]</div>
 <div class="mathline">\[\ce{Mg(s) + Zn^2+(aq) -> Mg^2+(aq) + Zn(s)}\]</div>
 <div class="mathline">\[\ce{Zn(s) + 2H+(aq) -> Zn^2+(aq) + H2(g)}\]</div>
 <p>Zn ไม่สามารถแทนที่ Mg จาก \(\ce{MgSO4}\) ได้ จึงไม่มีสมการรีดอกซ์สำหรับคู่นี้</p>
 </div>
-<div class="work">
-<p><strong class="method">5.2 &nbsp; เรียงจากมากไปน้อย</strong></p>
+</div>
+</div>
+<div class="subitem" data-print-keep>
+<p class="part"><span class="num">5.2</span><span>เรียงลำดับความสามารถในการเป็นตัวออกซิไดส์ของ \(\ce{H+(aq)}\), \(\ce{Mg^2+(aq)}\) และ \(\ce{Zn^2+(aq)}\) และความสามารถในการเป็นตัวรีดิวซ์ของ \(\ce{H2(g)}\), \(\ce{Mg(s)}\) และ \(\ce{Zn(s)}\)</span></p>
+<div data-sheet-slot="redox-5-2" data-sheet-layout="block" style="--space:43mm"
+     data-sheet-label-th="ข้อ 5.2" data-sheet-label-en="Question 5.2">
+<div data-sheet-answer>
+<p><strong class="method">เรียงจากมากไปน้อย</strong></p>
 <p>Mg ให้อิเล็กตรอนแก่ \(\ce{Zn^2+}\) ได้ แต่ Zn ให้แก่ \(\ce{Mg^2+}\) ไม่ได้ จึงได้ว่า Mg เป็นตัวรีดิวซ์ที่ดีกว่า Zn และ Zn รีดิวซ์ \(\ce{H+}\) ให้เป็น \(\ce{H2}\) ได้ จึงเป็นตัวรีดิวซ์ที่ดีกว่า \(\ce{H2}\)</p>
 <p class="conclusion">ตัวรีดิวซ์ &nbsp; \(\ce{Mg(s)} > \ce{Zn(s)} > \ce{H2(g)}\)</p>
 <p>\(\ce{H+}\) รับอิเล็กตรอนจาก Zn ได้ และ \(\ce{Zn^2+}\) รับอิเล็กตรอนจาก Mg ได้ จึงเรียงตัวรับอิเล็กตรอนในลำดับกลับกัน</p>
@@ -232,106 +286,131 @@ html[data-hub-print-snapshot] .practice .work p {margin:1px 0}
 <p class="source">Source · IPST Chemistry, Book 4, Chapter 11, pp. 93–94</p>
 </header>
 <article class="practice-problem" data-problem="1" data-print-keep>
-<div class="practice-prompt">
 <p class="prompt"><strong>1.</strong> Calculate the oxidation number of the specified element in each species.</p>
-<p class="part"><span class="num">1.1</span><span>Calcium (Ca) in calcium chloride \(\ce{CaCl2}\)</span></p>
-<p class="part"><span class="num">1.2</span><span>Chlorine (Cl) in the perchlorate ion \(\ce{ClO4-}\)</span></p>
-<p class="part"><span class="num">1.3</span><span>Nitrogen (N) in ammonium chloride \(\ce{NH4Cl}\)</span></p>
-<p class="part"><span class="num">1.4</span><span>Sulfur (S) in the tetrathionate ion \(\ce{S4O6^2-}\)</span></p>
-</div>
-<div data-sheet-slot="redox-1" style="--space:65mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1" data-sheet-label-en="Question 1">
+<table class="oxidation">
+<thead><tr><th scope="col">No.</th><th scope="col">Species</th><th scope="col">Element</th><th scope="col">Working and oxidation number</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.1</th><td>\(\ce{CaCl2}\)</td><td><span class="target">Find </span><strong>Ca</strong></td><td><div data-sheet-slot="redox-1-1" data-sheet-layout="block" style="--space:8mm"
+     data-sheet-label-th="ข้อ 1.1" data-sheet-label-en="Question 1.1">
 <div data-sheet-answer>
-<p>Let \(x\) be the required oxidation number. The sum over all atoms equals the net charge of the species.</p>
-<div class="work">
-<p><strong class="method">1.1 &nbsp; Ca</strong></p>
-<p>Each Cl is −1 and the compound is neutral.</p>
-<p class="answer">\(x+2(-1)=0\quad\Rightarrow\quad x=+2\)</p>
+<p class="value">\(x+2(-1)=0\quad\Rightarrow\quad x=+2\)</p>
+<p>Two Cl atoms contribute −2.</p>
 </div>
-<div class="work">
-<p><strong class="method">1.2 &nbsp; Cl</strong></p>
-<p>The four oxygen atoms contribute −8 in total. The ion has charge −1.</p>
-<p class="answer">\(x+4(-2)=-1\quad\Rightarrow\quad x=+7\)</p>
+</div></td></tr>
+<tr><th scope="row">1.2</th><td>\(\ce{ClO4-}\)</td><td><span class="target">Find </span><strong>Cl</strong></td><td><div data-sheet-slot="redox-1-2" data-sheet-layout="block" style="--space:8mm"
+     data-sheet-label-th="ข้อ 1.2" data-sheet-label-en="Question 1.2">
+<div data-sheet-answer>
+<p class="value">\(x+4(-2)=-1\quad\Rightarrow\quad x=+7\)</p>
+<p>The sum equals the ion charge of −1.</p>
 </div>
-<div class="work">
-<p><strong class="method">1.3 &nbsp; N</strong></p>
-<p>Each H in \(\ce{NH4+}\) is +1. The chloride ion carries a charge of −1.</p>
-<p class="answer">\(x+4(+1)+(-1)=0\quad\Rightarrow\quad x=-3\)</p>
+</div></td></tr>
+<tr><th scope="row">1.3</th><td>\(\ce{NH4Cl}\)</td><td><span class="target">Find </span><strong>N</strong></td><td><div data-sheet-slot="redox-1-3" data-sheet-layout="block" style="--space:8mm"
+     data-sheet-label-th="ข้อ 1.3" data-sheet-label-en="Question 1.3">
+<div data-sheet-answer>
+<p class="value">\(x+4(+1)=+1\quad\Rightarrow\quad x=-3\)</p>
+<p>Use the +1 charge of ammonium.</p>
 </div>
-<div class="work">
-<p><strong class="method">1.4 &nbsp; S</strong></p>
-<p>There are four S atoms, so their total contribution is \(4x\).</p>
-<p class="answer">\(4x+6(-2)=-2\quad\Rightarrow\quad x=+\frac{5}{2}\)</p>
+</div></td></tr>
+<tr><th scope="row">1.4</th><td>\(\ce{S4O6^2-}\)</td><td><span class="target">Find </span><strong>S</strong></td><td><div data-sheet-slot="redox-1-4" data-sheet-layout="block" style="--space:8mm"
+     data-sheet-label-th="ข้อ 1.4" data-sheet-label-en="Question 1.4">
+<div data-sheet-answer>
+<p class="value">\(4x+6(-2)=-2\quad\Rightarrow\quad x=+\frac{5}{2}\)</p>
+<p>Average per S atom. Each terminal S is +5 and each inner S is 0.</p>
 </div>
-<p class="conclusion">In 1.4, +2.5 is an average. Each terminal S is +5 and each inner S is 0.</p>
-</div>
-</div>
+</div></td></tr>
+</tbody>
+</table>
 </article>
 <article class="practice-problem" data-problem="2" data-print-keep>
-<div class="practice-prompt">
 <p class="prompt"><strong>2.</strong> Which of the following are redox reactions?</p>
-<p class="part"><span class="num">2.1</span><span>\(\ce{Cu^2+(aq) + S^2-(aq) -> CuS(s)}\)</span></p>
-<p class="part"><span class="num">2.2</span><span>\(\ce{N2H4(aq) + O2(g) -> N2(g) + 2H2O(l)}\)</span></p>
-<p class="part"><span class="num">2.3</span><span>\(\ce{Cr2O7^2-(aq) + 2OH-(aq) -> 2CrO4^2-(aq) + H2O(l)}\)</span></p>
-<p class="part"><span class="num">2.4</span><span>\(\ce{2HCl(aq) + Na2CO3(aq) -> 2NaCl(aq) + H2O(l) + CO2(g)}\)</span></p>
-</div>
-<div data-sheet-slot="redox-2" style="--space:55mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Question 2">
+<table class="reactions">
+<thead><tr><th scope="col">No.</th><th scope="col">Chemical equation</th><th scope="col">Redox? Give a reason.</th></tr></thead>
+<tbody>
+<tr><th scope="row">2.1</th><td>\(\ce{Cu^2+(aq) + S^2-(aq) -> CuS(s)}\)</td><td><div data-sheet-slot="redox-2-1" data-sheet-layout="block" style="--space:10mm"
+     data-sheet-label-th="ข้อ 2.1" data-sheet-label-en="Question 2.1">
 <div data-sheet-answer>
-<p>Compare each element on both sides. A redox reaction involves both an increase and a decrease in oxidation number.</p>
-<p><strong class="method">2.1 Non-redox</strong> &nbsp; Cu stays at +2 and S at −2 when \(\ce{CuS}\) precipitates.</p>
-<p><strong class="method">2.2 Redox</strong> &nbsp; In \(\ce{N2H4}\), \(2x+4(+1)=0\) gives −2 for N. It rises to 0 in \(\ce{N2}\). Oxygen falls from 0 in \(\ce{O2}\) to −2 in \(\ce{H2O}\).</p>
-<p><strong class="method">2.3 Non-redox</strong> &nbsp; For dichromate, \(2x+7(-2)=-2\). For chromate, \(x+4(-2)=-2\). Cr is +6 in both. H and O are unchanged.</p>
-<p><strong class="method">2.4 Non-redox</strong> &nbsp; C is +4 in both \(\ce{CO3^2-}\) and \(\ce{CO2}\). H, Na, Cl and O remain +1, +1, −1 and −2, respectively.</p>
-<p class="conclusion">Only 2.2 is redox. Nitrogen is oxidized and oxygen is reduced.</p>
+<p><strong class="method">No</strong> · Cu remains +2 and S remains −2 as the precipitate forms.</p>
 </div>
+</div></td></tr>
+<tr><th scope="row">2.2</th><td>\(\ce{N2H4(aq) + O2(g) -> N2(g) + 2H2O(l)}\)</td><td><div data-sheet-slot="redox-2-2" data-sheet-layout="block" style="--space:10mm"
+     data-sheet-label-th="ข้อ 2.2" data-sheet-label-en="Question 2.2">
+<div data-sheet-answer>
+<p><strong class="method">Yes</strong> · N rises from −2 to 0. O falls from 0 to −2.</p>
 </div>
+</div></td></tr>
+<tr><th scope="row">2.3</th><td>\(\ce{Cr2O7^2-(aq) + 2OH-(aq) -> 2CrO4^2-(aq) + H2O(l)}\)</td><td><div data-sheet-slot="redox-2-3" data-sheet-layout="block" style="--space:10mm"
+     data-sheet-label-th="ข้อ 2.3" data-sheet-label-en="Question 2.3">
+<div data-sheet-answer>
+<p><strong class="method">No</strong> · Cr is +6 in dichromate and chromate. H and O are unchanged.</p>
+</div>
+</div></td></tr>
+<tr><th scope="row">2.4</th><td>\(\ce{2HCl(aq) + Na2CO3(aq) -> 2NaCl(aq) + H2O(l) + CO2(g)}\)</td><td><div data-sheet-slot="redox-2-4" data-sheet-layout="block" style="--space:10mm"
+     data-sheet-label-th="ข้อ 2.4" data-sheet-label-en="Question 2.4">
+<div data-sheet-answer>
+<p><strong class="method">No</strong> · C is +4 in carbonate and carbon dioxide. The other elements are unchanged.</p>
+</div>
+</div></td></tr>
+</tbody>
+</table>
 </article>
 <article class="practice-problem" data-problem="3" data-print-keep>
-<div class="practice-prompt">
 <p class="prompt"><strong>3.</strong> Identify the reducing and oxidizing agents in each reaction. Write the oxidation and reduction half-reactions.</p>
+<div class="subitem" data-print-keep>
 <p class="part"><span class="num">3.1</span><span>\(\ce{Ni(s) + 2H+(aq) -> Ni^2+(aq) + H2(g)}\)</span></p>
-<p class="part"><span class="num">3.2</span><span>\(\ce{Pb(s) + 2Ag+(aq) -> Pb^2+(aq) + 2Ag(s)}\)</span></p>
-<p class="part"><span class="num">3.3</span><span>\(\ce{2Br-(aq) + Cl2(aq) -> Br2(aq) + 2Cl-(aq)}\)</span></p>
-</div>
-<div data-sheet-slot="redox-3" style="--space:100mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3" data-sheet-label-en="Question 3">
+<div data-sheet-slot="redox-3-1" data-sheet-layout="block" style="--space:20mm"
+     data-sheet-label-th="ข้อ 3.1" data-sheet-label-en="Question 3.1">
 <div data-sheet-answer>
-<p>The reducing agent donates electrons and is oxidized. The oxidizing agent accepts electrons and is reduced.</p>
-<div class="work">
-<p><strong class="method">3.1 &nbsp; Reducing agent \(\ce{Ni(s)}\) · Oxidizing agent \(\ce{H+(aq)}\)</strong></p>
+<p><strong class="method">Reducing agent \(\ce{Ni(s)}\) · Oxidizing agent \(\ce{H+(aq)}\)</strong></p>
 <p>Oxidation &nbsp; \(\ce{Ni(s) -> Ni^2+(aq) + 2e-}\)</p>
 <p>Reduction &nbsp; \(\ce{2H+(aq) + 2e- -> H2(g)}\)</p>
 </div>
-<div class="work">
-<p><strong class="method">3.2 &nbsp; Reducing agent \(\ce{Pb(s)}\) · Oxidizing agent \(\ce{Ag+(aq)}\)</strong></p>
+</div>
+</div>
+<div class="subitem" data-print-keep>
+<p class="part"><span class="num">3.2</span><span>\(\ce{Pb(s) + 2Ag+(aq) -> Pb^2+(aq) + 2Ag(s)}\)</span></p>
+<div data-sheet-slot="redox-3-2" data-sheet-layout="block" style="--space:20mm"
+     data-sheet-label-th="ข้อ 3.2" data-sheet-label-en="Question 3.2">
+<div data-sheet-answer>
+<p><strong class="method">Reducing agent \(\ce{Pb(s)}\) · Oxidizing agent \(\ce{Ag+(aq)}\)</strong></p>
 <p>Oxidation &nbsp; \(\ce{Pb(s) -> Pb^2+(aq) + 2e-}\)</p>
 <p>Reduction &nbsp; \(\ce{2Ag+(aq) + 2e- -> 2Ag(s)}\)</p>
 </div>
-<div class="work">
-<p><strong class="method">3.3 &nbsp; Reducing agent \(\ce{Br-(aq)}\) · Oxidizing agent \(\ce{Cl2(aq)}\)</strong></p>
+</div>
+</div>
+<div class="subitem" data-print-keep>
+<p class="part"><span class="num">3.3</span><span>\(\ce{2Br-(aq) + Cl2(aq) -> Br2(aq) + 2Cl-(aq)}\)</span></p>
+<div data-sheet-slot="redox-3-3" data-sheet-layout="block" style="--space:20mm"
+     data-sheet-label-th="ข้อ 3.3" data-sheet-label-en="Question 3.3">
+<div data-sheet-answer>
+<p><strong class="method">Reducing agent \(\ce{Br-(aq)}\) · Oxidizing agent \(\ce{Cl2(aq)}\)</strong></p>
 <p>Oxidation &nbsp; \(\ce{2Br-(aq) -> Br2(aq) + 2e-}\)</p>
 <p>Reduction &nbsp; \(\ce{Cl2(aq) + 2e- -> 2Cl-(aq)}\)</p>
 </div>
-<p class="conclusion">Add each pair of half-reactions. Cancel the two electrons on each side and compare the result with the given equation.</p>
 </div>
 </div>
 </article>
 <article class="practice-problem" data-problem="4" data-print-keep>
-<div class="practice-prompt">
 <p class="prompt"><strong>4.</strong> Write a balanced equation for each observation. Decide whether the reaction is redox and explain why.</p>
+<div class="subitem" data-print-keep>
 <p class="part"><span class="num">4.1</span><span>A yellow precipitate forms when aqueous lead(II) nitrate, \(\ce{Pb(NO3)2}\), is mixed with aqueous potassium iodide, \(\ce{KI}\).</span></p>
-<p class="part"><span class="num">4.2</span><span>A silvery grey solid coats the submerged part of a magnesium wire in zinc sulfate solution, \(\ce{ZnSO4}\). When the coating is tapped off, the wire underneath has been eaten away.</span></p>
-</div>
-<div data-sheet-slot="redox-4" style="--space:72mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4" data-sheet-label-en="Question 4">
+<div data-sheet-slot="redox-4-1" data-sheet-layout="block" style="--space:44mm"
+     data-sheet-label-th="ข้อ 4.1" data-sheet-label-en="Question 4.1">
 <div data-sheet-answer>
-<div class="work">
-<p><strong class="method">4.1 &nbsp; The yellow precipitate is \(\ce{PbI2}\)</strong></p>
+<p><strong class="method">The yellow precipitate is \(\ce{PbI2}\)</strong></p>
 <p>One lead(II) ion combines with two iodide ions. \(\ce{K+}\) and \(\ce{NO3-}\) remain in solution.</p>
 <div class="mathline">\[\ce{Pb(NO3)2(aq) + 2KI(aq) -> PbI2(s) + 2KNO3(aq)}\]</div>
 <p>Net ionic equation</p>
 <div class="mathline">\[\ce{Pb^2+(aq) + 2I-(aq) -> PbI2(s)}\]</div>
 <p class="answer">This is not redox. Pb stays at +2 and I stays at −1.</p>
 </div>
-<div class="work">
-<p><strong class="method">4.2 &nbsp; The silvery grey coating is Zn</strong></p>
+</div>
+</div>
+<div class="subitem" data-print-keep>
+<p class="part"><span class="num">4.2</span><span>A silvery grey solid coats the submerged part of a magnesium wire in zinc sulfate solution, \(\ce{ZnSO4}\). When the coating is tapped off, the wire underneath has been eaten away.</span></p>
+<div data-sheet-slot="redox-4-2" data-sheet-layout="block" style="--space:44mm"
+     data-sheet-label-th="ข้อ 4.2" data-sheet-label-en="Question 4.2">
+<div data-sheet-answer>
+<p><strong class="method">The silvery grey coating is Zn</strong></p>
 <p>Magnesium enters the solution as \(\ce{Mg^2+}\). Zinc ions accept electrons and deposit on the wire as zinc metal.</p>
 <div class="mathline">\[\ce{Mg(s) + ZnSO4(aq) -> MgSO4(aq) + Zn(s)}\]</div>
 <p>Cancel sulfate ions on both sides to obtain the net ionic equation.</p>
@@ -342,23 +421,27 @@ html[data-hub-print-snapshot] .practice .work p {margin:1px 0}
 </div>
 </article>
 <article class="practice-problem" data-problem="5" data-print-keep>
-<div class="practice-prompt">
 <p class="prompt"><strong>5.</strong> Magnesium reacts with hydrochloric acid (HCl) and zinc sulfate solution (\(\ce{ZnSO4}\)). Zinc reacts with hydrochloric acid but does not react with magnesium sulfate solution (\(\ce{MgSO4}\)).</p>
+<div class="subitem" data-print-keep>
 <p class="part"><span class="num">5.1</span><span>Write equations for the redox reactions that occur.</span></p>
-<p class="part"><span class="num">5.2</span><span>Rank \(\ce{H+(aq)}\), \(\ce{Mg^2+(aq)}\) and \(\ce{Zn^2+(aq)}\) as oxidizing agents. Rank \(\ce{H2(g)}\), \(\ce{Mg(s)}\) and \(\ce{Zn(s)}\) as reducing agents.</span></p>
-</div>
-<div data-sheet-slot="redox-5" style="--space:65mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 5" data-sheet-label-en="Question 5">
+<div data-sheet-slot="redox-5-1" data-sheet-layout="block" style="--space:43mm"
+     data-sheet-label-th="ข้อ 5.1" data-sheet-label-en="Question 5.1">
 <div data-sheet-answer>
-<div class="work">
-<p><strong class="method">5.1 &nbsp; Net ionic equations</strong></p>
+<p><strong class="method">Net ionic equations</strong></p>
 <p>Omit the spectator ions \(\ce{Cl-}\) and \(\ce{SO4^2-}\). Three reactions occur.</p>
 <div class="mathline">\[\ce{Mg(s) + 2H+(aq) -> Mg^2+(aq) + H2(g)}\]</div>
 <div class="mathline">\[\ce{Mg(s) + Zn^2+(aq) -> Mg^2+(aq) + Zn(s)}\]</div>
 <div class="mathline">\[\ce{Zn(s) + 2H+(aq) -> Zn^2+(aq) + H2(g)}\]</div>
 <p>Zn cannot displace Mg from \(\ce{MgSO4}\), so this pair has no redox equation.</p>
 </div>
-<div class="work">
-<p><strong class="method">5.2 &nbsp; Strongest to weakest</strong></p>
+</div>
+</div>
+<div class="subitem" data-print-keep>
+<p class="part"><span class="num">5.2</span><span>Rank \(\ce{H+(aq)}\), \(\ce{Mg^2+(aq)}\) and \(\ce{Zn^2+(aq)}\) as oxidizing agents. Rank \(\ce{H2(g)}\), \(\ce{Mg(s)}\) and \(\ce{Zn(s)}\) as reducing agents.</span></p>
+<div data-sheet-slot="redox-5-2" data-sheet-layout="block" style="--space:43mm"
+     data-sheet-label-th="ข้อ 5.2" data-sheet-label-en="Question 5.2">
+<div data-sheet-answer>
+<p><strong class="method">Strongest to weakest</strong></p>
 <p>Mg displaces Zn, but Zn cannot displace Mg. Mg is therefore a stronger reducing agent than Zn. Since Zn reduces \(\ce{H+}\) to \(\ce{H2}\), Zn is a stronger reducing agent than \(\ce{H2}\).</p>
 <p class="conclusion">Reducing agents &nbsp; \(\ce{Mg(s)} > \ce{Zn(s)} > \ce{H2(g)}\)</p>
 <p>\(\ce{H+}\) accepts electrons from Zn, and \(\ce{Zn^2+}\) accepts electrons from Mg. The electron acceptors therefore rank in the reverse order.</p>

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "contentId": "chemistry-electrochemistry-ipst-exercise-11-1",
-    "revision": "2026-12-31-1",
-    "sha256": "a039ec0721ac959ff953ba21eb0c40cf48d576bc9022f120f0ab31b980ed29dd"
+    "revision": "2026-12-31-2",
+    "sha256": "41931b17d7fd1ab5f30f1b9ceaa4b71fd6aa40127875e633541b51595a9cc479"
   },
   "title": {
     "th": "แบบฝึกหัด 11.1 · เลขออกซิเดชันและปฏิกิริยารีดอกซ์",
@@ -40,11 +40,41 @@
         {
           "target": {
             "kind": "slot",
-            "key": "redox-1"
+            "key": "redox-1-1"
           },
           "label": {
-            "th": "ข้อ 1",
-            "en": "Question 1"
+            "th": "ข้อ 1.1",
+            "en": "Question 1.1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-1-2"
+          },
+          "label": {
+            "th": "ข้อ 1.2",
+            "en": "Question 1.2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-1-3"
+          },
+          "label": {
+            "th": "ข้อ 1.3",
+            "en": "Question 1.3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-1-4"
+          },
+          "label": {
+            "th": "ข้อ 1.4",
+            "en": "Question 1.4"
           }
         }
       ],
@@ -85,11 +115,41 @@
         {
           "target": {
             "kind": "slot",
-            "key": "redox-2"
+            "key": "redox-2-1"
           },
           "label": {
-            "th": "ข้อ 2",
-            "en": "Question 2"
+            "th": "ข้อ 2.1",
+            "en": "Question 2.1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-2-2"
+          },
+          "label": {
+            "th": "ข้อ 2.2",
+            "en": "Question 2.2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-2-3"
+          },
+          "label": {
+            "th": "ข้อ 2.3",
+            "en": "Question 2.3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-2-4"
+          },
+          "label": {
+            "th": "ข้อ 2.4",
+            "en": "Question 2.4"
           }
         }
       ],
@@ -111,11 +171,11 @@
         {
           "target": {
             "kind": "slot",
-            "key": "redox-1"
+            "key": "redox-1-2"
           },
           "label": {
-            "th": "ข้อ 1",
-            "en": "Question 1"
+            "th": "ข้อ 1.2",
+            "en": "Question 1.2"
           }
         }
       ]
@@ -142,11 +202,31 @@
         {
           "target": {
             "kind": "slot",
-            "key": "redox-3"
+            "key": "redox-3-1"
           },
           "label": {
-            "th": "ข้อ 3",
-            "en": "Question 3"
+            "th": "ข้อ 3.1",
+            "en": "Question 3.1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-3-2"
+          },
+          "label": {
+            "th": "ข้อ 3.2",
+            "en": "Question 3.2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-3-3"
+          },
+          "label": {
+            "th": "ข้อ 3.3",
+            "en": "Question 3.3"
           }
         }
       ],
@@ -168,11 +248,11 @@
         {
           "target": {
             "kind": "slot",
-            "key": "redox-2"
+            "key": "redox-2-2"
           },
           "label": {
-            "th": "ข้อ 2",
-            "en": "Question 2"
+            "th": "ข้อ 2.2",
+            "en": "Question 2.2"
           }
         }
       ]
@@ -199,11 +279,21 @@
         {
           "target": {
             "kind": "slot",
-            "key": "redox-4"
+            "key": "redox-4-1"
           },
           "label": {
-            "th": "ข้อ 4",
-            "en": "Question 4"
+            "th": "ข้อ 4.1",
+            "en": "Question 4.1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-4-2"
+          },
+          "label": {
+            "th": "ข้อ 4.2",
+            "en": "Question 4.2"
           }
         }
       ],
@@ -225,11 +315,11 @@
         {
           "target": {
             "kind": "slot",
-            "key": "redox-2"
+            "key": "redox-2-1"
           },
           "label": {
-            "th": "ข้อ 2",
-            "en": "Question 2"
+            "th": "ข้อ 2.1",
+            "en": "Question 2.1"
           }
         }
       ]
@@ -256,11 +346,21 @@
         {
           "target": {
             "kind": "slot",
-            "key": "redox-5"
+            "key": "redox-5-1"
           },
           "label": {
-            "th": "ข้อ 5",
-            "en": "Question 5"
+            "th": "ข้อ 5.1",
+            "en": "Question 5.1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "redox-5-2"
+          },
+          "label": {
+            "th": "ข้อ 5.2",
+            "en": "Question 5.2"
           }
         }
       ],
@@ -282,11 +382,11 @@
         {
           "target": {
             "kind": "slot",
-            "key": "redox-3"
+            "key": "redox-3-1"
           },
           "label": {
-            "th": "ข้อ 3",
-            "en": "Question 3"
+            "th": "ข้อ 3.1",
+            "en": "Question 3.1"
           }
         }
       ]

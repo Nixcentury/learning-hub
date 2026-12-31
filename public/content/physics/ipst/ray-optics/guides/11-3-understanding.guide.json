@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-11-3-understanding",
+    "revision": "2027-01-01-1",
+    "sha256": "ba78f78ac2e7df868a2fbd69976ac5a7f74c62d0ab38726841c6055ad1726460"
+  },
+  "title": {
+    "th": "คำถามตรวจสอบความเข้าใจ 11.3 · ภาพจากเลนส์บางและกระจกเงาทรงกลม",
+    "en": "11.3 Check Your Understanding · Images from Thin Lenses and Spherical Mirrors"
+  },
+  "prerequisites": {
+    "th": "ทบทวนจุดโฟกัส ภาพจริง ภาพเสมือน และเส้นแกนมุขสำคัญ",
+    "en": "Review the focal point, real and virtual images, and the principal axis."
+  },
+  "goal": {
+    "th": "อธิบายการเลือกกระจกและระบุชนิดกับขนาดภาพจากเลนส์นูน",
+    "en": "Explain the choice of mirror and determine image type and size for a convex lens."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "กระจกในชีวิตประจำวัน",
+        "en": "Mirrors in use"
+      },
+      "summary": {
+        "th": "เปรียบเทียบมุมมองกับขนาดภาพ",
+        "en": "Compare field of view and image size."
+      },
+      "story": {
+        "th": "ผู้ขับรถต้องเห็นบริเวณกว้าง ส่วนทันตแพทย์ต้องการเห็นรายละเอียดของฟัน",
+        "en": "A driver needs a wide view while a dentist needs a detailed view of a tooth."
+      },
+      "action": {
+        "th": "ระบุชนิดของกระจกและตำแหน่งวัตถุในแต่ละกรณี",
+        "en": "Identify the mirror type and object position in each case."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "กระจกเว้าจะให้ภาพเสมือนขยายเมื่อใด",
+          "en": "When does a concave mirror give a magnified virtual image?"
+        },
+        "answer": {
+          "th": "เมื่อวัตถุอยู่ระหว่างกระจกกับจุดโฟกัส",
+          "en": "When the object lies between the mirror and its focal point."
+        }
+      },
+      "after": {
+        "th": "อธิบายเหตุผลจากแนวรังสีสะท้อน",
+        "en": "Explain the choice using reflected rays."
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "ภาพจากเลนส์นูน",
+        "en": "Images from a convex lens"
+      },
+      "summary": {
+        "th": "แยกชนิดภาพออกจากการเปรียบเทียบขนาด",
+        "en": "Determine image type and compare sizes separately."
+      },
+      "story": {
+        "th": "วัตถุอยู่ระหว่างจุดโฟกัสกับตำแหน่งที่ห่างจากเลนส์สองเท่าของความยาวโฟกัส",
+        "en": "The object lies between one and two focal lengths from the lens."
+      },
+      "action": {
+        "th": "ลากรังสีผ่านจุดศูนย์กลางและรังสีที่ขนานกับแกนมุขสำคัญ",
+        "en": "Draw one ray through the optical centre and another parallel to the principal axis."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-3-a"
+          },
+          "label": {
+            "th": "ข้อ 3 · จะได้ภาพชนิดใด",
+            "en": "Question 3 · what type of image is formed?"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-3-b"
+          },
+          "label": {
+            "th": "ข้อ 3 · และมีขนาดเล็กกว่าหรือใหญ่กว่าขนาดวัตถุ",
+            "en": "Question 3 · And is the image smaller or larger than the object?"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ขนาดภาพเท่ากับวัตถุที่ระยะวัตถุเท่าใดสำหรับภาพจริง",
+          "en": "At what object distance is a real image the same size as the object?"
+        },
+        "answer": {
+          "th": "สองเท่าของความยาวโฟกัส",
+          "en": "Twice the focal length."
+        }
+      },
+      "after": {
+        "th": "ตรวจคำตอบกับอัตราส่วนของระยะภาพต่อระยะวัตถุ",
+        "en": "Check the result against the image-to-object distance ratio."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจว่าระบุชนิด ทิศของภาพ และขนาดสัมพัทธ์ครบ",
+    "en": "Check image type, orientation and relative size."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "เหตุใดจึงรับภาพจริงบนฉากได้",
+      "en": "Why can a real image be projected onto a screen?"
+    },
+    "answer": {
+      "th": "เพราะรังสีแสงไปรวมกันที่ตำแหน่งภาพจริง",
+      "en": "Light rays actually converge at the real image."
+    }
+  }
+}

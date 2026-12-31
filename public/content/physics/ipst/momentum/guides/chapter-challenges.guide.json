@@ -3,11 +3,11 @@
   "source": {
     "contentId": "physics-ipst-6-chapter-challenges",
     "revision": "2027-01-01-1",
-    "sha256": "f2d7dbbc62c5fd7ec17c016972f7b17dc29fa6062ac50a030a944969d9d65e84"
+    "sha256": "2d8db62d3dda96be6ba19c361b76304798e4e9a4b51fe98b730b01af7bde0499"
   },
   "title": {
-    "th": "ปัญหาท้าทายท้ายบทที่ 6 · โมเมนตัมและการชน (ข้อ 28–33)",
-    "en": "Chapter 6 Challenge Problems (28–33) · Momentum and Collisions"
+    "th": "ปัญหาท้าทายท้ายบทที่ 6 · โมเมนตัมและการชน (ข้อ 28–40)",
+    "en": "Chapter 6 Challenge Problems (28–40) · Momentum and Collisions"
   },
   "prerequisites": {
     "th": "ทวนผลต่างเวกเตอร์ การดล และพลังงานจลน์",
@@ -166,6 +166,191 @@
       "after": {
         "th": "ตรวจว่าช่วงใดพลังงานกลไม่คงตัว",
         "en": "Check which stage loses mechanical energy."
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "แกนและเครื่องหมาย",
+        "en": "Axes and signs"
+      },
+      "summary": {
+        "th": "แต่ละแกนมีสมการโมเมนตัมของตนเอง",
+        "en": "Write a momentum equation for each axis."
+      },
+      "story": {
+        "th": "วัตถุที่แตกออกอาจแยกไปคนละด้านของแนวเดิม",
+        "en": "Fragments may move to opposite sides of the original path."
+      },
+      "action": {
+        "th": "ระบุทิศบวกแล้วแยกองค์ประกอบก่อนคำนวณ",
+        "en": "Set positive directions and resolve the components."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-34"
+          },
+          "label": {
+            "th": "ข้อ 34",
+            "en": "Problem 34"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-35"
+          },
+          "label": {
+            "th": "ข้อ 35",
+            "en": "Problem 35"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-36"
+          },
+          "label": {
+            "th": "ข้อ 36",
+            "en": "Problem 36"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ความเร็วติดลบหมายความว่าอย่างไร",
+          "en": "What does negative velocity mean?"
+        },
+        "answer": {
+          "th": "เคลื่อนที่ตรงข้ามกับทิศบวกที่กำหนด",
+          "en": "Motion opposite to the chosen positive direction."
+        }
+      },
+      "after": {
+        "th": "ทวนเหตุผลก่อนหารสมการในข้อพิสูจน์",
+        "en": "Check when division is valid in the proof."
+      }
+    },
+    {
+      "id": "part-4",
+      "title": {
+        "th": "สปริงและการชนยืดหยุ่น",
+        "en": "Springs and elastic collisions"
+      },
+      "summary": {
+        "th": "แยกพลังงานที่เก็บในสปริงออกจากพลังงานจลน์",
+        "en": "Distinguish spring energy from kinetic energy."
+      },
+      "story": {
+        "th": "สังเกตว่ามวลใดสัมผัสสปริงตอนต้นและตอนท้าย",
+        "en": "Identify which object touches the spring at each stage."
+      },
+      "action": {
+        "th": "วาดแผนภาพก่อนและหลังชนแล้วเลือกสมการ",
+        "en": "Sketch the two states and select the equations."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-37"
+          },
+          "label": {
+            "th": "ข้อ 37",
+            "en": "Problem 37"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-38"
+          },
+          "label": {
+            "th": "ข้อ 38",
+            "en": "Problem 38"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-39"
+          },
+          "label": {
+            "th": "ข้อ 39",
+            "en": "Problem 39"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ขณะสปริงหดมากที่สุดวัตถุที่อัดสปริงตรึงปลายมีอัตราเร็วเท่าใด",
+          "en": "At maximum compression against a fixed spring, what is the speed?"
+        },
+        "answer": {
+          "th": "ศูนย์ชั่วขณะ",
+          "en": "Momentarily zero."
+        }
+      },
+      "after": {
+        "th": "ตรวจมุมของเวกเตอร์และระยะอัดจริง",
+        "en": "Check the vector angles and actual compression."
+      }
+    },
+    {
+      "id": "part-5",
+      "title": {
+        "th": "การแกว่งก่อนชน",
+        "en": "Swing before impact"
+      },
+      "summary": {
+        "th": "ที่ตำแหน่งต่ำสุดความเร็วอยู่ในแนวระดับ",
+        "en": "Velocity is horizontal at the bottom."
+      },
+      "story": {
+        "th": "แยกวัตถุที่แขวนกับวัตถุบนพื้น",
+        "en": "Distinguish the suspended sphere from the block."
+      },
+      "action": {
+        "th": "หาความเร็วก่อนชนแล้วเขียนสมการโมเมนตัม",
+        "en": "Find the incident speed, then write the momentum equation."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-40-a"
+          },
+          "label": {
+            "th": "ข้อ 40 · ลูกเหล็กทรงกลม 1 กิโลกรัม",
+            "en": "Problem 40 · 1 kg sphere"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-40-b"
+          },
+          "label": {
+            "th": "ข้อ 40 · แท่งเหล็กสี่เหลี่ยม 4 กิโลกรัม",
+            "en": "Problem 40 · 4 kg block"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ควรใช้การกระจัดใดหาพลังงานศักย์ที่ลดลง",
+          "en": "Which displacement determines the loss of potential energy?"
+        },
+        "answer": {
+          "th": "ระยะดิ่งที่ลดลง",
+          "en": "The vertical drop."
+        }
+      },
+      "after": {
+        "th": "ตรวจเครื่องหมายและพลังงานหลังชน",
+        "en": "Check signs and final energy."
       }
     }
   ],

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/11-2-exercises.guide.json" data-sheet-revision="2027-01-01-1"
+ data-print-blank-sizing="preset" data-print-subject-th="ฟิสิกส์" data-print-subject-en="Physics"
+ data-print-chapter-th="แสงเชิงรังสี" data-print-chapter-en="Ray Optics"
+ data-print-topic-th="การมองเห็นและการเกิดภาพ" data-print-topic-en="Vision and Image Formation"
+ data-print-work-th="แบบฝึกหัด 11.2" data-print-work-en="11.2 Exercises">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบฝึกหัด 11.2 · การมองเห็นและการเกิดภาพ / 11.2 Exercises · Vision and Image Formation</title>
+<link rel="stylesheet" href="../../../../shared/learning-sheet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f5f4; color: #26363a; font: 16px/1.62 "Noto Sans Thai", "Noto Sans", Tahoma, sans-serif; }
+  .practice { width: min(100%, 800px); margin: 0 auto; padding: 20px 22px 36px; }
+  .practice-banner { border-top: 5px solid #17665f; background: #fff; padding: 16px 21px 18px; }
+  .practice h1, .practice h2, .practice h3 { margin: 0; line-height: 1.35; color: #154b48; }
+  .practice h1 { font-size: clamp(21px, 5vw, 31px); }
+  .practice h2 { margin: 25px 0 10px; font-size: 21px; }
+  .practice h3 { margin-bottom: 6px; font-size: 17px; }
+  .practice p { margin: 5px 0; overflow-wrap: anywhere; }
+  .practice .student-fields { font-size: 13px; display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .student-fields span { flex: 1; }
+  .student-fields span + span { flex: 0 1 33%; }
+  .student-fields b { display: inline-block; min-width: 60%; margin-inline-start: 5px; border-bottom: 1px solid #829995; }
+  .practice-note { color: #405854; font-size: 0.94em; }
+  .practice-problem { background: #fff; padding: 15px 18px 18px; margin-block: 10px 13px; border: 1px solid #d3dfdd; border-radius: 9px; min-width: 0; }
+  .practice-prompt > ol { margin: 5px 0 5px; padding-inline-start: 24px; }
+  .practice-prompt > ol > li { padding-inline-start: 2px; margin: 2px 0; }
+  .practice .mathline { margin: 5px 0; min-width: 0; }
+  .mathline mjx-container[display="true"] { text-align: left !important; margin: .25em 0 !important; }
+  .practice [data-hub-math] mjx-container > svg { max-width: 100% !important; height: auto !important; }
+  .practice [data-sheet-slot] { --sheet-width: 100%; --sheet-print-height: 19mm; margin-top: 7px; }
+  .practice [data-sheet-answer] { padding: 2px 2px 4px; min-width: 0; }
+  .practice .method { color: #154b48; font-weight: 650; }
+  @media (max-width: 550px) {
+    .practice { padding: 9px 8px 20px; }
+    .practice-banner, .practice-problem { padding: 11px 10px; }
+    .practice { font-size: 15px; }
+      }
+  html[data-hub-print-snapshot] body { background: #fff; }
+  html[data-hub-print-snapshot] .practice { width: auto; padding: 0; font-size: 10pt; line-height: 1.42; }
+  html[data-hub-print-snapshot] .practice-banner { padding: 0 0 5px; border: 0; }
+  html[data-hub-print-snapshot] .practice h1,
+  html[data-hub-print-snapshot] .practice h2,
+  html[data-hub-print-snapshot] .practice h3 { font-size: 11pt; }
+  html[data-hub-print-snapshot] .practice h2 { margin: 9px 0 4px; }
+  html[data-hub-print-snapshot] .practice .student-fields { font-size: 8pt; }
+  html[data-hub-print-snapshot] .practice-problem { border: 0; border-top: 1px solid #cbd0cc; border-radius: 0; padding: 6px 0 1px; margin: 3px 0; }
+  html[data-hub-print-snapshot] .practice :is(th, td, .student-fields b) { border-color: #cbd0cc; }
+  .practice-prompt > ol { list-style: none; padding-inline-start: 0; }
+  .part-label { color: #154b48; font-weight: 650; margin-inline-end: 3px; }
+.practice .step {break-inside:avoid}
+.practice .step b {margin-right:6px}
+.practice .source {color:#465754;font-size:.9em}
+.practice .prompt {margin:0;padding-left:1.6em;text-indent:-1.6em}
+.practice .prompt [data-hub-math] {text-indent:0}
+.practice .part {margin:1px 0 0 2em}
+.practice .answer {color:#154b48}
+.practice .mathline {break-inside:avoid}
+html[data-hub-print-snapshot] .practice [data-hub-math="display"] {padding:1px 0;margin:0}
+html[data-hub-print-snapshot] .practice .mathline {margin:2px 0}
+html[data-hub-print-snapshot] .practice p {margin-block:2px}
+html[data-hub-print-snapshot] .practice [data-sheet-slot] {--sheet-print-height:0mm;margin-block:3px}
+html[data-hub-print-snapshot] .practice [data-sheet-answer] {padding:0}
+html[data-hub-print-snapshot] .practice .practice-problem {padding-top:4px}
+html[data-hub-print-snapshot] .practice .source {font-size:10pt;color:inherit}
+html[data-hub-print-snapshot] .practice .answer {color:inherit}
+html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-sheet-slot] {--sheet-print-height:var(--space)}
+@media(max-width:520px){.practice{padding:8px}.practice-problem,.practice-banner{padding:12px}}
+figure {max-width:100%;margin:5px auto;text-align:center;break-inside:avoid}
+figure img {display:block;max-width:100%;height:auto;margin:auto}
+figcaption {font-size:.9em}
+html[data-hub-print-snapshot] figure img {width:55mm}
+html[data-hub-print-snapshot] [data-sheet-answer] figure img {width:103mm}
+html[data-hub-print-snapshot] [data-problem="1-b"] figure {display:none}
+.practice .part {margin:4px 0}
+</style>
+</head><body>
+<main class="practice" data-content-lang="th" lang="th">
+<header class="practice-banner" data-print-keep>
+<h1>แบบฝึกหัด 11.2 · การมองเห็นและการเกิดภาพ</h1>
+<p class="student-fields"><span>ชื่อ<b>&nbsp;</b></span><span>ห้อง<b>&nbsp;</b></span></p>
+<p class="source">ที่มา สสวท. คู่มือครูฟิสิกส์ เล่ม 3 หน้า 200–202</p>
+</header>
+<article class="practice-problem" data-problem="1" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> หญิงคนหนึ่งสูง \(h\) ยืนอยู่หน้ากระจก ดังรูป</p><figure><img src="11-2-mirror.svg" width="245" height="189" alt="หญิงยืนบนพื้นราบหันหน้าเข้าหากระจกเงาราบในแนวตั้ง"><figcaption>รูปประกอบแบบฝึกหัด ข้อ 1</figcaption></figure></div>
+<div class="subquestion" data-problem="1-a" data-print-keep><p class="part"><strong>จงหาขนาดความสูงของกระจกที่น้อยที่สุดที่ทำให้หญิงคนนี้สามารถมองตัวเองได้เต็มตัว</strong></p>
+<div data-sheet-slot="exercise-1-a" style="--space:36mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 · ความสูงกระจก" data-sheet-label-en="Problem 1 · Mirror height">
+<div data-sheet-answer>
+<figure><img src="11-2-rays.svg" width="500" height="224" alt="จากศีรษะ C และเท้า G แสงสะท้อนที่ A และ B เข้าตา E โดย AD และ BF เป็นแนวฉาก เส้นประหลังกระจกคือแนวต่อย้อนหลัง"><figcaption>รูปประกอบวิธีทำสำหรับแบบฝึกหัดข้อ 1</figcaption></figure><p>ให้ C เป็นจุดสูงสุดของศีรษะ E เป็นตา และ G เป็นจุดที่เท้า รังสีจาก C และ G สะท้อนที่ A และ B ตามลำดับแล้วเข้าตาที่ E กระจกที่สั้นที่สุดต้องครอบคลุมช่วง AB พอดี</p>
+<p>ลากแนวฉาก AD และ BF ที่ผิวกระจก จากกฎการสะท้อน มุมที่รังสีตกกระทบและรังสีสะท้อนทำกับแนวฉากเท่ากัน สามเหลี่ยมมุมฉาก CAD และ EAD มีด้าน AD ร่วมกันและมุมที่ A เท่ากัน จึงเท่ากันทุกประการ ได้ \(CD=DE\)</p>
+<p>เช่นเดียวกัน สามเหลี่ยมมุมฉาก EBF และ GBF มีด้าน BF ร่วมกันและมุมที่ B เท่ากัน จึงได้ \(EF=FG\) จากความสูงทั้งหมด \(h=CD+DE+EF+FG=2DE+2EF\)</p>
+<p>เนื่องจาก A อยู่ระดับเดียวกับ D และ B อยู่ระดับเดียวกับ F จึงได้ \(AB=DF=DE+EF=\dfrac{h}{2}\)</p>
+<p class="answer"><strong>ตอบ</strong> กระจกต้องสูงอย่างน้อย \(\dfrac{h}{2}\) หรือครึ่งหนึ่งของความสูงของหญิงคนนี้</p>
+</div></div>
+</div>
+<div class="subquestion" data-problem="1-b" data-print-keep><p class="part"><strong>และต้องติดตั้งกระจกสูงจากพื้นเท่าไร</strong></p>
+<div data-sheet-slot="exercise-1-b" style="--space:36mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 · ระดับขอบล่าง" data-sheet-label-en="Problem 1 · Lower edge">
+<div data-sheet-answer>
+<figure><img src="11-2-rays.svg" width="500" height="224" alt="จากศีรษะ C และเท้า G แสงสะท้อนที่ A และ B เข้าตา E โดย AD และ BF เป็นแนวฉาก เส้นประหลังกระจกคือแนวต่อย้อนหลัง"><figcaption>รูปประกอบวิธีทำสำหรับแบบฝึกหัดข้อ 1</figcaption></figure><p>พิจารณารังสีจากเท้า G สะท้อนที่ขอบล่าง B เข้าตา E ลากเส้นแนวฉาก BF ในแนวระดับ จะได้ว่า B อยู่สูงจากพื้นเท่ากับ FG</p>
+<p>จากกฎการสะท้อน \(\angle EBF=\angle GBF\) สามเหลี่ยมมุมฉาก EBF และ GBF มีด้าน BF ร่วมกัน จึงเท่ากันทุกประการ ได้ \(EF=FG\)</p>
+<p>ระยะจากพื้นถึงตาคือ \(EG=EF+FG=2FG\) ดังนั้น \(FG=\dfrac{EG}{2}\) โจทย์ไม่ได้ให้ระดับตาเป็นตัวเลข จึงระบุตำแหน่งขอบล่างจากระดับตาของหญิงคนนี้</p>
+<p class="answer"><strong>ตอบ</strong> ติดตั้งขอบล่างของกระจกให้สูงจากพื้นครึ่งหนึ่งของระยะจากพื้นถึงตา</p>
+</div></div>
+</div>
+</article>
+<article class="practice-problem" data-problem="2" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> ปลาอยู่ในน้ำที่ระดับความลึกจากผิวน้ำ 0.20 เมตร ความลึกปรากฏของปลาเป็นเท่าใด เมื่อผู้สังเกตมองปลาในแนวดิ่งตรงตัวปลา กำหนดให้ดรรชนีหักเหของอากาศเท่ากับ 1.00 และดรรชนีหักเหของน้ำเท่ากับ 1.33</p></div>
+<div data-sheet-slot="exercise-2" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Problem 2">
+<div data-sheet-answer>
+<p>แสงจากปลาผ่านน้ำ \(n_1=1.33\) สู่อากาศ \(n_2=1.00\) ทราบความลึกจริง \(s=0.20\,\mathrm m\) ต้องการหาความลึกปรากฏ \(s'\) ที่วัดจากผิวน้ำ</p>
+<p>สำหรับการมองเกือบตามแนวฉาก ให้รังสีข้างเคียงตัดผิวน้ำห่างจากแนวดิ่งผ่านปลาเป็นระยะ \(x\) จึงได้ \(\tan\theta_1=x/s\) และจากแนวต่อย้อนหลังของรังสีหักเห \(\tan\theta_2=x/s'\)</p>
+<p>เมื่อมุมเล็ก \(\sin\theta\approx\tan\theta\) กฎของสเนลล์จึงให้ \(n_1x/s\approx n_2x/s'\) ตัด \(x\) แล้วจัดรูปได้ \(\dfrac{s'}{s}\approx\dfrac{n_2}{n_1}\) หรือ \(s'\approx s\dfrac{n_2}{n_1}\)</p>
+<p>แทนค่า \(s'\approx(0.20\,\mathrm m)\dfrac{1.00}{1.33}\approx0.150\,\mathrm m\)</p>
+<p class="answer"><strong>ตอบ</strong> ความลึกปรากฏประมาณ \(0.15\) เมตร ปลาจึงดูอยู่ตื้นกว่าตำแหน่งจริง</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="3" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> ถ้าปลาตัวหนึ่งมองนกอินทรีที่บินอยู่ในอากาศสูงจากผิวน้ำ 20.00 เมตร ปลาจะเห็นนกอินทรีสูงจากผิวน้ำเท่าใด กำหนดให้น้ำมีดรรชนีหักเหเท่ากับ 1.33 และอากาศมีดรรชนีหักเหเท่ากับ 1.00</p></div>
+<div data-sheet-slot="exercise-3" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3" data-sheet-label-en="Problem 3">
+<div data-sheet-answer>
+<p>แสงจากนกอินทรีเดินทางจากอากาศ \(n_1=1.00\) ลงสู่น้ำ \(n_2=1.33\) ความสูงจริง \(s=20.00\,\mathrm m\) ต้องการหาความสูงปรากฏ \(s'\) เหนือผิวน้ำ</p>
+<p>ใช้กรณีมองเกือบตามแนวฉากกับผิวน้ำตามแบบจำลองในคู่มือ เมื่อรังสีตัดผิวน้ำห่างจากแนวดิ่งผ่านนกเป็นระยะ \(x\) จะได้ \(\tan\theta_1=x/s\) และ \(\tan\theta_2=x/s'\) จากแนวต่อย้อนหลังของรังสีในน้ำ</p>
+<p>ใช้กฎของสเนลล์และ \(\sin\theta\approx\tan\theta\) สำหรับมุมเล็ก ได้ \(n_1x/s\approx n_2x/s'\) ตัดระยะร่วมแล้วจัดรูปได้ \(\dfrac{s'}{s}\approx\dfrac{n_2}{n_1}\) ดังนั้น \(s'\approx s\dfrac{n_2}{n_1}\)</p>
+<p>แทนค่า \(s'\approx(20.00\,\mathrm m)\dfrac{1.33}{1.00}=26.60\,\mathrm m\)</p>
+<p class="answer"><strong>ตอบ</strong> ปลาเห็นนกอินทรีสูงจากผิวน้ำประมาณ \(26.60\) เมตร ซึ่งสูงกว่าความสูงจริง</p>
+</div></div>
+</article>
+</main>
+<main class="practice" data-content-lang="en" lang="en">
+<header class="practice-banner" data-print-keep>
+<h1>11.2 Exercises · Vision and Image Formation</h1>
+<p class="student-fields"><span>Name<b>&nbsp;</b></span><span>Class<b>&nbsp;</b></span></p>
+<p class="source">Source · IPST Physics Teacher’s Guide, Book 3, pp. 200–202</p>
+</header>
+<article class="practice-problem" data-problem="1" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> A woman of height \(h\) stands in front of a mirror, as shown.</p><figure><img src="11-2-mirror.svg" width="245" height="189" alt="A woman stands on level ground facing a vertical plane mirror."><figcaption>Figure for Exercise 1</figcaption></figure></div>
+<div class="subquestion" data-problem="1-a" data-print-keep><p class="part"><strong>Find the minimum height of the mirror that allows her to see her entire body.</strong></p>
+<div data-sheet-slot="exercise-1-a" style="--space:36mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 · ความสูงกระจก" data-sheet-label-en="Problem 1 · Mirror height">
+<div data-sheet-answer>
+<figure><img src="11-2-rays.svg" width="500" height="224" alt="Rays from the head C and foot G reflect at A and B into the eye E. AD and BF are normals. Dashed lines behind the mirror extend the reflected rays backwards."><figcaption>Ray diagram for the solution to Exercise 1</figcaption></figure><p>Let C be the top of the head, E the eye and G the foot. Rays from C and G reflect at A and B, respectively, before reaching E. The shortest mirror must span precisely the interval AB.</p>
+<p>Draw the normals AD and BF. By the law of reflection each incident ray and its reflected ray make equal angles with the normal. The right triangles CAD and EAD share AD and have equal angles at A. They are congruent, so \(CD=DE\).</p>
+<p>Similarly, the right triangles EBF and GBF share BF and have equal angles at B, so \(EF=FG\). The total height is \(h=CD+DE+EF+FG=2DE+2EF\).</p>
+<p>A and D are at the same level, as are B and F. Thus \(AB=DF=DE+EF=\dfrac{h}{2}\).</p>
+<p class="answer"><strong>Answer</strong> The minimum mirror height is \(\dfrac{h}{2}\), half the woman’s height.</p>
+</div></div>
+</div>
+<div class="subquestion" data-problem="1-b" data-print-keep><p class="part"><strong>And how high above the floor should it be mounted?</strong></p>
+<div data-sheet-slot="exercise-1-b" style="--space:36mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 · ระดับขอบล่าง" data-sheet-label-en="Problem 1 · Lower edge">
+<div data-sheet-answer>
+<figure><img src="11-2-rays.svg" width="500" height="224" alt="Rays from the head C and foot G reflect at A and B into the eye E. AD and BF are normals. Dashed lines behind the mirror extend the reflected rays backwards."><figcaption>Ray diagram for the solution to Exercise 1</figcaption></figure><p>Consider the ray from the foot G that reflects at the lower edge B and reaches the eye E. Draw the horizontal normal BF. The height of B above the floor equals FG.</p>
+<p>The law of reflection gives \(\angle EBF=\angle GBF\). The right triangles EBF and GBF share BF and are congruent, so \(EF=FG\).</p>
+<p>The eye height is \(EG=EF+FG=2FG\). Hence \(FG=\dfrac{EG}{2}\). Since no numerical eye height is given, express the position of the lower edge in terms of her eye height.</p>
+<p class="answer"><strong>Answer</strong> Place the lower edge of the mirror at half the woman’s eye height above the floor.</p>
+</div></div>
+</div>
+</article>
+<article class="practice-problem" data-problem="2" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> A fish is 0.20 m below the water surface. What is its apparent depth when an observer looks vertically down at it from directly above? Take the refractive indices of air and water to be 1.00 and 1.33, respectively.</p></div>
+<div data-sheet-slot="exercise-2" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Problem 2">
+<div data-sheet-answer>
+<p>Light travels from the fish in water, \(n_1=1.33\), into air, \(n_2=1.00\). The actual depth is \(s=0.20\,\mathrm m\). Find the apparent depth \(s'\) measured from the surface.</p>
+<p>For near-normal viewing, take a neighbouring ray that meets the surface a horizontal distance \(x\) from the vertical through the fish. Then \(\tan\theta_1=x/s\). Extending the refracted ray backwards gives \(\tan\theta_2=x/s'\).</p>
+<p>For small angles \(\sin\theta\approx\tan\theta\). Snell’s law therefore gives \(n_1x/s\approx n_2x/s'\). Cancel \(x\) and rearrange to obtain \(\dfrac{s'}{s}\approx\dfrac{n_2}{n_1}\), or \(s'\approx s\dfrac{n_2}{n_1}\).</p>
+<p>Substitute to get \(s'\approx(0.20\,\mathrm m)\dfrac{1.00}{1.33}\approx0.150\,\mathrm m\).</p>
+<p class="answer"><strong>Answer</strong> The apparent depth is approximately \(0.15\) m. The fish appears closer to the surface than it is.</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="3" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> A fish looks at an eagle flying in air 20.00 m above the water surface. How high above the surface does the eagle appear to the fish? Take the refractive indices of water and air to be 1.33 and 1.00, respectively.</p></div>
+<div data-sheet-slot="exercise-3" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3" data-sheet-label-en="Problem 3">
+<div data-sheet-answer>
+<p>Light from the eagle travels from air, \(n_1=1.00\), into water, \(n_2=1.33\). The true height is \(s=20.00\,\mathrm m\). Find the apparent height \(s'\) above the water.</p>
+<p>Assume near-normal viewing as in the guide’s model. For a ray meeting the surface a distance \(x\) from the vertical through the eagle, \(\tan\theta_1=x/s\). Extending the ray in water backwards gives \(\tan\theta_2=x/s'\).</p>
+<p>Use Snell’s law and the small-angle approximation \(\sin\theta\approx\tan\theta\) to get \(n_1x/s\approx n_2x/s'\). Cancelling the common distance and rearranging gives \(\dfrac{s'}{s}\approx\dfrac{n_2}{n_1}\), so \(s'\approx s\dfrac{n_2}{n_1}\).</p>
+<p>Substitution gives \(s'\approx(20.00\,\mathrm m)\dfrac{1.33}{1.00}=26.60\,\mathrm m\).</p>
+<p class="answer"><strong>Answer</strong> The eagle appears to the fish to be approximately \(26.60\) m above the surface, higher than its actual position.</p>
+</div></div>
+</article>
+</main>
+</body></html>

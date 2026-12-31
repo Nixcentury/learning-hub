@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-11-2-exercises",
+    "revision": "2027-01-01-1",
+    "sha256": "2bd52201e1aa4640e98c5c8c30262515da1ceb80049d291f45cb6eab61d71c53"
+  },
+  "title": {
+    "th": "แบบฝึกหัด 11.2 · การมองเห็นและการเกิดภาพ",
+    "en": "11.2 Exercises · Vision and Image Formation"
+  },
+  "prerequisites": {
+    "th": "ทบทวนกฎการสะท้อน สามเหลี่ยมที่เท่ากันทุกประการ และการหักเห",
+    "en": "Review reflection, congruent triangles and refraction."
+  },
+  "goal": {
+    "th": "ระบุขอบกระจกจากรังสีและหาระยะปรากฏจากผิวรอยต่อ",
+    "en": "Locate mirror edges using rays and find apparent distances from an interface."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "ขอบกระจก",
+        "en": "Mirror edges"
+      },
+      "summary": {
+        "th": "ติดตามแสงจากศีรษะและเท้าเข้าตา",
+        "en": "Trace light from the head and feet to the eye."
+      },
+      "story": {
+        "th": "ตำแหน่งตาเป็นจุดปลายของรังสีทั้งสอง",
+        "en": "Both reflected rays must reach the eye."
+      },
+      "action": {
+        "th": "ลากเส้นแนวฉากจากจุดสะท้อนแล้วจับคู่สามเหลี่ยม",
+        "en": "Draw normals at the reflection points and pair the triangles."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-1-a"
+          },
+          "label": {
+            "th": "ข้อ 1 · ความสูงกระจก",
+            "en": "Problem 1 · Mirror height"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-1-b"
+          },
+          "label": {
+            "th": "ข้อ 1 · ระดับขอบล่าง",
+            "en": "Problem 1 · Lower edge"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ความสูงขอบล่างขึ้นกับระยะใด",
+          "en": "Which distance sets the height of the lower edge?"
+        },
+        "answer": {
+          "th": "ระยะจากพื้นถึงตา",
+          "en": "Eye height above the floor."
+        }
+      },
+      "after": {
+        "th": "แยกความสูงของกระจกออกจากระดับขอบล่าง",
+        "en": "Distinguish the mirror height from the level of its lower edge."
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "ระยะปรากฏ",
+        "en": "Apparent distance"
+      },
+      "summary": {
+        "th": "แยกตัวกลางของวัตถุกับของผู้สังเกต",
+        "en": "Identify the media containing the object and the observer."
+      },
+      "story": {
+        "th": "แสงจากปลาและแสงจากนกข้ามผิวน้ำคนละทิศ",
+        "en": "Light from the fish and the eagle crosses the water surface in opposite directions."
+      },
+      "action": {
+        "th": "กำหนดดรรชนีตามทิศทางแสงแล้วจัดรูปอัตราส่วน",
+        "en": "Assign the indices in the direction of light and rearrange the ratio."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Problem 2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Problem 3"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ระยะจริงและระยะปรากฏวัดจากที่ใด",
+          "en": "From where are actual and apparent distances measured?"
+        },
+        "answer": {
+          "th": "จากผิวรอยต่อเดียวกัน",
+          "en": "From the same interface."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่าอัตราส่วนดรรชนีทำให้ระยะเพิ่มหรือลด",
+        "en": "Check whether the index ratio increases or decreases the distance."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจหน่วยและเงื่อนไขการมองใกล้แนวฉาก",
+    "en": "Check units and the near-normal viewing condition."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "ถ้าดรรชนีทั้งสองเท่ากัน ระยะปรากฏเป็นเท่าใด",
+      "en": "What is the apparent distance if the two indices are equal?"
+    },
+    "answer": {
+      "th": "เท่ากับระยะจริงเพราะอัตราส่วนดรรชนีเท่ากับหนึ่ง",
+      "en": "It equals the actual distance because the index ratio is one."
+    }
+  }
+}

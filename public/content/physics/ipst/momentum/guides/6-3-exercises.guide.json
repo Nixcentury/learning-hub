@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "contentId": "physics-ipst-6-3-exercises",
-    "revision": "2026-12-23-1",
-    "sha256": "5ef1779b9f11157977218a707183b03f5ae4904274249dade1f1d750a22af30e"
+    "revision": "2026-12-31-1",
+    "sha256": "17fd397bc9aa8a9f916a5195a31c0cdfb61254d42c78ad24509eb44db9fcd0b5"
   },
   "title": {
     "th": "แบบฝึกหัด 6.3 · การดล",
@@ -109,21 +109,61 @@
         {
           "target": {
             "kind": "slot",
-            "key": "impulse-4"
+            "key": "impulse-4-a"
           },
           "label": {
-            "th": "ข้อ 4",
-            "en": "Question 4"
+            "th": "ข้อ 4 ก.",
+            "en": "Question 4(a)"
           }
         },
         {
           "target": {
             "kind": "slot",
-            "key": "impulse-5"
+            "key": "impulse-4-b"
           },
           "label": {
-            "th": "ข้อ 5",
-            "en": "Question 5"
+            "th": "ข้อ 4 ข.",
+            "en": "Question 4(b)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-4-c"
+          },
+          "label": {
+            "th": "ข้อ 4 ค.",
+            "en": "Question 4(c)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-5-a"
+          },
+          "label": {
+            "th": "ข้อ 5 ก.",
+            "en": "Question 5(a)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-5-b"
+          },
+          "label": {
+            "th": "ข้อ 5 ข.",
+            "en": "Question 5(b)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "impulse-5-c"
+          },
+          "label": {
+            "th": "ข้อ 5 ค.",
+            "en": "Question 5(c)"
           }
         }
       ],

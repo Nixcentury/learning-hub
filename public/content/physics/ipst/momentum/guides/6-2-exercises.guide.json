@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "contentId": "physics-ipst-6-2-exercises",
-    "revision": "2026-12-23-1",
-    "sha256": "64b63ea33dc297076bd63616238803a79124f940c70e1b07bdc779b8e97e88a1"
+    "revision": "2026-12-31-1",
+    "sha256": "b38c1072bf91e6cba5f96c00b90092d574e52db05088a7eb9feb7abfd2a272a7"
   },
   "title": {
     "th": "แบบฝึกหัด 6.2 · แรงและการเปลี่ยนโมเมนตัม",
@@ -109,11 +109,21 @@
         {
           "target": {
             "kind": "slot",
-            "key": "change-4"
+            "key": "change-4-a"
           },
           "label": {
-            "th": "ข้อ 4",
-            "en": "Question 4"
+            "th": "ข้อ 4 ก.",
+            "en": "Question 4(a)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "change-4-b"
+          },
+          "label": {
+            "th": "ข้อ 4 ข.",
+            "en": "Question 4(b)"
           }
         }
       ],

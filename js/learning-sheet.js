@@ -1,3 +1,5 @@
+import { pairLearningSheet } from './bilingual-sheet.js';
+import { hubLanguage, languageLabel } from "../public/shared/language-mode.js";
 import { learningSheetTree, validateLearningSheet } from './learning-sheet-model.js';
 
 const controllers = new WeakMap();
@@ -40,9 +42,9 @@ async function initialize(doc, { stylesheetUrl, language = 'th', isCurrent = () 
   if (errors.length) throw new Error(errors.join('\n'));
   await loadStyles(doc, stylesheetUrl);
   if (!isCurrent()) return null;
-  let currentLanguage = language === 'en' ? 'en' : 'th', disposed = false;
+  let currentLanguage = hubLanguage(language).languageMode, disposed = false;
   const shown = new Set(), entries = [];
-  let allShown = false;
+  let allShown = false, unpair = null;
   const controls = new Map();
   // WebKit blocks parent-installed click handlers in scripts-disabled frames.
   // Native disclosures still activate by touch/keyboard; their DOM changes are
@@ -64,7 +66,7 @@ async function initialize(doc, { stylesheetUrl, language = 'th', isCurrent = () 
     if (changed) render();
   });
   const observe = () => observer.observe(doc.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
-  const text = (th, en) => currentLanguage === 'en' ? en : th;
+  const text = (th, en) => languageLabel(currentLanguage, th, en);
   const toolbar = doc.createElement('section');
   toolbar.dataset.hubSheetToolbar = ''; toolbar.dataset.noPrint = '';
   const title = doc.createElement('strong'), note = doc.createElement('p');
@@ -110,7 +112,7 @@ async function initialize(doc, { stylesheetUrl, language = 'th', isCurrent = () 
       if (placeholder) placeholder.setAttribute('aria-hidden', 'true');
       toggle.textContent = open ? '−' : '+';
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', `${open ? text('ปิดคำตอบ', 'Hide answer') : text('เปิดคำตอบ', 'Reveal answer')}: ${slot.getAttribute(`data-sheet-label-${currentLanguage}`)}`);
+      toggle.setAttribute('aria-label', `${open ? text('ปิดคำตอบ', 'Hide answer') : text('เปิดคำตอบ', 'Reveal answer')}: ${text(slot.dataset.sheetLabelTh, slot.dataset.sheetLabelEn)}`);
       toggle.title = toggle.getAttribute('aria-label');
     }
     observe();
@@ -120,11 +122,18 @@ async function initialize(doc, { stylesheetUrl, language = 'th', isCurrent = () 
       onAnswerStateChange();
     }
   }
-  render();
+  function setLanguage(value) {
+    if (disposed) return;
+    currentLanguage = hubLanguage(value).languageMode;
+    if (currentLanguage === 'both') unpair ??= pairLearningSheet(doc);
+    else if (unpair) { unpair(); unpair = null; }
+    render();
+  }
+  setLanguage(currentLanguage);
   if (mountToolbar) doc.body.prepend(toolbar);
   doc.documentElement.dataset.hubSheetReady = '';
   const controller = {
-    setLanguage(value) { currentLanguage = value === 'en' ? 'en' : 'th'; render(); },
+    setLanguage,
     get allAnswersShown() { return allShown; },
     toggleAllAnswers() {
       if (disposed) return;
@@ -134,7 +143,7 @@ async function initialize(doc, { stylesheetUrl, language = 'th', isCurrent = () 
     dispose() {
       if (disposed) return;
       disposed = true;
-      observer.disconnect(); controls.clear();
+      observer.disconnect(); controls.clear(); unpair?.();
       for (const { slot, answer, placeholder, placeholderAria, control, originalId, originalAria } of entries) {
         control.remove();
         delete slot.dataset.hubSheetOpen; answer.inert = false;

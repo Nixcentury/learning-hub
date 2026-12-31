@@ -18,6 +18,7 @@ import { htmlLinkEntry, simulationLinkEntry } from "./html-link.js";
 import { renderHtmlMath } from "./html-math.js";
 import { openHtmlPrint } from "./html-print.js";
 import { toolCatalog } from "./legacy-tool-catalog.js";
+import { languageLabel } from "../public/shared/language-mode.js";
 import { applyContentLanguage } from "./content-language.js";
 import { attachLearningSheet } from "./learning-sheet.js";
 import { isExitTicketRevision } from "./exit-ticket-revision.js";
@@ -390,47 +391,60 @@ export function createWorkspace({
   }
 
   function updateRecordText(record) {
-    const title = language() === "th" ? record.tool.titleTh : record.tool.titleEn;
+    const mode = record.isLearningSheet ? getLanguageMode() : language();
+    const windowLabel = (thai, english) => languageLabel(mode, thai, english);
+    const title = windowLabel(record.tool.titleTh, record.tool.titleEn);
     const isMaximized = record.element.classList.contains("is-maximized");
     updateCompactWindow(record);
 
-    record.title.textContent = title;
+    if (mode === "both" && record.tool.titleTh && record.tool.titleEn && record.tool.titleTh !== record.tool.titleEn) {
+      const lines = ["th", "en"].map(lang => {
+        const line = document.createElement("span");
+        line.lang = lang;
+        line.textContent = lang === "th" ? record.tool.titleTh : record.tool.titleEn;
+        return line;
+      });
+      record.title.replaceChildren(...lines);
+    } else {
+      record.title.textContent = title;
+    }
+    record.title.title = title;
     record.frame.title = title;
     const isSplit = Boolean(splitPair?.includes(record));
-    const splitLabel = isSplit ? label("จัดหน้าต่าง", "Arrange") : label("แบ่งจอ", "Split view");
+    const splitLabel = isSplit ? windowLabel("จัดหน้าต่าง", "Arrange") : windowLabel("แบ่งจอ", "Split view");
     record.splitButton.querySelector("span").textContent = splitLabel;
-    record.splitButton.title = `${splitLabel} · ${label("เลือกงานเปิดคู่ / กลับเป็นหน้าต่างลอย", "Choose a split-view partner / return to floating windows")}`;
+    record.splitButton.title = `${splitLabel} · ${windowLabel("เลือกงานเปิดคู่ / กลับเป็นหน้าต่างลอย", "Choose a split-view partner / return to floating windows")}`;
     record.splitButton.setAttribute("aria-label", record.splitButton.title);
     record.splitButton.setAttribute("aria-pressed", String(isSplit));
     record.element.classList.toggle('is-toolbar-collapsed', record.toolbarCollapsed);
     record.trailingTools.hidden = record.toolbarCollapsed;
     record.toolbarToggle.setAttribute('aria-expanded', String(!record.toolbarCollapsed));
-    record.toolbarToggle.title = record.toolbarCollapsed ? label('แสดงแถบเครื่องมือ', 'Show window tools') : label('ซ่อนแถบเครื่องมือ', 'Hide window tools');
+    record.toolbarToggle.title = record.toolbarCollapsed ? windowLabel('แสดงแถบเครื่องมือ', 'Show window tools') : windowLabel('ซ่อนแถบเครื่องมือ', 'Hide window tools');
     record.toolbarToggle.setAttribute('aria-label', record.toolbarToggle.title);
-    record.resizeHandle.title = label("ลากมุมเพื่อปรับขนาด หรือใช้ปุ่มลูกศรเมื่อเลือกมุมนี้", "Drag to resize, or use arrow keys when this handle is focused");
+    record.resizeHandle.title = windowLabel("ลากมุมเพื่อปรับขนาด หรือใช้ปุ่มลูกศรเมื่อเลือกมุมนี้", "Drag to resize, or use arrow keys when this handle is focused");
     record.resizeHandle.setAttribute("aria-label", record.resizeHandle.title);
     for (const [code, button] of [["th", record.languageTh], ["en", record.languageEn], ["both", record.languageBoth]]) {
       button.setAttribute("aria-pressed", String(getLanguageMode() === code));
-      button.title = code === "both" ? "ไทย + EN · Hub / Quiz" : code === "th" ? "ภาษาไทย" : "English";
+      button.title = code === "both" ? "ไทยและอังกฤษ / Thai and English" : code === "th" ? "ภาษาไทย" : "English";
     }
-    record.shareButton.title = label("แชร์ลิงก์งานนี้", "Share this activity");
+    record.shareButton.title = windowLabel("แชร์ลิงก์งานนี้", "Share this activity");
     record.shareButton.setAttribute("aria-label", record.shareButton.title);
-    record.shareButton.querySelector("span").textContent = label("แชร์", "Share");
+    record.shareButton.querySelector("span").textContent = windowLabel("แชร์", "Share");
     if (record.printButton) {
       record.printButton.title = record.isLearningSheet
-        ? label("พิมพ์ฉบับว่าง / ฉบับเฉลย", "Print blank / answer edition")
-        : label("พิมพ์ / บันทึก PDF", "Print / Save PDF");
+        ? windowLabel("พิมพ์ฉบับว่าง / ฉบับเฉลย", "Print blank / answer edition")
+        : windowLabel("พิมพ์ / บันทึก PDF", "Print / Save PDF");
       record.printButton.setAttribute("aria-label", record.printButton.title);
-      record.printButton.querySelector('.window-print-label').textContent = label("พิมพ์ / PDF", "Print / PDF");
+      record.printButton.querySelector('.window-print-label').textContent = windowLabel("พิมพ์ / PDF", "Print / PDF");
     }
     if (record.revisionAnswers && !record.revisionAnswers.hidden) {
       const shown = record.sheetAnswersInWindow
         ? record.sheet?.allAnswersShown
         : record.frame.contentDocument?.body.classList.contains('answers-on');
-      record.revisionAnswers.textContent = shown ? label('ปิดเฉลย', 'Hide answers') : label('เปิดเฉลย', 'Show answers');
+      record.revisionAnswers.textContent = shown ? windowLabel('ปิดเฉลย', 'Hide answers') : windowLabel('เปิดเฉลย', 'Show answers');
       record.revisionAnswers.setAttribute('aria-pressed', String(Boolean(shown)));
     }
-    record.guide?.setLanguage(language());
+    record.guide?.setLanguage(mode);
     record.simulationGuide?.setLanguage(language());
     if (record.simulationGuideButton) {
       const guide = records.get(`simulation-guide-${record.tool.id}`);
@@ -615,8 +629,10 @@ export function createWorkspace({
     if (["quiz", "review", "simulation-guide"].includes(record.tool.context.toolKind)) return;
     try {
       const doc = record.frame.contentDocument;
-      const result = applyContentLanguage(doc, language());
-      record.sheet?.setLanguage(language());
+      // On first load the frame is ready before record.isLearningSheet is set.
+      const mode = doc?.documentElement.hasAttribute("data-learning-sheet") ? getLanguageMode() : language();
+      const result = applyContentLanguage(doc, mode);
+      record.sheet?.setLanguage(mode);
       if (record.tool.context.toolKind === "html") void renderHtmlMath(doc, {
         refresh: result.changedText,
         isCurrent: () => record.frame.isConnected && record.frame.contentDocument === doc,
@@ -1095,8 +1111,8 @@ export function createWorkspace({
         record.revisionAnswers.hidden = record.sheetAnswersInWindow || !isExitTicketRevision(doc);
         updateRecordText(record);
         void attachLearningSheet(doc, {
-          stylesheetUrl: new URL('shared/learning-sheet.css?v=sheet-touch-20261025', location.href).href,
-          language: language(),
+          stylesheetUrl: new URL('shared/learning-sheet.css?v=paired-20261231', location.href).href,
+          language: getLanguageMode(),
           isCurrent: () => record.frame.isConnected && record.frame.contentDocument === doc,
           mountToolbar: !record.sheetAnswersInWindow,
           onAnswerStateChange: () => {
@@ -1105,7 +1121,7 @@ export function createWorkspace({
         }).then(controller => {
           if (!record.frame.isConnected || record.frame.contentDocument !== doc) { controller?.dispose(); return; }
           record.sheet = controller;
-          controller?.setLanguage(language());
+          controller?.setLanguage(getLanguageMode());
           if (controller && record.sheetAnswersInWindow) {
             record.revisionAnswers.hidden = false;
             updateRecordText(record);

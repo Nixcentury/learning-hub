@@ -153,7 +153,8 @@ async function renderDocument(doc, host, baseUrl, isCurrent) {
       wrapper.dataset.mathTex = part.tex;
       wrapper.textContent = part.raw;
       try {
-        const languageKey = job.node.parentElement?.closest('[data-content-lang]')?.dataset.contentLang || '*';
+        const languageKey = job.node.parentElement?.closest('[data-hub-sheet-translation]') ? 'en'
+          : job.node.parentElement?.closest('[data-content-lang]')?.dataset.contentLang || '*';
         const languageCount = (countsByLanguage.get(languageKey) || 0) + 1;
         countsByLanguage.set(languageKey, languageCount);
         if (languageCount > MAX_FORMULAS || part.tex.length > MAX_TEX_LENGTH) throw new Error('Formula limit exceeded');

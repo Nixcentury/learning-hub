@@ -1,3 +1,4 @@
+import { hubLanguage, languageLabel } from "../public/shared/language-mode.js";
 import { GUIDE_MAX_BYTES, guideUrl, validateGuide, validateGuideTargets, findGuideTarget } from './learning-guide-model.js';
 
 let sequence = 0;
@@ -18,8 +19,8 @@ export function createLearningGuide({ frame, stage, button, contentId, language 
   const body = panel.querySelector('.learning-guide-body');
   let doc, guide, status = 'empty', abort, generation = 0, disposed = false, highlight, highlightTimer;
   let compact = true, priorInert;
-  const text = (th, en) => language === 'en' ? en : th;
-  const t = value => value[language];
+  const text = (th, en) => languageLabel(language, th, en);
+  const t = value => text(value.th, value.en);
   const add = (parent, tag, value, className) => {
     const node = host.createElement(tag); if (value) node.textContent = value;
     if (className) node.className = className; parent.append(node); return node;
@@ -46,8 +47,10 @@ export function createLearningGuide({ frame, stage, button, contentId, language 
     updateInert(); if (restoreFocus) button.focus();
   }
   function jump(target) {
-    const node = findGuideTarget(doc, target, language);
-    if (!node) return;
+    const targetNode = findGuideTarget(doc, target, language);
+    if (!targetNode) return;
+    const node = language === 'both' && target.kind === 'slot'
+      ? targetNode.closest('[data-problem], .calc-problem') || targetNode : targetNode;
     clearHighlight();
     highlight = node; node.classList.add('hub-guide-target');
     node.scrollIntoView({ block: 'center', behavior: 'auto' });
@@ -75,7 +78,8 @@ export function createLearningGuide({ frame, stage, button, contentId, language 
     const openIds = new Set([...body.querySelectorAll('details[open]')].map(node => node.dataset.guideCheck));
     const scroll = body.scrollTop;
     heading.textContent = text('ไกด์ใบนี้', 'Sheet guide');
-    panel.lang = language;
+    panel.lang = hubLanguage(language).language;
+    panel.dataset.hubLanguageMode = hubLanguage(language).languageMode;
     closeButton.setAttribute('aria-label', text('ปิดไกด์', 'Close guide'));
     button.title = heading.textContent; button.setAttribute('aria-label', heading.textContent);
     button.querySelector('span').textContent = heading.textContent;
@@ -167,7 +171,7 @@ export function createLearningGuide({ frame, stage, button, contentId, language 
   render(); resize();
   return {
     setDocument,
-    setLanguage(value) { const next = value === 'en' ? 'en' : 'th'; if (language === next) return; language = next; render(); },
+    setLanguage(value) { const next = hubLanguage(value).languageMode; if (language === next) return; language = next; render(); },
     dispose() { disposed = true; generation++; abort?.abort(); close(false); clearHighlight(); observer?.disconnect(); doc?.querySelector('[data-guide-highlight-style]')?.remove(); button.removeEventListener('click', toggle); stage.removeEventListener('keydown', keydown); closeButton.removeEventListener('click', closeClick); panel.remove(); },
   };
 }

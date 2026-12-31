@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "contentId": "physics-ipst-6-chapter-challenges",
-    "revision": "2027-01-01-1",
-    "sha256": "db37c85899c14deefb44cfa85015600c98ae2d4be1f4e1c35c6d805bbec76b00"
+    "revision": "2027-01-01-2",
+    "sha256": "831d111bbb88b52b8746c24efa40a41ac92885a6d53f091f9516564cd2dbbcb4"
   },
   "title": {
     "th": "ปัญหาท้าทายท้ายบทที่ 6 · โมเมนตัมและการชน (ข้อ 28–40)",
@@ -313,8 +313,8 @@
         "en": "Distinguish the suspended sphere from the block."
       },
       "action": {
-        "th": "หาความเร็วก่อนชนแล้วเขียนสมการโมเมนตัม",
-        "en": "Find the incident speed, then write the momentum equation."
+        "th": "หาอัตราเร็วก่อนชนจากระดับที่ลดลง แล้วใช้โมเมนตัมแนวระดับและพลังงานจลน์รวม เลือกรากที่วัตถุแยกจากกัน",
+        "en": "Use the vertical drop to find the incident speed. Conserve horizontal momentum and kinetic energy, then select the root for which the bodies separate."
       },
       "links": [
         {

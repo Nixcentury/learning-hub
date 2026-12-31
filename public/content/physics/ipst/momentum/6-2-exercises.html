@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/6-2-exercises.guide.json" data-sheet-revision="2026-12-23-1"
+<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/6-2-exercises.guide.json" data-sheet-revision="2026-12-31-1"
  data-print-blank-sizing="preset" data-print-subject-th="ฟิสิกส์" data-print-subject-en="Physics"
  data-print-chapter-th="โมเมนตัมและการชน" data-print-chapter-en="Momentum and Collisions"
  data-print-topic-th="แรงและการเปลี่ยนโมเมนตัม" data-print-topic-en="Force and Change in Momentum"
@@ -68,6 +68,9 @@ html[data-hub-print-snapshot] .practice .source {font-size:10pt;color:inherit}
 html[data-hub-print-snapshot] .practice .answer {color:inherit}
 html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-sheet-slot] {--sheet-print-height:var(--space)}
 @media(max-width:520px){.practice{padding:8px}.practice-problem,.practice-banner{padding:12px}}
+.practice .subquestion {margin-top:10px}
+.practice .subquestion > .part {margin:0;font-weight:550}
+html[data-hub-print-snapshot] .practice .subquestion {margin-top:3px}
 </style>
 </head><body>
 <main class="practice" data-content-lang="th" lang="th">
@@ -115,18 +118,27 @@ html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-
 </div></div>
 </article>
 <article class="practice-problem" data-problem="4" data-print-keep>
-<div class="practice-prompt"><p class="prompt"><strong>4.</strong> วัตถุมวล 4 กิโลกรัม เคลื่อนที่ด้วยอัตราเร็วคงตัว 5 เมตรต่อวินาที ในแนวระดับไปชนกำแพงแนวดิ่ง หลังจากชนแล้วกระดอนกลับในแนวเดิมด้วยอัตราเร็วคงเดิม แต่ทิศทางตรงข้าม</p><p class="part">ก. จงหาโมเมนตัมที่เปลี่ยนไป</p><p class="part">ข. ถ้าเวลาที่วัตถุชนกำแพง 0.5 วินาที แรงเฉลี่ยที่วัตถุนั้นกระทำต่อกำแพงเป็นเท่าใด</p></div>
-<div data-sheet-slot="change-4" style="--space:92mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4" data-sheet-label-en="Question 4">
+<div class="practice-prompt"><p class="prompt"><strong>4.</strong> วัตถุมวล 4 กิโลกรัม เคลื่อนที่ด้วยอัตราเร็วคงตัว 5 เมตรต่อวินาที ในแนวระดับไปชนกำแพงแนวดิ่ง หลังจากชนแล้วกระดอนกลับในแนวเดิมด้วยอัตราเร็วคงเดิม แต่ทิศทางตรงข้าม</p></div>
+<div class="subquestion" data-problem="4-a" data-print-keep>
+<p class="part">ก. จงหาโมเมนตัมที่เปลี่ยนไป</p>
+<div data-sheet-slot="change-4-a" style="--space:39mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4 ก." data-sheet-label-en="Question 4(a)">
 <div data-sheet-answer>
 <p>ก. กำหนดให้ทิศเข้าหากำแพงเป็นบวก ก่อนชน \(u_x=+5\,\mathrm{m/s}\) และหลังชน \(v_x=-5\,\mathrm{m/s}\)</p>
 <div class="mathline">\[\begin{aligned}\Delta p_x&=p_{fx}-p_{ix}\\&=m(v_x-u_x)\\&=(4\,\mathrm{kg})[(-5)-(+5)]\,\mathrm{m/s}\\&=-40\,\mathrm{kg\,m/s}\end{aligned}\]</div>
 <p class="answer"><strong>ตอบ</strong> โมเมนตัมของวัตถุเปลี่ยนไป \(40\,\mathrm{kg\,m/s}\) ในทิศออกจากกำแพง</p>
+</div></div>
+</div>
+<div class="subquestion" data-problem="4-b" data-print-keep>
+<p class="part">ข. ถ้าเวลาที่วัตถุชนกำแพง 0.5 วินาที แรงเฉลี่ยที่วัตถุนั้นกระทำต่อกำแพงเป็นเท่าใด</p>
+<div data-sheet-slot="change-4-b" style="--space:55mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4 ข." data-sheet-label-en="Question 4(b)">
+<div data-sheet-answer>
 <p>ข. ใช้การเปลี่ยนโมเมนตัมจากข้อ ก. หาแรงเฉลี่ยที่กำแพงกระทำต่อวัตถุก่อน</p>
 <div class="mathline">\[\begin{aligned}\bar F_{\mathrm{wall\to object},x}&=\tfrac{\Delta p_x}{\Delta t}\\&=\tfrac{-40\,\mathrm{kg\,m/s}}{0.5\,\mathrm{s}}\\&=-80\,\mathrm{N}\end{aligned}\]</div>
 <p>แรงนี้มีทิศออกจากกำแพง ใช้กฎการเคลื่อนที่ข้อที่สามของนิวตันเพื่อหาแรงที่วัตถุกระทำต่อกำแพง</p>
 <div class="mathline">\[\begin{aligned}\bar F_{\mathrm{object\to wall},x}&=-\bar F_{\mathrm{wall\to object},x}\\&=+80\,\mathrm{N}\end{aligned}\]</div>
 <p class="answer"><strong>ตอบ</strong> แรงเฉลี่ยที่วัตถุกระทำต่อกำแพงมีขนาด \(80\,\mathrm{N}\) ในทิศเข้าหากำแพง ตามทิศการเคลื่อนที่ก่อนชน</p>
 </div></div>
+</div>
 </article>
 </main>
 <main class="practice" data-content-lang="en" lang="en">
@@ -174,18 +186,27 @@ html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-
 </div></div>
 </article>
 <article class="practice-problem" data-problem="4" data-print-keep>
-<div class="practice-prompt"><p class="prompt"><strong>4.</strong> An object of mass 4 kg moves horizontally at a constant speed of 5 m/s and strikes a vertical wall. It rebounds along the same line at the same speed but in the opposite direction.</p><p class="part">(a) Determine the change in the momentum of the object.</p><p class="part">(b) If the object is in contact with the wall for 0.5 s, determine the average force exerted by the object on the wall.</p></div>
-<div data-sheet-slot="change-4" style="--space:92mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4" data-sheet-label-en="Question 4">
+<div class="practice-prompt"><p class="prompt"><strong>4.</strong> An object of mass 4 kg moves horizontally at a constant speed of 5 m/s and strikes a vertical wall. It rebounds along the same line at the same speed but in the opposite direction.</p></div>
+<div class="subquestion" data-problem="4-a" data-print-keep>
+<p class="part">(a) Determine the change in the momentum of the object.</p>
+<div data-sheet-slot="change-4-a" style="--space:39mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4 ก." data-sheet-label-en="Question 4(a)">
 <div data-sheet-answer>
 <p>(a) Take the direction towards the wall as positive. Before impact \(u_x=+5\,\mathrm{m/s}\). After impact \(v_x=-5\,\mathrm{m/s}\).</p>
 <div class="mathline">\[\begin{aligned}\Delta p_x&=p_{fx}-p_{ix}\\&=m(v_x-u_x)\\&=(4\,\mathrm{kg})[(-5)-(+5)]\,\mathrm{m/s}\\&=-40\,\mathrm{kg\,m/s}\end{aligned}\]</div>
 <p class="answer"><strong>Answer</strong> The change in the object’s momentum is \(40\,\mathrm{kg\,m/s}\) away from the wall.</p>
+</div></div>
+</div>
+<div class="subquestion" data-problem="4-b" data-print-keep>
+<p class="part">(b) If the object is in contact with the wall for 0.5 s, determine the average force exerted by the object on the wall.</p>
+<div data-sheet-slot="change-4-b" style="--space:55mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4 ข." data-sheet-label-en="Question 4(b)">
+<div data-sheet-answer>
 <p>(b) Use part (a) to find the average force on the object.</p>
 <div class="mathline">\[\begin{aligned}\bar F_{\mathrm{wall\to object},x}&=\tfrac{\Delta p_x}{\Delta t}\\&=\tfrac{-40\,\mathrm{kg\,m/s}}{0.5\,\mathrm{s}}\\&=-80\,\mathrm{N}\end{aligned}\]</div>
 <p>By Newton’s third law, the force on the wall acts in the opposite direction.</p>
 <div class="mathline">\[\begin{aligned}\bar F_{\mathrm{object\to wall},x}&=-\bar F_{\mathrm{wall\to object},x}\\&=+80\,\mathrm{N}\end{aligned}\]</div>
 <p class="answer"><strong>Answer</strong> The force on the wall is \(80\,\mathrm{N}\) in the object’s initial direction of motion.</p>
 </div></div>
+</div>
 </article>
 </main>
 </body></html>

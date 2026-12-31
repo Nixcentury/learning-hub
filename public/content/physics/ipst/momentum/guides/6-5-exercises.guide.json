@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "contentId": "physics-ipst-6-5-exercises",
-    "revision": "2026-12-27-1",
-    "sha256": "7cb8f07a45ee25ab87209c5fc433cc6d5c0afd4c688fa2a6f79dbbe660da8349"
+    "revision": "2026-12-31-1",
+    "sha256": "d890a0467e75e63cb1e5e81632698f654ca11a5f6f71120939bb33a520d131f2"
   },
   "title": {
     "th": "แบบฝึกหัด 6.5 · การชนและการดีดตัวแยกจากกัน",
@@ -44,21 +44,111 @@
         {
           "target": {
             "kind": "slot",
-            "key": "collision-1"
+            "key": "collision-1-a"
           },
           "label": {
-            "th": "ข้อ 1",
-            "en": "Question 1"
+            "th": "ข้อ 1 ก.",
+            "en": "Question 1(a)"
           }
         },
         {
           "target": {
             "kind": "slot",
-            "key": "collision-2"
+            "key": "collision-1-b"
           },
           "label": {
-            "th": "ข้อ 2",
-            "en": "Question 2"
+            "th": "ข้อ 1 ข.",
+            "en": "Question 1(b)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-1-c"
+          },
+          "label": {
+            "th": "ข้อ 1 ค.",
+            "en": "Question 1(c)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-1-d"
+          },
+          "label": {
+            "th": "ข้อ 1 ง.",
+            "en": "Question 1(d)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-1-e"
+          },
+          "label": {
+            "th": "ข้อ 1 จ.",
+            "en": "Question 1(e)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-1-f"
+          },
+          "label": {
+            "th": "ข้อ 1 ฉ.",
+            "en": "Question 1(f)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-2-a"
+          },
+          "label": {
+            "th": "ข้อ 2 ก.",
+            "en": "Question 2(a)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-2-b"
+          },
+          "label": {
+            "th": "ข้อ 2 ข.",
+            "en": "Question 2(b)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-2-c"
+          },
+          "label": {
+            "th": "ข้อ 2 ค.",
+            "en": "Question 2(c)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-2-d"
+          },
+          "label": {
+            "th": "ข้อ 2 ง.",
+            "en": "Question 2(d)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-2-e"
+          },
+          "label": {
+            "th": "ข้อ 2 จ.",
+            "en": "Question 2(e)"
           }
         }
       ],
@@ -99,11 +189,31 @@
         {
           "target": {
             "kind": "slot",
-            "key": "collision-3"
+            "key": "collision-3-a"
           },
           "label": {
-            "th": "ข้อ 3",
-            "en": "Question 3"
+            "th": "ข้อ 3 ก.",
+            "en": "Question 3(a)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-3-b"
+          },
+          "label": {
+            "th": "ข้อ 3 ข.",
+            "en": "Question 3(b)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "collision-3-c"
+          },
+          "label": {
+            "th": "ข้อ 3 ค.",
+            "en": "Question 3(c)"
           }
         },
         {

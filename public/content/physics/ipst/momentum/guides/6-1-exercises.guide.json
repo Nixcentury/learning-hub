@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "contentId": "physics-ipst-6-1-exercises",
-    "revision": "2026-12-23-1",
-    "sha256": "266771131e9e92d79883d9ea8111007350542e08b240f8648233b9b0f8b6355e"
+    "revision": "2026-12-31-1",
+    "sha256": "39c90225584145765b5991d20fb838df5e10a29b21a46089974c3db1d661c725"
   },
   "title": {
     "th": "แบบฝึกหัด 6.1 · โมเมนตัม",
@@ -95,11 +95,31 @@
         {
           "target": {
             "kind": "slot",
-            "key": "momentum-3"
+            "key": "momentum-3-a"
           },
           "label": {
-            "th": "ข้อ 3",
-            "en": "Question 3"
+            "th": "ข้อ 3 ก.",
+            "en": "Question 3(a)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-3-b"
+          },
+          "label": {
+            "th": "ข้อ 3 ข.",
+            "en": "Question 3(b)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "momentum-3-c"
+          },
+          "label": {
+            "th": "ข้อ 3 ค.",
+            "en": "Question 3(c)"
           }
         },
         {

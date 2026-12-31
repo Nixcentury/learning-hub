@@ -217,6 +217,7 @@ function workspaceHarness() {
     window: { addEventListener: (type, fn) => { listeners[type] = fn; }, setInterval() {} },
     requestAnimationFrame: (fn) => fn(),
   });
+  vm.runInContext(readModule("../public/shared/language-mode.js"), context);
   vm.runInContext(readModule("../js/content-context.js"), context);
   vm.runInContext(readModule("../public/shared/pdf-content-model.js"), context);
   vm.runInContext(readModule("../js/content-tool.js"), context);

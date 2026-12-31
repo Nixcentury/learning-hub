@@ -253,22 +253,32 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
     rememberFilters();
   }
   function status(th, en, error = false) { localize(notice, th, en); notice.classList.toggle('is-error', error); }
-  function card({ title, detail, icon = '▤', action, disabled = false }) {
+  function card({ title, caption, detail, icon = '▤', action, disabled = false }) {
     const node = document.createElement('button'); node.type = 'button'; node.className = 'activity-card bank-card'; node.disabled = disabled;
     node.innerHTML = '<span class="activity-icon" aria-hidden="true"></span><span class="activity-copy"><strong></strong><span></span></span><b aria-hidden="true">→</b>';
     node.querySelector('.activity-icon').textContent = icon;
     localize(node.querySelector('strong'), ...title); localize(node.querySelector('.activity-copy > span'), ...detail);
+    if (caption) {
+      const label = document.createElement('span');
+      localize(label, ...caption);
+      node.querySelector('.activity-copy').prepend(label);
+    }
     node.onclick = action; cards.append(node);
   }
   function renderAuthoredTools(scopeId, open, query = '') {
     const tools = authoredBankTools(toolsCatalog, subject.id, scopeId).filter(tool => !query ||
       [tool.titleTh, tool.titleEn, tool.descriptionTh, tool.descriptionEn, tool.key, tool.contentId]
-        .join(' ').toLocaleLowerCase().includes(query));
+        .join(' ').replaceAll('\n', ' ').toLocaleLowerCase().includes(query));
     for (const tool of tools) {
       const preparing = tool.status !== 'ready';
       const pendingLabel = tool.toolKind === 'pdf'
         ? ['กำลังเตรียมเอกสาร', 'Document in preparation'] : ['กำลังเตรียมเนื้อหา', 'Content in preparation'];
-      card({ title: [tool.titleTh || tool.key, tool.titleEn || tool.titleTh || tool.key],
+      // A line break in both authored labels puts the exercise number above the topic.
+      const labels = [tool.titleTh || tool.key, tool.titleEn || tool.titleTh || tool.key];
+      const lines = labels.map(label => label.split('\n'));
+      const stacked = lines.every(parts => parts.length === 2 && parts.every(Boolean));
+      card({ title: stacked ? lines.map(parts => parts[1]) : labels,
+        caption: stacked ? lines.map(parts => parts[0]) : null,
         detail: preparing ? pendingLabel :
           [tool.descriptionTh || 'เปิดเครื่องมือ', tool.descriptionEn || tool.descriptionTh || 'Open tool'],
         icon: tool.toolKind === 'video' ? '▶' : tool.toolKind === 'quiz' ? '✓' : tool.toolKind === 'simulation' ? '◉' : '▤',

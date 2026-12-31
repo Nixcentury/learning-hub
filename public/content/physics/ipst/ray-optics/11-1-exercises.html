@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/11-1-exercises.guide.json" data-sheet-revision="2027-01-01-1"
+ data-print-blank-sizing="preset" data-print-subject-th="ฟิสิกส์" data-print-subject-en="Physics"
+ data-print-chapter-th="แสงเชิงรังสี" data-print-chapter-en="Ray Optics"
+ data-print-topic-th="การสะท้อนและการหักเหของแสง" data-print-topic-en="Reflection and Refraction of Light"
+ data-print-work-th="แบบฝึกหัด 11.1" data-print-work-en="11.1 Exercises">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบฝึกหัด 11.1 · การสะท้อนและการหักเหของแสง / 11.1 Exercises · Reflection and Refraction of Light</title>
+<link rel="stylesheet" href="../../../../shared/learning-sheet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f5f4; color: #26363a; font: 16px/1.62 "Noto Sans Thai", "Noto Sans", Tahoma, sans-serif; }
+  .practice { width: min(100%, 800px); margin: 0 auto; padding: 20px 22px 36px; }
+  .practice-banner { border-top: 5px solid #17665f; background: #fff; padding: 16px 21px 18px; }
+  .practice h1, .practice h2, .practice h3 { margin: 0; line-height: 1.35; color: #154b48; }
+  .practice h1 { font-size: clamp(21px, 5vw, 31px); }
+  .practice h2 { margin: 25px 0 10px; font-size: 21px; }
+  .practice h3 { margin-bottom: 6px; font-size: 17px; }
+  .practice p { margin: 5px 0; overflow-wrap: anywhere; }
+  .practice .student-fields { font-size: 13px; display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .student-fields span { flex: 1; }
+  .student-fields span + span { flex: 0 1 33%; }
+  .student-fields b { display: inline-block; min-width: 60%; margin-inline-start: 5px; border-bottom: 1px solid #829995; }
+  .practice-note { color: #405854; font-size: 0.94em; }
+  .practice-problem { background: #fff; padding: 15px 18px 18px; margin-block: 10px 13px; border: 1px solid #d3dfdd; border-radius: 9px; min-width: 0; }
+  .practice-prompt > ol { margin: 5px 0 5px; padding-inline-start: 24px; }
+  .practice-prompt > ol > li { padding-inline-start: 2px; margin: 2px 0; }
+  .practice .mathline { margin: 5px 0; min-width: 0; }
+  .mathline mjx-container[display="true"] { text-align: left !important; margin: .25em 0 !important; }
+  .practice [data-hub-math] mjx-container > svg { max-width: 100% !important; height: auto !important; }
+  .practice [data-sheet-slot] { --sheet-width: 100%; --sheet-print-height: 19mm; margin-top: 7px; }
+  .practice [data-sheet-answer] { padding: 2px 2px 4px; min-width: 0; }
+  .practice .method { color: #154b48; font-weight: 650; }
+  @media (max-width: 550px) {
+    .practice { padding: 9px 8px 20px; }
+    .practice-banner, .practice-problem { padding: 11px 10px; }
+    .practice { font-size: 15px; }
+      }
+  html[data-hub-print-snapshot] body { background: #fff; }
+  html[data-hub-print-snapshot] .practice { width: auto; padding: 0; font-size: 10pt; line-height: 1.42; }
+  html[data-hub-print-snapshot] .practice-banner { padding: 0 0 5px; border: 0; }
+  html[data-hub-print-snapshot] .practice h1,
+  html[data-hub-print-snapshot] .practice h2,
+  html[data-hub-print-snapshot] .practice h3 { font-size: 11pt; }
+  html[data-hub-print-snapshot] .practice h2 { margin: 9px 0 4px; }
+  html[data-hub-print-snapshot] .practice .student-fields { font-size: 8pt; }
+  html[data-hub-print-snapshot] .practice-problem { border: 0; border-top: 1px solid #cbd0cc; border-radius: 0; padding: 6px 0 1px; margin: 3px 0; }
+  html[data-hub-print-snapshot] .practice :is(th, td, .student-fields b) { border-color: #cbd0cc; }
+  .practice-prompt > ol { list-style: none; padding-inline-start: 0; }
+  .part-label { color: #154b48; font-weight: 650; margin-inline-end: 3px; }
+.practice .step {break-inside:avoid}
+.practice .step b {margin-right:6px}
+.practice .source {color:#465754;font-size:.9em}
+.practice .prompt {margin:0;padding-left:1.6em;text-indent:-1.6em}
+.practice .prompt [data-hub-math] {text-indent:0}
+.practice .part {margin:1px 0 0 2em}
+.practice .answer {color:#154b48}
+.practice .mathline {break-inside:avoid}
+html[data-hub-print-snapshot] .practice [data-hub-math="display"] {padding:1px 0;margin:0}
+html[data-hub-print-snapshot] .practice .mathline {margin:2px 0}
+html[data-hub-print-snapshot] .practice p {margin-block:2px}
+html[data-hub-print-snapshot] .practice [data-sheet-slot] {--sheet-print-height:0mm;margin-block:3px}
+html[data-hub-print-snapshot] .practice [data-sheet-answer] {padding:0}
+html[data-hub-print-snapshot] .practice .practice-problem {padding-top:4px}
+html[data-hub-print-snapshot] .practice .source {font-size:10pt;color:inherit}
+html[data-hub-print-snapshot] .practice .answer {color:inherit}
+html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-sheet-slot] {--sheet-print-height:var(--space)}
+@media(max-width:520px){.practice{padding:8px}.practice-problem,.practice-banner{padding:12px}}
+figure {max-width:100%;margin:5px auto;text-align:center;break-inside:avoid}
+figure svg {display:block;max-width:100%;height:auto;margin:auto}
+figcaption {font-size:.9em}
+html[data-hub-print-snapshot] figure svg {width:51mm}
+.practice .part {margin:4px 0}
+</style>
+</head><body>
+<main class="practice" data-content-lang="th" lang="th">
+<header class="practice-banner" data-print-keep>
+<h1>แบบฝึกหัด 11.1 · การสะท้อนและการหักเหของแสง</h1>
+<p class="student-fields"><span>ชื่อ<b>&nbsp;</b></span><span>ห้อง<b>&nbsp;</b></span></p>
+<p class="source">ที่มา สสวท. คู่มือครูฟิสิกส์ เล่ม 3 หน้า 193–196</p>
+</header>
+<article class="practice-problem" data-problem="1" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> รังสีของแสง CB ตกกระทบกระจกเงาราบทำมุม 10 องศา กับเส้น AB ซึ่งอยู่ในแนวตั้งฉากกับกระจก ดังรูป</p><figure><svg viewBox="0 0 320 204" width="295" role="img" aria-label="รังสี CB มุ่งเข้าหากระจกที่ B ทางซ้ายของแนวฉาก AB" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(0 160 162)"><path d="M50 166H270" stroke="#9bdce7" stroke-width="7"/><path d="M50 162H270" stroke="#16313c" stroke-width="2"/></g><path d="M160 162V21" stroke="#243137" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M135.52,23.14 L160.00,162.00" fill="none" stroke="#c32f23" stroke-width="1.8"/><path transform="rotate(-10 160 162) translate(160 162) rotate(180)" d="M0 0 L-4 12 L0 10 L4 12Z" fill="#c32f23"/><text x="132" y="17" text-anchor="middle" fill="#142c39" font-size="16">C</text><text x="160" y="16" text-anchor="middle" fill="#142c39" font-size="16">A</text><text x="160" y="189" text-anchor="middle" fill="#142c39" font-size="16">B</text><path d="M140.55,51.70 A112 112 0 0 1 160 50" fill="none" stroke="#132d39"/><text x="151" y="65" text-anchor="middle" fill="#142c39" font-size="11">10°</text></svg><figcaption>รูปประกอบแบบฝึกหัด 11.1 ข้อ 1</figcaption></figure><p>เมื่อบิดกระจกเงาราบทำมุม 10 องศา กับแนวเดิมของกระจกเงาราบ รังสีสะท้อนจะทำมุมเท่าใดกับเส้น AB ถ้า</p></div>
+<div class="subquestion" data-problem="1-a" data-print-keep><p class="part"><strong>ก. บิดกระจกเงาราบในทิศทางทวนเข็มนาฬิการอบจุด B</strong></p>
+<div data-sheet-slot="exercise-1-a" style="--space:36mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 · ก. บิดกระจกเงาราบในทิศทางทวนเข็มนาฬิการอบจุด B" data-sheet-label-en="Problem 1 · a. The mirror is rotated anticlockwise about B.">
+<div data-sheet-answer>
+<figure><svg viewBox="0 0 320 204" width="295" role="img" aria-label="รังสีสะท้อนย้อนทางเดิมจาก B ไป C" xmlns="http://www.w3.org/2000/svg"><path d="M50 162H270" stroke="#809198" stroke-width="1.5"/><g transform="rotate(-10 160 162)"><path d="M50 166H270" stroke="#9bdce7" stroke-width="7"/><path d="M50 162H270" stroke="#16313c" stroke-width="2"/></g><path d="M160 162V21" stroke="#243137" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M135.52,23.14 L160.00,162.00" fill="none" stroke="#c32f23" stroke-width="1.8"/><path transform="rotate(-10 160 162) translate(160 162) rotate(180)" d="M0 0 L-4 12 L0 10 L4 12Z" fill="#c32f23"/><text x="132" y="17" text-anchor="middle" fill="#142c39" font-size="16">C</text><text x="160" y="16" text-anchor="middle" fill="#142c39" font-size="16">A</text><text x="160" y="189" text-anchor="middle" fill="#142c39" font-size="16">B</text><path d="M140.55,51.70 A112 112 0 0 1 160 50" fill="none" stroke="#132d39"/><text x="151" y="65" text-anchor="middle" fill="#142c39" font-size="11">10°</text><path d="M160.00,162.00 L135.52,23.14" fill="none" stroke="#c32f23" stroke-width="1.8"/><path transform="rotate(-10 160 162) translate(160 21) rotate(0)" d="M0 0 L-4 12 L0 10 L4 12Z" fill="#c32f23"/><text x="75" y="74" text-anchor="middle" fill="#142c39" font-size="12">รังสีตกกระทบ</text><text x="87" y="104" text-anchor="middle" fill="#142c39" font-size="12">รังสีสะท้อน</text><g transform="translate(160 162) scale(-1 1)"><path d="M95 0 A95 95 0 0 1 93.56 16.5" fill="none" stroke="#132d39"/><path d="M93.56 16.5 l-2 -7 6 1Z" fill="#132d39"/></g><text x="39" y="177" text-anchor="middle" fill="#142c39" font-size="13">10°</text></svg><figcaption>รูปประกอบเฉลยแบบฝึกหัด ข้อ 11.1 ก.</figcaption></figure><p>เส้น AB เป็นแนวฉากเดิม รังสี CB ทำมุม \(10^\circ\) กับ AB ทางซ้าย เมื่อกระจกหมุนทวนเข็มนาฬิกา แนวฉากหมุนไปทางซ้ายด้วยมุม \(10^\circ\) เท่ากัน จึงทับแนว CB</p>
+<p>มุมตกกระทบใหม่ \(i=10^\circ-10^\circ=0^\circ\) ตามกฎการสะท้อน \(r=i=0^\circ\) รังสีสะท้อนจึงย้อนจาก B ไป C ตามแนวฉากใหม่</p>
+<p class="answer"><strong>ตอบ</strong> รังสีสะท้อนทำมุม \(10^\circ\) กับเส้น AB ทางด้าน C</p>
+</div></div>
+</div>
+<div class="subquestion" data-problem="1-b" data-print-keep><p class="part"><strong>ข. บิดกระจกเงาราบในทิศทางตามเข็มนาฬิการอบจุด B</strong></p>
+<div data-sheet-slot="exercise-1-b" style="--space:36mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 · ข. บิดกระจกเงาราบในทิศทางตามเข็มนาฬิการอบจุด B" data-sheet-label-en="Problem 1 · b. The mirror is rotated clockwise about B.">
+<div data-sheet-answer>
+<figure><svg viewBox="0 0 320 204" width="295" role="img" aria-label="แนวฉากใหม่เอียงขวา รังสีสะท้อนอยู่ขวาของแนวฉากใหม่" xmlns="http://www.w3.org/2000/svg"><path d="M50 162H270" stroke="#809198" stroke-width="1.5"/><g transform="rotate(10 160 162)"><path d="M50 166H270" stroke="#9bdce7" stroke-width="7"/><path d="M50 162H270" stroke="#16313c" stroke-width="2"/></g><path d="M160 162V21" stroke="#243137" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M135.52,23.14 L160.00,162.00" fill="none" stroke="#c32f23" stroke-width="1.8"/><path transform="rotate(-10 160 162) translate(160 162) rotate(180)" d="M0 0 L-4 12 L0 10 L4 12Z" fill="#c32f23"/><text x="132" y="17" text-anchor="middle" fill="#142c39" font-size="16">C</text><text x="160" y="16" text-anchor="middle" fill="#142c39" font-size="16">A</text><text x="160" y="189" text-anchor="middle" fill="#142c39" font-size="16">B</text><path d="M140.55,51.70 A112 112 0 0 1 160 50" fill="none" stroke="#132d39"/><text x="151" y="65" text-anchor="middle" fill="#142c39" font-size="11">10°</text><path d="M160.00,162.00 L230.50,39.89" fill="none" stroke="#c32f23" stroke-width="1.8"/><path transform="rotate(30 160 162) translate(160 21) rotate(0)" d="M0 0 L-4 12 L0 10 L4 12Z" fill="#c32f23"/><text x="75" y="74" text-anchor="middle" fill="#142c39" font-size="12">รังสีตกกระทบ</text><text x="264" y="82" text-anchor="middle" fill="#142c39" font-size="12">รังสีสะท้อน</text><path d="M160 162 L185.18,19.20" stroke="#243137" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M160 50 A112 112 0 0 1 179.45,51.70" fill="none" stroke="#132d39"/><text x="169" y="65" text-anchor="middle" fill="#142c39" font-size="11">10°</text><text x="221" y="14" text-anchor="middle" fill="#142c39" font-size="12">เส้นแนวฉากใหม่</text><g transform="translate(160 162) scale(1 1)"><path d="M95 0 A95 95 0 0 1 93.56 16.5" fill="none" stroke="#132d39"/><path d="M93.56 16.5 l-2 -7 6 1Z" fill="#132d39"/></g><text x="281" y="177" text-anchor="middle" fill="#142c39" font-size="13">10°</text></svg><figcaption>รูปประกอบเฉลยแบบฝึกหัด ข้อ 11.1 ข.</figcaption></figure><p>เมื่อหมุนกระจกตามเข็มนาฬิกาจากตำแหน่งเดิม แนวฉากใหม่เอียงไปทางขวาของ AB เป็นมุม \(10^\circ\) แนว BC อยู่ทางซ้ายของ AB เป็นมุม \(10^\circ\) จึงได้มุมตกกระทบใหม่ \(i=10^\circ+10^\circ=20^\circ\)</p>
+<p>จากกฎการสะท้อน \(r=i\) รังสีสะท้อนจึงอยู่ทางขวาของแนวฉากใหม่อีก \(20^\circ\) มุมที่วัดจาก AB จึงเป็น \(10^\circ+r=10^\circ+20^\circ\)</p>
+<p class="answer"><strong>ตอบ</strong> รังสีสะท้อนทำมุม \(30^\circ\) กับเส้น AB ทางด้านตรงข้ามกับ C</p>
+</div></div>
+</div>
+</article>
+<article class="practice-problem" data-problem="2" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> แสงความยาวคลื่น 589 นาโนเมตร เดินทางจากสุญญากาศเข้าสู่ซิลิกาโดยมีอัตราเร็วของแสงในซิลิกาเป็น \(2.06\times10^8\) เมตรต่อวินาที ดรรชนีหักเหของซิลิกาเป็นเท่าใด กำหนดอัตราเร็วของแสงในสุญญากาศเท่ากับ \(3.00\times10^8\) เมตรต่อวินาที</p></div>
+<div data-sheet-slot="exercise-2" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Problem 2">
+<div data-sheet-answer>
+<p>ที่ความยาวคลื่นในสุญญากาศ 589 นาโนเมตร ทราบอัตราเร็วในสุญญากาศ \(c\) และในซิลิกา \(v\) ต้องการหาดรรชนีหักเห \(n\) ของซิลิกาสำหรับแสงนี้</p>
+<p>จากนิยาม ดรรชนีหักเหเป็นอัตราส่วนของอัตราเร็วทั้งสอง จึงได้ \(n=\dfrac{c}{v}=\dfrac{3.00\times10^8\,\mathrm{m/s}}{2.06\times10^8\,\mathrm{m/s}}=\dfrac{3.00}{2.06}\) ตัดหน่วยและตัวประกอบ \(10^8\) ที่เหมือนกันได้</p>
+<p class="answer"><strong>ตอบ</strong> ดรรชนีหักเหของซิลิกา \(n\approx1.46\) ไม่มีหน่วย</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="3" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> แสงเดินทางออกจากแก้วคราวน์สู่อากาศทำมุมตกกระทบ 30 องศา ที่ผิวรอยต่อระหว่างแก้วคราวน์กับอากาศ แสงจะมีมุมหักเหเป็นเท่าใด กำหนดดรรชนีหักเหของอากาศและแก้วคราวน์เท่ากับ 1.00 และ 1.52 ตามลำดับ</p></div>
+<div data-sheet-slot="exercise-3" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3" data-sheet-label-en="Problem 3">
+<div data-sheet-answer>
+<p>แสงตกกระทบในแก้วคราวน์ จึงให้ \(n_1=1.52\) มุมตกกระทบ \(\theta_1=30^\circ\) แสงหักเหในอากาศที่มี \(n_2=1.00\) ต้องการหามุมหักเห \(\theta_2\) วัดจากเส้นแนวฉาก</p>
+<p>ใช้กฎของสเนลล์ที่รอยต่อ \(n_1\sin\theta_1=n_2\sin\theta_2\) หารทั้งสองข้างด้วย \(n_2\) ได้ \(\sin\theta_2=\dfrac{n_1}{n_2}\sin\theta_1\)</p>
+<p>แทนค่าได้ \(\sin\theta_2=\dfrac{1.52}{1.00}\sin30^\circ=0.760\) จึงได้ \(\theta_2=\sin^{-1}(0.760)\)</p>
+<p class="answer"><strong>ตอบ</strong> มุมหักเหประมาณ \(49.5^\circ\) แสงเบนออกจากเส้นแนวฉากเพราะเข้าสู่ตัวกลางที่มีดรรชนีหักเหน้อยลง</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="4" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>4.</strong> จงหามุมวิกฤตของเพชรเมื่อแสงผ่านจากเพชรไปยังน้ำ กำหนดดรรชนีหักเหของเพชรและน้ำเท่ากับ 2.42 และ 1.33 ตามลำดับ</p></div>
+<div data-sheet-slot="exercise-4" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4" data-sheet-label-en="Problem 4">
+<div data-sheet-answer>
+<p>แสงเดินทางจากเพชร \(n_1=2.42\) ไปยังน้ำ \(n_2=1.33\) เนื่องจาก \(n_1&gt;n_2\) จึงมีมุมวิกฤต \(\theta_c\) ในเพชร ที่มุมนี้รังสีหักเหเลียบผิวรอยต่อ ทำให้มุมหักเหที่วัดจากเส้นแนวฉากเป็น \(90^\circ\)</p>
+<p>จากกฎของสเนลล์ \(n_1\sin\theta_c=n_2\sin90^\circ\) หารทั้งสองข้างด้วย \(n_1\) แล้วใช้ \(\sin90^\circ=1\) จึงได้ \(\sin\theta_c=\dfrac{n_2}{n_1}\)</p>
+<p>แทนค่า \(\sin\theta_c=\dfrac{1.33}{2.42}\approx0.5496\) จึงได้ \(\theta_c=\sin^{-1}\!\left(\dfrac{1.33}{2.42}\right)\)</p>
+<p class="answer"><strong>ตอบ</strong> มุมวิกฤตในเพชรมีค่าประมาณ \(33.34^\circ\) วัดจากเส้นแนวฉาก</p>
+</div></div>
+</article>
+</main>
+<main class="practice" data-content-lang="en" lang="en">
+<header class="practice-banner" data-print-keep>
+<h1>11.1 Exercises · Reflection and Refraction of Light</h1>
+<p class="student-fields"><span>Name<b>&nbsp;</b></span><span>Class<b>&nbsp;</b></span></p>
+<p class="source">Source · IPST Physics Teacher’s Guide, Book 3, pp. 193–196</p>
+</header>
+<article class="practice-problem" data-problem="1" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> A light ray CB strikes a plane mirror at an angle of 10 degrees to the line AB, which is perpendicular to the mirror, as shown.</p><figure><svg viewBox="0 0 320 204" width="295" role="img" aria-label="Ray CB approaches the mirror at B from the left of the normal AB." xmlns="http://www.w3.org/2000/svg"><g transform="rotate(0 160 162)"><path d="M50 166H270" stroke="#9bdce7" stroke-width="7"/><path d="M50 162H270" stroke="#16313c" stroke-width="2"/></g><path d="M160 162V21" stroke="#243137" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M135.52,23.14 L160.00,162.00" fill="none" stroke="#c32f23" stroke-width="1.8"/><path transform="rotate(-10 160 162) translate(160 162) rotate(180)" d="M0 0 L-4 12 L0 10 L4 12Z" fill="#c32f23"/><text x="132" y="17" text-anchor="middle" fill="#142c39" font-size="16">C</text><text x="160" y="16" text-anchor="middle" fill="#142c39" font-size="16">A</text><text x="160" y="189" text-anchor="middle" fill="#142c39" font-size="16">B</text><path d="M140.55,51.70 A112 112 0 0 1 160 50" fill="none" stroke="#132d39"/><text x="151" y="65" text-anchor="middle" fill="#142c39" font-size="11">10°</text></svg><figcaption>Figure for Exercise 11.1, Question 1</figcaption></figure><p>The plane mirror is rotated through 10 degrees from its original position. What angle does the reflected ray make with line AB in each of the following cases?</p></div>
+<div class="subquestion" data-problem="1-a" data-print-keep><p class="part"><strong>a. The mirror is rotated anticlockwise about B.</strong></p>
+<div data-sheet-slot="exercise-1-a" style="--space:36mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 · ก. บิดกระจกเงาราบในทิศทางทวนเข็มนาฬิการอบจุด B" data-sheet-label-en="Problem 1 · a. The mirror is rotated anticlockwise about B.">
+<div data-sheet-answer>
+<figure><svg viewBox="0 0 320 204" width="295" role="img" aria-label="The ray returns from B to C." xmlns="http://www.w3.org/2000/svg"><path d="M50 162H270" stroke="#809198" stroke-width="1.5"/><g transform="rotate(-10 160 162)"><path d="M50 166H270" stroke="#9bdce7" stroke-width="7"/><path d="M50 162H270" stroke="#16313c" stroke-width="2"/></g><path d="M160 162V21" stroke="#243137" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M135.52,23.14 L160.00,162.00" fill="none" stroke="#c32f23" stroke-width="1.8"/><path transform="rotate(-10 160 162) translate(160 162) rotate(180)" d="M0 0 L-4 12 L0 10 L4 12Z" fill="#c32f23"/><text x="132" y="17" text-anchor="middle" fill="#142c39" font-size="16">C</text><text x="160" y="16" text-anchor="middle" fill="#142c39" font-size="16">A</text><text x="160" y="189" text-anchor="middle" fill="#142c39" font-size="16">B</text><path d="M140.55,51.70 A112 112 0 0 1 160 50" fill="none" stroke="#132d39"/><text x="151" y="65" text-anchor="middle" fill="#142c39" font-size="11">10°</text><path d="M160.00,162.00 L135.52,23.14" fill="none" stroke="#c32f23" stroke-width="1.8"/><path transform="rotate(-10 160 162) translate(160 21) rotate(0)" d="M0 0 L-4 12 L0 10 L4 12Z" fill="#c32f23"/><text x="75" y="74" text-anchor="middle" fill="#142c39" font-size="12">Incident ray</text><text x="87" y="104" text-anchor="middle" fill="#142c39" font-size="12">Reflected ray</text><g transform="translate(160 162) scale(-1 1)"><path d="M95 0 A95 95 0 0 1 93.56 16.5" fill="none" stroke="#132d39"/><path d="M93.56 16.5 l-2 -7 6 1Z" fill="#132d39"/></g><text x="39" y="177" text-anchor="middle" fill="#142c39" font-size="13">10°</text></svg><figcaption>Solution to Exercise 11.1, Question 1(a)</figcaption></figure><p>AB is the original normal. The line from B to C lies \(10^\circ\) to the left of AB. The anticlockwise rotation turns the normal through the same \(10^\circ\) towards C, bringing it onto CB.</p>
+<p>The new angle of incidence is \(i=10^\circ-10^\circ=0^\circ\). By the law of reflection, \(r=i=0^\circ\). The reflected ray retraces the path from B to C along the new normal.</p>
+<p class="answer"><strong>Answer</strong> The reflected ray makes an angle of \(10^\circ\) with AB on the side containing C.</p>
+</div></div>
+</div>
+<div class="subquestion" data-problem="1-b" data-print-keep><p class="part"><strong>b. The mirror is rotated clockwise about B.</strong></p>
+<div data-sheet-slot="exercise-1-b" style="--space:36mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 · ข. บิดกระจกเงาราบในทิศทางตามเข็มนาฬิการอบจุด B" data-sheet-label-en="Problem 1 · b. The mirror is rotated clockwise about B.">
+<div data-sheet-answer>
+<figure><svg viewBox="0 0 320 204" width="295" role="img" aria-label="The reflected ray lies to the right of the new normal." xmlns="http://www.w3.org/2000/svg"><path d="M50 162H270" stroke="#809198" stroke-width="1.5"/><g transform="rotate(10 160 162)"><path d="M50 166H270" stroke="#9bdce7" stroke-width="7"/><path d="M50 162H270" stroke="#16313c" stroke-width="2"/></g><path d="M160 162V21" stroke="#243137" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M135.52,23.14 L160.00,162.00" fill="none" stroke="#c32f23" stroke-width="1.8"/><path transform="rotate(-10 160 162) translate(160 162) rotate(180)" d="M0 0 L-4 12 L0 10 L4 12Z" fill="#c32f23"/><text x="132" y="17" text-anchor="middle" fill="#142c39" font-size="16">C</text><text x="160" y="16" text-anchor="middle" fill="#142c39" font-size="16">A</text><text x="160" y="189" text-anchor="middle" fill="#142c39" font-size="16">B</text><path d="M140.55,51.70 A112 112 0 0 1 160 50" fill="none" stroke="#132d39"/><text x="151" y="65" text-anchor="middle" fill="#142c39" font-size="11">10°</text><path d="M160.00,162.00 L230.50,39.89" fill="none" stroke="#c32f23" stroke-width="1.8"/><path transform="rotate(30 160 162) translate(160 21) rotate(0)" d="M0 0 L-4 12 L0 10 L4 12Z" fill="#c32f23"/><text x="75" y="74" text-anchor="middle" fill="#142c39" font-size="12">Incident ray</text><text x="264" y="82" text-anchor="middle" fill="#142c39" font-size="12">Reflected ray</text><path d="M160 162 L185.18,19.20" stroke="#243137" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M160 50 A112 112 0 0 1 179.45,51.70" fill="none" stroke="#132d39"/><text x="169" y="65" text-anchor="middle" fill="#142c39" font-size="11">10°</text><text x="221" y="14" text-anchor="middle" fill="#142c39" font-size="12">New normal</text><g transform="translate(160 162) scale(1 1)"><path d="M95 0 A95 95 0 0 1 93.56 16.5" fill="none" stroke="#132d39"/><path d="M93.56 16.5 l-2 -7 6 1Z" fill="#132d39"/></g><text x="281" y="177" text-anchor="middle" fill="#142c39" font-size="13">10°</text></svg><figcaption>Solution to Exercise 11.1, Question 1(b)</figcaption></figure><p>A clockwise rotation from the original position turns the normal \(10^\circ\) to the right of AB. BC is \(10^\circ\) to the left of AB. The new angle of incidence is therefore \(i=10^\circ+10^\circ=20^\circ\).</p>
+<p>The law of reflection gives \(r=i\), so the reflected ray lies a further \(20^\circ\) to the right of the new normal. Its angle to AB is \(10^\circ+r=10^\circ+20^\circ\).</p>
+<p class="answer"><strong>Answer</strong> The reflected ray makes an angle of \(30^\circ\) with AB on the side opposite C.</p>
+</div></div>
+</div>
+</article>
+<article class="practice-problem" data-problem="2" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> Light of wavelength 589 nm travels from vacuum into silica, where its speed is \(2.06\times10^8\) m/s. What is the refractive index of silica? Take the speed of light in vacuum to be \(3.00\times10^8\) m/s.</p></div>
+<div data-sheet-slot="exercise-2" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Problem 2">
+<div data-sheet-answer>
+<p>For a vacuum wavelength of 589 nm we know the speed in vacuum \(c\) and the speed in silica \(v\). We seek the refractive index \(n\) of silica for this light.</p>
+<p>By definition the refractive index is the ratio of the two speeds, \(n=\dfrac{c}{v}=\dfrac{3.00\times10^8\,\mathrm{m/s}}{2.06\times10^8\,\mathrm{m/s}}=\dfrac{3.00}{2.06}\). The common units and factors of \(10^8\) cancel.</p>
+<p class="answer"><strong>Answer</strong> The refractive index of silica is \(n\approx1.46\), a dimensionless quantity.</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="3" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> Light travels from crown glass into air at an angle of incidence of 30 degrees at the glass–air interface. What is the angle of refraction? The refractive indices of air and crown glass are 1.00 and 1.52, respectively.</p></div>
+<div data-sheet-slot="exercise-3" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3" data-sheet-label-en="Problem 3">
+<div data-sheet-answer>
+<p>The incident medium is crown glass, so \(n_1=1.52\) and \(\theta_1=30^\circ\). The transmitted medium is air with \(n_2=1.00\). Find the angle of refraction \(\theta_2\) measured from the normal.</p>
+<p>Apply Snell’s law at the interface, \(n_1\sin\theta_1=n_2\sin\theta_2\). Divide both sides by \(n_2\) to obtain \(\sin\theta_2=\dfrac{n_1}{n_2}\sin\theta_1\).</p>
+<p>Substitution gives \(\sin\theta_2=\dfrac{1.52}{1.00}\sin30^\circ=0.760\), hence \(\theta_2=\sin^{-1}(0.760)\).</p>
+<p class="answer"><strong>Answer</strong> The angle of refraction is approximately \(49.5^\circ\). The ray bends away from the normal as it enters a medium of lower refractive index.</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="4" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>4.</strong> Find the critical angle for light travelling from diamond to water. The refractive indices of diamond and water are 2.42 and 1.33, respectively.</p></div>
+<div data-sheet-slot="exercise-4" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 4" data-sheet-label-en="Problem 4">
+<div data-sheet-answer>
+<p>Light travels from diamond, \(n_1=2.42\), to water, \(n_2=1.33\). Since \(n_1&gt;n_2\), a critical angle \(\theta_c\) exists in diamond. At this angle the refracted ray grazes the interface, making an angle of \(90^\circ\) with the normal.</p>
+<p>Snell’s law gives \(n_1\sin\theta_c=n_2\sin90^\circ\). Divide by \(n_1\) and use \(\sin90^\circ=1\) to obtain \(\sin\theta_c=\dfrac{n_2}{n_1}\).</p>
+<p>Substituting gives \(\sin\theta_c=\dfrac{1.33}{2.42}\approx0.5496\), so \(\theta_c=\sin^{-1}\!\left(\dfrac{1.33}{2.42}\right)\).</p>
+<p class="answer"><strong>Answer</strong> The critical angle in diamond is approximately \(33.34^\circ\) measured from the normal.</p>
+</div></div>
+</article>
+</main>
+</body></html>

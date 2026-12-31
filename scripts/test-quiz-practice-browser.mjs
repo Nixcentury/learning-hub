@@ -288,7 +288,15 @@ try {
     const chapter = '#physics/bank/chapter/c-7cc99a9155286b0ac57649f4';
     await page.waitForURL(url => url.hash === chapter);
     const paperButton = bank.locator('[data-bank-cards] button').filter({hasText:'Y12'});
+    const period = bank.locator('[data-paper-period="2026-2"]');
+    await period.waitFor();
+    assert.equal(await paperButton.count(), 0);
+    await period.click();
     await paperButton.waitFor();
+    await bank.locator('[data-bank-back]').click();
+    await period.waitFor();
+    assert.equal(await paperButton.count(), 0);
+    await period.click();
     await bank.locator('[data-bank-search]').fill('AY26');
     await page.screenshot({path:resolve(output,'quiz-variant-y12-bank.png')});
     await paperButton.click();
@@ -382,6 +390,10 @@ try {
     const bank = page.frameLocator('#hub-page-frame');
     await bank.locator('[data-bank-chapter]').selectOption('chapter:kru-nix-past-papers');
     await bank.locator('[data-bank-search]').fill('AY26');
+    const period = bank.locator('[data-paper-period="2026-2"]');
+    await period.waitFor();
+    assert.equal(await bank.locator('[data-bank-cards] button').filter({hasText:'Y12'}).count(), 0);
+    await period.click();
     await bank.locator('[data-bank-cards] button').filter({hasText:'Y12'}).click();
     await page.waitForURL(url => url.hash === '#chemistry/bank/chapter/c-7cc99a9155286b0ac57649f4/y12-chemistry-ay26-t2-01');
     const player = page.frameLocator('.workspace-window iframe[src*="chemistry"]');

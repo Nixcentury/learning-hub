@@ -81,6 +81,8 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
   }
   let catalog = null, chapters = [], toolsCatalog = null, toolsState = 'idle', currentKey = null, request = 0;
   let currentChapterId = null, missingChapter = false;
+  // Keep the picker local to the chapter so existing quiz links stay canonical.
+  let paperPeriod = null;
   const chapterSelection = () => ({ bank: true, ...(selectedChapter === BANK_ALL_CHAPTERS
     ? { bankChapterId: BANK_ALL_CHAPTERS }
     : chapters.some(entry => entry.key === selectedChapter)
@@ -263,12 +265,72 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       localize(label, ...caption);
       node.querySelector('.activity-copy').prepend(label);
     }
-    node.onclick = action; cards.append(node);
+    node.onclick = action; cards.append(node); return node;
+  }
+  function choosePeriod(key) {
+    paperPeriod = key;
+    if (!key) search.value = '';
+    rememberFilters();
+    render();
+    (cards.querySelector('button:not(:disabled)') || search).focus();
+  }
+
+  function renderPeriods(tools, query, open) {
+    const groups = new Map();
+    for (const tool of tools) {
+      // Authored keys follow y11-physics-ay26-t2-01. Keep legacy keys accessible.
+      const match = tool.key.match(/-ay(\d{2}|\d{4})-t(\d+)(?:-|$)/i);
+      const year = match && Number(match[1].length === 2 ? '20' + match[1] : match[1]);
+      const term = match && Number(match[2]);
+      const key = match ? year + '-' + term : 'other';
+      if (!groups.has(key)) groups.set(key, {
+        key, year, term, papers: [],
+        labels: match ? [`ปีการศึกษา ${year}–${year + 1} · ภาคเรียนที่ ${term}`,
+          `AY ${year}–${year + 1} · Term ${term}`] : ['ไม่ระบุปีหรือภาคเรียน', 'Unclassified papers'],
+      });
+      groups.get(key).papers.push(tool);
+    }
+    const current = groups.get(paperPeriod);
+    const label = (selector, th, en) => localize(panel.querySelector(selector), th, en);
+    label('[data-bank-title]', 'ข้อสอบเก่าครูนิก', 'Kru Nix’s Past Papers');
+    label('[data-bank-search-label]', 'ค้นหาข้อสอบ', 'Search papers');
+    search.placeholder = 'AY26, 2026, Y12';
+    if (current) {
+      back.hidden = false;
+      localize(back, '← เลือกปีและภาคเรียน', '← Choose year and term');
+      label('[data-bank-layer]', 'เลือกชุดข้อสอบ', 'Choose a paper');
+      label('[data-bank-description]', ...current.labels);
+      const papers = current.papers.filter(tool => matchesTool(tool, query, current.labels));
+      showTools(papers, open);
+      return status(papers.length ? `พบ ${papers.length} ชุด` : 'ไม่พบข้อสอบที่ค้นหา',
+        papers.length ? `${papers.length} ${papers.length === 1 ? 'paper' : 'papers'}` : 'No matching papers.');
+    }
+    paperPeriod = null;
+    label('[data-bank-layer]', 'เลือกปีและภาคเรียน', 'Choose year and term');
+    label('[data-bank-description]', 'เลือกปีการศึกษาและภาคเรียนเพื่อดูชุดข้อสอบ', 'Select an academic year and term to see the papers.');
+    const periods = [...groups.values()].sort((a, b) => b.year - a.year || b.term - a.term);
+    for (const group of periods) {
+      const n = group.papers.filter(tool => matchesTool(tool, query, group.labels)).length;
+      if (!n) continue;
+      const button = card({ title: group.labels, icon: '▤',
+        detail: [`ดูข้อสอบ ${n} ชุด`, `View ${n} ${n === 1 ? 'paper' : 'papers'}`],
+        action: () => choosePeriod(group.key) });
+      button.dataset.paperPeriod = group.key;
+    }
+    const count = cards.childElementCount;
+    status(count ? `พบ ${count} ภาคเรียน` : 'ไม่พบข้อสอบที่ค้นหา',
+      count ? `${count} ${count === 1 ? 'term' : 'terms'}` : 'No matching papers.');
+  }
+
+  function matchesTool(tool, query, extra = []) {
+    return !query || [tool.titleTh, tool.titleEn, tool.descriptionTh, tool.descriptionEn, tool.key, tool.contentId, ...extra]
+      .join(' ').replaceAll('\n', ' ').toLocaleLowerCase().includes(query);
   }
   function renderAuthoredTools(scopeId, open, query = '') {
-    const tools = authoredBankTools(toolsCatalog, subject.id, scopeId).filter(tool => !query ||
-      [tool.titleTh, tool.titleEn, tool.descriptionTh, tool.descriptionEn, tool.key, tool.contentId]
-        .join(' ').replaceAll('\n', ' ').toLocaleLowerCase().includes(query));
+    const tools = authoredBankTools(toolsCatalog, subject.id, scopeId).filter(tool => matchesTool(tool, query));
+    return showTools(tools, open);
+  }
+  function showTools(tools, open) {
     for (const tool of tools) {
       const preparing = tool.status !== 'ready';
       const pendingLabel = tool.toolKind === 'pdf'
@@ -342,6 +404,10 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       localize(panel.querySelector('[data-bank-description]'), selected ? chapterTh : 'เลือกบท แล้วเลือกหัวข้อเพื่อเปิดข้อสอบและเครื่องมือ', selected ? chapterEn : 'Choose a chapter, then a topic to open its quiz and tools');
       if (levelSummary && !selected) localize(panel.querySelector('[data-bank-description]'), ...levelSummary);
       const term = search.value.trim().toLocaleLowerCase();
+      if (hasTeacherPapers && selected?.localPapers && toolsState === 'ready') {
+        return renderPeriods(authoredBankTools(toolsCatalog, subject.id, teacherPapers.routeId), term,
+          toolKey => requestNavigation({ bank: true, bankChapterId: teacherPapers.routeId, toolKey }));
+      }
       const matches = filterBankSets(catalog.sets, selectedChapter, term);
       for (const entry of matches) {
         const chapterTitle = entry.path.length >= 4 ? bankTitlePair(entry.path[2]) : ['หัวข้ออื่น ๆ', 'Other topics'];
@@ -382,6 +448,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
   async function open(bankKey = null, force = false, bankChapterId = null, { canonicalizeChapter = true } = {}) {
     const version = ++request; currentKey = bankKey; panel.hidden = false; cards.replaceChildren();
     if (levelNav) levelNav.hidden = true;
+    if (bankChapterId !== teacherPapers.routeId) paperPeriod = null;
     currentChapterId = bankChapterId; missingChapter = false;
     updateHeading();
     updateReviewLink();
@@ -466,9 +533,13 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       status(error.message, error.message, true); return true; // A useful retry page, not an unrelated chapter fallback.
     } finally { if (version === request) { refresh.disabled = false; chapter.disabled = !catalog; search.disabled = !catalog || !selectedChapter; } }
   }
-  back.onclick = () => currentKey
-    ? requestNavigation(chapterSelection()) : backToChapters();
+  back.onclick = () => {
+    if (currentKey) return requestNavigation(chapterSelection());
+    if (paperPeriod) return choosePeriod(null);
+    backToChapters();
+  };
   chapter.addEventListener('change', () => {
+    paperPeriod = null;
     selectedChapter = chapter.value; missingChapter = false; search.value = ''; rememberFilters();
     if (levelNav) updateChapters();
     render();

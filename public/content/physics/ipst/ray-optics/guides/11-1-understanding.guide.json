@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-11-1-understanding",
+    "revision": "2027-01-01-1",
+    "sha256": "a5df547eaa69e6a666d681fc9246936b1a0605d97334c0ac12d6439b6a3cbffa"
+  },
+  "title": {
+    "th": "คำถามตรวจสอบความเข้าใจ 11.1 · การสะท้อนและการหักเหของแสง",
+    "en": "11.1 Check Your Understanding · Reflection and Refraction of Light"
+  },
+  "prerequisites": {
+    "th": "ทบทวนรังสีของแสง เส้นแนวฉาก และดรรชนีหักเห",
+    "en": "Review light rays, the normal and refractive index."
+  },
+  "goal": {
+    "th": "อธิบายเส้นทางของแสงที่รอยต่อและการกระจายแสงในปริซึม",
+    "en": "Explain the path of light at an interface and dispersion in a prism."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "รังสีที่รอยต่อ",
+        "en": "Rays at an interface"
+      },
+      "summary": {
+        "th": "กำหนดจุดตกกระทบและเส้นแนวฉาก",
+        "en": "Locate the point of incidence and draw the normal."
+      },
+      "story": {
+        "th": "แสงที่ตกกระทบผิวน้ำอาจมีทั้งส่วนที่สะท้อนและส่วนที่ผ่านลงไปในน้ำ",
+        "en": "Light hitting water can be partly reflected and partly transmitted."
+      },
+      "action": {
+        "th": "วาดรังสีทั้งสองส่วนแล้วเขียนกฎที่ใช้กับแต่ละส่วน",
+        "en": "Draw both rays and write down the law that applies to each."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "มุมตกกระทบวัดจากแนวใด",
+          "en": "From which line is the angle of incidence measured?"
+        },
+        "answer": {
+          "th": "เส้นแนวฉาก ณ จุดตกกระทบ",
+          "en": "The normal at the point of incidence."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่ารังสีใดอยู่ในตัวกลางเดิม",
+        "en": "Identify the ray that stays in the incident medium."
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "เปรียบเทียบมุมหักเห",
+        "en": "Comparing refraction angles"
+      },
+      "summary": {
+        "th": "พิจารณาตัวกลางและสีของแสง",
+        "en": "Consider the medium and the colour of light."
+      },
+      "story": {
+        "th": "แสงสีเดียวผ่านตัวกลางต่างกันกับแสงหลายสีผ่านแก้วชนิดเดียวกันมีตัวแปรที่เปลี่ยนไปต่างกัน",
+        "en": "One comparison changes the material for a single colour. The other changes the colour in a single material."
+      },
+      "action": {
+        "th": "เขียนกฎของสเนลล์แล้ววงตัวแปรที่คงเดิมในแต่ละกรณี",
+        "en": "Write Snell’s law and circle what stays fixed in each comparison."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "แสงตกกระทบตามแนวฉากจะเปลี่ยนทิศเมื่อเข้าสู่แก้วหรือไม่",
+          "en": "Does light entering glass at normal incidence change direction?"
+        },
+        "answer": {
+          "th": "ไม่เปลี่ยน เพราะมุมตกกระทบและมุมหักเหเป็นศูนย์",
+          "en": "No. Both angles are zero."
+        }
+      },
+      "after": {
+        "th": "อธิบายว่าดรรชนีหักเหเกี่ยวข้องกับแถบสีอย่างไร",
+        "en": "Relate refractive index to the band of colours."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจมุมและแนวรังสีที่รอยต่อแต่ละผิว",
+    "en": "Check angles and ray directions at each interface."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "ถ้าแก้วมีดรรชนีหักเหเท่ากันทุกสี ปริซึมจะแยกสีได้หรือไม่",
+      "en": "Would a glass prism separate colours if its refractive index were the same for every colour?"
+    },
+    "answer": {
+      "th": "ไม่ได้ เพราะทุกสีจะหักเหไปตามเส้นทางเดียวกัน",
+      "en": "No. All colours would follow the same path."
+    }
+  }
+}

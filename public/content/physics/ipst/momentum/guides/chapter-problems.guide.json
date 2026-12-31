@@ -3,11 +3,11 @@
   "source": {
     "contentId": "physics-ipst-6-chapter-problems",
     "revision": "2026-12-31-1",
-    "sha256": "a860c68c6a1632b2c2632e75241f46ee4149fcc8c6805806303200761e001bd6"
+    "sha256": "2b5e362881f529c4efba86cd8ba75d5163502bf7e5a8eba1920c094709b6d06c"
   },
   "title": {
-    "th": "ปัญหาท้ายบทที่ 6 · โมเมนตัมและการชน (ข้อ 1–19)",
-    "en": "Chapter 6 Problems (1–19) · Momentum and Collisions"
+    "th": "ปัญหาท้ายบทที่ 6 · โมเมนตัมและการชน (ข้อ 1–27)",
+    "en": "Chapter 6 Problems (1–27) · Momentum and Collisions"
   },
   "prerequisites": {
     "th": "ทบทวนการลบเวกเตอร์และกฎข้อที่สองของนิวตัน",
@@ -452,11 +452,136 @@
         "th": "ตรวจพลังงานจลน์รวม",
         "en": "Check the total kinetic energy."
       }
+    },
+    {
+      "id": "part-6",
+      "title": {
+        "th": "พลังงานและโมเมนตัม",
+        "en": "Energy and momentum"
+      },
+      "summary": {
+        "th": "แยกช่วงชนออกจากช่วงเคลื่อนที่ก่อนหรือหลังชน",
+        "en": "Separate impact from the motion before and after it."
+      },
+      "story": {
+        "th": "ลองนึกถึงช่วงที่ไม้เริ่มแกว่งขึ้น",
+        "en": "Picture the instant the block starts to swing."
+      },
+      "action": {
+        "th": "เลือกกฎสำหรับแต่ละช่วง",
+        "en": "Choose a law for each interval."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-20"
+          },
+          "label": {
+            "th": "ข้อ 20",
+            "en": "Problem 20"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-21"
+          },
+          "label": {
+            "th": "ข้อ 21",
+            "en": "Problem 21"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-22"
+          },
+          "label": {
+            "th": "ข้อ 22",
+            "en": "Problem 22"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-23-a"
+          },
+          "label": {
+            "th": "ข้อ 23ก.",
+            "en": "Problem 23(a)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-23-b"
+          },
+          "label": {
+            "th": "ข้อ 23ข.",
+            "en": "Problem 23(b)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-24"
+          },
+          "label": {
+            "th": "ข้อ 24",
+            "en": "Problem 24"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-25"
+          },
+          "label": {
+            "th": "ข้อ 25",
+            "en": "Problem 25"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-26"
+          },
+          "label": {
+            "th": "ข้อ 26",
+            "en": "Problem 26"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-27"
+          },
+          "label": {
+            "th": "ข้อ 27",
+            "en": "Problem 27"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เมื่อใดจึงอนุรักษ์โมเมนตัมในแกนที่เลือกได้",
+          "en": "When is momentum conserved on the chosen axis?"
+        },
+        "answer": {
+          "th": "เมื่อการดลภายนอกรวมในแกนนั้นเป็นศูนย์",
+          "en": "When net external impulse on that axis is zero."
+        }
+      },
+      "after": {
+        "th": "ตรวจเครื่องหมายของพลังงานที่เปลี่ยนไป",
+        "en": "Check the sign of the kinetic energy change."
+      }
     }
   ],
   "finish": {
-    "th": "ตรวจคำตอบทั้ง 19 ข้อ",
-    "en": "Check all ten answers and the vectors in Problem 5."
+    "th": "ตรวจคำตอบทั้ง 27 ข้อ",
+    "en": "Check all 27 problems, including the signs and units of your results."
   },
   "exitCheck": {
     "question": {

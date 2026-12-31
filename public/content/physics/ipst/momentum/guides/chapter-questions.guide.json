@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-chapter-questions",
+    "revision": "2026-12-31-1",
+    "sha256": "1af80ec6a1f225826e13e35a49a92185f8c43671255d2646890ecec985bf33e7"
+  },
+  "title": {
+    "th": "คำถามท้ายบทที่ 6 · โมเมนตัมและการชน",
+    "en": "Chapter 6 Review Questions · Momentum and Collisions"
+  },
+  "prerequisites": {
+    "th": "ทบทวนการลบเวกเตอร์และกฎข้อที่สองของนิวตัน",
+    "en": "Review vector subtraction and Newton’s second law."
+  },
+  "goal": {
+    "th": "อธิบายการเคลื่อนที่และแรงกระแทกด้วยโมเมนตัมและการดล",
+    "en": "Explain motion and impacts using momentum and impulse."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "มวลและความเร็ว",
+        "en": "Mass and velocity"
+      },
+      "summary": {
+        "th": "โมเมนตัมมีทิศตามความเร็ว แต่พลังงานจลน์ไม่มีทิศ",
+        "en": "Momentum follows velocity. Kinetic energy has no direction."
+      },
+      "story": {
+        "th": "ลองนึกถึงรถสองคันที่วิ่งสวนทางกัน",
+        "en": "Picture two cars travelling in opposite directions."
+      },
+      "action": {
+        "th": "กำหนดทิศบวกก่อนรวมโมเมนตัม",
+        "en": "Choose a positive direction before adding momenta."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ต้องรู้อะไรนอกจากอัตราเร็วเพื่อหาโมเมนตัม",
+          "en": "What else besides speed determines momentum?"
+        },
+        "answer": {
+          "th": "มวลและทิศการเคลื่อนที่",
+          "en": "Mass and direction of motion."
+        }
+      },
+      "after": {
+        "th": "ตรวจหน่วยของโมเมนตัม",
+        "en": "Check the units of momentum."
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "การเปลี่ยนความเร็ว",
+        "en": "Velocity change"
+      },
+      "summary": {
+        "th": "วาดความเร็วต้นและปลายจากจุดเดียวกัน",
+        "en": "Draw both velocities from a common origin."
+      },
+      "story": {
+        "th": "ลองวาดลูกศรแทนรถที่กำลังเร่งและรถที่กำลังเบรก",
+        "en": "Sketch arrows for a car speeding up and one braking."
+      },
+      "action": {
+        "th": "ลากลูกศรจากปลายเวกเตอร์เดิมไปยังปลายเวกเตอร์ใหม่",
+        "en": "Draw an arrow from the initial tip to the final tip."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-5-a"
+          },
+          "label": {
+            "th": "ข้อ 5 กรณีที่ 1",
+            "en": "Question 5 Case 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-5-b"
+          },
+          "label": {
+            "th": "ข้อ 5 กรณีที่ 2",
+            "en": "Question 5 Case 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ลูกศรใหม่แทนอะไร",
+          "en": "What does the new arrow represent?"
+        },
+        "answer": {
+          "th": "การเปลี่ยนความเร็ว",
+          "en": "The change in velocity."
+        }
+      },
+      "after": {
+        "th": "เทียบทิศแรงกับลูกศรใหม่",
+        "en": "Compare the force direction with the new arrow."
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "ทิศและช่วงเวลา",
+        "en": "Direction and time"
+      },
+      "summary": {
+        "th": "การดลเท่ากับการเปลี่ยนโมเมนตัม",
+        "en": "Impulse equals the change in momentum."
+      },
+      "story": {
+        "th": "ลองนึกถึงการผ่อนมือตอนรับลูกบอล",
+        "en": "Imagine drawing your hands back to catch a ball."
+      },
+      "action": {
+        "th": "ระบุความเร็วก่อนและหลัง แล้วเปรียบเทียบเวลา",
+        "en": "Identify both velocities and compare time intervals."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-6"
+          },
+          "label": {
+            "th": "ข้อ 6",
+            "en": "Question 6"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-7"
+          },
+          "label": {
+            "th": "ข้อ 7",
+            "en": "Question 7"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-8"
+          },
+          "label": {
+            "th": "ข้อ 8",
+            "en": "Question 8"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-9"
+          },
+          "label": {
+            "th": "ข้อ 9",
+            "en": "Question 9"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "แรงเฉลี่ยขึ้นอยู่กับปริมาณใดบ้าง",
+          "en": "What determines average net force?"
+        },
+        "answer": {
+          "th": "การเปลี่ยนโมเมนตัมและเวลาที่ใช้",
+          "en": "Momentum change and elapsed time."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่ากำลังหาแรงสัมผัสหรือแรงลัพธ์",
+        "en": "Distinguish contact force from net force."
+      }
+    },
+    {
+      "id": "part-4",
+      "title": {
+        "th": "เลือกขอบเขตระบบ",
+        "en": "Define the system"
+      },
+      "summary": {
+        "th": "ถ้าการดลภายนอกเป็นศูนย์ โมเมนตัมรวมจะคงตัว",
+        "en": "Total momentum is conserved under zero external impulse."
+      },
+      "story": {
+        "th": "นึกถึงสองคนบนสเกตที่ผลักกัน",
+        "en": "Picture two skaters pushing apart."
+      },
+      "action": {
+        "th": "ระบุทั้งสองส่วนของระบบในแต่ละกรณี",
+        "en": "Identify both parts of each system."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-10-a"
+          },
+          "label": {
+            "th": "ข้อ 10ก.",
+            "en": "Question 10(a)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-10-b"
+          },
+          "label": {
+            "th": "ข้อ 10ข.",
+            "en": "Question 10(b)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-10-c"
+          },
+          "label": {
+            "th": "ข้อ 10ค.",
+            "en": "Question 10(c)"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้าเริ่มจากหยุดนิ่ง โมเมนตัมรวมมีค่าเท่าใด",
+          "en": "What is the initial total momentum at rest?"
+        },
+        "answer": {
+          "th": "ศูนย์",
+          "en": "Zero."
+        }
+      },
+      "after": {
+        "th": "ตรวจทิศของโมเมนตัมทั้งสองส่วน",
+        "en": "Check both momentum directions."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจคำตอบทั้ง 10 ข้อ พร้อมภาพเวกเตอร์ข้อ 5",
+    "en": "Check all ten answers and the vectors in Question 5."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "การดลเท่าเดิมแต่เวลาเพิ่มเป็นสองเท่า แรงเฉลี่ยเปลี่ยนอย่างไร",
+      "en": "For the same impulse over twice the time, what happens to the average force?"
+    },
+    "answer": {
+      "th": "ขนาดลดลงครึ่งหนึ่ง ทิศคงเดิม",
+      "en": "Its magnitude halves and its direction stays the same."
+    }
+  }
+}

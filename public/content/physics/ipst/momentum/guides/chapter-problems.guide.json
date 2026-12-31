@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-chapter-problems",
+    "revision": "2026-12-31-1",
+    "sha256": "382ccc287a2ad17b30b4f5f2866d12eff0aa22c5134c1c8aee54556ec0febbce"
+  },
+  "title": {
+    "th": "ปัญหาท้ายบทที่ 6 · โมเมนตัมและการชน (ข้อ 1–10)",
+    "en": "Chapter 6 Problems (1–10) · Momentum and Collisions"
+  },
+  "prerequisites": {
+    "th": "ทบทวนการลบเวกเตอร์และกฎข้อที่สองของนิวตัน",
+    "en": "Review vector subtraction and Newton’s second law."
+  },
+  "goal": {
+    "th": "อธิบายการเคลื่อนที่และแรงกระแทกด้วยโมเมนตัมและการดล",
+    "en": "Explain motion and impacts using momentum and impulse."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "หาโมเมนตัม",
+        "en": "Finding momentum"
+      },
+      "summary": {
+        "th": "แยกอัตราเร็วออกจากความเร็ว",
+        "en": "Distinguish speed from velocity."
+      },
+      "story": {
+        "th": "ลองติดตามวัตถุก่อนและหลังกลับทิศ",
+        "en": "Follow an object as it reverses direction."
+      },
+      "action": {
+        "th": "กำหนดทิศบวกและแปลงหน่วย",
+        "en": "Choose a positive direction and convert units."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Problem 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Problem 2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Problem 3"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "โมเมนตัมมีทิศตามปริมาณใด",
+          "en": "What determines momentum direction?"
+        },
+        "answer": {
+          "th": "ความเร็ว",
+          "en": "Velocity."
+        }
+      },
+      "after": {
+        "th": "ตรวจเครื่องหมาย",
+        "en": "Check the signs."
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "การชนและการดล",
+        "en": "Impacts and impulse"
+      },
+      "summary": {
+        "th": "ใช้การเปลี่ยนโมเมนตัมในช่วงที่แรงกระทำ",
+        "en": "Consider the momentum change during contact."
+      },
+      "story": {
+        "th": "นึกถึงลูกบอลที่กระดอนกลับ",
+        "en": "Picture a rebounding ball."
+      },
+      "action": {
+        "th": "วาดลูกศรก่อนและหลังชน",
+        "en": "Draw arrows before and after impact."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Problem 4"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-5"
+          },
+          "label": {
+            "th": "ข้อ 5",
+            "en": "Problem 5"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-6"
+          },
+          "label": {
+            "th": "ข้อ 6",
+            "en": "Problem 6"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-7"
+          },
+          "label": {
+            "th": "ข้อ 7",
+            "en": "Problem 7"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-8"
+          },
+          "label": {
+            "th": "ข้อ 8",
+            "en": "Problem 8"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-9"
+          },
+          "label": {
+            "th": "ข้อ 9",
+            "en": "Problem 9"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "การดลมีหน่วยใด",
+          "en": "What is the unit of impulse?"
+        },
+        "answer": {
+          "th": "นิวตัน วินาที",
+          "en": "Newton second."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่าแรงกระทำต่อวัตถุใด",
+        "en": "Identify the object receiving the force."
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "อ่านกราฟ",
+        "en": "Reading the graph"
+      },
+      "summary": {
+        "th": "พิจารณาการเปลี่ยนแปลงทีละช่วง",
+        "en": "Consider each interval in turn."
+      },
+      "story": {
+        "th": "ลองหาช่วงที่กราฟเป็นแนวระดับ",
+        "en": "Locate the horizontal segments."
+      },
+      "action": {
+        "th": "อ่านค่าที่จุดปลายแต่ละช่วง",
+        "en": "Read the endpoints of each segment."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-10-a"
+          },
+          "label": {
+            "th": "ข้อ 10ก.",
+            "en": "Problem 10(a)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-10-b"
+          },
+          "label": {
+            "th": "ข้อ 10ข.",
+            "en": "Problem 10(b)"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-10-c"
+          },
+          "label": {
+            "th": "ข้อ 10ค.",
+            "en": "Problem 10(c)"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ความชันมีหน่วยใด",
+          "en": "What is the unit of slope?"
+        },
+        "answer": {
+          "th": "นิวตัน",
+          "en": "Newton."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่าถามขนาดหรือค่าที่มีเครื่องหมาย",
+        "en": "Check whether a magnitude or a signed value is requested."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจคำตอบทั้ง 10 ข้อ พร้อมกราฟข้อ 10",
+    "en": "Check all ten answers and the vectors in Problem 5."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "การดลเท่าเดิมแต่เวลาเพิ่มเป็นสองเท่า แรงเฉลี่ยเปลี่ยนอย่างไร",
+      "en": "For the same impulse over twice the time, what happens to the average force?"
+    },
+    "answer": {
+      "th": "ขนาดลดลงครึ่งหนึ่ง ทิศคงเดิม",
+      "en": "Its magnitude halves and its direction stays the same."
+    }
+  }
+}

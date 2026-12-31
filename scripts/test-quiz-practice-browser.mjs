@@ -451,6 +451,31 @@ try {
   }
   console.log('PASS Physics Y11 Paper B numbered choices, study cards and scoring');
 
+  // Y13 scores each decision independently. An empty slot must never count as No.
+  for (const [decisions, expected] of [[{b:'yes',c:'yes'},29],[{a:'yes',b:'yes',c:'yes'},29],[{a:'no',b:'yes',c:'yes'},30]]) {
+    await page.goto(origin + prefix + 'content/templates/quiz-template.html');
+    await page.evaluate(decisions => {
+      const answers = Object.fromEntries([...'24153423152534'].map((a,i) => ['q'+(i+1),a]));
+      Object.assign(answers, {q15:decisions,q16:'9',q17:'5.0',q18:'0.30',q19:'3',q20:'15'});
+      localStorage.setItem('learning-hub-quiz:v1:guest:phy-y13-t2-paper-b', JSON.stringify({version:2,answers}));
+    }, decisions);
+    await page.goto(url('physics/kru-nix/y13-ay26-t2-01/quiz.html'));
+    await page.waitForSelector('[data-submit-all]');
+    assert.deepEqual(await page.locator('.quiz-option-letter').allTextContents(), ['1','2','3','4','5']);
+    const source = page.locator('[data-quiz-print-source]');
+    assert.equal(await source.locator('[data-study-card]').count(), 66);
+    assert.equal(await source.locator('[data-question-type="number"]').count(), 5);
+    assert.equal(await source.locator('[data-question-id="q8"] [data-question-context] img').count(), 1);
+    assert.equal(await source.locator('[data-question-id="q17"] tbody tr').count(), 2);
+    assert.equal(await source.locator('[data-question-id="q19"]').getAttribute('data-unit-en'), '');
+    await page.click('[data-submit-all]');
+    await page.locator('.quiz-results, [data-evidence-warning-continue]:visible').first().waitFor();
+    if (await page.isVisible('[data-evidence-warning-continue]')) await page.click('[data-evidence-warning-continue]');
+    await page.waitForSelector('.quiz-results');
+    assert.ok((await page.innerText('[data-paper-result]')).endsWith(expected + '/30'));
+  }
+  console.log('PASS Physics Y13 Paper B blank, wrong and correct decisions');
+
   // Check paper marks independently of the standard per-question mastery record.
   for (const [last, expected] of [['yes',29],['no',30]]) {
     await page.goto(origin + prefix + 'content/templates/quiz-template.html');

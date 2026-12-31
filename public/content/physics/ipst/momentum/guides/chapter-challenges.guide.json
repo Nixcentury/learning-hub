@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-chapter-challenges",
+    "revision": "2027-01-01-1",
+    "sha256": "f2d7dbbc62c5fd7ec17c016972f7b17dc29fa6062ac50a030a944969d9d65e84"
+  },
+  "title": {
+    "th": "ปัญหาท้าทายท้ายบทที่ 6 · โมเมนตัมและการชน (ข้อ 28–33)",
+    "en": "Chapter 6 Challenge Problems (28–33) · Momentum and Collisions"
+  },
+  "prerequisites": {
+    "th": "ทวนผลต่างเวกเตอร์ การดล และพลังงานจลน์",
+    "en": "Review vector differences, impulse and kinetic energy."
+  },
+  "goal": {
+    "th": "เลือกระบบ แกน และช่วงเวลาที่ใช้กฎการอนุรักษ์ได้",
+    "en": "Choose a system, axis and time interval for each conservation law."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "เวกเตอร์โมเมนตัม",
+        "en": "Momentum vectors"
+      },
+      "summary": {
+        "th": "เขียนลูกศรให้ทิศและความยาวสอดคล้องกับข้อมูล",
+        "en": "Match arrow directions and lengths to the given data."
+      },
+      "story": {
+        "th": "ลูกที่ถูกตีกลับอาจมีอัตราเร็วเท่าเดิม",
+        "en": "A ball can rebound with unchanged speed."
+      },
+      "action": {
+        "th": "แยกผลรวมของระบบออกจากผลต่างของวัตถุเดียว",
+        "en": "Distinguish the system sum from the change for one object."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-28-a"
+          },
+          "label": {
+            "th": "ข้อ 28 · ขนาดของการดล",
+            "en": "Problem 28 · Impulse magnitude"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-28-b"
+          },
+          "label": {
+            "th": "ข้อ 28 · ทิศทางของการดล",
+            "en": "Problem 28 · Impulse direction"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-29"
+          },
+          "label": {
+            "th": "ข้อ 29",
+            "en": "Problem 29"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-30"
+          },
+          "label": {
+            "th": "ข้อ 30",
+            "en": "Problem 30"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้าอัตราเร็วเท่าเดิม การดลต้องเป็นศูนย์หรือไม่",
+          "en": "Must the impulse vanish at unchanged speed?"
+        },
+        "answer": {
+          "th": "ไม่จำเป็น เพราะความเร็วอาจเปลี่ยนทิศ",
+          "en": "No. Velocity can change direction."
+        }
+      },
+      "after": {
+        "th": "ตรวจมุมที่ใช้ในสามเหลี่ยมเวกเตอร์",
+        "en": "Check the angle used in the vector triangle."
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "แยกช่วงการเคลื่อนที่",
+        "en": "Stages of motion"
+      },
+      "summary": {
+        "th": "แยกช่วงกระทบออกจากช่วงแกว่งหรือไถล",
+        "en": "Separate impact from swinging or sliding."
+      },
+      "story": {
+        "th": "แท่งไม้เริ่มเคลื่อนที่แล้วจึงช้าลง",
+        "en": "A block starts moving and then slows down."
+      },
+      "action": {
+        "th": "เขียนความเร็วร่วมเมื่อวัตถุติดกัน",
+        "en": "Identify the common velocity for bodies that stick."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-31"
+          },
+          "label": {
+            "th": "ข้อ 31",
+            "en": "Problem 31"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-32-a"
+          },
+          "label": {
+            "th": "ข้อ 32 · ขนาดโมเมนตัม",
+            "en": "Problem 32 · Momentum magnitude"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-32-b"
+          },
+          "label": {
+            "th": "ข้อ 32 · ทิศทางของโมเมนตัม",
+            "en": "Problem 32 · Momentum direction"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-33"
+          },
+          "label": {
+            "th": "ข้อ 33",
+            "en": "Problem 33"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ระหว่างไถลแรงใดเปลี่ยนโมเมนตัมแนวระดับ",
+          "en": "Which force changes horizontal momentum while sliding?"
+        },
+        "answer": {
+          "th": "แรงเสียดทานจลน์",
+          "en": "Kinetic friction."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่าช่วงใดพลังงานกลไม่คงตัว",
+        "en": "Check which stage loses mechanical energy."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจทิศ หน่วย และสมมติฐานของแต่ละช่วง",
+    "en": "Check directions, units and assumptions for each stage."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "ถ้าระบบไม่มีการดลภายนอก พลังงานจลน์รวมต้องคงตัวด้วยหรือไม่",
+      "en": "Does zero external impulse imply constant total kinetic energy?"
+    },
+    "answer": {
+      "th": "ไม่จำเป็น เช่น วัตถุชนแล้วติดกัน โมเมนตัมรวมคงตัวแต่พลังงานจลน์ลดลง",
+      "en": "No. Objects can stick together and lose kinetic energy while conserving total momentum."
+    }
+  }
+}

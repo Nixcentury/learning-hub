@@ -100,8 +100,13 @@ try {
 
   const sheetFrame = page.frames().find(frame => frame.url().includes('/learning-sheet-demo.html'));
   const formulaCount = await sheet.locator('[data-hub-math]').count();
+  const frameTitle = () => win.locator('iframe').getAttribute('title');
+  const thaiTitle = await frameTitle();
   await win.locator('[data-window-language="both"]').click();
   await sheet.locator('html[data-hub-language-mode="both"][lang="th"]').waitFor();
+  const englishTitle = await win.locator('.window-title [lang="en"]').textContent();
+  assert.equal(await win.locator('.window-title [lang="th"]').textContent(), thaiTitle);
+  assert.equal(await frameTitle(), `${thaiTitle} / ${englishTitle}`);
   assert.equal(await slot.getByRole('button').getAttribute('aria-expanded'), 'true');
   assert.equal(await sheet.getByRole('button', { name: 'เปิดทั้งหมด / Reveal all', exact: true }).count(), 1);
   assert.equal(await win.locator('iframe').elementHandle().then(handle => handle.contentFrame()), sheetFrame);
@@ -112,6 +117,7 @@ try {
   console.log('PASS TH+EN pairs inline and table answers without replacing the frame or resetting answers');
   await win.locator('[data-window-language="en"]').click();
   await en.waitFor({ state: 'visible' });
+  assert.equal(await frameTitle(), englishTitle);
   assert.equal(await en.locator('[data-sheet-slot="acid-role"] [data-hub-sheet-toggle]').getAttribute('aria-expanded'), 'true');
   assert.equal(await en.locator('[data-sheet-slot="base-role"] [data-hub-sheet-toggle]').getAttribute('aria-expanded'), 'false');
   await sheet.getByRole('button', { name: 'Reveal all', exact: true }).click();
@@ -120,6 +126,7 @@ try {
   assert.equal(await sheet.locator('[data-hub-sheet-open="true"]').count(), 0);
   await win.locator('[data-window-language="th"]').click();
   await th.waitFor({ state: 'visible' });
+  assert.equal(await frameTitle(), thaiTitle);
   assert.equal(await sheet.locator('[data-hub-math]').count(), formulaCount);
   console.log('PASS TH/EN shares state, all/none works and formulas are not duplicated');
 

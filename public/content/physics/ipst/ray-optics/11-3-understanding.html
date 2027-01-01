@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/11-3-understanding.guide.json" data-sheet-revision="2027-01-01-1"
+ data-print-blank-sizing="preset" data-print-subject-th="ฟิสิกส์" data-print-subject-en="Physics"
+ data-print-chapter-th="แสงเชิงรังสี" data-print-chapter-en="Ray Optics"
+ data-print-topic-th="ภาพจากเลนส์บางและกระจกเงาทรงกลม" data-print-topic-en="Images from Thin Lenses and Spherical Mirrors"
+ data-print-work-th="คำถามตรวจสอบความเข้าใจ 11.3" data-print-work-en="11.3 Check Your Understanding">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คำถามตรวจสอบความเข้าใจ 11.3 · ภาพจากเลนส์บางและกระจกเงาทรงกลม / 11.3 Check Your Understanding · Images from Thin Lenses and Spherical Mirrors</title>
+<link rel="stylesheet" href="../../../../shared/learning-sheet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f5f4; color: #26363a; font: 16px/1.62 "Noto Sans Thai", "Noto Sans", Tahoma, sans-serif; }
+  .practice { width: min(100%, 800px); margin: 0 auto; padding: 20px 22px 36px; }
+  .practice-banner { border-top: 5px solid #17665f; background: #fff; padding: 16px 21px 18px; }
+  .practice h1, .practice h2, .practice h3 { margin: 0; line-height: 1.35; color: #154b48; }
+  .practice h1 { font-size: clamp(21px, 5vw, 31px); }
+  .practice h2 { margin: 25px 0 10px; font-size: 21px; }
+  .practice h3 { margin-bottom: 6px; font-size: 17px; }
+  .practice p { margin: 5px 0; overflow-wrap: anywhere; }
+  .practice .student-fields { font-size: 13px; display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .student-fields span { flex: 1; }
+  .student-fields span + span { flex: 0 1 33%; }
+  .student-fields b { display: inline-block; min-width: 60%; margin-inline-start: 5px; border-bottom: 1px solid #829995; }
+  .practice-note { color: #405854; font-size: 0.94em; }
+  .practice-problem { background: #fff; padding: 15px 18px 18px; margin-block: 10px 13px; border: 1px solid #d3dfdd; border-radius: 9px; min-width: 0; }
+  .practice-prompt > ol { margin: 5px 0 5px; padding-inline-start: 24px; }
+  .practice-prompt > ol > li { padding-inline-start: 2px; margin: 2px 0; }
+  .practice .mathline { margin: 5px 0; min-width: 0; }
+  .mathline mjx-container[display="true"] { text-align: left !important; margin: .25em 0 !important; }
+  .practice [data-hub-math] mjx-container > svg { max-width: 100% !important; height: auto !important; }
+  .practice [data-sheet-slot] { --sheet-width: 100%; --sheet-print-height: 19mm; margin-top: 7px; }
+  .practice [data-sheet-answer] { padding: 2px 2px 4px; min-width: 0; }
+  .practice .method { color: #154b48; font-weight: 650; }
+  @media (max-width: 550px) {
+    .practice { padding: 9px 8px 20px; }
+    .practice-banner, .practice-problem { padding: 11px 10px; }
+    .practice { font-size: 15px; }
+      }
+  html[data-hub-print-snapshot] body { background: #fff; }
+  html[data-hub-print-snapshot] .practice { width: auto; padding: 0; font-size: 10pt; line-height: 1.42; }
+  html[data-hub-print-snapshot] .practice-banner { padding: 0 0 5px; border: 0; }
+  html[data-hub-print-snapshot] .practice h1,
+  html[data-hub-print-snapshot] .practice h2,
+  html[data-hub-print-snapshot] .practice h3 { font-size: 11pt; }
+  html[data-hub-print-snapshot] .practice h2 { margin: 9px 0 4px; }
+  html[data-hub-print-snapshot] .practice .student-fields { font-size: 8pt; }
+  html[data-hub-print-snapshot] .practice-problem { border: 0; border-top: 1px solid #cbd0cc; border-radius: 0; padding: 6px 0 1px; margin: 3px 0; }
+  html[data-hub-print-snapshot] .practice :is(th, td, .student-fields b) { border-color: #cbd0cc; }
+  .practice-prompt > ol { list-style: none; padding-inline-start: 0; }
+  .part-label { color: #154b48; font-weight: 650; margin-inline-end: 3px; }
+.practice .step {break-inside:avoid}
+.practice .step b {margin-right:6px}
+.practice .source {color:#465754;font-size:.9em}
+.practice .prompt {margin:0;padding-left:1.6em;text-indent:-1.6em}
+.practice .prompt [data-hub-math] {text-indent:0}
+.practice .part {margin:1px 0 0 2em}
+.practice .answer {color:#154b48}
+.practice .mathline {break-inside:avoid}
+html[data-hub-print-snapshot] .practice [data-hub-math="display"] {padding:1px 0;margin:0}
+html[data-hub-print-snapshot] .practice .mathline {margin:2px 0}
+html[data-hub-print-snapshot] .practice p {margin-block:2px}
+html[data-hub-print-snapshot] .practice [data-sheet-slot] {--sheet-print-height:0mm;margin-block:3px}
+html[data-hub-print-snapshot] .practice [data-sheet-answer] {padding:0}
+html[data-hub-print-snapshot] .practice .practice-problem {padding-top:4px}
+html[data-hub-print-snapshot] .practice .source {font-size:10pt;color:inherit}
+html[data-hub-print-snapshot] .practice .answer {color:inherit}
+html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-sheet-slot] {--sheet-print-height:var(--space)}
+@media(max-width:520px){.practice{padding:8px}.practice-problem,.practice-banner{padding:12px}}
+</style>
+</head><body>
+<main class="practice" data-content-lang="th" lang="th">
+<header class="practice-banner" data-print-keep>
+<h1>คำถามตรวจสอบความเข้าใจ 11.3 · ภาพจากเลนส์บางและกระจกเงาทรงกลม</h1>
+<p class="student-fields"><span>ชื่อ<b>&nbsp;</b></span><span>ห้อง<b>&nbsp;</b></span></p>
+<p class="source">ที่มา สสวท. คู่มือครูฟิสิกส์ เล่ม 3 หน้า 213</p>
+</header>
+<article class="practice-problem" data-problem="1" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> เพราะเหตุใด กระจกติดรถยนต์สำหรับใช้ดูยานพาหนะที่อยู่ข้างหลัง มักเป็นกระจกโค้งนูน</p></div>
+<div data-sheet-slot="understanding-1" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1" data-sheet-label-en="Question 1">
+<div data-sheet-answer>
+<p>พิจารณากระจกโค้งนูนและกระจกเงาราบที่มีขนาดเท่ากัน เมื่อผู้ขับอยู่ที่ตำแหน่งเดิม เส้นแนวฉากที่จุดต่าง ๆ ของกระจกโค้งนูนมีทิศต่างกัน จึงสะท้อนแสงจากบริเวณด้านหลังที่กว้างกว่าเข้าตาผู้ขับได้</p>
+<p>กระจกโค้งนูนให้ภาพเสมือนหัวตั้งขนาดเล็กกว่าวัตถุ จึงเห็นยานพาหนะและบริเวณโดยรอบได้มากขึ้นในพื้นที่กระจกเท่าเดิม</p>
+<p class="answer"><strong>ตอบ</strong> กระจกโค้งนูนมีมุมมองกว้างกว่ากระจกเงาราบที่มีขนาดเท่ากัน ช่วยให้ผู้ขับสังเกตยานพาหนะด้านหลังได้ทั่วถึงขึ้น</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="2" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> เพราะเหตุใด ทันตแพทย์จึงใช้กระจกโค้งเว้าส่องดูฟันคนไข้</p></div>
+<div data-sheet-slot="understanding-2" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Question 2">
+<div data-sheet-answer>
+<p>ช่องปากมีพื้นที่จำกัด ทันตแพทย์จึงวางกระจกใกล้ฟัน โดยให้ระยะจากฟันถึงกระจกน้อยกว่าความยาวโฟกัสของกระจกโค้งเว้า</p>
+<p>ในกรณีนี้รังสีสะท้อนแยกออกจากกัน เมื่อย้อนแนวรังสีกลับไปจะพบจุดตัดหลังกระจก จึงเห็นภาพเสมือนหัวตั้งที่มีขนาดใหญ่กว่าฟันจริง</p>
+<p class="answer"><strong>ตอบ</strong> ภาพขยายช่วยให้ทันตแพทย์เห็นรายละเอียดของฟันชัดเจนขึ้น เมื่อฟันอยู่ระหว่างกระจกกับจุดโฟกัส</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="3" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> ถ้าระยะวัตถุมากกว่าความยาวโฟกัสแต่น้อยกว่าสองเท่าของความยาวโฟกัสของเลนส์นูน</p></div>
+<div class="subquestion" data-problem="3-a" data-print-keep><p class="part"><strong>จะได้ภาพชนิดใด</strong></p>
+<div data-sheet-slot="understanding-3-a" style="--space:34mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3 · จะได้ภาพชนิดใด" data-sheet-label-en="Question 3 · what type of image is formed?">
+<div data-sheet-answer>
+<p>ให้ \(s\) เป็นระยะวัตถุและ \(f\) เป็นความยาวโฟกัสของเลนส์นูน โดย \(f&lt;s&lt;2f\) จากยอดวัตถุ ลากรังสีเส้นหนึ่งขนานกับแกนมุขสำคัญ หลังผ่านเลนส์รังสีนี้จะผ่านจุดโฟกัสอีกด้านหนึ่ง</p>
+<p>รังสีอีกเส้นหนึ่งผ่านจุดศูนย์กลางเลนส์บางโดยไม่เบน รังสีทั้งสองตัดกันจริงที่อีกด้านของเลนส์ โดยจุดภาพของยอดวัตถุอยู่ใต้แกนมุขสำคัญ</p>
+<p class="answer"><strong>ตอบ</strong> ได้ภาพจริงหัวกลับ</p>
+</div></div>
+</div>
+<div class="subquestion" data-problem="3-b" data-print-keep><p class="part"><strong>และมีขนาดเล็กกว่าหรือใหญ่กว่าขนาดวัตถุ</strong></p>
+<div data-sheet-slot="understanding-3-b" style="--space:34mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3 · และมีขนาดเล็กกว่าหรือใหญ่กว่าขนาดวัตถุ" data-sheet-label-en="Question 3 · And is the image smaller or larger than the object?">
+<div data-sheet-answer>
+<p>กำหนด \(s\) เป็นระยะวัตถุ \(s'\) เป็นระยะภาพ และ \(f&gt;0\) เป็นความยาวโฟกัส จากสมการเลนส์บาง \(\dfrac{1}{f}=\dfrac{1}{s}+\dfrac{1}{s'}\) ย้ายข้างได้ \(\dfrac{1}{s'}=\dfrac{s-f}{fs}\) จึงได้ \(s'=\dfrac{fs}{s-f}\)</p>
+<p>จากสามเหลี่ยมคล้ายที่เกิดจากรังสีผ่านจุดศูนย์กลางเลนส์ อัตราส่วนขนาดภาพต่อขนาดวัตถุเท่ากับ \(\dfrac{s'}{s}=\dfrac{f}{s-f}\) เนื่องจาก \(f&lt;s&lt;2f\) จึงได้ \(0&lt;s-f&lt;f\) ทำให้อัตราส่วนนี้มากกว่า 1</p>
+<p class="answer"><strong>ตอบ</strong> ภาพมีขนาดใหญ่กว่าวัตถุ</p>
+</div></div>
+</div>
+</article>
+</main>
+<main class="practice" data-content-lang="en" lang="en">
+<header class="practice-banner" data-print-keep>
+<h1>11.3 Check Your Understanding · Images from Thin Lenses and Spherical Mirrors</h1>
+<p class="student-fields"><span>Name<b>&nbsp;</b></span><span>Class<b>&nbsp;</b></span></p>
+<p class="source">Source · IPST Physics Teacher’s Guide, Book 3, p. 213</p>
+</header>
+<article class="practice-problem" data-problem="1" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> Why are mirrors fitted to cars to view vehicles behind them often convex?</p></div>
+<div data-sheet-slot="understanding-1" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1" data-sheet-label-en="Question 1">
+<div data-sheet-answer>
+<p>Compare a convex mirror with a plane mirror of the same size while the driver stays in the same position. The surface normals of the convex mirror point in different directions, so rays from a wider region behind the car can reach the driver’s eyes.</p>
+<p>A convex mirror forms upright, diminished virtual images. More vehicles and their surroundings are visible in the same mirror area.</p>
+<p class="answer"><strong>Answer</strong> A convex mirror provides a wider field of view than a plane mirror of the same size, helping the driver see more of the traffic behind the car.</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="2" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> Why do dentists use a concave mirror to examine a patient’s teeth?</p></div>
+<div data-sheet-slot="understanding-2" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2" data-sheet-label-en="Question 2">
+<div data-sheet-answer>
+<p>Space in the mouth is limited. The dentist holds the mirror close to the tooth, placing the tooth within the focal length of the concave mirror.</p>
+<p>In this case the reflected rays diverge. Their backward extensions intersect behind the mirror, producing an upright virtual image larger than the tooth.</p>
+<p class="answer"><strong>Answer</strong> The magnified image makes fine details easier to see when the tooth lies between the mirror and its focal point.</p>
+</div></div>
+</article>
+<article class="practice-problem" data-problem="3" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> If an object is placed at a distance greater than the focal length of a convex lens but less than twice its focal length,</p></div>
+<div class="subquestion" data-problem="3-a" data-print-keep><p class="part"><strong>what type of image is formed?</strong></p>
+<div data-sheet-slot="understanding-3-a" style="--space:34mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3 · จะได้ภาพชนิดใด" data-sheet-label-en="Question 3 · what type of image is formed?">
+<div data-sheet-answer>
+<p>Let \(s\) be the object distance and \(f\) the focal length of the convex lens, with \(f&lt;s&lt;2f\). Draw a ray from the top of the object parallel to the principal axis. It emerges through the focal point on the far side of the lens.</p>
+<p>A second ray passes undeviated through the optical centre of the thin lens. The rays meet on the far side of the lens, with the image of the top of the object below the principal axis.</p>
+<p class="answer"><strong>Answer</strong> The image is real and inverted.</p>
+</div></div>
+</div>
+<div class="subquestion" data-problem="3-b" data-print-keep><p class="part"><strong>And is the image smaller or larger than the object?</strong></p>
+<div data-sheet-slot="understanding-3-b" style="--space:34mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3 · และมีขนาดเล็กกว่าหรือใหญ่กว่าขนาดวัตถุ" data-sheet-label-en="Question 3 · And is the image smaller or larger than the object?">
+<div data-sheet-answer>
+<p>Let \(s\) be the object distance, \(s'\) the image distance and \(f&gt;0\) the focal length. Rearrange the thin-lens equation \(\dfrac{1}{f}=\dfrac{1}{s}+\dfrac{1}{s'}\) to give \(\dfrac{1}{s'}=\dfrac{s-f}{fs}\), hence \(s'=\dfrac{fs}{s-f}\).</p>
+<p>The ray through the optical centre forms similar triangles. The image-to-object size ratio is \(\dfrac{s'}{s}=\dfrac{f}{s-f}\). Since \(f&lt;s&lt;2f\), we have \(0&lt;s-f&lt;f\), so this ratio is greater than one.</p>
+<p class="answer"><strong>Answer</strong> The image is larger than the object.</p>
+</div></div>
+</div>
+</article>
+</main>
+</body></html>

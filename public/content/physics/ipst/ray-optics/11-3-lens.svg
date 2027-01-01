@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 308" width="720" height="308"><ellipse cx="360" cy="140" rx="14" ry="126" fill="#8bd7f5" stroke="#243248" stroke-width="2"/>
+<path fill="none" stroke="#269243" stroke-width="10" d="M72 140L72 58.0"/>
+<path transform="translate(72.000 44.000) rotate(-90.000) scale(2.0)" fill="#269243" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<path fill="none" stroke="#269243" stroke-width="5" d="M504 140L504 181.0"/>
+<path transform="translate(504.000 188.000) rotate(90.000) scale(1.0)" fill="#269243" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M10 140L710 140"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M24 135L24 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M72 135L72 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M120 135L120 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M168 135L168 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M216 135L216 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M264 135L264 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M312 135L312 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M360 135L360 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M408 135L408 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M456 135L456 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M504 135L504 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M552 135L552 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M600 135L600 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M648 135L648 145"/>
+<path fill="none" stroke="#202d3b" stroke-width="2" d="M696 135L696 145"/>
+<path fill="none" stroke="#334455" stroke-width="1" d="M360 18L360 300" stroke-dasharray="4 4"/>
+<path fill="none" stroke="#662897" stroke-width="1.7" d="M72 44L360 44"/>
+<path transform="translate(256.320 44.000) rotate(0.000) scale(1)" fill="#662897" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<path fill="none" stroke="#662897" stroke-width="1.7" d="M360 44L564 248"/>
+<path transform="translate(564.000 248.000) rotate(45.000) scale(1)" fill="#662897" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<path fill="none" stroke="#662897" stroke-width="1.7" d="M72 44L600 220"/>
+<path transform="translate(256.800 105.600) rotate(18.435) scale(1)" fill="#662897" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<path transform="translate(600.000 220.000) rotate(18.435) scale(1)" fill="#662897" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<path fill="none" stroke="#662897" stroke-width="1.7" d="M72 44L360 188"/>
+<path transform="translate(247.680 131.840) rotate(26.565) scale(1)" fill="#662897" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<path fill="none" stroke="#662897" stroke-width="1.7" d="M360 188L602 188"/>
+<path transform="translate(602.000 188.000) rotate(0.000) scale(1)" fill="#662897" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<text x="51" y="97" font-family="serif" font-size="21" text-anchor="middle" fill="#1b2532" stroke="white" stroke-width="4" paint-order="stroke">h</text>
+<text x="526" y="172" font-family="serif" font-size="21" text-anchor="middle" fill="#1b2532" stroke="white" stroke-width="4" paint-order="stroke">h′</text>
+<path fill="none" stroke="#334455" stroke-width="1" d="M72 145L72 297" stroke-dasharray="4 4"/>
+<path fill="none" stroke="#334455" stroke-width="1" d="M504 190L504 274" stroke-dasharray="4 4"/>
+<path fill="none" stroke="#334455" stroke-width="1" d="M264 145L264 235" stroke-dasharray="4 4"/>
+<path fill="none" stroke="#334455" stroke-width="1" d="M456 145L456 235" stroke-dasharray="4 4"/>
+<path fill="none" stroke="#202d3b" stroke-width="1.6" d="M168 155L216 155"/>
+<path transform="translate(168.000 155.000) rotate(180.000) scale(0.75)" fill="#202d3b" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<path transform="translate(216.000 155.000) rotate(0.000) scale(0.75)" fill="#202d3b" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<text x="192.0" y="177" font-family="serif" font-size="17" text-anchor="middle" fill="#1b2532" stroke="white" stroke-width="4" paint-order="stroke">5 cm</text>
+<path fill="none" stroke="#202d3b" stroke-width="1.6" d="M264 210L360 210"/>
+<path transform="translate(264.000 210.000) rotate(180.000) scale(0.75)" fill="#202d3b" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<path transform="translate(360.000 210.000) rotate(0.000) scale(0.75)" fill="#202d3b" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<text x="312.0" y="231" font-family="serif" font-size="17" text-anchor="middle" fill="#1b2532" stroke="white" stroke-width="4" paint-order="stroke">f = 10 cm</text>
+<path fill="none" stroke="#202d3b" stroke-width="1.6" d="M360 210L456 210"/>
+<path transform="translate(360.000 210.000) rotate(180.000) scale(0.75)" fill="#202d3b" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<path transform="translate(456.000 210.000) rotate(0.000) scale(0.75)" fill="#202d3b" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<text x="408.0" y="231" font-family="serif" font-size="17" text-anchor="middle" fill="#1b2532" stroke="white" stroke-width="4" paint-order="stroke">f = 10 cm</text>
+<path fill="none" stroke="#202d3b" stroke-width="1.6" d="M360 258L504 258"/>
+<path transform="translate(360.000 258.000) rotate(180.000) scale(0.75)" fill="#202d3b" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<path transform="translate(504.000 258.000) rotate(0.000) scale(0.75)" fill="#202d3b" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<text x="432.0" y="264" font-family="serif" font-size="17" text-anchor="middle" fill="#1b2532" stroke="white" stroke-width="4" paint-order="stroke">s′ = 15 cm</text>
+<path fill="none" stroke="#202d3b" stroke-width="1.6" d="M72 284L360 284"/>
+<path transform="translate(72.000 284.000) rotate(180.000) scale(0.75)" fill="#202d3b" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<path transform="translate(360.000 284.000) rotate(0.000) scale(0.75)" fill="#202d3b" d="M0 0L-11 -4.8L-8.5 0L-11 4.8Z"/>
+<text x="216.0" y="290" font-family="serif" font-size="18" text-anchor="middle" fill="#1b2532" stroke="white" stroke-width="4" paint-order="stroke">s = 30 cm</text></svg>

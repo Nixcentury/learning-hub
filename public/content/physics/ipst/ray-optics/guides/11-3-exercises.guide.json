@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-11-3-exercises",
+    "revision": "2027-01-01-1",
+    "sha256": "3d7c5f90b7eb1faf652aa52f336cc8baee694d40214f9000d7338b90baee033b"
+  },
+  "title": {
+    "th": "แบบฝึกหัด 11.3 · ภาพจากเลนส์บางและกระจกเงาทรงกลม",
+    "en": "11.3 Exercises · Images from Thin Lenses and Spherical Mirrors"
+  },
+  "prerequisites": {
+    "th": "ทบทวนรังสีหลัก การวัดระยะ และเครื่องหมายของภาพ",
+    "en": "Review principal rays, distances and image sign conventions."
+  },
+  "goal": {
+    "th": "เทียบผลจากแผนภาพรังสีกับสมการเลนส์บางและกระจกทรงกลม",
+    "en": "Compare ray diagrams with thin-lens and spherical mirror equations."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "เลนส์นูน · แผนภาพ",
+        "en": "Convex lens · diagram"
+      },
+      "summary": {
+        "th": "กำหนดสเกลและตำแหน่งโฟกัส",
+        "en": "Set the scale and mark the focus."
+      },
+      "story": {
+        "th": "ยอดวัตถุเป็นจุดกำเนิดร่วมของรังสีที่ใช้หายอดภาพ",
+        "en": "Rays used to locate the image tip start at the object tip."
+      },
+      "action": {
+        "th": "ลากรังสีอย่างน้อยสองเส้นแล้วระบุจุดตัดของรังสีหรือแนวต่อ",
+        "en": "Draw at least two rays and locate the intersection of the rays or their extensions."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-1-a-1"
+          },
+          "label": {
+            "th": "ข้อ 1 ก · ระยะภาพ",
+            "en": "Problem 1a · Image distance"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-1-a-2"
+          },
+          "label": {
+            "th": "ข้อ 1 ก · ชนิดของภาพ",
+            "en": "Problem 1a · Image type"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-1-a-3"
+          },
+          "label": {
+            "th": "ข้อ 1 ก · กำลังขยาย",
+            "en": "Problem 1a · Magnification"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เส้นประหลังอุปกรณ์บอกอะไรเมื่อใช้ต่อแนวรังสี",
+          "en": "What do dashed ray extensions show?"
+        },
+        "answer": {
+          "th": "แนวที่ลากย้อนหลังเพื่อหาจุดที่แสงดูเสมือนออกมา",
+          "en": "Backward extensions locate the apparent source of the light."
+        }
+      },
+      "after": {
+        "th": "ตรวจด้านของภาพและเปรียบเทียบความสูงจากแกน",
+        "en": "Check the side of the image and compare heights from the axis."
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "เลนส์นูน · คำนวณ",
+        "en": "Convex lens · calculation"
+      },
+      "summary": {
+        "th": "จัดรูปสมการก่อนแทนค่า",
+        "en": "Rearrange before substituting."
+      },
+      "story": {
+        "th": "ตำแหน่งโฟกัสจริงหรือเสมือนกำหนดเครื่องหมายความยาวโฟกัส",
+        "en": "The sign of the focal length depends on whether the focus is real or virtual."
+      },
+      "action": {
+        "th": "หาระยะภาพ แล้วใช้เครื่องหมายระบุชนิดภาพและทิศ",
+        "en": "Find the image distance and use signs to identify image type and orientation."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-1-b-1"
+          },
+          "label": {
+            "th": "ข้อ 1 ข · ระยะภาพ",
+            "en": "Problem 1b · Image distance"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-1-b-2"
+          },
+          "label": {
+            "th": "ข้อ 1 ข · ชนิดของภาพ",
+            "en": "Problem 1b · Image type"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-1-b-3"
+          },
+          "label": {
+            "th": "ข้อ 1 ข · กำลังขยาย",
+            "en": "Problem 1b · Magnification"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "กำลังขยายติดลบหมายถึงอะไร",
+          "en": "What does negative magnification mean?"
+        },
+        "answer": {
+          "th": "ภาพหัวกลับ",
+          "en": "The image is inverted."
+        }
+      },
+      "after": {
+        "th": "เปรียบเทียบกับแผนภาพที่ใช้สเกลเดียวกัน",
+        "en": "Compare with the scaled drawing."
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "กระจกโค้งนูน · แผนภาพ",
+        "en": "Convex mirror · diagram"
+      },
+      "summary": {
+        "th": "กำหนดสเกลและตำแหน่งโฟกัส",
+        "en": "Set the scale and mark the focus."
+      },
+      "story": {
+        "th": "ยอดวัตถุเป็นจุดกำเนิดร่วมของรังสีที่ใช้หายอดภาพ",
+        "en": "Rays used to locate the image tip start at the object tip."
+      },
+      "action": {
+        "th": "ลากรังสีอย่างน้อยสองเส้นแล้วระบุจุดตัดของรังสีหรือแนวต่อ",
+        "en": "Draw at least two rays and locate the intersection of the rays or their extensions."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-2-a-1"
+          },
+          "label": {
+            "th": "ข้อ 2 ก · ระยะภาพ",
+            "en": "Problem 2a · Image distance"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-2-a-2"
+          },
+          "label": {
+            "th": "ข้อ 2 ก · ชนิดของภาพ",
+            "en": "Problem 2a · Image type"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-2-a-3"
+          },
+          "label": {
+            "th": "ข้อ 2 ก · กำลังขยาย",
+            "en": "Problem 2a · Magnification"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เส้นประหลังอุปกรณ์บอกอะไรเมื่อใช้ต่อแนวรังสี",
+          "en": "What do dashed ray extensions show?"
+        },
+        "answer": {
+          "th": "แนวที่ลากย้อนหลังเพื่อหาจุดที่แสงดูเสมือนออกมา",
+          "en": "Backward extensions locate the apparent source of the light."
+        }
+      },
+      "after": {
+        "th": "ตรวจด้านของภาพและเปรียบเทียบความสูงจากแกน",
+        "en": "Check the side of the image and compare heights from the axis."
+      }
+    },
+    {
+      "id": "part-4",
+      "title": {
+        "th": "กระจกโค้งนูน · คำนวณ",
+        "en": "Convex mirror · calculation"
+      },
+      "summary": {
+        "th": "จัดรูปสมการก่อนแทนค่า",
+        "en": "Rearrange before substituting."
+      },
+      "story": {
+        "th": "ตำแหน่งโฟกัสจริงหรือเสมือนกำหนดเครื่องหมายความยาวโฟกัส",
+        "en": "The sign of the focal length depends on whether the focus is real or virtual."
+      },
+      "action": {
+        "th": "หาระยะภาพ แล้วใช้เครื่องหมายระบุชนิดภาพและทิศ",
+        "en": "Find the image distance and use signs to identify image type and orientation."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-2-b-1"
+          },
+          "label": {
+            "th": "ข้อ 2 ข · ระยะภาพ",
+            "en": "Problem 2b · Image distance"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-2-b-2"
+          },
+          "label": {
+            "th": "ข้อ 2 ข · ชนิดของภาพ",
+            "en": "Problem 2b · Image type"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-2-b-3"
+          },
+          "label": {
+            "th": "ข้อ 2 ข · กำลังขยาย",
+            "en": "Problem 2b · Magnification"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "กำลังขยายติดลบหมายถึงอะไร",
+          "en": "What does negative magnification mean?"
+        },
+        "answer": {
+          "th": "ภาพหัวกลับ",
+          "en": "The image is inverted."
+        }
+      },
+      "after": {
+        "th": "เปรียบเทียบกับแผนภาพที่ใช้สเกลเดียวกัน",
+        "en": "Compare with the scaled drawing."
+      }
+    },
+    {
+      "id": "part-5",
+      "title": {
+        "th": "เทียนไขหน้ากระจกเว้า",
+        "en": "Candle in front of a concave mirror"
+      },
+      "summary": {
+        "th": "ใช้ระยะภาพหาระยะวัตถุ",
+        "en": "Find the object distance from the image distance."
+      },
+      "story": {
+        "th": "ภาพอยู่หน้ากระจก",
+        "en": "The image is in front of the mirror."
+      },
+      "action": {
+        "th": "จัดรูประยะวัตถุแล้วหาความสูงภาพจากกำลังขยาย",
+        "en": "Solve for the object distance and then find the image height using magnification."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-3-a"
+          },
+          "label": {
+            "th": "ข้อ 3 · เทียนไขอยู่ห่างจากกระจกโค้งเว้ากี่เซนติเมตร",
+            "en": "Problem 3 · How many centimetres is the candle from the concave mirror?"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-3-b"
+          },
+          "label": {
+            "th": "ข้อ 3 · และภาพเทียนไขสูงกี่เซนติเมตร",
+            "en": "Problem 3 · And how many centimetres tall is its image?"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ภาพหน้ากระจกมีระยะภาพเป็นบวกหรือลบ",
+          "en": "What sign does the image distance have in front of a mirror?"
+        },
+        "answer": {
+          "th": "บวก ตามข้อตกลงภาพจริงเป็นบวก",
+          "en": "Positive under the real-is-positive convention."
+        }
+      },
+      "after": {
+        "th": "รายงานขนาดความสูงแยกจากทิศของภาพ",
+        "en": "Report the height separately from image orientation."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจหน่วยและเครื่องหมายทุกคำตอบ",
+    "en": "Check units and signs for each result."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "กำลังขยายมีหน่วยหรือไม่",
+      "en": "Does magnification have units?"
+    },
+    "answer": {
+      "th": "ไม่มี เป็นอัตราส่วนของความสูงสองค่า",
+      "en": "No. It is a ratio of two heights."
+    }
+  }
+}

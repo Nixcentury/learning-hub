@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/11-3-exercises.guide.json" data-sheet-revision="2027-01-01-1"
+ data-print-blank-sizing="preset" data-print-subject-th="ฟิสิกส์" data-print-subject-en="Physics"
+ data-print-chapter-th="แสงเชิงรังสี" data-print-chapter-en="Ray Optics"
+ data-print-topic-th="ภาพจากเลนส์บางและกระจกเงาทรงกลม" data-print-topic-en="Images from Thin Lenses and Spherical Mirrors"
+ data-print-work-th="แบบฝึกหัด 11.3" data-print-work-en="11.3 Exercises">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบฝึกหัด 11.3 · ภาพจากเลนส์บางและกระจกเงาทรงกลม / 11.3 Exercises · Images from Thin Lenses and Spherical Mirrors</title>
+<link rel="stylesheet" href="../../../../shared/learning-sheet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f5f4; color: #26363a; font: 16px/1.62 "Noto Sans Thai", "Noto Sans", Tahoma, sans-serif; }
+  .practice { width: min(100%, 800px); margin: 0 auto; padding: 20px 22px 36px; }
+  .practice-banner { border-top: 5px solid #17665f; background: #fff; padding: 16px 21px 18px; }
+  .practice h1, .practice h2, .practice h3 { margin: 0; line-height: 1.35; color: #154b48; }
+  .practice h1 { font-size: clamp(21px, 5vw, 31px); }
+  .practice h2 { margin: 25px 0 10px; font-size: 21px; }
+  .practice h3 { margin-bottom: 6px; font-size: 17px; }
+  .practice p { margin: 5px 0; overflow-wrap: anywhere; }
+  .practice .student-fields { font-size: 13px; display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .student-fields span { flex: 1; }
+  .student-fields span + span { flex: 0 1 33%; }
+  .student-fields b { display: inline-block; min-width: 60%; margin-inline-start: 5px; border-bottom: 1px solid #829995; }
+  .practice-note { color: #405854; font-size: 0.94em; }
+  .practice-problem { background: #fff; padding: 15px 18px 18px; margin-block: 10px 13px; border: 1px solid #d3dfdd; border-radius: 9px; min-width: 0; }
+  .practice-prompt > ol { margin: 5px 0 5px; padding-inline-start: 24px; }
+  .practice-prompt > ol > li { padding-inline-start: 2px; margin: 2px 0; }
+  .practice .mathline { margin: 5px 0; min-width: 0; }
+  .mathline mjx-container[display="true"] { text-align: left !important; margin: .25em 0 !important; }
+  .practice [data-hub-math] mjx-container > svg { max-width: 100% !important; height: auto !important; }
+  .practice [data-sheet-slot] { --sheet-width: 100%; --sheet-print-height: 19mm; margin-top: 7px; }
+  .practice [data-sheet-answer] { padding: 2px 2px 4px; min-width: 0; }
+  .practice .method { color: #154b48; font-weight: 650; }
+  @media (max-width: 550px) {
+    .practice { padding: 9px 8px 20px; }
+    .practice-banner, .practice-problem { padding: 11px 10px; }
+    .practice { font-size: 15px; }
+      }
+  html[data-hub-print-snapshot] body { background: #fff; }
+  html[data-hub-print-snapshot] .practice { width: auto; padding: 0; font-size: 10pt; line-height: 1.42; }
+  html[data-hub-print-snapshot] .practice-banner { padding: 0 0 5px; border: 0; }
+  html[data-hub-print-snapshot] .practice h1,
+  html[data-hub-print-snapshot] .practice h2,
+  html[data-hub-print-snapshot] .practice h3 { font-size: 11pt; }
+  html[data-hub-print-snapshot] .practice h2 { margin: 9px 0 4px; }
+  html[data-hub-print-snapshot] .practice .student-fields { font-size: 8pt; }
+  html[data-hub-print-snapshot] .practice-problem { border: 0; border-top: 1px solid #cbd0cc; border-radius: 0; padding: 6px 0 1px; margin: 3px 0; }
+  html[data-hub-print-snapshot] .practice :is(th, td, .student-fields b) { border-color: #cbd0cc; }
+  .practice-prompt > ol { list-style: none; padding-inline-start: 0; }
+  .part-label { color: #154b48; font-weight: 650; margin-inline-end: 3px; }
+.practice .step {break-inside:avoid}
+.practice .step b {margin-right:6px}
+.practice .source {color:#465754;font-size:.9em}
+.practice .prompt {margin:0;padding-left:1.6em;text-indent:-1.6em}
+.practice .prompt [data-hub-math] {text-indent:0}
+.practice .part {margin:1px 0 0 2em}
+.practice .answer {color:#154b48}
+.practice .mathline {break-inside:avoid}
+html[data-hub-print-snapshot] .practice [data-hub-math="display"] {padding:1px 0;margin:0}
+html[data-hub-print-snapshot] .practice .mathline {margin:2px 0}
+html[data-hub-print-snapshot] .practice p {margin-block:2px}
+html[data-hub-print-snapshot] .practice [data-sheet-slot] {--sheet-print-height:0mm;margin-block:3px}
+html[data-hub-print-snapshot] .practice [data-sheet-answer] {padding:0}
+html[data-hub-print-snapshot] .practice .practice-problem {padding-top:4px}
+html[data-hub-print-snapshot] .practice .source {font-size:10pt;color:inherit}
+html[data-hub-print-snapshot] .practice .answer {color:inherit}
+html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-sheet-slot] {--sheet-print-height:var(--space)}
+@media(max-width:520px){.practice{padding:8px}.practice-problem,.practice-banner{padding:12px}}
+figure {max-width:100%;margin:5px auto;text-align:center;break-inside:avoid}
+figure img {display:block;max-width:100%;height:auto;margin:auto}
+html[data-hub-print-snapshot] figure img {width:121mm}
+html[data-hub-print-snapshot] figure.repeated {display:none}
+.practice .part {margin:4px 0}
+.practice h3 {margin:10px 0 2px}
+</style>
+</head><body>
+<main class="practice" data-content-lang="th" lang="th">
+<header class="practice-banner" data-print-keep>
+<h1>แบบฝึกหัด 11.3 · ภาพจากเลนส์บางและกระจกเงาทรงกลม</h1>
+<p class="student-fields"><span>ชื่อ<b>&nbsp;</b></span><span>ห้อง<b>&nbsp;</b></span></p>
+<p class="source">ที่มา สสวท. คู่มือครูฟิสิกส์ เล่ม 3 หน้า 214–217</p>
+</header>
+<article class="practice-problem" data-problem="1">
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> วางวัตถุหน้าเลนส์นูนที่มีความยาวโฟกัส 10 เซนติเมตร ให้ห่างจากเลนส์นูน 30 เซนติเมตร จงหาระยะภาพ ชนิดของภาพ และกำลังขยาย ด้วยวิธีดังนี้</p></div>
+<section data-print-keep><h3>ก. การเขียนแผนภาพรังสีของแสง</h3><div class="subquestion"  data-problem="1-a-1" data-print-keep><p class="part"><strong>ระยะภาพ</strong></p>
+<div data-sheet-slot="exercise-1-a-1" style="--space:59mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 ก · ระยะภาพ" data-sheet-label-en="Problem 1a · Image distance">
+<div data-sheet-answer>
+<figure class="first"><img src="11-3-lens.svg" width="720" height="308" alt="เลนส์นูน สเกลช่องละ 5 เซนติเมตร รังสีหักเหตัดกันใต้แกนหลังเลนส์"></figure><p>กำหนด 1 ช่องแทน 5 เซนติเมตร วางวัตถุทางซ้าย 6 ช่อง กำหนดจุดโฟกัสทั้งสองด้านห่างเลนส์ด้านละ 2 ช่อง จากยอดวัตถุลากรังสีขนานแกนแล้วหักเหผ่านจุดโฟกัสด้านขวา ลากอีกเส้นผ่านศูนย์กลางเลนส์โดยไม่เบน และลากเส้นผ่านโฟกัสด้านซ้ายให้หักเหขนานแกน</p>
+<p class="answer"><strong>ตอบ</strong> รังสีตัดกันทางขวาของเลนส์ 3 ช่อง ระยะภาพจึงเป็น \(3(5\,\mathrm{cm})=15\,\mathrm{cm}\) หลังเลนส์</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="1-a-2" data-print-keep><p class="part"><strong>ชนิดของภาพ</strong></p>
+<div data-sheet-slot="exercise-1-a-2" style="--space:17mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 ก · ชนิดของภาพ" data-sheet-label-en="Problem 1a · Image type">
+<div data-sheet-answer>
+<figure class="repeated"><img src="11-3-lens.svg" width="720" height="308" alt="เลนส์นูน สเกลช่องละ 5 เซนติเมตร รังสีหักเหตัดกันใต้แกนหลังเลนส์"></figure><p>พิจารณารังสีจากยอดวัตถุหลังผ่านเลนส์ รังสีจริงไปรวมกันที่ด้านตรงข้ามกับวัตถุ โดยจุดตัดอยู่ใต้แกนมุขสำคัญ ส่วนยอดวัตถุอยู่เหนือแกน</p>
+<p class="answer"><strong>ตอบ</strong> ภาพจริงหัวกลับ</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="1-a-3" data-print-keep><p class="part"><strong>กำลังขยาย</strong></p>
+<div data-sheet-slot="exercise-1-a-3" style="--space:27mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 ก · กำลังขยาย" data-sheet-label-en="Problem 1a · Magnification">
+<div data-sheet-answer>
+<figure class="repeated"><img src="11-3-lens.svg" width="720" height="308" alt="เลนส์นูน สเกลช่องละ 5 เซนติเมตร รังสีหักเหตัดกันใต้แกนหลังเลนส์"></figure><p>วัดความสูงจากแกนเดียวกัน ให้เหนือแกนเป็นบวก จากแผนภาพยอดภาพอยู่ต่ำกว่าแกนเป็นระยะครึ่งหนึ่งของความสูงวัตถุ จึงได้ \(h'=-h/2\)</p>
+<p class="answer"><strong>ตอบ</strong> กำลังขยาย \(M=h'/h=-0.5\) เครื่องหมายลบบอกว่าภาพหัวกลับ ขนาดภาพเป็น 0.5 เท่าของวัตถุ</p>
+</div></div>
+</div>
+</section><section data-print-keep><h3>ข. การคำนวณ</h3><div class="subquestion"  data-problem="1-b-1" data-print-keep><p class="part"><strong>ระยะภาพ</strong></p>
+<div data-sheet-slot="exercise-1-b-1" style="--space:38mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 ข · ระยะภาพ" data-sheet-label-en="Problem 1b · Image distance">
+<div data-sheet-answer>
+<p>กำหนดความยาวโฟกัสของเลนส์นูน \(f=+10\,\mathrm{cm}\) ระยะวัตถุจริง \(s=+30\,\mathrm{cm}\) และให้ \(s'\) เป็นระยะภาพ</p>
+<p>จากสมการเลนส์บาง \(\dfrac1s+\dfrac1{s'}=\dfrac1f\) ได้ \(\dfrac1{s'}=\dfrac1f-\dfrac1s=\dfrac{s-f}{fs}\) ดังนั้น \(s'=\dfrac{fs}{s-f}\)</p>
+<p class="answer"><strong>ตอบ</strong> \(s'=\dfrac{(10)(30)}{30-10}\,\mathrm{cm}=+15\,\mathrm{cm}\) ภาพอยู่หลังเลนส์ 15 เซนติเมตร</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="1-b-2" data-print-keep><p class="part"><strong>ชนิดของภาพ</strong></p>
+<div data-sheet-slot="exercise-1-b-2" style="--space:17mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 ข · ชนิดของภาพ" data-sheet-label-en="Problem 1b · Image type">
+<div data-sheet-answer>
+<p>จากสมการเลนส์บาง \(s'=fs/(s-f)\) เมื่อ \(s=30\,\mathrm{cm}&gt;f=10\,\mathrm{cm}&gt;0\) ทั้งตัวเศษและตัวส่วนเป็นบวก จึงได้ระยะภาพเป็นบวก รังสีหักเหตัดกันจริง และ \(M=-s'/s&lt;0\)</p>
+<p class="answer"><strong>ตอบ</strong> ภาพจริงหัวกลับ</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="1-b-3" data-print-keep><p class="part"><strong>กำลังขยาย</strong></p>
+<div data-sheet-slot="exercise-1-b-3" style="--space:27mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 ข · กำลังขยาย" data-sheet-label-en="Problem 1b · Magnification">
+<div data-sheet-answer>
+<p>จากสามเหลี่ยมคล้ายที่เกิดจากรังสีผ่านศูนย์กลางเลนส์ กำลังขยาย \(M=h'/h=-s'/s\) โดย \(s'=+15\,\mathrm{cm}\) จากสมการเลนส์บาง และ \(s=+30\,\mathrm{cm}\)</p>
+<p class="answer"><strong>ตอบ</strong> \(M=-\dfrac{15\,\mathrm{cm}}{30\,\mathrm{cm}}=-0.5\) ภาพหัวกลับ มีขนาด 0.5 เท่าของวัตถุ</p>
+</div></div>
+</div>
+</section></article>
+<article class="practice-problem" data-problem="2">
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> วางวัตถุไว้หน้ากระจกโค้งนูนที่มีรัศมีความโค้ง 24 เซนติเมตร ให้ห่างจากกระจกโค้งนูน 20 เซนติเมตร จงหาระยะภาพ ชนิดของภาพ และกำลังขยาย ด้วยวิธีดังนี้</p></div>
+<section data-print-keep><h3>ก. การเขียนแผนภาพรังสีของแสง</h3><div class="subquestion"  data-problem="2-a-1" data-print-keep><p class="part"><strong>ระยะภาพ</strong></p>
+<div data-sheet-slot="exercise-2-a-1" style="--space:59mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 ก · ระยะภาพ" data-sheet-label-en="Problem 2a · Image distance">
+<div data-sheet-answer>
+<figure class="first"><img src="11-3-mirror.svg" width="720" height="400" alt="กระจกโค้งนูน สเกลช่องละ 4 เซนติเมตร แนวต่อย้อนหลังของรังสีสะท้อนตัดกันเหนือแกนหลังกระจก"></figure><p>ให้ 1 ช่องแทน 4 เซนติเมตร วางวัตถุหน้ากระจก 5 ช่อง จุดศูนย์กลางความโค้งอยู่หลังกระจก 6 ช่อง โฟกัสอยู่กึ่งกลางที่ระยะ 3 ช่อง จากยอดวัตถุลากรังสีขนานแกนให้สะท้อนเสมือนออกจากโฟกัส และรังสีที่มุ่งไปยังโฟกัสให้สะท้อนขนานแกน</p>
+<p>ต่อแนวรังสีสะท้อนย้อนหลังด้วยเส้นประ จุดตัดอยู่หลังกระจกประมาณ \(1.875\) ช่อง จึงห่างจากกระจกประมาณ \(1.875(4\,\mathrm{cm})=7.5\,\mathrm{cm}\)</p>
+<p class="answer"><strong>ตอบ</strong> ระยะภาพประมาณ \(-7.5\,\mathrm{cm}\) เครื่องหมายลบแสดงว่าภาพอยู่หลังกระจก</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="2-a-2" data-print-keep><p class="part"><strong>ชนิดของภาพ</strong></p>
+<div data-sheet-slot="exercise-2-a-2" style="--space:17mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 ก · ชนิดของภาพ" data-sheet-label-en="Problem 2a · Image type">
+<div data-sheet-answer>
+<figure class="repeated"><img src="11-3-mirror.svg" width="720" height="400" alt="กระจกโค้งนูน สเกลช่องละ 4 เซนติเมตร แนวต่อย้อนหลังของรังสีสะท้อนตัดกันเหนือแกนหลังกระจก"></figure><p>รังสีสะท้อนจริงแยกจากกัน มีเพียงแนวต่อย้อนหลังที่ตัดกันหลังกระจก จุดตัดอยู่เหนือแกนมุขสำคัญเช่นเดียวกับยอดวัตถุ</p>
+<p class="answer"><strong>ตอบ</strong> ภาพเสมือนหัวตั้ง</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="2-a-3" data-print-keep><p class="part"><strong>กำลังขยาย</strong></p>
+<div data-sheet-slot="exercise-2-a-3" style="--space:27mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 ก · กำลังขยาย" data-sheet-label-en="Problem 2a · Magnification">
+<div data-sheet-answer>
+<figure class="repeated"><img src="11-3-mirror.svg" width="720" height="400" alt="กระจกโค้งนูน สเกลช่องละ 4 เซนติเมตร แนวต่อย้อนหลังของรังสีสะท้อนตัดกันเหนือแกนหลังกระจก"></figure><p>วัดความสูงของลูกศรจากแกนเดียวกันในแผนภาพ ภาพและวัตถุอยู่เหนือแกนทั้งคู่ จากสเกลในรูป อัตราส่วนความสูงภาพต่อความสูงวัตถุประมาณ \(3:8\)</p>
+<p class="answer"><strong>ตอบ</strong> \(M=h'/h\approx +0.38\) ภาพหัวตั้งและมีขนาดเล็กกว่าวัตถุ</p>
+</div></div>
+</div>
+</section><section data-print-keep><h3>ข. การคำนวณ</h3><div class="subquestion"  data-problem="2-b-1" data-print-keep><p class="part"><strong>ระยะภาพ</strong></p>
+<div data-sheet-slot="exercise-2-b-1" style="--space:38mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 ข · ระยะภาพ" data-sheet-label-en="Problem 2b · Image distance">
+<div data-sheet-answer>
+<p>ให้ \(R=24\,\mathrm{cm}\) เป็นขนาดรัศมีความโค้ง โฟกัสกระจกโค้งนูนอยู่หลังกระจก จึงมี \(f=-R/2=-12\,\mathrm{cm}\) วัตถุจริงอยู่หน้ากระจก \(s=+20\,\mathrm{cm}\)</p>
+<p>จากสมการกระจกทรงกลม \(\dfrac1s+\dfrac1{s'}=\dfrac1f\) ได้ \(\dfrac1{s'}=\dfrac{s-f}{fs}\) กลับเศษเป็นส่วนได้ \(s'=\dfrac{fs}{s-f}\)</p>
+<p class="answer"><strong>ตอบ</strong> \(s'=\dfrac{(-12)(20)}{20-(-12)}\,\mathrm{cm}=-7.5\,\mathrm{cm}\) ภาพอยู่หลังกระจก 7.5 เซนติเมตร</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="2-b-2" data-print-keep><p class="part"><strong>ชนิดของภาพ</strong></p>
+<div data-sheet-slot="exercise-2-b-2" style="--space:17mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 ข · ชนิดของภาพ" data-sheet-label-en="Problem 2b · Image type">
+<div data-sheet-answer>
+<p>สำหรับกระจกโค้งนูน \(f=-12\,\mathrm{cm}\) และวัตถุจริง \(s=20\,\mathrm{cm}\) จากสมการกระจก \(s'=fs/(s-f)\) ตัวเศษเป็นลบ ตัวส่วนเป็นบวก จึงได้ \(s'&lt;0\) และ \(M=-s'/s&gt;0\)</p>
+<p class="answer"><strong>ตอบ</strong> ภาพเสมือนหัวตั้งอยู่หลังกระจก</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="2-b-3" data-print-keep><p class="part"><strong>กำลังขยาย</strong></p>
+<div data-sheet-slot="exercise-2-b-3" style="--space:27mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 ข · กำลังขยาย" data-sheet-label-en="Problem 2b · Magnification">
+<div data-sheet-answer>
+<p>จากสามเหลี่ยมคล้ายของวัตถุและภาพ \(M=h'/h=-s'/s\) ระยะภาพจากสมการกระจกคือ \(s'=-7.5\,\mathrm{cm}\) และระยะวัตถุ \(s=20\,\mathrm{cm}\)</p>
+<p class="answer"><strong>ตอบ</strong> \(M=-\dfrac{-7.5\,\mathrm{cm}}{20\,\mathrm{cm}}=+0.375\approx+0.38\) ภาพหัวตั้งขนาดประมาณ 0.38 เท่าของวัตถุ</p>
+</div></div>
+</div>
+</section></article>
+<article class="practice-problem" data-problem="3">
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> เทียนไขสูง 4 เซนติเมตร ตั้งอยู่บนเส้นแกนมุขสำคัญของกระจกโค้งเว้าที่มีความยาวโฟกัส 10 เซนติเมตร ทำให้เกิดภาพหน้ากระจกโค้งเว้าห่างจากกระจกโค้งเว้า 15 เซนติเมตร</p></div>
+<section data-print-keep><div class="subquestion"  data-problem="3-a" data-print-keep><p class="part"><strong>เทียนไขอยู่ห่างจากกระจกโค้งเว้ากี่เซนติเมตร</strong></p>
+<div data-sheet-slot="exercise-3-a" style="--space:43mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3 · เทียนไขอยู่ห่างจากกระจกโค้งเว้ากี่เซนติเมตร" data-sheet-label-en="Problem 3 · How many centimetres is the candle from the concave mirror?">
+<div data-sheet-answer>
+<p>โฟกัสและภาพอยู่หน้ากระจก จึงให้ \(f=+10\,\mathrm{cm}\) และ \(s'=+15\,\mathrm{cm}\) ต้องการหาระยะวัตถุ \(s\)</p>
+<p>จากสมการกระจก \(\dfrac1s+\dfrac1{s'}=\dfrac1f\) จัดรูปได้ \(\dfrac1s=\dfrac{s'-f}{fs'}\) จึงได้ \(s=\dfrac{fs'}{s'-f}\)</p>
+<p class="answer"><strong>ตอบ</strong> \(s=\dfrac{(10)(15)}{15-10}\,\mathrm{cm}=30\,\mathrm{cm}\) เทียนไขอยู่หน้ากระจก 30 เซนติเมตร</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="3-b" data-print-keep><p class="part"><strong>และภาพเทียนไขสูงกี่เซนติเมตร</strong></p>
+<div data-sheet-slot="exercise-3-b" style="--space:43mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3 · และภาพเทียนไขสูงกี่เซนติเมตร" data-sheet-label-en="Problem 3 · And how many centimetres tall is its image?">
+<div data-sheet-answer>
+<p>ให้ความสูงเทียนไข \(y=+4\,\mathrm{cm}\) ระยะภาพจริง \(s'=+15\,\mathrm{cm}\) จากสมการกระจก \(s=fs'/(s'-f)=(10)(15)/(15-10)\,\mathrm{cm}=30\,\mathrm{cm}\)</p>
+<p>จากกำลังขยาย \(\dfrac{y'}{y}=-\dfrac{s'}s\) คูณทั้งสองข้างด้วย \(y\) ได้ \(y'=-\dfrac{s'}s y=-\dfrac{15}{30}(4\,\mathrm{cm})=-2\,\mathrm{cm}\)</p>
+<p class="answer"><strong>ตอบ</strong> ภาพเทียนไขสูง 2 เซนติเมตร เครื่องหมายลบของ \(y'\) แสดงว่าภาพหัวกลับ</p>
+</div></div>
+</div>
+</section></article>
+</main>
+<main class="practice" data-content-lang="en" lang="en">
+<header class="practice-banner" data-print-keep>
+<h1>11.3 Exercises · Images from Thin Lenses and Spherical Mirrors</h1>
+<p class="student-fields"><span>Name<b>&nbsp;</b></span><span>Class<b>&nbsp;</b></span></p>
+<p class="source">Source · IPST Physics Teacher’s Guide, Book 3, pp. 214–217</p>
+</header>
+<article class="practice-problem" data-problem="1">
+<div class="practice-prompt"><p class="prompt"><strong>1.</strong> An object is placed 30 cm in front of a convex lens of focal length 10 cm. Find the image distance, the type of image and the magnification by the following methods.</p></div>
+<section data-print-keep><h3>a. Drawing a ray diagram</h3><div class="subquestion"  data-problem="1-a-1" data-print-keep><p class="part"><strong>Image distance</strong></p>
+<div data-sheet-slot="exercise-1-a-1" style="--space:59mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 ก · ระยะภาพ" data-sheet-label-en="Problem 1a · Image distance">
+<div data-sheet-answer>
+<figure class="first"><img src="11-3-lens.svg" width="720" height="308" alt="Convex lens, 5 cm per division. Refracted rays meet below the axis behind the lens."></figure><p>Use 5 cm per division. Place the object six divisions to the left and mark the focal points two divisions on either side. From the object tip draw a parallel ray that refracts through the far focus, a ray straight through the optical centre and a ray through the near focus that emerges parallel to the axis.</p>
+<p class="answer"><strong>Answer</strong> The rays intersect three divisions to the right. The image is \(3(5\,\mathrm{cm})=15\,\mathrm{cm}\) behind the lens.</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="1-a-2" data-print-keep><p class="part"><strong>Image type</strong></p>
+<div data-sheet-slot="exercise-1-a-2" style="--space:17mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 ก · ชนิดของภาพ" data-sheet-label-en="Problem 1a · Image type">
+<div data-sheet-answer>
+<figure class="repeated"><img src="11-3-lens.svg" width="720" height="308" alt="Convex lens, 5 cm per division. Refracted rays meet below the axis behind the lens."></figure><p>The rays from the object tip actually meet on the other side of the lens. Their intersection is below the principal axis while the object tip is above it.</p>
+<p class="answer"><strong>Answer</strong> A real, inverted image.</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="1-a-3" data-print-keep><p class="part"><strong>Magnification</strong></p>
+<div data-sheet-slot="exercise-1-a-3" style="--space:27mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 ก · กำลังขยาย" data-sheet-label-en="Problem 1a · Magnification">
+<div data-sheet-answer>
+<figure class="repeated"><img src="11-3-lens.svg" width="720" height="308" alt="Convex lens, 5 cm per division. Refracted rays meet below the axis behind the lens."></figure><p>Measure heights from the same axis, taking upward as positive. The image tip is half an object height below the axis, so \(h'=-h/2\).</p>
+<p class="answer"><strong>Answer</strong> The magnification is \(M=h'/h=-0.5\). The negative sign denotes inversion. The image is half the size of the object.</p>
+</div></div>
+</div>
+</section><section data-print-keep><h3>b. Calculation</h3><div class="subquestion"  data-problem="1-b-1" data-print-keep><p class="part"><strong>Image distance</strong></p>
+<div data-sheet-slot="exercise-1-b-1" style="--space:38mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 ข · ระยะภาพ" data-sheet-label-en="Problem 1b · Image distance">
+<div data-sheet-answer>
+<p>The converging lens has \(f=+10\,\mathrm{cm}\). The real object is at \(s=+30\,\mathrm{cm}\). Let \(s'\) be the image distance.</p>
+<p>The thin-lens equation \(\dfrac1s+\dfrac1{s'}=\dfrac1f\) gives \(\dfrac1{s'}=\dfrac1f-\dfrac1s=\dfrac{s-f}{fs}\). Thus \(s'=\dfrac{fs}{s-f}\).</p>
+<p class="answer"><strong>Answer</strong> \(s'=\dfrac{(10)(30)}{30-10}\,\mathrm{cm}=+15\,\mathrm{cm}\). The image is 15 cm behind the lens.</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="1-b-2" data-print-keep><p class="part"><strong>Image type</strong></p>
+<div data-sheet-slot="exercise-1-b-2" style="--space:17mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 ข · ชนิดของภาพ" data-sheet-label-en="Problem 1b · Image type">
+<div data-sheet-answer>
+<p>The thin-lens equation gives \(s'=fs/(s-f)\). Since \(s=30\,\mathrm{cm}&gt;f=10\,\mathrm{cm}&gt;0\), both numerator and denominator are positive. The refracted rays converge to a real image and \(M=-s'/s&lt;0\).</p>
+<p class="answer"><strong>Answer</strong> A real, inverted image.</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="1-b-3" data-print-keep><p class="part"><strong>Magnification</strong></p>
+<div data-sheet-slot="exercise-1-b-3" style="--space:27mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 1 ข · กำลังขยาย" data-sheet-label-en="Problem 1b · Magnification">
+<div data-sheet-answer>
+<p>Similar triangles formed by the ray through the optical centre give \(M=h'/h=-s'/s\). The thin-lens equation gives \(s'=+15\,\mathrm{cm}\) for \(s=+30\,\mathrm{cm}\).</p>
+<p class="answer"><strong>Answer</strong> \(M=-\dfrac{15\,\mathrm{cm}}{30\,\mathrm{cm}}=-0.5\). The inverted image is half the size of the object.</p>
+</div></div>
+</div>
+</section></article>
+<article class="practice-problem" data-problem="2">
+<div class="practice-prompt"><p class="prompt"><strong>2.</strong> An object is placed 20 cm in front of a convex mirror of radius of curvature 24 cm. Find the image distance, the type of image and the magnification by the following methods.</p></div>
+<section data-print-keep><h3>a. Drawing a ray diagram</h3><div class="subquestion"  data-problem="2-a-1" data-print-keep><p class="part"><strong>Image distance</strong></p>
+<div data-sheet-slot="exercise-2-a-1" style="--space:59mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 ก · ระยะภาพ" data-sheet-label-en="Problem 2a · Image distance">
+<div data-sheet-answer>
+<figure class="first"><img src="11-3-mirror.svg" width="720" height="400" alt="Convex mirror, 4 cm per division. Backward extensions intersect above the axis behind the mirror."></figure><p>Use 4 cm per division. Place the object five divisions in front, the centre of curvature six divisions behind and the focus halfway at three divisions. From the object tip, a parallel ray reflects as if from the focus, and a ray directed towards the focus reflects parallel to the axis.</p>
+<p>Extend the reflected rays backwards with dashed lines. They meet about \(1.875\) divisions behind the mirror, a distance of approximately \(1.875(4\,\mathrm{cm})=7.5\,\mathrm{cm}\).</p>
+<p class="answer"><strong>Answer</strong> The image distance is approximately \(-7.5\,\mathrm{cm}\). The minus sign places the image behind the mirror.</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="2-a-2" data-print-keep><p class="part"><strong>Image type</strong></p>
+<div data-sheet-slot="exercise-2-a-2" style="--space:17mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 ก · ชนิดของภาพ" data-sheet-label-en="Problem 2a · Image type">
+<div data-sheet-answer>
+<figure class="repeated"><img src="11-3-mirror.svg" width="720" height="400" alt="Convex mirror, 4 cm per division. Backward extensions intersect above the axis behind the mirror."></figure><p>The reflected rays diverge. Only their backward extensions meet behind the mirror. The intersection is above the principal axis, on the same side of the axis as the object tip.</p>
+<p class="answer"><strong>Answer</strong> A virtual, upright image.</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="2-a-3" data-print-keep><p class="part"><strong>Magnification</strong></p>
+<div data-sheet-slot="exercise-2-a-3" style="--space:27mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 ก · กำลังขยาย" data-sheet-label-en="Problem 2a · Magnification">
+<div data-sheet-answer>
+<figure class="repeated"><img src="11-3-mirror.svg" width="720" height="400" alt="Convex mirror, 4 cm per division. Backward extensions intersect above the axis behind the mirror."></figure><p>Measure the two arrows from the same axis. Both point upwards. On the drawing the ratio of image height to object height is approximately \(3:8\).</p>
+<p class="answer"><strong>Answer</strong> \(M=h'/h\approx +0.38\). The image is upright and diminished.</p>
+</div></div>
+</div>
+</section><section data-print-keep><h3>b. Calculation</h3><div class="subquestion"  data-problem="2-b-1" data-print-keep><p class="part"><strong>Image distance</strong></p>
+<div data-sheet-slot="exercise-2-b-1" style="--space:38mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 ข · ระยะภาพ" data-sheet-label-en="Problem 2b · Image distance">
+<div data-sheet-answer>
+<p>Let \(R=24\,\mathrm{cm}\) be the magnitude of the radius of curvature. The convex mirror has its focus behind the mirror, so \(f=-R/2=-12\,\mathrm{cm}\). The real object is in front at \(s=+20\,\mathrm{cm}\).</p>
+<p>The spherical mirror equation \(\dfrac1s+\dfrac1{s'}=\dfrac1f\) gives \(\dfrac1{s'}=\dfrac{s-f}{fs}\). Inverting gives \(s'=\dfrac{fs}{s-f}\).</p>
+<p class="answer"><strong>Answer</strong> \(s'=\dfrac{(-12)(20)}{20-(-12)}\,\mathrm{cm}=-7.5\,\mathrm{cm}\). The image is 7.5 cm behind the mirror.</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="2-b-2" data-print-keep><p class="part"><strong>Image type</strong></p>
+<div data-sheet-slot="exercise-2-b-2" style="--space:17mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 ข · ชนิดของภาพ" data-sheet-label-en="Problem 2b · Image type">
+<div data-sheet-answer>
+<p>For this convex mirror \(f=-12\,\mathrm{cm}\) and \(s=20\,\mathrm{cm}\). In the mirror equation \(s'=fs/(s-f)\) the numerator is negative and the denominator positive. Thus \(s'&lt;0\) and \(M=-s'/s&gt;0\).</p>
+<p class="answer"><strong>Answer</strong> A virtual, upright image behind the mirror.</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="2-b-3" data-print-keep><p class="part"><strong>Magnification</strong></p>
+<div data-sheet-slot="exercise-2-b-3" style="--space:27mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 2 ข · กำลังขยาย" data-sheet-label-en="Problem 2b · Magnification">
+<div data-sheet-answer>
+<p>Similar triangles for the object and image give \(M=h'/h=-s'/s\). The mirror equation gives \(s'=-7.5\,\mathrm{cm}\) for \(s=20\,\mathrm{cm}\).</p>
+<p class="answer"><strong>Answer</strong> \(M=-\dfrac{-7.5\,\mathrm{cm}}{20\,\mathrm{cm}}=+0.375\approx+0.38\). The upright image is about 0.38 times the size of the object.</p>
+</div></div>
+</div>
+</section></article>
+<article class="practice-problem" data-problem="3">
+<div class="practice-prompt"><p class="prompt"><strong>3.</strong> A candle 4 cm tall stands on the principal axis of a concave mirror of focal length 10 cm. Its image forms 15 cm in front of the mirror.</p></div>
+<section data-print-keep><div class="subquestion"  data-problem="3-a" data-print-keep><p class="part"><strong>How many centimetres is the candle from the concave mirror?</strong></p>
+<div data-sheet-slot="exercise-3-a" style="--space:43mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3 · เทียนไขอยู่ห่างจากกระจกโค้งเว้ากี่เซนติเมตร" data-sheet-label-en="Problem 3 · How many centimetres is the candle from the concave mirror?">
+<div data-sheet-answer>
+<p>The focus and the image are in front of the mirror, so \(f=+10\,\mathrm{cm}\) and \(s'=+15\,\mathrm{cm}\). Find the object distance \(s\).</p>
+<p>Rearrange the mirror equation \(\dfrac1s+\dfrac1{s'}=\dfrac1f\) to obtain \(\dfrac1s=\dfrac{s'-f}{fs'}\), hence \(s=\dfrac{fs'}{s'-f}\).</p>
+<p class="answer"><strong>Answer</strong> \(s=\dfrac{(10)(15)}{15-10}\,\mathrm{cm}=30\,\mathrm{cm}\). The candle is 30 cm in front of the mirror.</p>
+</div></div>
+</div>
+<div class="subquestion"  data-problem="3-b" data-print-keep><p class="part"><strong>And how many centimetres tall is its image?</strong></p>
+<div data-sheet-slot="exercise-3-b" style="--space:43mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 3 · และภาพเทียนไขสูงกี่เซนติเมตร" data-sheet-label-en="Problem 3 · And how many centimetres tall is its image?">
+<div data-sheet-answer>
+<p>The candle height is \(y=+4\,\mathrm{cm}\) and the real image distance is \(s'=+15\,\mathrm{cm}\). The mirror equation gives \(s=fs'/(s'-f)=(10)(15)/(15-10)\,\mathrm{cm}=30\,\mathrm{cm}\).</p>
+<p>The magnification relation is \(\dfrac{y'}{y}=-\dfrac{s'}s\). Multiplying by \(y\) gives \(y'=-\dfrac{s'}s y=-\dfrac{15}{30}(4\,\mathrm{cm})=-2\,\mathrm{cm}\).</p>
+<p class="answer"><strong>Answer</strong> The image is 2 cm tall. The negative sign of \(y'\) indicates that it is inverted.</p>
+</div></div>
+</div>
+</section></article>
+</main>
+</body></html>

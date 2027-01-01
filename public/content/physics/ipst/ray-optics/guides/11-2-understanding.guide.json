@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-11-2-understanding",
+    "revision": "2027-01-01-1",
+    "sha256": "25a3943bbf5d6854bf151071aeb4fab4265007e7a58ba32f61d2917a17634bf5"
+  },
+  "title": {
+    "th": "คำถามตรวจสอบความเข้าใจ 11.2 · การมองเห็นและการเกิดภาพ",
+    "en": "11.2 Check Your Understanding · Vision and Image Formation"
+  },
+  "prerequisites": {
+    "th": "ทบทวนกฎการสะท้อนและกฎของสเนลล์",
+    "en": "Review the law of reflection and Snell’s law."
+  },
+  "goal": {
+    "th": "อธิบายตำแหน่งภาพด้วยรังสีจากจุดเดียวกันบนวัตถุ",
+    "en": "Explain image position using rays from the same object point."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "รังสีสะท้อน",
+        "en": "Reflected rays"
+      },
+      "summary": {
+        "th": "เริ่มจากจุดเดียวบนวัตถุ",
+        "en": "Start at one point on the object."
+      },
+      "story": {
+        "th": "เมื่อมองกระจกเงาราบ เราเห็นภาพอยู่หลังกระจก",
+        "en": "An image in a plane mirror appears behind the mirror."
+      },
+      "action": {
+        "th": "วาดรังสีสองเส้นจากจุดเดียวกัน แล้วต่อแนวรังสีสะท้อนย้อนกลับด้วยเส้นประ",
+        "en": "Draw two rays from the same point and use dashed lines to extend the reflected rays backwards."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "แสงสะท้อนผ่านจุดหลังกระจกจริงหรือไม่",
+          "en": "Does reflected light actually pass through the point behind the mirror?"
+        },
+        "answer": {
+          "th": "ไม่ผ่าน มีเพียงแนวต่อย้อนหลังที่ตัดกัน",
+          "en": "No. Only the backward extensions intersect there."
+        }
+      },
+      "after": {
+        "th": "ลองอธิบายว่าจุดภาพหลายจุดประกอบเป็นภาพได้อย่างไร",
+        "en": "Explain how many image points form one image."
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "รังสีหักเห",
+        "en": "Refracted rays"
+      },
+      "summary": {
+        "th": "ติดตามแสงผ่านรอยต่อ",
+        "en": "Trace light across an interface."
+      },
+      "story": {
+        "th": "วัตถุใต้น้ำอาจดูอยู่ใกล้ผิวน้ำกว่าตำแหน่งจริง",
+        "en": "An underwater object can appear closer to the surface than it is."
+      },
+      "action": {
+        "th": "ลากรังสีที่เข้าตาย้อนกลับเป็นเส้นตรงแล้วระบุจุดภาพ",
+        "en": "Extend the rays entering the eye backwards in straight lines and locate the image point."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ภาพจริงต่างจากภาพเสมือนในแง่ทางเดินแสงอย่างไร",
+          "en": "How do ray paths distinguish a real image from a virtual one?"
+        },
+        "answer": {
+          "th": "รังสีผ่านจุดภาพจริง ส่วนจุดภาพเสมือนเกิดจากแนวต่อของรังสี",
+          "en": "Rays pass through a real image point. Their extensions meet at a virtual image point."
+        }
+      },
+      "after": {
+        "th": "เปรียบเทียบการหาตำแหน่งภาพทั้งสองกรณี",
+        "en": "Compare how the two images are located."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจว่ารังสีที่ใช้หาจุดภาพมาจากจุดเดียวกัน",
+    "en": "Check that the rays used to locate an image point come from the same point."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "ทำไมใช้รังสีเพียงเส้นเดียวระบุตำแหน่งจุดภาพไม่ได้",
+      "en": "Why is one ray insufficient to locate an image point?"
+    },
+    "answer": {
+      "th": "รังสีเดียวบอกเพียงแนว ต้องมีอีกแนวหนึ่งเพื่อระบุจุดตัด",
+      "en": "One ray gives only a line. A second direction is needed to locate an intersection."
+    }
+  }
+}

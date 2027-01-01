@@ -287,7 +287,7 @@ try {
     await picker.selectOption('chapter:kru-nix-past-papers');
     const chapter = '#physics/bank/chapter/c-7cc99a9155286b0ac57649f4';
     await page.waitForURL(url => url.hash === chapter);
-    const paperButton = bank.locator('[data-bank-cards] button').filter({hasText:'Y12'});
+    const paperButton = bank.locator('[data-bank-cards] button').filter({hasText:'Y12'}).filter({hasText: /ชุดคู่ขนาน|Paper B/i});
     const period = bank.locator('[data-paper-period="2026-2"]');
     await period.waitFor();
     assert.equal(await bank.locator('[data-paper-section]').count(), 0);
@@ -296,6 +296,7 @@ try {
     assert.deepEqual(await bank.locator('[data-paper-section]').evaluateAll(nodes =>
       nodes.map(node => node.dataset.paperSection)), ['parallel', 'actual', 'assessment']);
     assert.equal(await bank.locator('[data-paper-section="parallel"] + button').count(), 1);
+    await bank.locator('[data-paper-section="assessment"] ~ button').filter({hasText:/แบบทดสอบย่อย|Mini Quiz/i}).first().waitFor();
     await paperButton.waitFor();
     await bank.locator('[data-bank-back]').click();
     await period.waitFor();
@@ -397,12 +398,13 @@ try {
     await bank.locator('[data-bank-search]').fill('AY26');
     const period = bank.locator('[data-paper-period="2026-2"]');
     await period.waitFor();
-    assert.equal(await bank.locator('[data-bank-cards] button').filter({hasText:'Y12'}).count(), 0);
+    assert.equal(await bank.locator('[data-bank-cards] button').filter({hasText:'Y12'}).filter({hasText: /ชุดคู่ขนาน|Paper B/i}).count(), 0);
     await period.click();
     assert.deepEqual(await bank.locator('[data-paper-section]').evaluateAll(nodes =>
       nodes.map(node => node.dataset.paperSection)), ['parallel', 'actual', 'assessment']);
     assert.equal(await bank.locator('[data-paper-section="parallel"] + button').count(), 1);
-    await bank.locator('[data-bank-cards] button').filter({hasText:'Y12'}).click();
+    await bank.locator('[data-paper-section="assessment"] ~ button').filter({hasText:/แบบทดสอบย่อย|Mini Quiz/i}).first().waitFor();
+    await bank.locator('[data-bank-cards] button').filter({hasText:'Y12'}).filter({hasText: /ชุดคู่ขนาน|Paper B/i}).click();
     await page.waitForURL(url => url.hash === '#chemistry/bank/chapter/c-7cc99a9155286b0ac57649f4/y12-chemistry-ay26-t2-01');
     const player = page.frameLocator('.workspace-window iframe[src*="chemistry"]');
     await player.locator('[data-current-prompt]').waitFor();

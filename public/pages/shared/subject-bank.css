@@ -52,3 +52,26 @@
 [data-bilingual] .bank-levels a { overflow-wrap: anywhere; }
 [data-bilingual] .bank-view .activity-heading > div { min-width: 0; overflow-wrap: anywhere; }
 [data-bilingual] .bank-view :is(.bank-review-entry, .back-button) { white-space: normal; }
+
+/* Full-width dividers keep an odd last card in its own section. */
+.bank-view [data-paper-section] {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  padding: 10px 16px;
+  color: var(--ink, #183456);
+  background: #edf4fc;
+  border-bottom: 2px solid #375882;
+  border-radius: 8px 8px 0 0;
+  font-size: 1.12rem;
+  overflow-wrap: anywhere;
+}
+.bank-view [data-paper-section] small {
+  color: #465d78;
+  font-size: .9rem;
+  font-weight: 500;
+}

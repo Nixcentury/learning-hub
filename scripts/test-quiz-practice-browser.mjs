@@ -290,11 +290,16 @@ try {
     const paperButton = bank.locator('[data-bank-cards] button').filter({hasText:'Y12'});
     const period = bank.locator('[data-paper-period="2026-2"]');
     await period.waitFor();
+    assert.equal(await bank.locator('[data-paper-section]').count(), 0);
     assert.equal(await paperButton.count(), 0);
     await period.click();
+    assert.deepEqual(await bank.locator('[data-paper-section]').evaluateAll(nodes =>
+      nodes.map(node => node.dataset.paperSection)), ['parallel', 'actual', 'assessment']);
+    assert.equal(await bank.locator('[data-paper-section="parallel"] + button').count(), 1);
     await paperButton.waitFor();
     await bank.locator('[data-bank-back]').click();
     await period.waitFor();
+    assert.equal(await bank.locator('[data-paper-section]').count(), 0);
     assert.equal(await paperButton.count(), 0);
     await period.click();
     await bank.locator('[data-bank-search]').fill('AY26');
@@ -394,6 +399,9 @@ try {
     await period.waitFor();
     assert.equal(await bank.locator('[data-bank-cards] button').filter({hasText:'Y12'}).count(), 0);
     await period.click();
+    assert.deepEqual(await bank.locator('[data-paper-section]').evaluateAll(nodes =>
+      nodes.map(node => node.dataset.paperSection)), ['parallel', 'actual', 'assessment']);
+    assert.equal(await bank.locator('[data-paper-section="parallel"] + button').count(), 1);
     await bank.locator('[data-bank-cards] button').filter({hasText:'Y12'}).click();
     await page.waitForURL(url => url.hash === '#chemistry/bank/chapter/c-7cc99a9155286b0ac57649f4/y12-chemistry-ay26-t2-01');
     const player = page.frameLocator('.workspace-window iframe[src*="chemistry"]');

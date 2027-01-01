@@ -952,7 +952,8 @@ export function createWorkspace({
           <button class="window-toolbar-toggle" type="button" aria-controls="window-tools-${tool.id}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg></button>
         </div>
         <div class="window-trailing-tools" id="window-tools-${tool.id}">
-          <div class="window-language" role="group" aria-label="ภาษา / Language"><button type="button" data-window-language="th" lang="th">TH</button><button type="button" data-window-language="en" lang="en">EN</button><button type="button" data-window-language="both">TH+EN</button></div>
+          ${isPdf ? '<div class="window-pdf-editions"></div>' :
+            '<div class="window-language" role="group" aria-label="ภาษา / Language"><button type="button" data-window-language="th" lang="th">TH</button><button type="button" data-window-language="en" lang="en">EN</button><button type="button" data-window-language="both">TH+EN</button></div>'}
           ${tool.context.toolKind === "simulation" ? '<button class="window-simulation-guide" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zm16 0h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3z"/></svg><span></span></button>' : ''}
           <button class="window-split" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg><span></span></button>
           ${tool.context.toolKind === "html" ? '<button class="window-sheet-guide" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zm16 0h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3z"/></svg><span></span></button>' : ''}
@@ -969,9 +970,6 @@ export function createWorkspace({
     if (isPdf) {
       const bar = element.querySelector(".workspace-window-bar");
       bar.append(element.querySelector(".window-toolbar-toggle"));
-      const editions = document.createElement("div");
-      editions.className = "window-pdf-editions";
-      element.querySelector(".window-language").replaceWith(editions);
     }
 
     if (tool.context.toolKind === "video") element.querySelector("iframe").setAttribute("allow", "autoplay; fullscreen; picture-in-picture");

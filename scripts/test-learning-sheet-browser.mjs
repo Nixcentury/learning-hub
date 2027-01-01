@@ -285,17 +285,25 @@ try {
   const redoxWindow = page.locator('[data-tool-id="content-html-chemistry-electrochemistry-ipst-exercise-11-1"]');
   const redox = redoxWindow.frameLocator('iframe');
   await redox.locator('html[data-hub-sheet-paired][data-hub-math-state="ready"]').waitFor({ timeout: 45000 });
-  assert.equal(await redox.locator('[data-hub-sheet-toggle]:visible').count(), 5);
-  const sub = redox.locator('[data-content-lang="th"] .part').first();
+  // One shared answer control per subquestion, in worksheet order.
+  const redoxIds = [4, 4, 3, 2, 2].flatMap((count, i) =>
+    Array.from({ length: count }, (_, j) => `redox-${i + 1}-${j + 1}`));
+  const controls = redox.locator('[data-hub-sheet-toggle]:visible');
+  assert.deepEqual(await controls.evaluateAll(buttons =>
+    buttons.map(button => button.closest('[data-sheet-slot]')?.dataset.sheetSlot)), redoxIds);
+  const thaiSheet = redox.locator('[data-content-lang="th"]');
+  const sub = thaiSheet.locator('[data-problem="4"] .part').first();
   assert.equal(await sub.locator(':scope > span').count(), 2);
-  assert.match(await sub.locator('span').nth(1).innerText(), /แคลเซียม.*Calcium/s);
-  const redoxSlot = redox.locator('[data-content-lang="th"] [data-sheet-slot="redox-1"]');
-  await redoxSlot.getByRole('button').tap();
-  await redoxSlot.locator('[data-sheet-answer] [data-hub-sheet-translation]').waitFor();
-  assert.match(await redoxSlot.locator('[data-sheet-answer]').innerText(), /required oxidation number/);
+  assert.match(await sub.locator('span').nth(1).innerText(), /ตะกอนสีเหลือง.*yellow precipitate/s);
+  const redoxSlot = thaiSheet.locator('[data-sheet-slot="redox-1-1"]');
+  await redoxSlot.locator('[data-hub-sheet-toggle]').tap();
+  const solution = redoxSlot.locator('[data-sheet-answer]');
+  await solution.locator('[data-hub-sheet-translation]').first().waitFor();
+  assert.match(await solution.innerText(), /ทั้งสองอะตอม.*Two Cl atoms/s);
+  assert.equal(await thaiSheet.locator('[data-sheet-slot="redox-1-2"] [data-sheet-answer]:visible').count(), 0);
   await redoxWindow.locator('[data-window-language="th"]').click();
   assert.equal(await redox.locator('[data-hub-sheet-translation]').count(), 0);
-  console.log('PASS 11.1 opens in TH+EN with five shared controls and aligned subquestions');
+  console.log('PASS 11.1 opens in TH+EN with 15 shared subquestion controls and aligned subquestions');
 
   await page.goto(origin + prefix + '#content/chemistry-chapter-10-overview');
   const normalWindow = page.locator('[data-tool-id="content-html-chemistry-chapter-10-overview"]');

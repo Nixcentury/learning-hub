@@ -132,16 +132,17 @@ test('PDF.js 6 point-only viewports render external and internal link overlays w
   h.close();
 });
 
-test('separate language files restore independent reading positions and download URLs', async () => {
+test('separate language files keep the current page and zoom while changing download URLs', async () => {
   const th = new URL('content/p/th.pdf', hub).href, en = new URL('content/p/en.pdf', hub).href;
   const h = harness({ th, en });
   await h.flush(); await h.page(8); await h.zoom('width');
   await h.language('en');
-  assert.equal(h.nodes['pdf-page-stage'].dataset.pageNumber, 1);
+  assert.equal(h.nodes['pdf-page-stage'].dataset.pageNumber, 8);
+  assert.equal(h.nodes['pdf-zoom'].value, 'width');
   assert.equal(h.nodes['pdf-original'].href, en);
   assert.equal(h.nodes['pdf-download'].getAttribute('download'), 'sound-sheet-en.pdf');
   await h.page(3); await h.language('th');
-  assert.equal(h.nodes['pdf-page-stage'].dataset.pageNumber, 8);
+  assert.equal(h.nodes['pdf-page-stage'].dataset.pageNumber, 3);
   assert.equal(h.nodes['pdf-zoom'].value, 'width');
   await h.language('en');
   assert.equal(h.nodes['pdf-page-stage'].dataset.pageNumber, 3);

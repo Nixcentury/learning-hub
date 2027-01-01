@@ -41,3 +41,34 @@ body.tool-pdf { --accent: #7d6abb; --soft: #f0edff; height: 100dvh; min-height: 
 #pdf-print-form :is(button,input) { padding: 10px; border: 1px solid #899aba; border-radius: 8px; font: inherit; min-width: 0; }
 .pdf-pane :is(#pdf-viewport,#en-pdf-viewport,#pdf-drive-frame,#en-pdf-drive-frame) { min-height: 140px; }
 @media (max-width: 700px) { #pdf-panes { flex-direction: column; } }
+
+[data-pdf-collapsed] .pdf-toolbar { display: none; }
+.pdf-pane .pdf-toolbar { flex-wrap: nowrap; overflow-x: auto; flex-shrink: 0; white-space: nowrap; }
+.pdf-pane .pdf-controls { flex-wrap: nowrap; flex: 1 0 auto; }
+.pdf-pane .pdf-toolbar > :is(button, a) { flex-shrink: 0; }
+.pdf-pane { container-type: inline-size; }
+@container (max-width: 760px) {
+  .pdf-pane .pdf-toolbar :is(button, a) {
+    font-size: 0; padding: 3px; min-width: 36px; min-height: 38px;
+    display: inline-grid; place-items: center;
+  }
+  .pdf-toolbar :is(button, a)::before { font: 20px/1 system-ui; }
+  .pdf-toolbar [id$="pdf-prev"]::before { content: "‹"; }
+  .pdf-toolbar [id$="pdf-next"]::before { content: "›"; }
+  .pdf-toolbar [id$="pdf-print"]::before {
+    content: ""; width: 20px; height: 20px;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322385e' stroke-width='1.8'%3E%3Cpath d='M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6z'/%3E%3C/svg%3E");
+  }
+  .pdf-toolbar [id$="pdf-download"]::before { content: "⇩"; }
+  .pdf-toolbar [id$="pdf-original"]::before { content: "↗"; }
+}
+@container (max-width: 460px) {
+  .pdf-pane .pdf-toolbar, .pdf-pane .pdf-controls { gap: 3px; padding-inline: 2px; }
+  .pdf-controls label span { display: none; }
+  .pdf-controls :is(#pdf-page, #en-pdf-page) { width: 44px; padding: 2px; }
+  .pdf-controls select { max-width: 84px; }
+}
+@container (max-width: 380px) {
+  .pdf-controls select { max-width: 68px; }
+  .pdf-pane .pdf-toolbar :is(button, a) { min-width: 34px; }
+}

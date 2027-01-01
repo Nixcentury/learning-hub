@@ -11,6 +11,23 @@ const teacherPapers = {
   title: 'ข้อสอบเก่าครูนิก (Kru Nix’s Past Papers)', count: 1, localPapers: true,
 };
 
+const paperSections = [
+  { id: 'parallel', labels: ['ข้อสอบคู่ขนาน', 'Parallel Papers'] },
+  { id: 'actual', labels: ['ข้อสอบจริง', 'Past Exam Papers'] },
+  { id: 'assessment', labels: ['แบบทดสอบในชั้นเรียน', 'Classroom Assessments'] },
+];
+
+// New paper keys can include -parallel-, -actual- or -assessment-.
+// Keep existing Paper B keys and their saved attempts unchanged.
+function paperSection(tool) {
+  const key = tool.key.match(/(?:^|-)(parallel|actual|assessment|quiz)(?:-|$)/i)?.[1]?.toLowerCase();
+  if (key) return key === 'quiz' ? 'assessment' : key;
+  const title = [tool.titleTh, tool.titleEn].join(' ');
+  if (/คู่ขนาน|parallel|\bpaper B\b/i.test(title)) return 'parallel';
+  if (/แบบทดสอบ|ควิซ|\b(?:quiz|assessment)\b/i.test(title)) return 'assessment';
+  return 'actual';
+}
+
 export function createSubjectBankNavigation({ root, subject, setStage, requestNavigation, backToChapters }) {
   if (!Object.hasOwn(bankSubjects, subject.id)) return null;
   const hasTeacherPapers = ['physics', 'chemistry'].includes(subject.id);
@@ -18,7 +35,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
   const libraryTitle = bankHome
     ? [`คลังบทเรียน${subject.titleTh}`, `${subject.titleEn} learning library`]
     : [`คลังข้อสอบ${subject.titleTh}`, `${subject.titleEn} question bank`];
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('subject-bank.css?v=bank-levels-20261221', import.meta.url); document.head.append(css);
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('subject-bank.css?v=paper-sections-20270101', import.meta.url); document.head.append(css);
   const launch = document.createElement('button'); launch.type = 'button'; launch.className = 'bank-entry surface';
   launch.innerHTML = '<span class="bank-entry-icon" aria-hidden="true">▤</span><span><strong></strong><small></small></span><b aria-hidden="true">→</b>';
   const localize = (node, th, en) => { node.dataset.th = th; node.dataset.en = en || th;
@@ -301,7 +318,25 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
       label('[data-bank-layer]', 'เลือกชุดข้อสอบ', 'Choose a paper');
       label('[data-bank-description]', ...current.labels);
       const papers = current.papers.filter(tool => matchesTool(tool, query, current.labels));
-      showTools(papers, open);
+      for (const { id, labels } of paperSections) {
+        const items = papers.filter(tool => paperSection(tool) === id);
+        const heading = document.createElement('h3');
+        heading.dataset.paperSection = id;
+        const name = document.createElement('span');
+        const count = document.createElement('small');
+        localize(name, ...labels);
+        if (items.length) {
+          localize(count, `${items.length} ชุด`, `${items.length} ${items.length === 1 ? 'paper' : 'papers'}`);
+        } else if (current.papers.some(tool => paperSection(tool) === id)) {
+          localize(count, 'ไม่พบผลการค้นหา', 'No matches');
+        } else {
+          localize(count, 'ยังไม่มีชุดข้อสอบ', 'No papers yet');
+        }
+        heading.append(name, count);
+        cards.append(heading);
+        showTools(items, open);
+      }
+      notice.hidden = true;
       return status(papers.length ? `พบ ${papers.length} ชุด` : 'ไม่พบข้อสอบที่ค้นหา',
         papers.length ? `${papers.length} ${papers.length === 1 ? 'paper' : 'papers'}` : 'No matching papers.');
     }
@@ -351,6 +386,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
   function render() {
     updateReviewLink();
     cards.replaceChildren();
+    notice.hidden = false;
     if (!catalog) return;
     const set = currentKey && catalog.sets.find(entry => entry.bankKey === currentKey);
     crumbs.replaceChildren();
@@ -447,6 +483,7 @@ export function createSubjectBankNavigation({ root, subject, setStage, requestNa
   }
   async function open(bankKey = null, force = false, bankChapterId = null, { canonicalizeChapter = true } = {}) {
     const version = ++request; currentKey = bankKey; panel.hidden = false; cards.replaceChildren();
+    notice.hidden = false;
     if (levelNav) levelNav.hidden = true;
     if (bankChapterId !== teacherPapers.routeId) paperPeriod = null;
     currentChapterId = bankChapterId; missingChapter = false;

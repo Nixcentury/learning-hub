@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-11-4-understanding",
+    "revision": "2027-01-01-1",
+    "sha256": "1221cb51ed621901939b57ef19a526eb50b5c462cf45e3eb7d6a7204ac948c4a"
+  },
+  "title": {
+    "th": "คำถามตรวจสอบความเข้าใจ 11.4 · สี",
+    "en": "11.4 Check Your Understanding · Colour"
+  },
+  "prerequisites": {
+    "th": "ทบทวนการสะท้อนและการดูดกลืนแสง",
+    "en": "Review reflection and absorption."
+  },
+  "goal": {
+    "th": "อธิบายสีที่เห็นจากแสงและสารสี",
+    "en": "Explain observed colours using light and pigments."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "แสงขาวกับสารสี",
+        "en": "White light and pigments"
+      },
+      "summary": {
+        "th": "แยกสีที่ถูกดูดกลืนออกจากสีที่สะท้อน",
+        "en": "Separate absorbed and reflected components."
+      },
+      "story": {
+        "th": "เปรียบเทียบหมึกสีเดียวกับบริเวณที่หมึกสองสีซ้อนกัน",
+        "en": "Compare one ink with a patch of overlapping inks."
+      },
+      "action": {
+        "th": "เขียนรายชื่อแสงสีที่เหลือในแต่ละขั้น",
+        "en": "List the components remaining after each step."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "สีที่ตามองเห็นมาจากแสงส่วนใด",
+          "en": "Which light determines the colour seen?"
+        },
+        "answer": {
+          "th": "แสงที่สะท้อนเข้าสู่ตา",
+          "en": "Light reflected into the eye."
+        }
+      },
+      "after": {
+        "th": "ลองอธิบายประโยชน์ของหมึกดำ",
+        "en": "Explain the purpose of black ink."
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "เปลี่ยนแหล่งกำเนิดแสง",
+        "en": "Changing the illumination"
+      },
+      "summary": {
+        "th": "พิจารณาทั้งแสงที่มีและสีที่วัตถุสะท้อนได้",
+        "en": "Check both the incident light and the surface."
+      },
+      "story": {
+        "th": "กระดาษแผ่นเดิมอาจดูต่างไปใต้หลอดไฟคนละสี",
+        "en": "The same paper can look different under different lamps."
+      },
+      "action": {
+        "th": "เทียบบริเวณซ้อนกันในสองภาพ",
+        "en": "Compare the overlap regions in both diagrams."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-5"
+          },
+          "label": {
+            "th": "ข้อ 5",
+            "en": "Question 5"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "แสงขาวในภาพซ้ายเกิดจากอะไร",
+          "en": "What produces white in the left diagram?"
+        },
+        "answer": {
+          "th": "แสงแดง เขียว และน้ำเงินที่ผสมกันในสัดส่วนเหมาะสม",
+          "en": "Red, green and blue in appropriate proportions."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่าระบุชนิดการผสมถูกต้อง",
+        "en": "Check which mixing process you used."
+      }
+    }
+  ],
+  "finish": {
+    "th": "สรุปความสัมพันธ์ของสีปฐมภูมิทั้งสองระบบ",
+    "en": "Compare the two sets of primary colours."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "วัตถุสีเหลืองในอุดมคติใต้แสงสีเขียวดูเป็นสีใด",
+      "en": "How does ideal yellow paper look in green light?"
+    },
+    "answer": {
+      "th": "สีเขียว เพราะวัตถุสะท้อนแสงสีเขียวที่ตกกระทบได้",
+      "en": "Green, because it reflects the incident green light."
+    }
+  }
+}

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "contentId": "physics-ipst-11-chapter-challenges",
-    "revision": "2027-01-02-1",
-    "sha256": "bbbb239c852c22c35ba70b1c75c21c60f484f2abdafc472631b83059a7ee0d30"
+    "revision": "2027-01-02-2",
+    "sha256": "23c424cd70576fe2b860cbd6541a85366e107bace00e1a017c224b6d794cc168"
   },
   "title": {
     "th": "ปัญหาท้าทายท้ายบทที่ 11 · แสงเชิงรังสี",
@@ -203,8 +203,18 @@
             "key": "challenge-31"
           },
           "label": {
-            "th": "ข้อ 31",
-            "en": "Problem 31"
+            "th": "ข้อ 31 · ตำแหน่งเม็ดทรายจากผิวแรก",
+            "en": "Problem 31 · Depth below the first face"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-31-index"
+          },
+          "label": {
+            "th": "ข้อ 31 · ดรรชนีหักเหของวัสดุ",
+            "en": "Problem 31 · Refractive index of the material"
           }
         },
         {
@@ -268,7 +278,7 @@
             "key": "challenge-33-2"
           },
           "label": {
-            "th": "ข้อ 33 · ข. ระยะภาพเมื่อวางวัตถุห่างเลนส์ 40 ซม.",
+            "th": "ข้อ 33 · ข. ระยะภาพเมื่อวางวัตถุที่ระยะ 40 เซนติเมตร จากเลนส์",
             "en": "Problem 33 · b. Find the image distance for an object 40 cm away."
           }
         },
@@ -278,8 +288,18 @@
             "key": "challenge-33-3"
           },
           "label": {
-            "th": "ข้อ 33 · ค. ระยะวัตถุและระยะภาพที่จุด A",
-            "en": "Problem 33 · c. Find both distances at A."
+            "th": "ข้อ 33 · ค. ระยะวัตถุ",
+            "en": "Problem 33 · c. Object distance"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-33-3-image"
+          },
+          "label": {
+            "th": "ข้อ 33 · ค. ระยะภาพ",
+            "en": "Problem 33 · c. Image distance"
           }
         },
         {
@@ -288,8 +308,18 @@
             "key": "challenge-33-4"
           },
           "label": {
-            "th": "ข้อ 33 · ง. ภาพที่ A เป็นภาพชนิดใด ขยายหรือย่อ",
-            "en": "Problem 33 · d. Classify the image at A and compare its size with the object."
+            "th": "ข้อ 33 · ง. ชนิดของภาพ",
+            "en": "Problem 33 · d. Image type"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-33-4-size"
+          },
+          "label": {
+            "th": "ข้อ 33 · ง. ขนาดเทียบกับวัตถุ",
+            "en": "Problem 33 · d. Size relative to the object"
           }
         },
         {
@@ -298,8 +328,8 @@
             "key": "challenge-33-5"
           },
           "label": {
-            "th": "ข้อ 33 · จ. จุดบนกราฟที่ได้ภาพจริงขยายเป็น 2 เท่าของวัตถุ",
-            "en": "Problem 33 · e. Locate the point giving a real image twice the object height."
+            "th": "ข้อ 33 · จ. จุดบนกราฟที่จะทำให้เกิดภาพจริงและมีขนาดขยายเป็น 2 เท่าของวัตถุ",
+            "en": "Problem 33 · e. Where on the graph is a real image formed with twice the height of the object?"
           }
         },
         {
@@ -308,8 +338,18 @@
             "key": "challenge-34"
           },
           "label": {
-            "th": "ข้อ 34",
-            "en": "Problem 34"
+            "th": "ข้อ 34 · ระยะที่ภาพเลื่อน",
+            "en": "Problem 34 · Distance moved by the image"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-34-direction"
+          },
+          "label": {
+            "th": "ข้อ 34 · ทิศที่ภาพเลื่อน",
+            "en": "Problem 34 · Direction of motion"
           }
         }
       ],

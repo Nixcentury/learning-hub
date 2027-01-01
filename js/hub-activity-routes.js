@@ -32,7 +32,7 @@ export function activityForRoute(catalog, route, hubUrl) {
     contentId: content.id, source: content.source, toolKind: content.toolKind,
     ...(content.toolKind === "video" ? { videoSource: content.videoSource } : {}),
     ...(content.pdfSources ? { pdfSources: Object.fromEntries(Object.entries(content.pdfSources)
-      .map(([key, value]) => [key, new URL(value, hubUrl).href])) } : {}),
+      .map(([key, value]) => [key, ['answer-access', 'page-map'].includes(key) ? value : new URL(value, hubUrl).href])) } : {}),
     titleTh: route.titleTh || content.titleTh, titleEn: route.titleEn || content.titleEn,
   };
   const tool = createContentTool(entry, hubUrl);

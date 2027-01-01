@@ -226,3 +226,51 @@ test('quiz fragment links keep the lesson base after copying into the central pl
   assert.equal(attrs[2]['data-pdf-th'], '');
   assert.equal(attrs[2]['data-pdf-en'], 'https://cdn.test/en.pdf');
 });
+
+test('PDF editions never substitute an answer for a missing question or a missing translation', async () => {
+  const { pdfEditions } = await import('../public/shared/pdf-content-model.js');
+  const make = values => createInlinePdfManifest(values, 'two', descriptor, hub);
+  const pair = make({ th:'a.pdf', en:'b.pdf', 'answer-th':'c.pdf' });
+  const [th, en] = pdfEditions(pair, 'both', false);
+  assert.equal(th.answer.key, 'answer-th');
+  assert.equal(en.answer, null);
+  assert.equal(en.student.key, 'en');
+  assert.equal(pdfEditions(make({ common:'a.pdf', 'answer-common':'c.pdf' }), 'en', false)[0].answer.key, 'answer-common');
+  assert.throws(() => make({ 'answer-en':'c.pdf' }));
+  assert.throws(() => make({ th:'a.pdf', 'answer-th':'a.pdf' }));
+  assert.throws(() => make({ th:'a.pdf', 'answer-th':'javascript:alert(1)' }));
+  assert.throws(() => make({ th:'a.pdf', 'answer-th':'c.pdf', 'answer-access':'teacher' }));
+  assert.throws(() => make({ th:'a.pdf', 'answer-th':'c.pdf', 'answer-access':'none' }));
+  const restricted = make({ th:'a.pdf', 'answer-th':'https://drive.google.com/file/d/0123456789abcdef/view', 'answer-access':'teacher' });
+  assert.equal(pdfEditions(restricted, 'th', false)[0].answer, null);
+  assert.equal(pdfEditions(restricted, 'th', true)[0].answer.source.kind, 'drive');
+});
+
+test('PDF page pairing and print ranges reject overlaps and invalid page limits', async () => {
+  const { parsePageMap, mappedPage, printPages } = await import('../public/shared/pdf-content-model.js');
+  const rows = parsePageMap('1:1,2:2-3,3:4');
+  assert.equal(mappedPage(rows, 3, true), 4);
+  assert.equal(mappedPage(rows, 3, false), 2);
+  assert.equal(mappedPage(rows, 7, false), 7);
+  for (const bad of ['2:3-1','1:1,1:2','1:1-3,2:3','0:1','oops']) assert.throws(() => parsePageMap(bad));
+  assert.deepEqual(printPages('1, 3-5,4',5), [1,3,4,5]);
+  for (const bad of ['1-21','3-2','0','25','1,,2']) assert.throws(() => printPages(bad, 24));
+});
+
+test('PDF answer links and metadata survive nested buttons and shared routes', async () => {
+  const entry = pdfLinkEntry({ dataset:{ contentId:'sound-slides', pdfCommon:'q.pdf', pdfAnswerCommon:'a.pdf',
+    pdfPageMap:'1:1-2', pdfAnswerAccess:'public' }, getAttribute:()=>null, textContent:'Sound' }, descriptor);
+  const url = new URL(createContentTool(entry, hub).page);
+  assert.equal(url.searchParams.get('pdf-answer-common'), new URL('a.pdf', descriptor).href);
+  assert.equal(url.searchParams.get('pdf-page-map'), '1:1-2');
+  const files = new Map([
+    ['index.html', '<button data-section="physics" data-page-src="pages/physics.html"></button>'],
+    ['pages/physics.html', '<main data-subject-page data-subject-id="physics"></main><template id="subject-chapters"><article data-chapter="12" data-chapter-src="../content/p/menu.html"><h2 data-chapter-title>Sound</h2></article></template>'],
+    ['content/p/menu.html', '<nav data-learning-menu data-menu-kind="topics" data-subject-id="physics" data-chapter-id="12"><a data-tool-kind="pdf" data-content-id="sound-slides" data-pdf-common="q.pdf" data-pdf-answer-common="a.pdf" data-pdf-page-map="1:1-2">Slides</a></nav>'],
+  ]);
+  const catalog = await buildRouteCatalog({read:async path=>files.get(path)});
+  const route = resolveHubRoute(catalog, '#content/sound-slides').route;
+  const params = new URL(activityForRoute(catalog,route,hub).tool.page).searchParams;
+  assert.equal(params.get('pdf-answer-common'), new URL('content/p/a.pdf', hub).href);
+  assert.equal(params.get('pdf-page-map'), '1:1-2');
+});

@@ -1,254 +1,316 @@
-import { createPdfManifest, createInlinePdfManifest, safePdfLink, selectPdfVariant, pdfDownloadAction } from '../../shared/pdf-content-model.js';
+import { pdfFields, pdfEditions, mappedPage, printPages, createPdfManifest, createInlinePdfManifest, safePdfLink, pdfDownloadAction } from '../../shared/pdf-content-model.js';
 
 const byId = id => document.getElementById(id);
-const controls = byId('pdf-controls'), viewport = byId('pdf-viewport'), stage = byId('pdf-page-stage');
-const status = byId('pdf-status'), pageInput = byId('pdf-page'), zoom = byId('pdf-zoom');
-const previous = byId('pdf-prev'), next = byId('pdf-next');
-const download = byId('pdf-download'), original = byId('pdf-original');
 const hub = new URL('../../', location.href);
-let pdf, loadingTask, renderTask, currentPage = 1, revision = 0, disposed = false;
-let manifest, variant, documentRevision = 0, pdfTimer, downloadAction, downloadBusy = false;
-const readingPositions = new Map(), downloadUrls = new Map();
+let manifest, disposed = false;
 const abort = new AbortController();
 
 function translate() {
+  const both = document.documentElement.dataset?.hubLanguageMode === "both";
   const lang = document.documentElement.lang === 'en' ? 'en' : 'th';
-  document.querySelectorAll('[data-th][data-en]').forEach(node => { node.textContent = node.dataset[lang]; });
+  document.querySelectorAll('[data-th][data-en]').forEach(node => {
+    const { th, en } = node.dataset;
+    const paired = both && (node.id === 'pdf-student' || node.id === 'pdf-answer' || node.parentElement?.id === 'pdf-sync-label');
+    node.textContent = paired ? th + ' / ' + en : node.dataset[lang];
+  });
 }
 const languageObserver = new MutationObserver(() => {
   translate();
-  if (manifest) void selectDocument();
+  if (manifest) void refresh();
 });
-languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-function message(th, en, error = false) {
-  if (!error) delete status.dataset.errorDetail;
-  status.dataset.th = th; status.dataset.en = en;
-  status.classList.toggle('is-error', error); status.hidden = !th; translate();
-}
-function syncControls() {
-  pageInput.value = currentPage; previous.disabled = currentPage <= 1; next.disabled = currentPage >= pdf.numPages;
-}
-async function goToDestination(destination) {
-  const documentPdf = pdf, token = documentRevision;
-  if (!documentPdf) return;
-  try {
-    const dest = typeof destination === 'string' ? await documentPdf.getDestination(destination) : destination;
-    if (!Array.isArray(dest) || !dest.length) return;
-    const index = Number.isInteger(dest[0]) ? dest[0] : await documentPdf.getPageIndex(dest[0]);
-    if (token === documentRevision && !disposed) goToPage(index + 1);
-  } catch { /* An invalid PDF bookmark must not navigate the Hub. */ }
-}
-function linkOverlay(annotations, pageViewport, paper) {
-  for (const annotation of annotations) {
-    if (annotation.subtype !== 'Link' || !Array.isArray(annotation.rect)) continue;
-    const href = annotation.url && safePdfLink(annotation.url, variant.source.url);
-    if (!href && !annotation.dest) continue;
-    // PDF.js 6 retains point conversion but no longer exposes rectangle conversion.
-    const box = [...pageViewport.convertToViewportPoint(annotation.rect[0], annotation.rect[1]),
-      ...pageViewport.convertToViewportPoint(annotation.rect[2], annotation.rect[3])];
-    if (!box.every(Number.isFinite)) continue;
-    const link = document.createElement(href ? 'a' : 'button');
-    link.className = 'pdf-page-link';
-    if (href) { link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.title = href; }
-    else { link.type = 'button'; link.title = 'ไปยังหน้าที่อ้างอิง / Go to referenced page'; link.addEventListener('click', () => void goToDestination(annotation.dest)); }
-    link.setAttribute('aria-label', link.title);
-    Object.assign(link.style, { left: `${Math.min(box[0], box[2])}px`, top: `${Math.min(box[1], box[3])}px`,
-      width: `${Math.abs(box[2] - box[0])}px`, height: `${Math.abs(box[3] - box[1])}px` });
-    paper.append(link);
-  }
-}
-async function renderPage() {
-  if (!pdf || disposed || viewport.clientWidth < 40) return;
-  const token = ++revision;
-  renderTask?.cancel();
-  syncControls();
-  message('กำลังแสดงหน้า…', 'Rendering page…');
-  try {
-    const page = await pdf.getPage(currentPage);
-    if (token !== revision || disposed) return;
-    const base = page.getViewport({ scale: 1 });
-    const availableWidth = Math.max(100, viewport.clientWidth - 32);
-    const availableHeight = Math.max(100, viewport.clientHeight - 32);
-    const scale = zoom.value === 'width' ? availableWidth / base.width : zoom.value === 'page'
-      ? Math.min(availableWidth / base.width, availableHeight / base.height) : Number(zoom.value);
-    const view = page.getViewport({ scale: Math.max(.1, Math.min(4, scale)) });
-    // Bound canvas memory for tablet browsers; one page is rendered at a time.
-    const density = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(8_000_000 / (view.width * view.height)));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.ceil(view.width * density); canvas.height = Math.ceil(view.height * density);
-    canvas.style.width = `${view.width}px`; canvas.style.height = `${view.height}px`;
-    canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `PDF · ${currentPage} / ${pdf.numPages}`);
-    const paper = document.createElement('div'); paper.className = 'pdf-paper'; paper.append(canvas);
-    paper.style.width = `${view.width}px`; paper.style.height = `${view.height}px`;
-    renderTask = page.render({ canvasContext: canvas.getContext('2d'), viewport: view,
-      transform: [density, 0, 0, density, 0, 0] });
-    await renderTask.promise;
-    const annotations = await page.getAnnotations({ intent: 'display' });
-    if (token !== revision || disposed) return;
-    linkOverlay(annotations, view, paper);
-    stage.replaceChildren(paper); stage.dataset.pageNumber = currentPage;
-    message('', '');
-  } catch (error) {
-    if (token !== revision || disposed || error.name === 'RenderingCancelledException') return;
-    console.warn('Learning Hub PDF render failed:', error);
-    status.dataset.errorDetail = `${error.name}: ${error.message}`.slice(0, 500);
-    message('แสดงหน้านี้ไม่สำเร็จ ลองเปลี่ยนหน้า หรือกดเปิดไฟล์ต้นฉบับ', 'This page could not render. Try another page or open the original.', true);
-  }
-}
-function goToPage(value) {
-  if (!pdf) return;
-  const page = Number(value);
-  if (!Number.isInteger(page) || page < 1 || page > pdf.numPages) { syncControls(); return; }
-  currentPage = page; viewport.scrollTop = 0; viewport.scrollLeft = 0; void renderPage();
-}
-previous.addEventListener('click', () => goToPage(currentPage - 1));
-next.addEventListener('click', () => goToPage(currentPage + 1));
-pageInput.addEventListener('change', () => goToPage(pageInput.value));
-zoom.addEventListener('change', () => void renderPage());
-viewport.addEventListener('keydown', event => {
-  if (event.target !== viewport || event.ctrlKey || event.metaKey || event.altKey) return;
-  if (['ArrowRight', 'PageDown', 'ArrowLeft', 'PageUp'].includes(event.key)) {
-    event.preventDefault(); goToPage(currentPage + (['ArrowRight', 'PageDown'].includes(event.key) ? 1 : -1));
-  }
-});
-let resizeTimer, lastWidth = 0, lastHeight = 0;
-const resizeObserver = new ResizeObserver(() => {
-  const w = viewport.clientWidth, h = viewport.clientHeight;
-  if (w < 40 || (w === lastWidth && h === lastHeight)) return;
-  lastWidth = w; lastHeight = h;
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => { if (['page', 'width'].includes(zoom.value)) void renderPage(); }, 150);
-});
-resizeObserver.observe(viewport);
+languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-hub-language-mode', 'data-pdf-teacher'] });
 
-function updateDownload() {
-  const filename = `${manifest.contentId}${variant.key === 'common' ? '' : '-' + variant.key}.pdf`;
-  downloadAction = pdfDownloadAction(variant.source, hub.href, filename);
-  original.href = variant.source.originalUrl; original.hidden = false;
-  original.dataset.th = variant.source.kind === 'drive' ? 'เปิดใน Google Drive ↗' : 'เปิดไฟล์ต้นฉบับ ↗';
-  original.dataset.en = variant.source.kind === 'drive' ? 'Open in Google Drive ↗' : 'Open original ↗';
-  download.href = downloadAction.url; download.hidden = false;
-  download.removeAttribute('download'); download.removeAttribute('aria-busy');
-  if (downloadAction.kind === 'native') download.setAttribute('download', filename);
-  const labels = downloadAction.kind === 'provider'
-    ? ['ดาวน์โหลดผ่าน Drive ↗', 'Download via Drive ↗']
-    : downloadAction.kind === 'blob' && !pdf
-      ? ['เปิดไฟล์เพื่อดาวน์โหลด ↗', 'Open file to download ↗']
-      : [`ดาวน์โหลด PDF${variant.key === 'common' ? '' : ' · ' + variant.key.toUpperCase()}`,
-        `Download PDF${variant.key === 'common' ? '' : ' · ' + variant.key.toUpperCase()}`];
-  [download.dataset.th, download.dataset.en] = labels;
-  translate();
-}
-
-download.addEventListener('click', async event => {
-  if (downloadAction?.kind !== 'blob' || !pdf) return;
-  event.preventDefault();
-  if (downloadBusy) return;
-  const documentPdf = pdf, token = documentRevision, filename = downloadAction.filename;
-  downloadBusy = true; download.setAttribute('aria-busy', 'true');
-  message('กำลังเตรียมไฟล์ดาวน์โหลด…', 'Preparing download…');
-  try {
-    // Reuse the PDF.js document, including any remaining range requests.
-    const bytes = await documentPdf.getData();
-    if (token !== documentRevision || disposed) return;
-    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-    const link = document.createElement('a');
-    link.href = url; link.download = filename; link.target = '_blank'; link.rel = 'noopener noreferrer';
-    document.body.append(link); link.click(); link.remove();
-    downloadUrls.set(url, setTimeout(() => { URL.revokeObjectURL(url); downloadUrls.delete(url); }, 60000));
-    message('', '');
-  } catch {
-    if (token === documentRevision && !disposed) message(
-      'เตรียมไฟล์ดาวน์โหลดไม่สำเร็จ กรุณาเปิดไฟล์ต้นฉบับเพื่อบันทึก',
-      'Could not prepare the download. Open the original to save it.', true);
-  } finally {
-    if (token === documentRevision) { downloadBusy = false; download.removeAttribute('aria-busy'); }
+function createPane(prefix) {
+  const byId = id => document.getElementById(prefix + id);
+  const controls = byId('pdf-controls'), viewport = byId('pdf-viewport'), stage = byId('pdf-page-stage');
+  const status = byId('pdf-status'), pageInput = byId('pdf-page'), zoom = byId('pdf-zoom');
+  const previous = byId('pdf-prev'), next = byId('pdf-next');
+  const download = byId('pdf-download'), original = byId('pdf-original');
+  let pdf, loadingTask, renderTask, currentPage = 1, revision = 0, closed = false;
+  let variant, documentRevision = 0, pdfTimer, downloadAction, downloadBusy = false;
+  const readingPositions = new Map(), downloadUrls = new Map();
+  function message(th, en, error = false) {
+    if (!error) delete status.dataset.errorDetail;
+    status.dataset.th = th; status.dataset.en = en;
+    status.classList.toggle('is-error', error); status.hidden = !th; translate();
   }
-});
-
-async function selectDocument() {
-  const selected = selectPdfVariant(manifest, document.documentElement.lang);
-  const note = byId('pdf-language-note');
-  note.hidden = !selected.fallback;
-  note.dataset.th = selected.key === 'en' ? 'ยังไม่มีฉบับไทย กำลังแสดงฉบับอังกฤษ' : 'ยังไม่มีฉบับอังกฤษ กำลังแสดงฉบับไทย';
-  note.dataset.en = selected.key === 'en' ? 'Thai is not available. Showing the English edition.' : 'English is not available. Showing the Thai edition.';
-  translate();
-  if (!selected.source) {
-    original.hidden = true; download.hidden = true; controls.hidden = true;
-    message('กำลังเตรียมเอกสาร ยังไม่มีลิงก์ PDF', 'Document in preparation. No PDF link yet.');
-    return;
+  function syncControls() {
+    pageInput.value = currentPage; previous.disabled = currentPage <= 1; next.disabled = currentPage >= pdf.numPages;
   }
-  if (variant?.source.url === selected.source.url) { variant = selected; updateDownload(); return; }
-  if (pdf && variant) readingPositions.set(variant.source.url, { page: currentPage, zoom: zoom.value });
-  const token = ++documentRevision;
-  ++revision; renderTask?.cancel(); clearTimeout(pdfTimer);
-  const oldTask = loadingTask;
-  pdf = undefined; loadingTask = undefined; renderTask = undefined;
-  variant = selected; downloadBusy = false;
-  const position = readingPositions.get(variant.source.url) || { page: 1, zoom: 'page' };
-  currentPage = position.page; zoom.value = position.zoom;
-  controls.hidden = true; stage.replaceChildren(); delete stage.dataset.pageNumber;
-  viewport.scrollTop = 0; viewport.scrollLeft = 0;
-  const drive = variant.source.kind === 'drive', frame = byId('pdf-drive-frame');
-  frame.hidden = true; frame.removeAttribute('src');
-  viewport.hidden = drive; byId('pdf-drive-note').hidden = !drive;
-  updateDownload(); message('กำลังเปิด PDF…', 'Opening PDF…');
-  try {
-    await oldTask?.destroy().catch(() => {});
-    if (token !== documentRevision || disposed) return;
-    if (drive) {
-      frame.src = selected.source.url; frame.hidden = false;
-      // A cross-origin load event cannot prove access or a successful preview.
-      message('', ''); return;
+  async function goToDestination(destination) {
+    const documentPdf = pdf, token = documentRevision;
+    if (!documentPdf) return;
+    try {
+      const dest = typeof destination === 'string' ? await documentPdf.getDestination(destination) : destination;
+      if (!Array.isArray(dest) || !dest.length) return;
+      const index = Number.isInteger(dest[0]) ? dest[0] : await documentPdf.getPageIndex(dest[0]);
+      if (token === documentRevision && !closed) goToPage(index + 1);
+    } catch { /* An invalid PDF bookmark must not navigate the Hub. */ }
+  }
+  function linkOverlay(annotations, pageViewport, paper) {
+    for (const annotation of annotations) {
+      if (annotation.subtype !== 'Link' || !Array.isArray(annotation.rect)) continue;
+      const href = annotation.url && safePdfLink(annotation.url, variant.source.url);
+      if (!href && !annotation.dest) continue;
+      // PDF.js 6 retains point conversion but no longer exposes rectangle conversion.
+      const box = [...pageViewport.convertToViewportPoint(annotation.rect[0], annotation.rect[1]),
+        ...pageViewport.convertToViewportPoint(annotation.rect[2], annotation.rect[3])];
+      if (!box.every(Number.isFinite)) continue;
+      const link = document.createElement(href ? 'a' : 'button');
+      link.className = 'pdf-page-link';
+      if (href) { link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.title = href; }
+      else { link.type = 'button'; link.title = 'ไปยังหน้าที่อ้างอิง / Go to referenced page'; link.addEventListener('click', () => void goToDestination(annotation.dest)); }
+      link.setAttribute('aria-label', link.title);
+      Object.assign(link.style, { left: `${Math.min(box[0], box[2])}px`, top: `${Math.min(box[1], box[3])}px`,
+        width: `${Math.abs(box[2] - box[0])}px`, height: `${Math.abs(box[3] - box[1])}px` });
+      paper.append(link);
     }
-    const vendor = new URL('../../vendor/pdfjs-6.4.299/', location.href);
-    const pdfjs = await import(new URL('legacy/build/pdf.min.mjs', vendor).href);
-    if (token !== documentRevision || disposed) return;
-    pdfjs.GlobalWorkerOptions.workerSrc = new URL('legacy/build/pdf.worker.min.mjs', vendor).href;
-    const task = pdfjs.getDocument({ url: selected.source.url, withCredentials: false, isEvalSupported: false,
-      cMapUrl: new URL('cmaps/', vendor).href, cMapPacked: true,
-      standardFontDataUrl: new URL('standard_fonts/', vendor).href,
-      wasmUrl: new URL('wasm/', vendor).href, iccUrl: new URL('iccs/', vendor).href });
-    loadingTask = task;
-    task.onPassword = () => {
-      if (token !== documentRevision || disposed) return;
-      message('ไฟล์นี้มีรหัสผ่าน กรุณากดเปิดไฟล์ต้นฉบับ', 'This PDF is password protected. Open the original.', true);
-      void task.destroy().catch(() => {});
-    };
-    const timeout = setTimeout(() => {
-      if (token !== documentRevision || disposed) return;
-      message('โหลด PDF นานเกินไป ลองเปิดไฟล์ต้นฉบับหรือลองใหม่', 'PDF loading timed out. Open the original or retry.', true);
-      void task.destroy().catch(() => {});
-    }, 30000);
-    pdfTimer = timeout;
-    let loaded;
-    try { loaded = await task.promise; }
-    finally { clearTimeout(timeout); }
-    if (token !== documentRevision || disposed) return;
-    pdf = loaded;
-    currentPage = Math.max(1, Math.min(currentPage, pdf.numPages));
-    pageInput.max = pdf.numPages; byId('pdf-total').textContent = pdf.numPages; controls.hidden = false;
-    updateDownload(); await renderPage();
-  } catch {
-    if (token === documentRevision && !disposed) showOpenError();
   }
-}
+  async function renderPage() {
+    if (!pdf || closed || viewport.clientWidth < 40) return;
+    const token = ++revision;
+    renderTask?.cancel();
+    syncControls();
+    message('กำลังแสดงหน้า…', 'Rendering page…');
+    try {
+      const page = await pdf.getPage(currentPage);
+      if (token !== revision || closed) return;
+      const base = page.getViewport({ scale: 1 });
+      const availableWidth = Math.max(100, viewport.clientWidth - 32);
+      const availableHeight = Math.max(100, viewport.clientHeight - 32);
+      const scale = zoom.value === 'width' ? availableWidth / base.width : zoom.value === 'page'
+        ? Math.min(availableWidth / base.width, availableHeight / base.height) : Number(zoom.value);
+      const view = page.getViewport({ scale: Math.max(.1, Math.min(4, scale)) });
+      // Bound canvas memory for tablet browsers; one page is rendered at a time.
+      const density = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(8_000_000 / (view.width * view.height)));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(view.width * density); canvas.height = Math.ceil(view.height * density);
+      canvas.style.width = `${view.width}px`; canvas.style.height = `${view.height}px`;
+      canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `PDF · ${currentPage} / ${pdf.numPages}`);
+      const paper = document.createElement('div'); paper.className = 'pdf-paper'; paper.append(canvas);
+      paper.style.width = `${view.width}px`; paper.style.height = `${view.height}px`;
+      renderTask = page.render({ canvasContext: canvas.getContext('2d'), viewport: view,
+        transform: [density, 0, 0, density, 0, 0] });
+      await renderTask.promise;
+      const annotations = await page.getAnnotations({ intent: 'display' });
+      if (token !== revision || closed) return;
+      linkOverlay(annotations, view, paper);
+      stage.replaceChildren(paper); stage.dataset.pageNumber = currentPage;
+      if (pendingScroll) { scrollToRatio(pendingScroll); pendingScroll = null; }
+      message('', '');
+    } catch (error) {
+      if (token !== revision || closed || error.name === 'RenderingCancelledException') return;
+      console.warn('Learning Hub PDF render failed:', error);
+      status.dataset.errorDetail = `${error.name}: ${error.message}`.slice(0, 500);
+      message('แสดงหน้านี้ไม่สำเร็จ ลองเปลี่ยนหน้า หรือกดเปิดไฟล์ต้นฉบับ', 'This page could not render. Try another page or open the original.', true);
+    }
+  }
+  function goToPage(value, linked = false) {
+    if (!pdf) return;
+    const page = Number(value);
+    if (!Number.isInteger(page) || page < 1 || page > pdf.numPages) { syncControls(); return; }
+    currentPage = page; if (!linked) notify(); viewport.scrollTop = 0; viewport.scrollLeft = 0; void renderPage();
+  }
+  previous.addEventListener('click', () => goToPage(currentPage - 1));
+  next.addEventListener('click', () => goToPage(currentPage + 1));
+  pageInput.addEventListener('change', () => goToPage(pageInput.value));
+  zoom.addEventListener('change', () => { notify(); void renderPage(); });
+  viewport.addEventListener('keydown', event => {
+    if (event.target !== viewport || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (['ArrowRight', 'PageDown', 'ArrowLeft', 'PageUp'].includes(event.key)) {
+      event.preventDefault(); goToPage(currentPage + (['ArrowRight', 'PageDown'].includes(event.key) ? 1 : -1));
+    }
+  });
+  let resizeTimer, lastWidth = 0, lastHeight = 0;
+  const resizeObserver = new ResizeObserver(() => {
+    const w = viewport.clientWidth, h = viewport.clientHeight;
+    if (w < 40 || (w === lastWidth && h === lastHeight)) return;
+    lastWidth = w; lastHeight = h;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (['page', 'width'].includes(zoom.value)) void renderPage(); }, 150);
+  });
+  resizeObserver.observe(viewport);
 
-function showOpenError() {
-  if (!status.classList.contains('is-error')) message(
-    'เปิด PDF ไม่สำเร็จ ตรวจลิงก์และสิทธิ์ไฟล์ หรือกดเปิดไฟล์ต้นฉบับ (บางเว็บไม่อนุญาตให้แสดงไฟล์ข้ามเว็บไซต์)',
-    'Could not open the PDF. Check its link and access, or open the original. Some hosts block cross-site file loading.', true);
+  function updateDownload() {
+    const filename = `${manifest.contentId}${variant.key === 'common' ? '' : '-' + variant.key}.pdf`;
+    downloadAction = pdfDownloadAction(variant.source, hub.href, filename);
+    const print = byId('pdf-print');
+    if (print) print.hidden = !pdf || variant.source.kind === 'drive';
+    original.href = variant.source.originalUrl; original.hidden = false;
+    original.dataset.th = variant.source.kind === 'drive' ? 'เปิดใน Google Drive ↗' : 'เปิดไฟล์ต้นฉบับ ↗';
+    original.dataset.en = variant.source.kind === 'drive' ? 'Open in Google Drive ↗' : 'Open original ↗';
+    download.href = downloadAction.url; download.hidden = false;
+    download.removeAttribute('download'); download.removeAttribute('aria-busy');
+    if (downloadAction.kind === 'native') download.setAttribute('download', filename);
+    const suffix = variant.key.replace('answer-', '');
+    const tag = suffix === 'common' ? '' : ' · ' + suffix.toUpperCase();
+    const labels = downloadAction.kind === 'provider'
+      ? ['ดาวน์โหลดผ่าน Drive ↗', 'Download via Drive ↗']
+      : downloadAction.kind === 'blob' && !pdf
+        ? ['เปิดไฟล์เพื่อดาวน์โหลด ↗', 'Open file to download ↗']
+        : [`ดาวน์โหลด PDF${tag}`,
+          `Download PDF${tag}`];
+    [download.dataset.th, download.dataset.en] = labels;
+    translate();
+  }
+
+  download.addEventListener('click', async event => {
+    if (downloadAction?.kind !== 'blob' || !pdf) return;
+    event.preventDefault();
+    if (downloadBusy) return;
+    const documentPdf = pdf, token = documentRevision, filename = downloadAction.filename;
+    downloadBusy = true; download.setAttribute('aria-busy', 'true');
+    message('กำลังเตรียมไฟล์ดาวน์โหลด…', 'Preparing download…');
+    try {
+      // Reuse the PDF.js document, including any remaining range requests.
+      const bytes = await documentPdf.getData();
+      if (token !== documentRevision || closed) return;
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url; link.download = filename; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      document.body.append(link); link.click(); link.remove();
+      downloadUrls.set(url, setTimeout(() => { URL.revokeObjectURL(url); downloadUrls.delete(url); }, 60000));
+      message('', '');
+    } catch {
+      if (token === documentRevision && !closed) message(
+        'เตรียมไฟล์ดาวน์โหลดไม่สำเร็จ กรุณาเปิดไฟล์ต้นฉบับเพื่อบันทึก',
+        'Could not prepare the download. Open the original to save it.', true);
+    } finally {
+      if (token === documentRevision) { downloadBusy = false; download.removeAttribute('aria-busy'); }
+    }
+  });
+
+  async function selectDocument(selected, position) {
+    const badge = byId('pdf-badge');
+    if (badge) {
+      badge.hidden = !secondary;
+      badge.textContent = prefix ? 'EN' : 'TH';
+    }
+    const note = byId('pdf-language-note');
+    note.hidden = !selected.fallback || document.documentElement.dataset?.hubLanguageMode === 'both';
+    note.dataset.th = selected.key === 'en' ? 'ยังไม่มีฉบับไทย กำลังแสดงฉบับอังกฤษ' : 'ยังไม่มีฉบับอังกฤษ กำลังแสดงฉบับไทย';
+    note.dataset.en = selected.key === 'en' ? 'Thai is not available. Showing the English edition.' : 'English is not available. Showing the Thai edition.';
+    translate();
+    if (!selected.source) {
+      original.hidden = true; download.hidden = true; controls.hidden = true;
+      message('กำลังเตรียมเอกสาร ยังไม่มีลิงก์ PDF', 'Document in preparation. No PDF link yet.');
+      return;
+    }
+    if (variant?.source.url === selected.source.url) {
+      variant = selected; updateDownload();
+      if (position && (position.page !== currentPage || position.zoom !== zoom.value)) follow(position);
+      return;
+    }
+    if (pdf && variant) readingPositions.set(variant.source.url, { page: currentPage, zoom: zoom.value });
+    const token = ++documentRevision;
+    ++revision; renderTask?.cancel(); clearTimeout(pdfTimer);
+    const oldTask = loadingTask;
+    pdf = undefined; loadingTask = undefined; renderTask = undefined;
+    pendingScroll = position?.scroll;
+    variant = selected; downloadBusy = false;
+    position ??= readingPositions.get(variant.source.url) || { page: 1, zoom: 'page' };
+    currentPage = position.page; zoom.value = position.zoom;
+    controls.hidden = true; stage.replaceChildren(); delete stage.dataset.pageNumber;
+    viewport.scrollTop = 0; viewport.scrollLeft = 0;
+    const drive = variant.source.kind === 'drive', frame = byId('pdf-drive-frame');
+    frame.hidden = true; frame.removeAttribute('src');
+    viewport.hidden = drive; byId('pdf-drive-note').hidden = !drive;
+    updateDownload(); message('กำลังเปิด PDF…', 'Opening PDF…');
+    try {
+      await oldTask?.destroy().catch(() => {});
+      if (token !== documentRevision || closed) return;
+      if (drive) {
+        frame.src = selected.source.url; frame.hidden = false;
+        // A cross-origin load event cannot prove access or a successful preview.
+        message('', ''); return;
+      }
+      const vendor = new URL('../../vendor/pdfjs-6.4.299/', location.href);
+      const pdfjs = await import(new URL('legacy/build/pdf.min.mjs', vendor).href);
+      if (token !== documentRevision || closed) return;
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL('legacy/build/pdf.worker.min.mjs', vendor).href;
+      const task = pdfjs.getDocument({ url: selected.source.url, withCredentials: false, isEvalSupported: false,
+        cMapUrl: new URL('cmaps/', vendor).href, cMapPacked: true,
+        standardFontDataUrl: new URL('standard_fonts/', vendor).href,
+        wasmUrl: new URL('wasm/', vendor).href, iccUrl: new URL('iccs/', vendor).href });
+      loadingTask = task;
+      task.onPassword = () => {
+        if (token !== documentRevision || closed) return;
+        message('ไฟล์นี้มีรหัสผ่าน กรุณากดเปิดไฟล์ต้นฉบับ', 'This PDF is password protected. Open the original.', true);
+        void task.destroy().catch(() => {});
+      };
+      const timeout = setTimeout(() => {
+        if (token !== documentRevision || closed) return;
+        message('โหลด PDF นานเกินไป ลองเปิดไฟล์ต้นฉบับหรือลองใหม่', 'PDF loading timed out. Open the original or retry.', true);
+        void task.destroy().catch(() => {});
+      }, 30000);
+      pdfTimer = timeout;
+      let loaded;
+      try { loaded = await task.promise; }
+      finally { clearTimeout(timeout); }
+      if (token !== documentRevision || closed) return;
+      pdf = loaded;
+      currentPage = Math.max(1, Math.min(currentPage, pdf.numPages));
+      pageInput.max = pdf.numPages; byId('pdf-total').textContent = pdf.numPages; controls.hidden = false;
+      updateDownload(); await renderPage();
+    } catch {
+      if (token === documentRevision && !closed) showOpenError();
+    }
+  }
+
+  function showOpenError() {
+    if (!status.classList.contains('is-error')) message(
+      'เปิด PDF ไม่สำเร็จ ตรวจลิงก์และสิทธิ์ไฟล์ หรือกดเปิดไฟล์ต้นฉบับ (บางเว็บไม่อนุญาตให้แสดงไฟล์ข้ามเว็บไซต์)',
+      'Could not open the PDF. Check its link and access, or open the original. Some hosts block cross-site file loading.', true);
+  }
+
+  function close() {
+    closed = true; ++revision; ++documentRevision;  clearTimeout(resizeTimer); clearTimeout(pdfTimer);
+    resizeObserver.disconnect();  renderTask?.cancel(); void loadingTask?.destroy().catch(() => {});
+    for (const [url, timer] of downloadUrls) { clearTimeout(timer); URL.revokeObjectURL(url); }
+    downloadUrls.clear();
+  }
+
+  let pendingScroll;
+  function position() {
+    const ratio = axis => axis === 'x' ? viewport.scrollLeft / Math.max(1, viewport.scrollWidth - viewport.clientWidth)
+      : viewport.scrollTop / Math.max(1, viewport.scrollHeight - viewport.clientHeight);
+    return { page: currentPage, zoom: zoom.value, scroll: [ratio('x'), ratio('y')] };
+  }
+  function scrollToRatio([x, y]) {
+    if (!pdf || pendingScroll && !stage.dataset.pageNumber) return;
+    const left = x * (viewport.scrollWidth - viewport.clientWidth);
+    const top = y * (viewport.scrollHeight - viewport.clientHeight);
+    if (Math.abs(viewport.scrollLeft - left) > 1) viewport.scrollLeft = left;
+    if (Math.abs(viewport.scrollTop - top) > 1) viewport.scrollTop = top;
+  }
+  function follow(state) {
+    zoom.value = state.zoom;
+    pendingScroll = state.scroll;
+    if (!pdf) { currentPage = state.page; return; }
+    goToPage(Math.min(state.page, pdf.numPages), true);
+  }
+  const peer = () => prefix ? primary : secondary;
+  function notify() {
+    if (syncEnabled()) peer()?.follow(position());
+  }
+  viewport.addEventListener('scroll', () => {
+    if (!closed && pdf && !pendingScroll && syncEnabled()) peer()?.scroll(position().scroll);
+  });
+  byId('pdf-print')?.addEventListener('click', () => {
+    if (pdf) openPrint(pdf, variant.key, currentPage);
+  });
+  return { selectDocument, close, position, follow, scroll: scrollToRatio, error: showOpenError };
 }
 
 async function start() {
   const params = new URLSearchParams(location.search);
   if (params.get('inline') === '1') {
     if (params.has('content')) throw Error('Inline PDF cannot also use a descriptor.');
-    const sources = Object.fromEntries(['common', 'th', 'en'].filter(key => params.has(`pdf-${key}`))
+    const sources = Object.fromEntries(pdfFields.filter(key => params.has(`pdf-${key}`))
       .map(key => [key, params.get(`pdf-${key}`)]));
     manifest = createInlinePdfManifest(sources, params.get('id'), hub.href, hub.href);
     document.title = (params.get(document.documentElement.lang === 'en' ? 'title-en' : 'title-th') || 'PDF · Learning Hub').slice(0, 180);
-    if (!disposed) await selectDocument();
+    if (!disposed) await refresh();
     return;
   }
   const source = new URL(params.get('content') || '', hub);
@@ -276,14 +338,156 @@ async function start() {
     a.dataset.th = resource.titleTh; a.dataset.en = resource.titleEn; resources.append(a);
   }
   resources.hidden = !manifest.resources.length; translate();
-  await selectDocument();
+  await refresh();
 }
+
+// CONTROLLER
+const primary = createPane('');
+const paneTemplate = byId('pdf-primary')?.cloneNode(true);
+const sync = byId('pdf-sync');
+let secondary, answers = false, priorMode, canSync = false;
+const syncEnabled = () => canSync && sync?.checked;
+const label = (th, en) => document.documentElement.lang === 'en' ? en : th;
+
+function split(active) {
+  if (active && !secondary) {
+    const node = paneTemplate.cloneNode(true);
+    node.id = 'pdf-secondary';
+    node.querySelectorAll('[id]').forEach(el => { el.id = 'en-' + el.id; });
+    byId('pdf-panes').append(node);
+    secondary = createPane('en-');
+  } else if (!active && secondary) {
+    secondary.close();
+    secondary = null;
+    byId('pdf-secondary').remove();
+  }
+}
+
+async function refresh(request = answers) {
+  if (disposed || !manifest) return;
+  cancelPrint();
+  const root = document.documentElement;
+  // The Hub still owns the global language. Hide the local picker only
+  // when changing the language cannot select a different document.
+  const picker = window.frameElement?.closest('.workspace-window')?.querySelector('.window-language');
+  if (picker) {
+    const [th, en] = pdfEditions(manifest, 'both', root.dataset?.pdfTeacher === 'true');
+    picker.hidden = th.student.source?.url === en.student.source?.url && th.answer?.source.url === en.answer?.source.url;
+  }
+  const mode = root.dataset?.hubLanguageMode === 'both' ? 'both' : root.lang;
+  const choices = pdfEditions(manifest, mode, root.dataset?.pdfTeacher === 'true');
+  const available = choices.filter(c => c.answer);
+  const next = request && available.length > 0;
+  const edition = next ? 'answer' : 'student';
+  const selected = (next ? available : choices).map(c => c[edition]);
+  const dual = selected.length === 2 && selected[0].source?.url !== selected[1].source?.url;
+  const changed = answers !== next;
+  const carry = changed || (priorMode && priorMode !== mode &&
+    (mode === 'both' || priorMode === 'both' || Object.keys(manifest.sources).some(k => k.startsWith('answer-'))));
+  function target(pane) {
+    if (!carry) return undefined;
+    const state = pane.position();
+    if (changed) state.page = mappedPage(manifest.pageMap, state.page, next);
+    return state;
+  }
+  const useRight = priorMode === 'both' && secondary && (mode === 'en' || (next && available.length === 1 && available[0] === choices[1]));
+  const left = target(useRight ? secondary : primary);
+  const right = secondary && !sync?.checked ? target(secondary) : left;
+  priorMode = mode;
+  answers = next;
+  split(dual);
+  canSync = dual && selected.every(item => item.source.kind === 'pdf');
+  const toolbar = byId('pdf-editions');
+  if (toolbar) {
+    const partial = mode === 'both' && available.length === 1;
+    toolbar.hidden = !available.length && !dual && !request;
+    byId('pdf-sync-label').hidden = !canSync;
+    for (const id of ['student', 'answer']) {
+      const button = byId('pdf-' + id);
+      button.hidden = !available.length;
+      button.setAttribute('aria-pressed', String(edition === id));
+    }
+    byId('pdf-edition-note').textContent = partial
+      ? 'เฉลย / Answers · ' + (available[0] === choices[0] ? 'TH' : 'EN')
+      : request && !next ? label('ไม่มีเฉลยที่เปิดได้ แสดงโจทย์', 'Answers unavailable. Showing questions.')
+      : dual && !canSync ? 'Drive · เลื่อนแยกกัน / Independent scrolling' : '';
+  }
+  await Promise.all([primary.selectDocument(selected[0], left), secondary?.selectDocument(selected[1], right)]);
+}
+byId('pdf-student')?.addEventListener('click', () => void refresh(false));
+byId('pdf-answer')?.addEventListener('click', () => void refresh(true));
+sync?.addEventListener('change', () => { if (syncEnabled()) secondary.follow(primary.position()); });
+
+// Print from a separate snapshot so the teaching document never changes.
+const dialog = byId('pdf-print-dialog');
+let printJob;
+function cancelPrint() {
+  if (!printJob) return;
+  printJob.task?.cancel();
+  printJob.frame?.remove();
+  printJob = null;
+  if (dialog.open) dialog.close();
+}
+function openPrint(pdf, key, page) {
+  cancelPrint();
+  printJob = { pdf, key };
+  byId('pdf-print-title').textContent = (answers ? label('เฉลย', 'Answers') : label('โจทย์', 'Questions'))
+    + ' · ' + key.replace('answer-', '').toUpperCase() + ' · ' + pdf.numPages + label(' หน้า', ' pages');
+  byId('pdf-range').value = pdf.numPages > 20 ? page : '1-' + pdf.numPages;
+  byId('pdf-print-status').textContent = '';
+  byId('pdf-confirm').disabled = false;
+  dialog.showModal();
+}
+byId('pdf-cancel')?.addEventListener('click', cancelPrint);
+dialog?.addEventListener('cancel', cancelPrint);
+byId('pdf-print-form')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const job = printJob;
+  if (!job || byId('pdf-confirm').disabled) return;
+  const status = byId('pdf-print-status');
+  let pages;
+  try { pages = printPages(byId('pdf-range').value, job.pdf.numPages); }
+  catch { status.textContent = label('ตรวจเลขหน้าอีกครั้ง สูงสุด 20 หน้า', 'Check the range. Maximum 20 pages.'); return; }
+  byId('pdf-confirm').disabled = true;
+  try {
+    const frame = job.frame = document.createElement('iframe');
+    frame.style.cssText = 'position:fixed;left:-200vw;width:800px;height:1000px;border:none';
+    document.body.append(frame);
+    const doc = frame.contentDocument;
+    const style = doc.createElement('style');
+    style.textContent = '@page{size:A4;margin:6mm} body{margin:0}canvas{display:block;width:100%;height:284mm;object-fit:contain;break-after:page} canvas:last-child{break-after:auto}';
+    doc.head.append(style);
+    for (const n of pages) {
+      status.textContent = label('กำลังเตรียมหน้า ', 'Preparing page ') + n;
+      const page = await job.pdf.getPage(n);
+      if (job !== printJob) return;
+      const base = page.getViewport({ scale: 1 });
+      const pixels = Math.min(3200000, 24000000 / pages.length);
+      const view = page.getViewport({ scale: Math.min(3000 / Math.max(base.width, base.height), Math.sqrt(pixels / (base.width * base.height))) });
+      const canvas = doc.createElement('canvas');
+      canvas.width = Math.ceil(view.width); canvas.height = Math.ceil(view.height);
+      doc.body.append(canvas);
+      job.task = page.render({ canvasContext: canvas.getContext('2d'), viewport: view, intent: 'print' });
+      await job.task.promise;
+      if (job !== printJob) return;
+    }
+    frame.contentWindow.addEventListener('afterprint', () => { if (job === printJob) cancelPrint(); }, { once: true });
+    frame.contentWindow.print();
+    if (job === printJob) {
+      dialog.close();
+      // Some mobile browsers omit afterprint. Release the snapshot on the next action.
+    }
+  } catch {
+    if (job !== printJob) return;
+    cancelPrint();
+    openPrint(job.pdf, job.key, 1);
+    status.textContent = label('พิมพ์ไม่สำเร็จ ลองเปิดไฟล์ต้นฉบับ', 'Print failed. Try opening the original.');
+  }
+});
 window.addEventListener('pagehide', () => {
-  disposed = true; ++revision; ++documentRevision; abort.abort(); clearTimeout(resizeTimer); clearTimeout(pdfTimer);
-  resizeObserver.disconnect(); languageObserver.disconnect(); renderTask?.cancel(); void loadingTask?.destroy().catch(() => {});
-  for (const [url, timer] of downloadUrls) { clearTimeout(timer); URL.revokeObjectURL(url); }
-  downloadUrls.clear();
+  disposed = true;
+  cancelPrint(); abort.abort(); languageObserver.disconnect(); primary.close(); secondary?.close();
 });
 void start().catch(() => {
-  if (!disposed) showOpenError();
+  if (!disposed) primary.error();
 });

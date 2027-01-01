@@ -28,7 +28,7 @@ export function createContentTool(entry, hubUrl) {
     if (hasPlayer && !inline) page.searchParams.set("content", source.href);
     if (entry.toolKind === "pdf") {
       page.searchParams.set("id", entry.contentId);
-      page.searchParams.set("v", "1.1.2");
+      page.searchParams.set("v", "2");
     }
     const title = (value, fallback) => typeof value === "string" && value.trim()
       ? value.trim().slice(0, 180) : fallback;
@@ -39,13 +39,14 @@ export function createContentTool(entry, hubUrl) {
       page.searchParams.set("title-en", title(entry.titleEn, entry.contentId));
     } else if (inline) {
       page.searchParams.set("inline", "1");
+      for (const [key, value] of Object.entries(manifest.options)) page.searchParams.set("pdf-" + key, value);
       for (const [key, item] of Object.entries(manifest.sources)) page.searchParams.set(`pdf-${key}`, item.originalUrl);
       page.searchParams.set("title-th", title(entry.titleTh, entry.contentId));
       page.searchParams.set("title-en", title(entry.titleEn, entry.contentId));
     }
     return {
       id: `content-${entry.toolKind}-${entry.contentId}`,
-      page: page.href, source: isVideo ? `video:${video.source?.url || ""}` : inline ? `pdf-inline:${JSON.stringify(manifest.sources)}` : source.href,
+      page: page.href, source: isVideo ? `video:${video.source?.url || ""}` : inline ? `pdf-inline:${JSON.stringify([manifest.sources, manifest.options])}` : source.href,
       ...(inline ? { preparing: isVideo ? !video.ready : !manifest.ready } : {}),
       icon: isVideo ? "▶" : entry.toolKind === "quiz" ? "✓" : ["html", "pdf"].includes(entry.toolKind) ? "▤" : "◉",
       accent: isVideo ? "blue" : entry.toolKind === "quiz" ? "blue" : ["html", "pdf"].includes(entry.toolKind) ? "violet" : "mint",

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-11-5-understanding",
+    "revision": "2027-01-01-1",
+    "sha256": "3b73e7b68fb7697b29a36f5d152d541c4265da2d3145e2af025868ad6c057034"
+  },
+  "title": {
+    "th": "คำถามตรวจสอบความเข้าใจ 11.5 · ปรากฏการณ์ธรรมชาติและการใช้ประโยชน์เกี่ยวกับแสง",
+    "en": "11.5 Check Your Understanding · Optical Phenomena and Applications"
+  },
+  "prerequisites": {
+    "th": "ทบทวนการหักเห การสะท้อน และภาพจากเลนส์นูน",
+    "en": "Review refraction, reflection and convex lenses."
+  },
+  "goal": {
+    "th": "อธิบายปรากฏการณ์บนท้องฟ้าและภาพจากกล้องโทรทรรศน์",
+    "en": "Explain atmospheric effects and telescope images."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "แสงในบรรยากาศ",
+        "en": "Light in the atmosphere"
+      },
+      "summary": {
+        "th": "เปรียบเทียบการเดินทางของแสงผ่านผลึกและหยดน้ำ",
+        "en": "Compare light paths in crystals and drops."
+      },
+      "story": {
+        "th": "วงแสงรอบดวงจันทร์และรุ้งเกิดในสภาพท้องฟ้าต่างกัน",
+        "en": "A lunar halo and a rainbow appear in different sky conditions."
+      },
+      "action": {
+        "th": "ระบุตัวกลางและนับการสะท้อนภายใน",
+        "en": "Identify the medium and count internal reflections."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เมื่อแสงเปลี่ยนจากอากาศเข้าสู่น้ำในแนวเฉียงเกิดอะไรขึ้น",
+          "en": "What happens when light enters water at an oblique angle?"
+        },
+        "answer": {
+          "th": "แสงหักเหเข้าหาเส้นแนวฉาก",
+          "en": "It bends towards the normal."
+        }
+      },
+      "after": {
+        "th": "ตรวจลำดับสีของรุ้งทั้งสอง",
+        "en": "Check the colour order of each bow."
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "ติดตามภาพทีละเลนส์",
+        "en": "Trace the images"
+      },
+      "summary": {
+        "th": "ภาพของเลนส์หนึ่งเป็นวัตถุให้เลนส์ถัดไป",
+        "en": "One lens forms the object for the next lens."
+      },
+      "story": {
+        "th": "การขยายภาพกับการกลับหัวเป็นคนละสมบัติ",
+        "en": "Magnification and inversion are distinct properties."
+      },
+      "action": {
+        "th": "กำกับทิศของภาพกลางแต่ละภาพ",
+        "en": "Mark the orientation of each intermediate image."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-3-a"
+          },
+          "label": {
+            "th": "ข้อ 3-a",
+            "en": "Question 3-a"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "understanding-3-b"
+          },
+          "label": {
+            "th": "ข้อ 3-b",
+            "en": "Question 3-b"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เลนส์นูนให้ภาพจริงของวัตถุจริงเมื่อใด",
+          "en": "When does a convex lens form a real image of a real object?"
+        },
+        "answer": {
+          "th": "เมื่อระยะวัตถุมากกว่าความยาวโฟกัส",
+          "en": "When the object distance exceeds the focal length."
+        }
+      },
+      "after": {
+        "th": "นับจำนวนครั้งที่ภาพกลับหัว",
+        "en": "Count the inversions."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจทิศของภาพสุดท้ายเทียบกับวัตถุเดิม",
+    "en": "Compare the final view with the original object."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "เมื่อเกิดภาพกลับหัวต่อกันสองครั้ง ทิศสุดท้ายเป็นอย่างไร",
+      "en": "What happens after two successive inversions?"
+    },
+    "answer": {
+      "th": "ภาพหัวตั้งเทียบกับวัตถุเดิม",
+      "en": "The image is upright relative to the original."
+    }
+  }
+}

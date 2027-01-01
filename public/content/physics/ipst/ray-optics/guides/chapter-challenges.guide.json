@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "contentId": "physics-ipst-11-chapter-challenges",
-    "revision": "2027-01-02-2",
-    "sha256": "23c424cd70576fe2b860cbd6541a85366e107bace00e1a017c224b6d794cc168"
+    "revision": "2027-01-02-3",
+    "sha256": "340f8b995e662a471ce38c158b1f60ac41cd0b10ac7325856ae7f7c7a7a672ea"
   },
   "title": {
     "th": "ปัญหาท้าทายท้ายบทที่ 11 · แสงเชิงรังสี",
@@ -443,8 +443,18 @@
             "key": "challenge-39"
           },
           "label": {
-            "th": "ข้อ 39",
-            "en": "Problem 39"
+            "th": "ข้อ 39 · ระยะภาพสุดท้ายเทียบกับเลนส์นูน",
+            "en": "Problem 39 · Final image position relative to the convex lens"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-39-height"
+          },
+          "label": {
+            "th": "ข้อ 39 · ความสูงของภาพสุดท้าย",
+            "en": "Problem 39 · Final image height"
           }
         }
       ],
@@ -508,7 +518,7 @@
             "key": "challenge-42-1"
           },
           "label": {
-            "th": "ข้อ 42 · ก. กระจกเป็นกระจกโค้งเว้าหรือโค้งนูน",
+            "th": "ข้อ 42 · ก. กระจกเงาที่ใช้เป็นกระจกโค้งเว้าหรือกระจกโค้งนูน",
             "en": "Problem 42 · a. Is the mirror concave or convex?"
           }
         },
@@ -519,7 +529,7 @@
           },
           "label": {
             "th": "ข้อ 42 · ข. ต้นไม้อยู่ห่างจากชายคนนั้นประมาณเท่าใด",
-            "en": "Problem 42 · b. Approximately how far away is the tree?"
+            "en": "Problem 42 · b. Approximately how far is the tree from the man?"
           }
         },
         {

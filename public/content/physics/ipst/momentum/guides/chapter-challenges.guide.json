@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-6-chapter-challenges",
+    "revision": "2027-01-01-3",
+    "sha256": "f7651605c9c1ac8c35d90781b2ab855e49b9a777d625ca1c2570176ecfa9222d"
+  },
+  "title": {
+    "th": "ปัญหาท้าทายท้ายบทที่ 6 · โมเมนตัมและการชน (ข้อ 28–40)",
+    "en": "Chapter 6 Challenge Problems (28–40) · Momentum and Collisions"
+  },
+  "prerequisites": {
+    "th": "ทวนผลต่างเวกเตอร์ การดล และพลังงานจลน์",
+    "en": "Review vector differences, impulse and kinetic energy."
+  },
+  "goal": {
+    "th": "เลือกระบบ แกน และช่วงเวลาที่ใช้กฎการอนุรักษ์ได้",
+    "en": "Choose a system, axis and time interval for each conservation law."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "เวกเตอร์โมเมนตัม",
+        "en": "Momentum vectors"
+      },
+      "summary": {
+        "th": "เขียนลูกศรให้ทิศและความยาวสอดคล้องกับข้อมูล",
+        "en": "Match arrow directions and lengths to the given data."
+      },
+      "story": {
+        "th": "ลูกที่ถูกตีกลับอาจมีอัตราเร็วเท่าเดิม",
+        "en": "A ball can rebound with unchanged speed."
+      },
+      "action": {
+        "th": "แยกผลรวมของระบบออกจากผลต่างของวัตถุเดียว",
+        "en": "Distinguish the system sum from the change for one object."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-28-a"
+          },
+          "label": {
+            "th": "ข้อ 28 · ขนาดของการดล",
+            "en": "Problem 28 · Impulse magnitude"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-28-b"
+          },
+          "label": {
+            "th": "ข้อ 28 · ทิศทางของการดล",
+            "en": "Problem 28 · Impulse direction"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-29"
+          },
+          "label": {
+            "th": "ข้อ 29",
+            "en": "Problem 29"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-30"
+          },
+          "label": {
+            "th": "ข้อ 30",
+            "en": "Problem 30"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้าอัตราเร็วเท่าเดิม การดลต้องเป็นศูนย์หรือไม่",
+          "en": "Must the impulse vanish at unchanged speed?"
+        },
+        "answer": {
+          "th": "ไม่จำเป็น เพราะความเร็วอาจเปลี่ยนทิศ",
+          "en": "No. Velocity can change direction."
+        }
+      },
+      "after": {
+        "th": "ตรวจมุมที่ใช้ในสามเหลี่ยมเวกเตอร์",
+        "en": "Check the angle used in the vector triangle."
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "แยกช่วงการเคลื่อนที่",
+        "en": "Stages of motion"
+      },
+      "summary": {
+        "th": "แยกช่วงกระทบออกจากช่วงแกว่งหรือไถล",
+        "en": "Separate impact from swinging or sliding."
+      },
+      "story": {
+        "th": "แท่งไม้เริ่มเคลื่อนที่แล้วจึงช้าลง",
+        "en": "A block starts moving and then slows down."
+      },
+      "action": {
+        "th": "เขียนความเร็วร่วมเมื่อวัตถุติดกัน",
+        "en": "Identify the common velocity for bodies that stick."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-31"
+          },
+          "label": {
+            "th": "ข้อ 31",
+            "en": "Problem 31"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-32-a"
+          },
+          "label": {
+            "th": "ข้อ 32 · ขนาดโมเมนตัม",
+            "en": "Problem 32 · Momentum magnitude"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-32-b"
+          },
+          "label": {
+            "th": "ข้อ 32 · ทิศทางของโมเมนตัม",
+            "en": "Problem 32 · Momentum direction"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-33"
+          },
+          "label": {
+            "th": "ข้อ 33",
+            "en": "Problem 33"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ระหว่างไถลแรงใดเปลี่ยนโมเมนตัมแนวระดับ",
+          "en": "Which force changes horizontal momentum while sliding?"
+        },
+        "answer": {
+          "th": "แรงเสียดทานจลน์",
+          "en": "Kinetic friction."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่าช่วงใดพลังงานกลไม่คงตัว",
+        "en": "Check which stage loses mechanical energy."
+      }
+    },
+    {
+      "id": "part-3",
+      "title": {
+        "th": "แกนและเครื่องหมาย",
+        "en": "Axes and signs"
+      },
+      "summary": {
+        "th": "แต่ละแกนมีสมการโมเมนตัมของตนเอง",
+        "en": "Write a momentum equation for each axis."
+      },
+      "story": {
+        "th": "วัตถุที่แตกออกอาจแยกไปคนละด้านของแนวเดิม",
+        "en": "Fragments may move to opposite sides of the original path."
+      },
+      "action": {
+        "th": "ระบุทิศบวกแล้วแยกองค์ประกอบก่อนคำนวณ",
+        "en": "Set positive directions and resolve the components."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-34"
+          },
+          "label": {
+            "th": "ข้อ 34",
+            "en": "Problem 34"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-35"
+          },
+          "label": {
+            "th": "ข้อ 35",
+            "en": "Problem 35"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-36"
+          },
+          "label": {
+            "th": "ข้อ 36",
+            "en": "Problem 36"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ความเร็วติดลบหมายความว่าอย่างไร",
+          "en": "What does negative velocity mean?"
+        },
+        "answer": {
+          "th": "เคลื่อนที่ตรงข้ามกับทิศบวกที่กำหนด",
+          "en": "Motion opposite to the chosen positive direction."
+        }
+      },
+      "after": {
+        "th": "ทวนเหตุผลก่อนหารสมการในข้อพิสูจน์",
+        "en": "Check when division is valid in the proof."
+      }
+    },
+    {
+      "id": "part-4",
+      "title": {
+        "th": "สปริงและการชนยืดหยุ่น",
+        "en": "Springs and elastic collisions"
+      },
+      "summary": {
+        "th": "แยกพลังงานที่เก็บในสปริงออกจากพลังงานจลน์",
+        "en": "Distinguish spring energy from kinetic energy."
+      },
+      "story": {
+        "th": "สังเกตว่ามวลใดสัมผัสสปริงตอนต้นและตอนท้าย",
+        "en": "Identify which object touches the spring at each stage."
+      },
+      "action": {
+        "th": "วาดแผนภาพก่อนและหลังชนแล้วเลือกสมการ",
+        "en": "Sketch the two states and select the equations."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-37"
+          },
+          "label": {
+            "th": "ข้อ 37",
+            "en": "Problem 37"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-38"
+          },
+          "label": {
+            "th": "ข้อ 38",
+            "en": "Problem 38"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-39"
+          },
+          "label": {
+            "th": "ข้อ 39",
+            "en": "Problem 39"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ขณะสปริงหดมากที่สุดวัตถุที่อัดสปริงตรึงปลายมีอัตราเร็วเท่าใด",
+          "en": "At maximum compression against a fixed spring, what is the speed?"
+        },
+        "answer": {
+          "th": "ศูนย์ชั่วขณะ",
+          "en": "Momentarily zero."
+        }
+      },
+      "after": {
+        "th": "ตรวจมุมของเวกเตอร์และระยะอัดจริง",
+        "en": "Check the vector angles and actual compression."
+      }
+    },
+    {
+      "id": "part-5",
+      "title": {
+        "th": "การแกว่งก่อนชน",
+        "en": "Swing before impact"
+      },
+      "summary": {
+        "th": "ที่ตำแหน่งต่ำสุดความเร็วอยู่ในแนวระดับ",
+        "en": "Velocity is horizontal at the bottom."
+      },
+      "story": {
+        "th": "แยกวัตถุที่แขวนกับวัตถุบนพื้น",
+        "en": "Distinguish the suspended sphere from the block."
+      },
+      "action": {
+        "th": "หาอัตราเร็วก่อนชนจากระดับที่ลดลง แล้วใช้โมเมนตัมแนวระดับและพลังงานจลน์รวม เลือกรากที่วัตถุแยกจากกัน",
+        "en": "Use the vertical drop to find the incident speed. Conserve horizontal momentum and kinetic energy, then select the root for which the bodies separate."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-40-a"
+          },
+          "label": {
+            "th": "ข้อ 40 · ลูกเหล็กทรงกลม 1 กิโลกรัม",
+            "en": "Problem 40 · 1 kg sphere"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-40-b"
+          },
+          "label": {
+            "th": "ข้อ 40 · แท่งเหล็กสี่เหลี่ยม 4 กิโลกรัม",
+            "en": "Problem 40 · 4 kg block"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ควรใช้การกระจัดใดหาพลังงานศักย์ที่ลดลง",
+          "en": "Which displacement determines the loss of potential energy?"
+        },
+        "answer": {
+          "th": "ระยะดิ่งที่ลดลง",
+          "en": "The vertical drop."
+        }
+      },
+      "after": {
+        "th": "ตรวจเครื่องหมายและพลังงานหลังชน",
+        "en": "Check signs and final energy."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจทิศ หน่วย และสมมติฐานของแต่ละช่วง",
+    "en": "Check directions, units and assumptions for each stage."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "ถ้าระบบไม่มีการดลภายนอก พลังงานจลน์รวมต้องคงตัวด้วยหรือไม่",
+      "en": "Does zero external impulse imply constant total kinetic energy?"
+    },
+    "answer": {
+      "th": "ไม่จำเป็น เช่น วัตถุชนแล้วติดกัน โมเมนตัมรวมคงตัวแต่พลังงานจลน์ลดลง",
+      "en": "No. Objects can stick together and lose kinetic energy while conserving total momentum."
+    }
+  }
+}

@@ -1,8 +1,11 @@
 // Optional common/TH/EN links live on the button; legacy links use a descriptor.
 export function pdfLinkEntry(node, documentUrl, context = {}) {
   const d = node.dataset;
-  const pdfSources = Object.fromEntries(['common', 'th', 'en'].filter(key => typeof d[`pdf${key[0].toUpperCase() + key.slice(1)}`] === 'string')
-    .map(key => [key, d[`pdf${key[0].toUpperCase() + key.slice(1)}`]]));
+  const pdfSources = {};
+  for (const key of ['common', 'th', 'en', 'answer-common', 'answer-th', 'answer-en', 'answer-access', 'page-map']) {
+    const value = d[('pdf-' + key).replace(/-([a-z])/g, (_, c) => c.toUpperCase())];
+    if (typeof value === 'string') pdfSources[key] = value;
+  }
   const source = (node.getAttribute('data-pdf-src') || node.getAttribute('href') || '').trim();
   const inline = Object.keys(pdfSources).length > 0 || !source;
   if (inline && node.getAttribute('data-pdf-src')?.trim()) return null;

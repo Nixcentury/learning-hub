@@ -1,11 +1,14 @@
 // Shared PDF contract: optional common/TH/EN links, no account or Quiz data.
 export const pdfContentIdPattern = /^[a-z][a-z0-9-]{0,127}$/;
 
+export const pdfFiles = ['common', 'th', 'en', 'answer-common', 'answer-th', 'answer-en'];
+export const pdfFields = [...pdfFiles, 'answer-access', 'page-map'];
+
 export function resolveAuthoredPdfLinks(root, baseUrl) {
   root?.querySelectorAll('a[data-hub-pdf]').forEach(link => {
-    const inline = ['data-pdf-common', 'data-pdf-th', 'data-pdf-en'].some(name => link.hasAttribute(name));
+    const inline = pdfFiles.map(key => 'data-pdf-' + key).some(name => link.hasAttribute(name));
     if (inline) {
-      for (const name of ['data-pdf-common', 'data-pdf-th', 'data-pdf-en']) {
+      for (const name of pdfFiles.map(key => 'data-pdf-' + key)) {
         const value = link.getAttribute(name);
         if (value?.trim()) link.setAttribute(name, new URL(value, baseUrl).href);
       }
@@ -19,7 +22,7 @@ export function resolveAuthoredPdfLinks(root, baseUrl) {
 
 // undefined means the older descriptor-link format; {} is a valid draft.
 export function inlinePdfSources(attributes) {
-  const names = ['common', 'th', 'en'];
+  const names = pdfFields;
   if (!names.some(key => Object.hasOwn(attributes, `data-pdf-${key}`))) return undefined;
   if (attributes['data-pdf-src']?.trim()) throw Error('Do not mix inline PDF links with a descriptor path.');
   return Object.fromEntries(names.filter(key => Object.hasOwn(attributes, `data-pdf-${key}`))
@@ -28,7 +31,7 @@ export function inlinePdfSources(attributes) {
 
 export function createInlinePdfManifest(sources, contentId, baseUrl, hubUrl) {
   if (!sources || typeof sources !== 'object' || Array.isArray(sources) ||
-      Object.keys(sources).some(key => !['common', 'th', 'en'].includes(key))) throw Error('Inline PDF sources must be common/th/en.');
+      Object.keys(sources).some(key => !pdfFields.includes(key))) throw Error('Unsupported PDF field.');
   return createPdfManifest({ 'data-learning-pdf': '1', 'data-activity-id': contentId,
     ...Object.fromEntries(Object.entries(sources).map(([key, value]) => [`data-pdf-${key}`, value])) }, [], baseUrl, hubUrl);
 }
@@ -71,7 +74,7 @@ export function createPdfManifest(attributes, links, descriptorUrl, hubUrl) {
   if (attributes['data-learning-pdf'] !== '1' || !pdfContentIdPattern.test(attributes['data-activity-id'] || ''))
     throw Error('PDF descriptor needs data-learning-pdf="1" and a stable data-activity-id.');
   const sources = {};
-  for (const key of ['common', 'th', 'en']) {
+  for (const key of pdfFiles) {
     const name = `data-pdf-${key}`, legacyName = key === 'common' ? 'data-pdf-src' : `data-pdf-src-${key}`;
     const value = attributes[name], oldValue = attributes[legacyName];
     if (value?.trim() && oldValue?.trim() && value.trim() !== oldValue.trim()) throw Error(`Conflicting ${key} PDF links.`);
@@ -79,7 +82,22 @@ export function createPdfManifest(attributes, links, descriptorUrl, hubUrl) {
     if (candidate !== undefined && typeof candidate !== 'string') throw Error('PDF links must be strings.');
     if (candidate?.trim()) sources[key] = resolvePdfSource(candidate, descriptorUrl, hubUrl);
   }
-  const defaultLanguage = Object.keys(sources)[0] || null;
+  const defaultLanguage = ['common', 'th', 'en'].find(key => sources[key]) || null;
+  const answers = Object.entries(sources).filter(([key]) => key.startsWith('answer-'));
+  const access = attributes['data-pdf-answer-access']?.trim() || 'public';
+  if (!['public', 'teacher', 'none'].includes(access)) throw Error('Invalid PDF answer access.');
+  if (answers.length && (!defaultLanguage || access === 'none')) throw Error('Answers need a student PDF and enabled access.');
+  for (const [key, source] of answers) {
+    if (access === 'teacher' && source.kind !== 'drive') throw Error('Teacher answers require restricted Drive files.');
+    if (['th', 'en', 'common'].some(lang => sources[lang]?.url === source.url)) throw Error('Separate student and answer files.');
+    if (key !== 'answer-common' && !sources.common && !sources[key.slice(7)]) throw Error('Missing student language for answer.');
+  }
+  const mapText = attributes['data-pdf-page-map']?.trim();
+  const pageMap = parsePageMap(mapText);
+  if (pageMap.length && !answers.length) throw Error('Page mapping requires answer files.');
+  const options = {};
+  if (access !== 'public') options['answer-access'] = access;
+  if (mapText) options['page-map'] = mapText;
   const resources = links.map(link => {
     const url = safePdfLink(link.href, descriptorUrl);
     if (!url || !link['data-th']?.trim() || !link['data-en']?.trim())
@@ -87,7 +105,7 @@ export function createPdfManifest(attributes, links, descriptorUrl, hubUrl) {
     return { url, titleTh: link['data-th'].trim().slice(0, 180), titleEn: link['data-en'].trim().slice(0, 180) };
   });
   if (resources.length > 20) throw Error('PDF descriptor supports at most 20 resource links.');
-  return { contentId: attributes['data-activity-id'], sources, defaultLanguage,
+  return { contentId: attributes['data-activity-id'], sources, defaultLanguage, options, access, pageMap,
     source: sources[defaultLanguage] || null, ready: defaultLanguage !== null, resources };
 }
 
@@ -103,4 +121,53 @@ export function pdfDownloadAction(source, hubUrl, filename) {
   const kind = source.kind === 'drive' ? 'provider'
     : new URL(source.url).origin === new URL(hubUrl).origin ? 'native' : 'blob';
   return { kind, url: source.originalUrl, filename };
+}
+
+// Ordered answer ranges. Unlisted pages use the same number in both editions.
+export function parsePageMap(text) {
+  if (!text) return [];
+  if (text.length > 4096) throw Error('PDF page map is too long.');
+  let student = 0, last = 0;
+  return text.split(',').map(item => {
+    const match = /^([1-9]\d{0,4}):([1-9]\d{0,4})(?:-([1-9]\d{0,4}))?$/.exec(item.trim());
+    if (!match) throw Error('Expected PDF page mapping like 1:1,2:2-3,3:4.');
+    const page = Number(match[1]), first = Number(match[2]), end = Number(match[3] || match[2]);
+    if (page <= student || first <= last || end < first) throw Error('PDF page ranges must increase without overlap.');
+    student = page; last = end;
+    return { page, first, end };
+  });
+}
+
+export function mappedPage(rows, page, toAnswers) {
+  const row = rows.find(r => toAnswers ? r.page === page : page >= r.first && page <= r.end);
+  return row ? (toAnswers ? row.first : row.page) : page;
+}
+
+export function pdfEditions(manifest, mode, teacher) {
+  const langs = mode === 'both' ? ['th', 'en'] : [mode];
+  const choices = langs.map(lang => {
+    const student = selectPdfVariant(manifest, lang);
+    const language = student.key === 'common' ? lang : student.key;
+    const key = manifest.sources['answer-' + language] ? 'answer-' + language : 'answer-common';
+    const source = manifest.sources[key];
+    const allowed = manifest.access === 'public' || (manifest.access === 'teacher' && teacher);
+    const answer = source && allowed ? { key, source, fallback: student.fallback } : null;
+    return { student, answer };
+  });
+  return choices;
+}
+
+export function printPages(input, total) {
+  const pages = new Set();
+  for (const item of input.split(',')) {
+    const match = /^(\d+)(?:-(\d+))?$/.exec(item.trim());
+    if (!match) throw Error('Invalid page range');
+    const first = Number(match[1]), last = Number(match[2] || match[1]);
+    if (!first || last < first || last > total) throw Error('Page out of bounds');
+    for (let i = first; i <= last; i++) {
+      pages.add(i);
+      if (pages.size > 20) throw Error('Print at most 20 pages at once.');
+    }
+  }
+  return [...pages];
 }

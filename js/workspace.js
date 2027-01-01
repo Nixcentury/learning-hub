@@ -536,8 +536,19 @@ export function createWorkspace({
         returnToHomework: Boolean(record.tool.reviewHomeworkId) }, location.origin);
       return;
     }
+    if (record.tool.context.toolKind === 'pdf') {
+      // Only a presentation hint. The file provider must enforce its own ACL.
+      const root = record.frame.contentDocument?.documentElement;
+      if (root?.dataset) {
+        const teacher = String(['teacher', 'admin'].includes(getRole()));
+        const mode = getLanguageMode();
+        if (root.dataset.pdfTeacher !== teacher) root.dataset.pdfTeacher = teacher;
+        if (root.dataset.hubLanguageMode !== mode) root.dataset.hubLanguageMode = mode;
+      }
+      return;
+    }
     // Read-only HTML does not need the learner's identity or privileged bridges.
-    if (["html", "pdf", "video", "simulation-guide"].includes(record.tool.context.toolKind)) return;
+    if (["html", "video", "simulation-guide"].includes(record.tool.context.toolKind)) return;
     const targetOrigin = location.origin === "null" ? "*" : location.origin;
     record.frame.contentWindow?.postMessage(
       { ...createHubContextMessage({

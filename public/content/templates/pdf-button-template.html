@@ -9,11 +9,17 @@
   <main>
     <h1 data-th="ชื่อบทเรียน" data-en="Lesson title">ชื่อบทเรียน</h1>
     <p data-th="ใส่ลิงก์ Drive บนปุ่มด้านล่าง ช่องที่ยังไม่มีไฟล์ปล่อยว่างได้ อ่าน PDF-VIEWER-START-HERE.md ก่อนนำไปใช้" data-en="Paste Drive links into the button below. Leave unavailable files blank. Read PDF-VIEWER-START-HERE.md before use.">ใส่ลิงก์ Drive บนปุ่มด้านล่าง ช่องที่ยังไม่มีไฟล์ปล่อยว่างได้ อ่าน PDF-VIEWER-START-HERE.md ก่อนนำไปใช้</p>
-    <!-- Keep this content ID stable; give a NEW lesson a different ID. -->
+    <!-- Use a new content ID per lesson. For answers set access to public
+         or teacher (restricted Drive files only). Example map 1:1,2:2-3,3:4 -->
     <button type="button" data-hub-pdf data-content-id="pdf-button-template"
       data-pdf-common=""
       data-pdf-th=""
       data-pdf-en=""
+      data-pdf-answer-common=""
+      data-pdf-answer-th=""
+      data-pdf-answer-en=""
+      data-pdf-answer-access="none"
+      data-pdf-page-map=""
       data-th="เปิดชีทติว" data-en="Open worksheet">เปิดชีทติว</button>
   </main>
 </body>

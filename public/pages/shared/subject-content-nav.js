@@ -91,7 +91,7 @@ export function createSubjectContentNavigation({ root, subject, setStage, backTo
         status: d.status, topicId: isHtml ? (topicId || "chapter-reference") : undefined,
         source: video ? (video.ready ? url : null) : pdfManifest ? (pdfManifest.ready ? url : null) : href ? urlFor(href, url) : null,
         ...(video ? { videoSource: video.source?.url || "" } : {}),
-        ...(pdfManifest ? { pdfSources: Object.fromEntries(Object.entries(pdfManifest.sources).map(([key, item]) => [key, item.originalUrl])) } : {}) };
+        ...(pdfManifest ? { pdfSources: { ...pdfManifest.options, ...Object.fromEntries(Object.entries(pdfManifest.sources).map(([key, item]) => [key, item.originalUrl])) } } : {}) };
     });
     let overview = null;
     if (kind === "topics" && menu.hasAttribute("data-chapter-overview-src")) {

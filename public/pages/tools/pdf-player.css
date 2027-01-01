@@ -7,20 +7,37 @@ body.tool-pdf { --accent: #7d6abb; --soft: #f0edff; height: 100dvh; min-height: 
 .pdf-toolbar button:hover, .pdf-toolbar a:hover, .pdf-resources a:hover { background: var(--soft); }
 .pdf-toolbar button:disabled { opacity: .45; cursor: default; }
 .pdf-toolbar a[aria-busy="true"] { opacity: .6; cursor: progress; }
-#pdf-language-note { background: var(--soft); }
+:is(#pdf-language-note, #en-pdf-language-note) { background: var(--soft); }
 .pdf-controls label { white-space: nowrap; font-size: 13px; }
-#pdf-page { width: 58px; min-height: 42px; border: 1px solid var(--line); border-radius: 8px; padding: 6px; font: inherit; color: var(--navy); background: white; }
+:is(#pdf-page, #en-pdf-page) { width: 58px; min-height: 42px; border: 1px solid var(--line); border-radius: 8px; padding: 6px; font: inherit; color: var(--navy); background: white; }
 .pdf-resources { padding: 8px 14px; background: var(--soft); }
 .pdf-resources a { padding: 7px 10px; }
-#pdf-status, .pdf-note { margin: 0; padding: 10px 16px; font-size: 13px; color: var(--muted); }
-#pdf-status { position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 5; background: white; border-radius: 10px; box-shadow: 0 2px 12px #172b5620; pointer-events: none; }
-#pdf-status.is-error { color: #9a3131; background: #fff0f0; }
-#pdf-viewport { flex: 1; min-height: 0; overflow: auto; padding: 16px; background: #e7ebf2; overscroll-behavior: contain; }
-#pdf-page-stage { position: relative; width: max-content; margin: 0 auto; }
+:is(#pdf-status, #en-pdf-status), .pdf-note { margin: 0; padding: 10px 16px; font-size: 13px; color: var(--muted); }
+:is(#pdf-status, #en-pdf-status) { position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 5; background: white; border-radius: 10px; box-shadow: 0 2px 12px #172b5620; pointer-events: none; }
+:is(#pdf-status, #en-pdf-status).is-error { color: #9a3131; background: #fff0f0; }
+:is(#pdf-viewport, #en-pdf-viewport) { flex: 1; min-height: 0; overflow: auto; padding: 16px; background: #e7ebf2; overscroll-behavior: contain; }
+:is(#pdf-page-stage, #en-pdf-page-stage) { position: relative; width: max-content; margin: 0 auto; }
 .pdf-paper { position: relative; background: white; box-shadow: 0 4px 22px #172b5620; }
 .pdf-paper canvas { display: block; }
 .pdf-page-link { position: absolute; display: block; border: 0; border-radius: 2px; background: transparent; padding: 0; cursor: pointer; }
 .pdf-page-link:hover { background: #6789cf20; }
 .pdf-page-link:focus-visible, .pdf-toolbar :focus-visible, .pdf-resources a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-#pdf-drive-frame { flex: 1; min-height: 0; width: 100%; border: 0; background: white; }
-@media (max-width: 540px) { .pdf-toolbar { padding: 8px; } .pdf-controls { gap: 5px; } .pdf-toolbar button, .pdf-toolbar a, .pdf-toolbar select { padding: 8px; } #pdf-viewport { padding: 8px; } }
+:is(#pdf-drive-frame, #en-pdf-drive-frame) { flex: 1; min-height: 0; width: 100%; border: 0; background: white; }
+@media (max-width: 540px) { .pdf-toolbar { padding: 8px; } .pdf-controls { gap: 5px; } .pdf-toolbar button, .pdf-toolbar a, .pdf-toolbar select { padding: 8px; } :is(#pdf-viewport, #en-pdf-viewport) { padding: 8px; } }
+
+#pdf-panes { flex: 1; min-height: 0; display: flex; gap: 2px; background: var(--line); }
+.pdf-pane { position: relative; display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; min-width: 0; overflow: auto; background: white; }
+.pdf-pane .pdf-toolbar { gap: 5px; padding: 6px 8px; }
+.pdf-pane .pdf-controls { flex-wrap: wrap; flex: 1 1 310px; gap: 5px; }
+.pdf-pane .pdf-toolbar :is(button,a,select) { min-height: 36px; padding: 6px 8px; }
+#pdf-editions { padding: 6px 10px; font-size: 14px; }
+#pdf-editions button[aria-pressed="true"], #pdf-confirm { background: #22385e; color: white; }
+#pdf-sync-label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+#pdf-sync { width: 18px; height: 18px; }
+#pdf-print-dialog { border: 1px solid #bac6db; color: #22385e; border-radius: 16px; max-width: min(90vw, 400px); padding: 22px; }
+#pdf-print-dialog::backdrop { background: #101f3955; }
+#pdf-print-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#pdf-print-form > :not(button) { grid-column: 1/-1; margin: 0; }
+#pdf-print-form :is(button,input) { padding: 10px; border: 1px solid #899aba; border-radius: 8px; font: inherit; min-width: 0; }
+.pdf-pane :is(#pdf-viewport,#en-pdf-viewport,#pdf-drive-frame,#en-pdf-drive-frame) { min-height: 140px; }
+@media (max-width: 700px) { #pdf-panes { flex-direction: column; } }

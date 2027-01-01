@@ -106,6 +106,7 @@ export async function buildRouteCatalog({ read, legacyCatalog = toolCatalog, ban
         const url = new URL(value.originalUrl);
         return [key, url.origin === site.origin ? url.pathname.slice(site.pathname.length) : url.href];
       }));
+      Object.assign(pdfSources, manifest.options);
     } else {
       doc = await load(source);
       const marker = toolKind === 'pdf' ? 'data-learning-pdf' : toolKind === 'html' ? 'data-learning-html' : toolKind === 'quiz' ? 'data-learning-activity-content' : 'data-learning-simulation';

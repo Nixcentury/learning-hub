@@ -424,6 +424,7 @@ export function createWorkspace({
     record.resizeHandle.title = windowLabel("ลากมุมเพื่อปรับขนาด หรือใช้ปุ่มลูกศรเมื่อเลือกมุมนี้", "Drag to resize, or use arrow keys when this handle is focused");
     record.resizeHandle.setAttribute("aria-label", record.resizeHandle.title);
     for (const [code, button] of [["th", record.languageTh], ["en", record.languageEn], ["both", record.languageBoth]]) {
+      if (!button) continue;
       button.setAttribute("aria-pressed", String(getLanguageMode() === code));
       button.title = code === "both" ? "ไทยและอังกฤษ / Thai and English" : code === "th" ? "ภาษาไทย" : "English";
     }
@@ -540,6 +541,7 @@ export function createWorkspace({
       // Only a presentation hint. The file provider must enforce its own ACL.
       const root = record.frame.contentDocument?.documentElement;
       if (root?.dataset) {
+        root.toggleAttribute("data-pdf-collapsed", record.toolbarCollapsed);
         const teacher = String(['teacher', 'admin'].includes(getRole()));
         const mode = getLanguageMode();
         if (root.dataset.pdfTeacher !== teacher) root.dataset.pdfTeacher = teacher;
@@ -910,6 +912,8 @@ export function createWorkspace({
   function createRecord(tool) {
     const element = document.createElement("article");
     element.className = `workspace-window accent-${tool.accent}`;
+    const isPdf = tool.context.toolKind === "pdf";
+    if (isPdf) element.classList.add("is-pdf-window");
     element.dataset.toolId = tool.id;
     if (tool.simulationGuideOwnerId) element.id = tool.id;
     element.tabIndex = -1;
@@ -961,6 +965,14 @@ export function createWorkspace({
       ${tool.context.toolKind === "html" ? '<div class="sheet-reading-stage">' : ''}<iframe class="workspace-tool-frame" src="${tool.page}" loading="eager"></iframe>${tool.context.toolKind === "html" ? '</div>' : ''}
       <button class="window-resize-handle" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 20 12-12M14 20l6-6"/></svg></button>
     `;
+
+    if (isPdf) {
+      const bar = element.querySelector(".workspace-window-bar");
+      bar.append(element.querySelector(".window-toolbar-toggle"));
+      const editions = document.createElement("div");
+      editions.className = "window-pdf-editions";
+      element.querySelector(".window-language").replaceWith(editions);
+    }
 
     if (tool.context.toolKind === "video") element.querySelector("iframe").setAttribute("allow", "autoplay; fullscreen; picture-in-picture");
 
@@ -1055,6 +1067,7 @@ export function createWorkspace({
     record.maximizeButton.addEventListener("click", () => toggleMaximize(record));
     record.toolbarToggle.addEventListener('click', () => {
       record.toolbarCollapsed = !record.toolbarCollapsed;
+      if (isPdf) record.frame.contentDocument?.documentElement.toggleAttribute("data-pdf-collapsed", record.toolbarCollapsed);
       updateRecordText(record); constrainWindow(record);
     });
     record.splitButton.addEventListener("click", () => openLayoutMenu(record));
@@ -1063,9 +1076,9 @@ export function createWorkspace({
       const owner = records.get(record.tool.simulationGuideOwnerId);
       onShare(owner?.tool || record.tool, record.shareButton);
     });
-    record.languageTh.addEventListener("click", () => onLanguageChange("th"));
-    record.languageBoth.addEventListener("click", () => onLanguageChange("both"));
-    record.languageEn.addEventListener("click", () => onLanguageChange("en"));
+    record.languageTh?.addEventListener("click", () => onLanguageChange("th"));
+    record.languageBoth?.addEventListener("click", () => onLanguageChange("both"));
+    record.languageEn?.addEventListener("click", () => onLanguageChange("en"));
     record.revisionAnswers?.addEventListener('click', () => {
       if (record.sheetAnswersInWindow) {
         record.sheet?.toggleAllAnswers();

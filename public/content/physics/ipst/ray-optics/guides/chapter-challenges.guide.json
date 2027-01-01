@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "contentId": "physics-ipst-11-chapter-challenges",
-    "revision": "2027-01-01-1",
-    "sha256": "e26e55bc9783e30da43bd2dc1219a7ffb5995862a8ee1d9b29006fdc68f403ac"
+    "revision": "2027-01-02-1",
+    "sha256": "bbbb239c852c22c35ba70b1c75c21c60f484f2abdafc472631b83059a7ee0d30"
   },
   "title": {
     "th": "ปัญหาท้าทายท้ายบทที่ 11 · แสงเชิงรังสี",
@@ -128,7 +128,7 @@
             "key": "challenge-28-1"
           },
           "label": {
-            "th": "ข้อ 28 · ก. หาดรรชนีหักเหในรูปของ α",
+            "th": "ข้อ 28 · ก. ดรรชนีหักเหของปริซึมในเทอมของ α มีค่าเท่าใด",
             "en": "Problem 28 · a. Express the prism index in terms of α."
           }
         },
@@ -138,8 +138,8 @@
             "key": "challenge-28-2"
           },
           "label": {
-            "th": "ข้อ 28 · ข. เมื่อ α เพิ่มขึ้นเล็กน้อย จะเกิดอะไรที่ B",
-            "en": "Problem 28 · b. What happens at B if α increases slightly?"
+            "th": "ข้อ 28 · ข. ถ้ามุมตกกระทบ α มีขนาดเพิ่มขึ้นเล็กน้อย จะเกิดอะไรขึ้นหลังจากแสงกระทบผิวปริซึมที่ B",
+            "en": "Problem 28 · b. If the angle of incidence α increases slightly, what happens when the light strikes the prism face at B?"
           }
         },
         {

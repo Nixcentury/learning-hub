@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-11-1-exercises",
+    "revision": "2027-01-01-1",
+    "sha256": "10b94b26a199d8e1606bda3a35342d2a95dc001d05ac94be5707288deacac565"
+  },
+  "title": {
+    "th": "แบบฝึกหัด 11.1 · การสะท้อนและการหักเหของแสง",
+    "en": "11.1 Exercises · Reflection and Refraction of Light"
+  },
+  "prerequisites": {
+    "th": "ทบทวนเส้นแนวฉาก กฎการสะท้อน และกฎของสเนลล์",
+    "en": "Review the normal, the law of reflection and Snell’s law."
+  },
+  "goal": {
+    "th": "หามุมเทียบกับแนวที่โจทย์กำหนดและคำนวณดรรชนีหักเห",
+    "en": "Find angles relative to the specified line and calculate a refractive index."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "หมุนกระจก",
+        "en": "Rotating a mirror"
+      },
+      "summary": {
+        "th": "แยกเส้น AB ออกจากเส้นแนวฉากใหม่",
+        "en": "Distinguish AB from the new normal."
+      },
+      "story": {
+        "th": "กระจกหมุนรอบ B ขณะที่รังสีตกกระทบยังอยู่ในแนวเดิม",
+        "en": "The mirror turns about B while the incident ray stays fixed."
+      },
+      "action": {
+        "th": "ลากเส้นตั้งฉากกับกระจกที่หมุนแล้ว วาดรังสีสะท้อนและวัดมุมจาก AB",
+        "en": "Draw the new normal and reflected ray, then measure from AB."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-1-a"
+          },
+          "label": {
+            "th": "ข้อ 1 · ก. บิดกระจกเงาราบในทิศทางทวนเข็มนาฬิการอบจุด B",
+            "en": "Problem 1 · a. The mirror is rotated anticlockwise about B."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-1-b"
+          },
+          "label": {
+            "th": "ข้อ 1 · ข. บิดกระจกเงาราบในทิศทางตามเข็มนาฬิการอบจุด B",
+            "en": "Problem 1 · b. The mirror is rotated clockwise about B."
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "มุมสะท้อนวัดจากเส้นใด",
+          "en": "Which line defines the angle of reflection?"
+        },
+        "answer": {
+          "th": "เส้นแนวฉากของกระจกในตำแหน่งใหม่",
+          "en": "The normal to the rotated mirror."
+        }
+      },
+      "after": {
+        "th": "ตรวจทั้งสองทิศจากตำแหน่งเริ่มต้นเดียวกัน",
+        "en": "Check both rotations from the same initial position."
+      }
+    },
+    {
+      "id": "part-2",
+      "title": {
+        "th": "แสงผ่านรอยต่อ",
+        "en": "Light at an interface"
+      },
+      "summary": {
+        "th": "ระบุตัวกลางก่อนและหลังผ่านรอยต่อ",
+        "en": "Identify the incident and transmitted media."
+      },
+      "story": {
+        "th": "อัตราเร็วในตัวกลางบอกดรรชนีหักเหซึ่งใช้คำนวณมุมได้",
+        "en": "The light speed determines the refractive index used to calculate angles."
+      },
+      "action": {
+        "th": "จัดรูปนิยามดรรชนีและกฎของสเนลล์ก่อนแทนค่า",
+        "en": "Rearrange the index definition and Snell’s law before substituting."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Problem 2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Problem 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "exercise-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Problem 4"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ที่มุมวิกฤต รังสีหักเหอยู่ในแนวใด",
+          "en": "Where does the refracted ray travel at the critical angle?"
+        },
+        "answer": {
+          "th": "เลียบผิวรอยต่อ ทำมุม 90 องศากับเส้นแนวฉาก",
+          "en": "Along the interface at 90 degrees to the normal."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่ามุมหักเหสอดคล้องกับดรรชนีของตัวกลางทั้งสอง",
+        "en": "Check the refraction angle against the two indices."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจหน่วยและตั้งเครื่องคิดเลขเป็นองศา",
+    "en": "Check units and use degree mode."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "ถ้าแสงเดินทางจากน้ำเข้าเพชร จะมีมุมวิกฤตหรือไม่",
+      "en": "Is there a critical angle for light travelling from water into diamond?"
+    },
+    "answer": {
+      "th": "ไม่มี เพราะแสงเข้าสู่ตัวกลางที่มีดรรชนีหักเหมากขึ้น",
+      "en": "No. Light enters a medium of higher refractive index."
+    }
+  }
+}

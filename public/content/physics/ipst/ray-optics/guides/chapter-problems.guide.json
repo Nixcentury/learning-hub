@@ -1,0 +1,591 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-11-chapter-problems",
+    "revision": "2027-01-01-1",
+    "sha256": "032aa32e8984a796da9557082ff0adae454d34970a79a2c10a6bd8a1fa9f027d"
+  },
+  "title": {
+    "th": "ปัญหาท้ายบทที่ 11 · แสงเชิงรังสี",
+    "en": "Chapter 11 Problems · Ray Optics"
+  },
+  "prerequisites": {
+    "th": "ทบทวนกฎการสะท้อน กฎของสเนลล์ และเครื่องหมายระยะภาพ",
+    "en": "Review reflection, Snell’s law and the signs of image distances."
+  },
+  "goal": {
+    "th": "ใช้ภาพรังสีและสมการตรวจตำแหน่งและขนาดของภาพ",
+    "en": "Check image positions and sizes using rays and equations."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "กระจกเงาราบ",
+        "en": "Plane mirrors"
+      },
+      "summary": {
+        "th": "ตรวจว่ามุมอ้างอิงกับเส้นใด",
+        "en": "Identify the reference line for each angle."
+      },
+      "story": {
+        "th": "กระจกแต่ละบานมีแนวฉากของตัวเอง",
+        "en": "Each mirror has its own normal."
+      },
+      "action": {
+        "th": "วาดแนวฉากทุกจุดที่แสงตกกระทบ",
+        "en": "Draw a normal at each reflection."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Problem 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Problem 2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Problem 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-4-1"
+          },
+          "label": {
+            "th": "ข้อ 4 · ก. กระจกต้องสูงอย่างน้อยเท่าใด",
+            "en": "Problem 4 · a. What is the minimum mirror height?"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-4-2"
+          },
+          "label": {
+            "th": "ข้อ 4 · ข. ต้องยืนห่างจากกระจกเท่าใด",
+            "en": "Problem 4 · b. How far away must he stand?"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-4-3"
+          },
+          "label": {
+            "th": "ข้อ 4 · ค. เมื่อถอยห่างออกไป ขนาดภาพเปลี่ยนอย่างไร",
+            "en": "Problem 4 · c. How does the image size change as he steps back?"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "มุมกับผิวและมุมกับแนวฉากรวมกันเท่าใด",
+          "en": "How do the angles to the surface and normal add up?"
+        },
+        "answer": {
+          "th": "รวมกันเป็นมุมฉาก",
+          "en": "They add to 90°."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่าตอบมุมตามที่โจทย์ถาม",
+        "en": "Check which angle the question requests."
+      }
+    },
+    {
+      "id": "part-5",
+      "title": {
+        "th": "รอยต่อของตัวกลาง",
+        "en": "Interfaces"
+      },
+      "summary": {
+        "th": "ใช้ดรรชนีของด้านที่แสงเดินทางมาถึงและด้านที่แสงผ่านเข้าไป",
+        "en": "Identify incident and transmitted media."
+      },
+      "story": {
+        "th": "การมองก้นถังเกี่ยวข้องกับการหักเหที่ผิวน้ำ",
+        "en": "Seeing a tank bottom involves refraction at the surface."
+      },
+      "action": {
+        "th": "ระบุตัวกลางและเขียนกฎของสเนลล์",
+        "en": "Label the media and write Snell’s law."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-5"
+          },
+          "label": {
+            "th": "ข้อ 5",
+            "en": "Problem 5"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-6"
+          },
+          "label": {
+            "th": "ข้อ 6",
+            "en": "Problem 6"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-7"
+          },
+          "label": {
+            "th": "ข้อ 7",
+            "en": "Problem 7"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-8"
+          },
+          "label": {
+            "th": "ข้อ 8",
+            "en": "Problem 8"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-9"
+          },
+          "label": {
+            "th": "ข้อ 9",
+            "en": "Problem 9"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-10"
+          },
+          "label": {
+            "th": "ข้อ 10",
+            "en": "Problem 10"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "มุมวิกฤตเกิดเมื่อแสงผ่านจากด้านใด",
+          "en": "Which side can produce a critical angle?"
+        },
+        "answer": {
+          "th": "จากดรรชนีสูงไปต่ำ",
+          "en": "From higher to lower index."
+        }
+      },
+      "after": {
+        "th": "ตั้งเครื่องคิดเลขเป็นองศา",
+        "en": "Use degree mode."
+      }
+    },
+    {
+      "id": "part-11",
+      "title": {
+        "th": "แผนภาพเลนส์สองชนิด",
+        "en": "Two lens constructions"
+      },
+      "summary": {
+        "th": "เปรียบเทียบทั้งห้าระยะ",
+        "en": "Compare five positions."
+      },
+      "story": {
+        "th": "การขยับวัตถุผ่านโฟกัสอาจทำให้ภาพเปลี่ยนด้าน",
+        "en": "Moving through the focus can change the image side."
+      },
+      "action": {
+        "th": "ทำเครื่องหมาย F และ 2F ก่อนลากรังสี",
+        "en": "Mark F and 2F before drawing rays."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-11-1"
+          },
+          "label": {
+            "th": "ข้อ 11 · ก. เลนส์นูน · s > 2F",
+            "en": "Problem 11 · a. Convex lens · s > 2F"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-11-2"
+          },
+          "label": {
+            "th": "ข้อ 11 · ข. เลนส์นูน · s = 2F",
+            "en": "Problem 11 · b. Convex lens · s = 2F"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-11-3"
+          },
+          "label": {
+            "th": "ข้อ 11 · ค. เลนส์นูน · F < s < 2F",
+            "en": "Problem 11 · c. Convex lens · F < s < 2F"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-11-4"
+          },
+          "label": {
+            "th": "ข้อ 11 · ง. เลนส์นูน · s = F",
+            "en": "Problem 11 · d. Convex lens · s = F"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-11-5"
+          },
+          "label": {
+            "th": "ข้อ 11 · จ. เลนส์นูน · s < F",
+            "en": "Problem 11 · e. Convex lens · s < F"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-11-6"
+          },
+          "label": {
+            "th": "ข้อ 11 · ก. เลนส์เว้า · s > 2F",
+            "en": "Problem 11 · a. Concave lens · s > 2F"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-11-7"
+          },
+          "label": {
+            "th": "ข้อ 11 · ข. เลนส์เว้า · s = 2F",
+            "en": "Problem 11 · b. Concave lens · s = 2F"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-11-8"
+          },
+          "label": {
+            "th": "ข้อ 11 · ค. เลนส์เว้า · F < s < 2F",
+            "en": "Problem 11 · c. Concave lens · F < s < 2F"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-11-9"
+          },
+          "label": {
+            "th": "ข้อ 11 · ง. เลนส์เว้า · s = F",
+            "en": "Problem 11 · d. Concave lens · s = F"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-11-10"
+          },
+          "label": {
+            "th": "ข้อ 11 · จ. เลนส์เว้า · s < F",
+            "en": "Problem 11 · e. Concave lens · s < F"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "แนวย้อนหลังควรใช้เส้นใด",
+          "en": "How should you draw backward extensions?"
+        },
+        "answer": {
+          "th": "เส้นประเพื่อแยกจากทางเดินจริง",
+          "en": "Dashed lines distinguish them from actual rays."
+        }
+      },
+      "after": {
+        "th": "ตรวจหัวลูกศรของภาพทุกกรณี",
+        "en": "Check image orientation in each case."
+      }
+    },
+    {
+      "id": "part-12",
+      "title": {
+        "th": "ภาพจากเลนส์",
+        "en": "Lens images"
+      },
+      "summary": {
+        "th": "เทียบภาพวาดกับกำลังขยาย",
+        "en": "Compare sketches with magnification."
+      },
+      "story": {
+        "th": "แว่นขยายช่วยให้เห็นตัวหนังสือใหญ่ขึ้น",
+        "en": "A magnifier enlarges print."
+      },
+      "action": {
+        "th": "กำหนดเครื่องหมายระยะภาพก่อนแทนค่า",
+        "en": "Set the image distance sign before substitution."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-12"
+          },
+          "label": {
+            "th": "ข้อ 12",
+            "en": "Problem 12"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-13-1"
+          },
+          "label": {
+            "th": "ข้อ 13 · ก. เขียนแผนภาพรังสี",
+            "en": "Problem 13 · a. Construct a ray diagram."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-13-2"
+          },
+          "label": {
+            "th": "ข้อ 13 · ข. คำนวณ",
+            "en": "Problem 13 · b. Calculate."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-14-1"
+          },
+          "label": {
+            "th": "ข้อ 14 · ก. เขียนแผนภาพรังสี",
+            "en": "Problem 14 · a. Construct a ray diagram."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-14-2"
+          },
+          "label": {
+            "th": "ข้อ 14 · ข. คำนวณ",
+            "en": "Problem 14 · b. Calculate."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-15"
+          },
+          "label": {
+            "th": "ข้อ 15",
+            "en": "Problem 15"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ภาพเสมือนมีระยะภาพเครื่องหมายใด",
+          "en": "What sign does a virtual image distance have?"
+        },
+        "answer": {
+          "th": "ลบ",
+          "en": "Negative."
+        }
+      },
+      "after": {
+        "th": "ทวนความสูงกับขนาดสัมพัทธ์ในรูป",
+        "en": "Check height against the sketch."
+      }
+    },
+    {
+      "id": "part-16",
+      "title": {
+        "th": "กระจกโค้ง",
+        "en": "Curved mirrors"
+      },
+      "summary": {
+        "th": "เชื่อมรัศมีกับโฟกัส",
+        "en": "Relate radius and focal length."
+      },
+      "story": {
+        "th": "กระจกรถให้ภาพที่ต่างจากกระจกแต่งหน้า",
+        "en": "A vehicle mirror gives a different image from a makeup mirror."
+      },
+      "action": {
+        "th": "กำหนดด้านหน้าแล้วระบุตำแหน่งโฟกัส",
+        "en": "Mark the front side and focus."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-16-1"
+          },
+          "label": {
+            "th": "ข้อ 16 · ก. เขียนแผนภาพรังสี",
+            "en": "Problem 16 · a. Construct a ray diagram."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-16-2"
+          },
+          "label": {
+            "th": "ข้อ 16 · ข. คำนวณ",
+            "en": "Problem 16 · b. Calculate."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-17"
+          },
+          "label": {
+            "th": "ข้อ 17",
+            "en": "Problem 17"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-18"
+          },
+          "label": {
+            "th": "ข้อ 18",
+            "en": "Problem 18"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-19-1"
+          },
+          "label": {
+            "th": "ข้อ 19 · ก. ระยะวัตถุ 8 ซม.",
+            "en": "Problem 19 · a. Object distance 8 cm."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-19-2"
+          },
+          "label": {
+            "th": "ข้อ 19 · ข. ระยะวัตถุ 16 ซม.",
+            "en": "Problem 19 · b. Object distance 16 cm."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-20-1"
+          },
+          "label": {
+            "th": "ข้อ 20 · ก. เขียนแผนภาพรังสี",
+            "en": "Problem 20 · a. Construct a ray diagram."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-20-2"
+          },
+          "label": {
+            "th": "ข้อ 20 · ข. คำนวณ",
+            "en": "Problem 20 · b. Calculate."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-21"
+          },
+          "label": {
+            "th": "ข้อ 21",
+            "en": "Problem 21"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "problem-22"
+          },
+          "label": {
+            "th": "ข้อ 22",
+            "en": "Problem 22"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ภาพหัวตั้งมีกำลังขยายเครื่องหมายใด",
+          "en": "What sign does an upright image have for magnification?"
+        },
+        "answer": {
+          "th": "บวก",
+          "en": "Positive."
+        }
+      },
+      "after": {
+        "th": "เปรียบเทียบขนาดภาพกับวัตถุ",
+        "en": "Compare image and object sizes."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ทวนหน่วยและด้านที่เกิดภาพ ระบุภาพจริงหรือเสมือนพร้อมเหตุผล",
+    "en": "Check units and image side. Explain whether the image is real or virtual."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "ถ้ารังสีออกขนานกัน จะวางฉากรับภาพชัดที่ใด",
+      "en": "Where can a screen catch a sharp image if the emerging rays are parallel?"
+    },
+    "answer": {
+      "th": "ไม่มีตำแหน่งที่ระยะจำกัด ภาพอยู่ที่อนันต์",
+      "en": "At no finite distance. The image is at infinity."
+    }
+  }
+}

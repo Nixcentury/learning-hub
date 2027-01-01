@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-11-chapter-questions",
+    "revision": "2027-01-01-1",
+    "sha256": "ae9d2b60af7fd859b3f446ebd117f2fe37285c1556ee00a4f755c662c58dc44e"
+  },
+  "title": {
+    "th": "คำถามท้ายบทที่ 11 · แสงเชิงรังสี",
+    "en": "Chapter 11 Review Questions · Ray Optics"
+  },
+  "prerequisites": {
+    "th": "ทบทวนการหักเห การสะท้อน โฟกัส และแม่สีแสง",
+    "en": "Review refraction, reflection, focal points and primary colours of light."
+  },
+  "goal": {
+    "th": "ใช้แนวรังสีและสีของแสงที่เข้าตาอธิบายสิ่งที่มองเห็น",
+    "en": "Explain observations using ray paths and the light reaching the eye."
+  },
+  "steps": [
+    {
+      "id": "part-1",
+      "title": {
+        "th": "แสงผ่านตัวกลาง",
+        "en": "Light in media"
+      },
+      "summary": {
+        "th": "หาแนวแสงก่อนและหลังเปลี่ยนตัวกลาง",
+        "en": "Compare ray directions across media."
+      },
+      "story": {
+        "th": "ปลาที่มองผ่านผิวน้ำกับดวงอาทิตย์ใกล้ขอบฟ้ามีตำแหน่งปรากฏ",
+        "en": "Fish viewed through water and the setting Sun have apparent positions."
+      },
+      "action": {
+        "th": "เริ่มที่แหล่งกำเนิดแล้วตามรังสีไปยังตา",
+        "en": "Start at the source and trace a ray to the eye."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-1"
+          },
+          "label": {
+            "th": "ข้อ 1",
+            "en": "Question 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-2"
+          },
+          "label": {
+            "th": "ข้อ 2",
+            "en": "Question 2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-3"
+          },
+          "label": {
+            "th": "ข้อ 3",
+            "en": "Question 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-4"
+          },
+          "label": {
+            "th": "ข้อ 4",
+            "en": "Question 4"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "มุมหักเหวัดกับเส้นใด",
+          "en": "From which line is refraction measured?"
+        },
+        "answer": {
+          "th": "เส้นแนวฉากกับผิวที่จุดตกกระทบ",
+          "en": "The surface normal at the point of incidence."
+        }
+      },
+      "after": {
+        "th": "ตรวจทิศการเบนกับดรรชนีหักเห",
+        "en": "Check the bending against the refractive indices."
+      }
+    },
+    {
+      "id": "part-5",
+      "title": {
+        "th": "กระจกและเลนส์",
+        "en": "Mirrors and lenses"
+      },
+      "summary": {
+        "th": "สังเกตว่าลำแสงลู่เข้าหรือบานออก",
+        "en": "Identify convergence and divergence."
+      },
+      "story": {
+        "th": "ตำแหน่งจุดตัดของรังสีเปลี่ยนได้เมื่อเปลี่ยนตัวกลางหรือเพิ่มเลนส์",
+        "en": "Changing the medium or adding a lens can move the intersection."
+      },
+      "action": {
+        "th": "ทำเครื่องหมายจุดตัดเดิมก่อนลากรังสีใหม่",
+        "en": "Mark the original intersection before tracing new rays."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-5"
+          },
+          "label": {
+            "th": "ข้อ 5",
+            "en": "Question 5"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-6"
+          },
+          "label": {
+            "th": "ข้อ 6",
+            "en": "Question 6"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-7"
+          },
+          "label": {
+            "th": "ข้อ 7",
+            "en": "Question 7"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-8"
+          },
+          "label": {
+            "th": "ข้อ 8",
+            "en": "Question 8"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "จุดตัดของแนวย้อนหลังให้ภาพชนิดใด",
+          "en": "What image forms where backward extensions meet?"
+        },
+        "answer": {
+          "th": "ภาพเสมือน",
+          "en": "A virtual image."
+        }
+      },
+      "after": {
+        "th": "เทียบตำแหน่งใหม่กับจุดเดิม",
+        "en": "Compare the two positions."
+      }
+    },
+    {
+      "id": "part-9",
+      "title": {
+        "th": "ลำแสงและภาพจากเลนส์",
+        "en": "Beams and lens images"
+      },
+      "summary": {
+        "th": "ดูทั้งทิศและความกว้างของลำแสง",
+        "en": "Check beam direction and width."
+      },
+      "story": {
+        "th": "ลำแสงขนานที่ออกจากกล่องอาจมีความกว้างต่างจากตอนเข้า",
+        "en": "A parallel output beam may differ in width from the input."
+      },
+      "action": {
+        "th": "วาดแนวรังสีในกล่องทีละกล่องก่อนเปิดเฉลย",
+        "en": "Sketch each box before revealing its solution."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-9-1"
+          },
+          "label": {
+            "th": "ข้อ 9 · กล่องที่ 1",
+            "en": "Question 9 · Box 1"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-9-2"
+          },
+          "label": {
+            "th": "ข้อ 9 · กล่องที่ 2",
+            "en": "Question 9 · Box 2"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-9-3"
+          },
+          "label": {
+            "th": "ข้อ 9 · กล่องที่ 3",
+            "en": "Question 9 · Box 3"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-9-4"
+          },
+          "label": {
+            "th": "ข้อ 9 · กล่องที่ 4",
+            "en": "Question 9 · Box 4"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-10"
+          },
+          "label": {
+            "th": "ข้อ 10",
+            "en": "Question 10"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-11"
+          },
+          "label": {
+            "th": "ข้อ 11",
+            "en": "Question 11"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "รังสีผ่านศูนย์กลางเลนส์บางมีทิศอย่างไร",
+          "en": "How does a ray through the optical centre travel?"
+        },
+        "answer": {
+          "th": "ผ่านตรงไปในแบบจำลองเลนส์บาง",
+          "en": "It continues straight in the thin-lens model."
+        }
+      },
+      "after": {
+        "th": "เทียบทางออกของรังสีกับรูป",
+        "en": "Match the emergent rays to the figure."
+      }
+    },
+    {
+      "id": "part-12",
+      "title": {
+        "th": "ภาพจากกระจก",
+        "en": "Mirror images"
+      },
+      "summary": {
+        "th": "กำหนดจุดยอดและโฟกัสก่อนวาดภาพ",
+        "en": "Locate the pole and focus before drawing."
+      },
+      "story": {
+        "th": "กระจกคนละแบบให้มุมมองและขนาดภาพต่างกัน",
+        "en": "Different mirrors change field of view and image size."
+      },
+      "action": {
+        "th": "ระบุด้านที่เกิดภาพ ชนิด และขนาดตามโจทย์",
+        "en": "Identify the image side, type and size as requested."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-12"
+          },
+          "label": {
+            "th": "ข้อ 12",
+            "en": "Question 12"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-13"
+          },
+          "label": {
+            "th": "ข้อ 13",
+            "en": "Question 13"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-14"
+          },
+          "label": {
+            "th": "ข้อ 14",
+            "en": "Question 14"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-15-1"
+          },
+          "label": {
+            "th": "ข้อ 15 · ก. ระยะยืน",
+            "en": "Question 15 · a. Distance"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-15-2"
+          },
+          "label": {
+            "th": "ข้อ 15 · ข. ตำแหน่งภาพ",
+            "en": "Question 15 · b. Image position"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-16"
+          },
+          "label": {
+            "th": "ข้อ 16",
+            "en": "Question 16"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-17"
+          },
+          "label": {
+            "th": "ข้อ 17",
+            "en": "Question 17"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-18-1"
+          },
+          "label": {
+            "th": "ข้อ 18 · ก. ตำแหน่งภาพ",
+            "en": "Question 18 · a. Image position"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-18-2"
+          },
+          "label": {
+            "th": "ข้อ 18 · ข. ชนิดภาพ",
+            "en": "Question 18 · b. Image type"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "กฎการสะท้อนเกี่ยวกับมุมอย่างไร",
+          "en": "How are incidence and reflection angles related?"
+        },
+        "answer": {
+          "th": "มุมตกกระทบเท่ากับมุมสะท้อนเมื่อวัดจากแนวฉาก",
+          "en": "The two angles are equal when measured from the normal."
+        }
+      },
+      "after": {
+        "th": "ตรวจเส้นประกับเส้นทึบอีกครั้ง",
+        "en": "Check dashed and solid lines."
+      }
+    },
+    {
+      "id": "part-19",
+      "title": {
+        "th": "แสงสีและสารสี",
+        "en": "Light and pigments"
+      },
+      "summary": {
+        "th": "แยกแสงที่ตกกระทบออกจากแสงที่ถึงตา",
+        "en": "Distinguish incident light from light reaching the eye."
+      },
+      "story": {
+        "th": "แผ่นกรองยอมให้บางสีผ่าน ส่วนผิวทึบแสงสะท้อนบางสี",
+        "en": "Filters transmit selected colours and opaque surfaces reflect selected colours."
+      },
+      "action": {
+        "th": "ไล่สีที่เหลือทีละขั้น",
+        "en": "Track the remaining components step by step."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-19-1"
+          },
+          "label": {
+            "th": "ข้อ 19 · ก. สารสีปฐมภูมิ",
+            "en": "Question 19 · a. Primary pigments"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-19-2"
+          },
+          "label": {
+            "th": "ข้อ 19 · ข. ผลการผสมทีละคู่",
+            "en": "Question 19 · b. Pairwise mixtures"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-20"
+          },
+          "label": {
+            "th": "ข้อ 20",
+            "en": "Question 20"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-21"
+          },
+          "label": {
+            "th": "ข้อ 21",
+            "en": "Question 21"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-22"
+          },
+          "label": {
+            "th": "ข้อ 22",
+            "en": "Question 22"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-23-1"
+          },
+          "label": {
+            "th": "ข้อ 23 · วัตถุ A",
+            "en": "Question 23 · Object A"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-23-2"
+          },
+          "label": {
+            "th": "ข้อ 23 · วัตถุ B",
+            "en": "Question 23 · Object B"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "แสงสีปฐมภูมิมีอะไรบ้าง",
+          "en": "What are the primary colours of light?"
+        },
+        "answer": {
+          "th": "แดง เขียว น้ำเงิน",
+          "en": "Red, green and blue."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่าใช้สมบัติของสารสีหรือแสงสี",
+        "en": "Check whether you are mixing pigments or light."
+      }
+    },
+    {
+      "id": "part-24",
+      "title": {
+        "th": "สีภายใต้แสงต่างกัน",
+        "en": "Colour under different lights"
+      },
+      "summary": {
+        "th": "แยกสิ่งที่สังเกตได้จากสิ่งที่ยังไม่ทราบ",
+        "en": "Separate observations from unknowns."
+      },
+      "story": {
+        "th": "การลองฉายแสงทีละสีช่วยตรวจการสะท้อนของผิว",
+        "en": "Testing one light at a time probes surface reflectance."
+      },
+      "action": {
+        "th": "ทำตารางแสงตกกระทบและแสงสะท้อน",
+        "en": "Tabulate incident and reflected light."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-24"
+          },
+          "label": {
+            "th": "ข้อ 24",
+            "en": "Question 24"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-25"
+          },
+          "label": {
+            "th": "ข้อ 25",
+            "en": "Question 25"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-26"
+          },
+          "label": {
+            "th": "ข้อ 26",
+            "en": "Question 26"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "review-27"
+          },
+          "label": {
+            "th": "ข้อ 27",
+            "en": "Question 27"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้าไม่พบแสงสะท้อนเข้าตาจะเห็นอย่างไร",
+          "en": "What is seen if no reflected light enters the eye?"
+        },
+        "answer": {
+          "th": "เห็นมืดในบริเวณนั้น",
+          "en": "That region appears dark."
+        }
+      },
+      "after": {
+        "th": "ตรวจสมมติฐานเกี่ยวกับแหล่งกำเนิดแสง",
+        "en": "Check the assumed light source."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ตรวจว่ารูปรังสีมีลูกศรและแยกแนวรังสีจริงออกจากแนวย้อนหลัง",
+    "en": "Check arrows and distinguish actual rays from backward extensions."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "จะทดสอบว่าภาพเกิดจากรังสีตัดกันจริงได้อย่างไร",
+      "en": "How can you test whether rays actually meet at an image?"
+    },
+    "answer": {
+      "th": "วางฉากตรงตำแหน่งที่คาดไว้แล้วตรวจว่ารับภาพชัดได้หรือไม่",
+      "en": "Put a screen at the predicted location and check for a sharp projected image."
+    }
+  }
+}

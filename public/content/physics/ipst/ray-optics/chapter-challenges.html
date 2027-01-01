@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="th" data-learning-html data-learning-sheet="1" data-sheet-guide="guides/chapter-challenges.guide.json" data-sheet-revision="2027-01-01-1"
+ data-print-blank-sizing="preset" data-print-subject-th="ฟิสิกส์" data-print-subject-en="Physics"
+ data-print-chapter-th="แสงเชิงรังสี" data-print-chapter-en="Ray Optics"
+ data-print-topic-th="แบบฝึกหัดท้ายบท" data-print-topic-en="Chapter Review"
+ data-print-work-th="ปัญหาท้าทายท้ายบทที่ 11" data-print-work-en="Chapter 11 Challenge Problems">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปัญหาท้าทายท้ายบทที่ 11 · แสงเชิงรังสี / Chapter 11 Challenge Problems · Ray Optics</title>
+<link rel="stylesheet" href="../../../../shared/learning-sheet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f5f4; color: #26363a; font: 16px/1.62 "Noto Sans Thai", "Noto Sans", Tahoma, sans-serif; }
+  .practice { width: min(100%, 800px); margin: 0 auto; padding: 20px 22px 36px; }
+  .practice-banner { border-top: 5px solid #17665f; background: #fff; padding: 16px 21px 18px; }
+  .practice h1, .practice h2, .practice h3 { margin: 0; line-height: 1.35; color: #154b48; }
+  .practice h1 { font-size: clamp(21px, 5vw, 31px); }
+  .practice h2 { margin: 25px 0 10px; font-size: 21px; }
+  .practice h3 { margin-bottom: 6px; font-size: 17px; }
+  .practice p { margin: 5px 0; overflow-wrap: anywhere; }
+  .practice .student-fields { font-size: 13px; display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .student-fields span { flex: 1; }
+  .student-fields span + span { flex: 0 1 33%; }
+  .student-fields b { display: inline-block; min-width: 60%; margin-inline-start: 5px; border-bottom: 1px solid #829995; }
+  .practice-note { color: #405854; font-size: 0.94em; }
+  .practice-problem { background: #fff; padding: 15px 18px 18px; margin-block: 10px 13px; border: 1px solid #d3dfdd; border-radius: 9px; min-width: 0; }
+  .practice-prompt > ol { margin: 5px 0 5px; padding-inline-start: 24px; }
+  .practice-prompt > ol > li { padding-inline-start: 2px; margin: 2px 0; }
+  .practice .mathline { margin: 5px 0; min-width: 0; }
+  .mathline mjx-container[display="true"] { text-align: left !important; margin: .25em 0 !important; }
+  .practice [data-hub-math] mjx-container > svg { max-width: 100% !important; height: auto !important; }
+  .practice [data-sheet-slot] { --sheet-width: 100%; --sheet-print-height: 19mm; margin-top: 7px; }
+  .practice [data-sheet-answer] { padding: 2px 2px 4px; min-width: 0; }
+  .practice .method { color: #154b48; font-weight: 650; }
+  @media (max-width: 550px) {
+    .practice { padding: 9px 8px 20px; }
+    .practice-banner, .practice-problem { padding: 11px 10px; }
+    .practice { font-size: 15px; }
+      }
+  html[data-hub-print-snapshot] body { background: #fff; }
+  html[data-hub-print-snapshot] .practice { width: auto; padding: 0; font-size: 10pt; line-height: 1.42; }
+  html[data-hub-print-snapshot] .practice-banner { padding: 0 0 5px; border: 0; }
+  html[data-hub-print-snapshot] .practice h1,
+  html[data-hub-print-snapshot] .practice h2,
+  html[data-hub-print-snapshot] .practice h3 { font-size: 11pt; }
+  html[data-hub-print-snapshot] .practice h2 { margin: 9px 0 4px; }
+  html[data-hub-print-snapshot] .practice .student-fields { font-size: 8pt; }
+  html[data-hub-print-snapshot] .practice-problem { border: 0; border-top: 1px solid #cbd0cc; border-radius: 0; padding: 6px 0 1px; margin: 3px 0; }
+  html[data-hub-print-snapshot] .practice :is(th, td, .student-fields b) { border-color: #cbd0cc; }
+  .practice-prompt > ol { list-style: none; padding-inline-start: 0; }
+  .part-label { color: #154b48; font-weight: 650; margin-inline-end: 3px; }
+.practice .step {break-inside:avoid}
+.practice .step b {margin-right:6px}
+.practice .source {color:#465754;font-size:.9em}
+.practice .prompt {margin:0;padding-left:1.6em;text-indent:-1.6em}
+.practice .prompt [data-hub-math] {text-indent:0}
+.practice .part {margin:1px 0 0 2em}
+.practice .answer {color:#154b48}
+.practice .mathline {break-inside:avoid}
+html[data-hub-print-snapshot] .practice [data-hub-math="display"] {padding:1px 0;margin:0}
+html[data-hub-print-snapshot] .practice .mathline {margin:2px 0}
+html[data-hub-print-snapshot] .practice p {margin-block:2px}
+html[data-hub-print-snapshot] .practice [data-sheet-slot] {--sheet-print-height:0mm;margin-block:3px}
+html[data-hub-print-snapshot] .practice [data-sheet-answer] {padding:0}
+html[data-hub-print-snapshot] .practice .practice-problem {padding-top:4px}
+html[data-hub-print-snapshot] .practice .source {font-size:10pt;color:inherit}
+html[data-hub-print-snapshot] .practice .answer {color:inherit}
+html[data-hub-print-snapshot][data-sheet-print-edition="blank"] .practice [data-sheet-slot] {--sheet-print-height:var(--space)}
+@media(max-width:520px){.practice{padding:8px}.practice-problem,.practice-banner{padding:12px}}
+
+.practice figure {max-width:100%;margin:9px auto;text-align:center}
+.practice figure img {display:block;width:100%;height:auto}
+.practice figcaption {font-size:.85em;color:#374d50;margin:3px auto}
+.practice .subquestion {padding:5px 0;border-top:1px solid #dbe6e3}
+html[data-hub-print-snapshot] .practice figure {margin:4px auto;max-width:310px}
+html[data-hub-print-snapshot] .practice .subquestion {margin:1px 0;padding:2px 0}
+html[data-hub-print-snapshot] .practice p {margin-block:1px;line-height:1.4}
+.practice .angle-cases {display:flex;align-items:end;justify-content:center;gap:12px;font-size:.9em}
+.practice .angle-cases > div {width:47%;max-width:245px}
+html[data-hub-print-snapshot] .practice .angle-cases {max-width:416px}
+html[data-hub-print-snapshot] .practice [data-problem^="11-"] figure {max-width:241px}
+html[data-hub-print-snapshot] .practice :is([data-problem="23"],[data-problem="24"],[data-problem="29"]) figure {max-width:173px}
+html[data-hub-print-snapshot] .practice :is([data-problem="25"],[data-problem="36"]) figure {max-width:221px}
+html[data-hub-print-snapshot] .practice :is([data-problem="20"],[data-problem="17"]) figure {max-width:290px}
+html[data-hub-print-snapshot] .practice .practice-problem {margin-block:2px;padding-top:3px}
+</style></head><body>
+<main class="practice" data-content-lang="th" lang="th">
+<header class="practice-banner" data-print-keep><h1>ปัญหาท้าทายท้ายบทที่ 11 · แสงเชิงรังสี (23–42)</h1>
+<p class="student-fields"><span>ชื่อ<b>&nbsp;</b></span><span>ห้อง<b>&nbsp;</b></span></p>
+<p class="source">ที่มา สสวท. คู่มือครูฟิสิกส์ เล่ม 3 หน้า 270–290</p></header>
+<article class="practice-problem" data-problem="23" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>23.</strong> กระจกเงาราบสองบานหันหน้าเข้าหากันทำมุม 60 องศา รังสีของแสงตกกระทบต้องทำมุมเท่าไรกับกระจกบานแรก จึงจะทำให้รังสีของแสงที่สะท้อนจากกระจกบานที่สองขนานกับกระจกบานแรก</p></div>
+<div data-sheet-slot="challenge-23" style="--space:54mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 23" data-sheet-label-en="Problem 23">
+<div data-sheet-answer><p>ย้อนจากรังสีออกซึ่งทำมุม 60° กับผิวที่สอง รังสีก่อนสะท้อนจึงทำมุม 60° กับผิวนั้นเช่นกัน สามเหลี่ยมระหว่างกระจกเหลือมุมที่ผิวแรก 60° มุมตกกระทบวัดจากแนวฉาก</p><div class="mathline">\[\phi_1=180^\circ-60^\circ-60^\circ=60^\circ\]</div><div class="mathline">\[i_1=90^\circ-\phi_1=30^\circ\]</div><figure style="width:247px" data-print-keep><img src="assets/chapter-challenges/a23.png" alt="มุมกับผิวและมุมกับแนวฉากที่กระจกทั้งสอง"></figure>
+<p class="answer"><strong>ตอบ</strong> ทำมุม 60° กับผิวกระจกแรก หรือ 30° กับแนวฉากตามรูป</p></div></div>
+</article>
+<article class="practice-problem" data-problem="24" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>24.</strong> ดินสอแท่งหนึ่งวางไว้ระหว่างกระจกเงาราบ 2 บาน ที่ทำมุมกันเท่ากับ 45 องศา ดังรูป จงเขียนแผนภาพรังสีของแสงเพื่อแสดงภาพที่เกิดจากกระจกเงาราบทั้งสอง โดยพิจารณาแสงจากดินสอที่กระทบกระจกเงาราบ A แล้วสะท้อนไปยังกระจกเงาราบ B</p><figure style="width:230px" data-print-keep><img src="assets/chapter-challenges/q24.png" alt="ดินสอระหว่างกระจกทำมุม 45 องศา"></figure>
+</div>
+<div data-sheet-slot="challenge-24" style="--space:72mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 24" data-sheet-label-en="Problem 24">
+<div data-sheet-answer><p>สะท้อนปลายดินสอทั้งสองข้ามแนว A โดยให้ระยะตั้งฉากสองฝั่งเท่ากัน จากนั้นใช้ภาพแรกเป็นวัตถุสำหรับ B สะท้อนปลายภาพข้ามแนว B แล้วลากรังสีจริงพร้อมแนวย้อนหลัง</p><div class="mathline">\[\Delta\phi=2(45^\circ)=90^\circ\]</div><figure style="width:233px" data-print-keep><img src="assets/chapter-challenges/a24.png" alt="ภาพดินสอจากการสะท้อนที่ A แล้วที่ B"></figure>
+<p class="answer"><strong>ตอบ</strong> ภาพแรกอยู่ในแนวดิ่ง ปลายแหลมชี้ลงหลังกระจก A ภาพสุดท้ายอยู่หลังกระจก B ปลายแหลมชี้ขึ้นตามรูป</p></div></div>
+</article>
+<article class="practice-problem" data-problem="25" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>25.</strong> กระจกเงาราบ 2 บานมีความสูง 1 เมตรเท่ากัน แขวนห้อยหันหน้าเข้ากันให้ขนานกันและห่างกัน 1 เมตร ถ้าฉายลำแสงเล็กทำมุม 6 องศากับแนวด้านล่างของขอบกระจก ดังรูป แสงกระทบกระจกแต่ละบานได้กี่ครั้ง (กำหนดให้ tan 6° = 0.10)</p><figure style="width:284px" data-print-keep><img src="assets/chapter-challenges/q25.png" alt="แสงเข้าที่ขอบล่างของกระจกคู่ขนาน"></figure>
+</div>
+<div data-sheet-slot="challenge-25" style="--space:44mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 25" data-sheet-label-en="Problem 25">
+<div data-sheet-answer><p>ทุกครั้งที่ข้ามช่องว่าง แสงเลื่อนสูงขึ้นเท่ากัน นับการกระทบที่ขอบบนตามแบบจำลองในรูป และไม่นับจุดที่แสงผ่านเข้ามาเป็นการสะท้อน</p><div class="mathline">\[d=a\tan\theta=1(0.10)=0.10~\mathrm m\]</div><div class="mathline">\[N=L/d=1/0.10=10,\quad N/2=5\]</div><figure style="width:300px" data-print-keep><img src="assets/chapter-challenges/a25.png" alt="ระดับเพิ่มขึ้นเท่ากันทุกเที่ยว"></figure>
+<p class="answer"><strong>ตอบ</strong> กระทบสลับกันรวม 10 ครั้ง บานละ 5 ครั้ง ตามค่าประมาณที่กำหนด</p></div></div>
+</article>
+<article class="practice-problem" data-problem="26" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>26.</strong> รังสีของแสงที่เคลื่อนที่จากอากาศเข้าสู่น้ำแข็งและน้ำโดยทำมุมตกกระทบเท่ากับ 50 องศา ผลต่างของมุมหักเหของแสงที่เกิดขึ้นในน้ำแข็งและน้ำเป็นเท่าใด ถ้าดรรชนีหักเหของน้ำแข็งและน้ำเท่ากับ 1.309 และ 1.333 ตามลำดับ</p></div>
+<div data-sheet-slot="challenge-26" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 26" data-sheet-label-en="Problem 26">
+<div data-sheet-answer><p>ตั้งสมการของสเนลล์แยกสองกรณี มุมตกกระทบและดรรชนีอากาศเท่ากัน น้ำมีดรรชนีมากกว่าจึงมีมุมหักเหน้อยกว่า ค่อยลบหลังคำนวณมุมทั้งคู่</p><div class="mathline">\[r=\sin^{-1}\!\left(\frac{\sin50^\circ}{n}\right)\]</div><div class="mathline">\[r_i\approx35.818^\circ,\quad r_w\approx35.077^\circ\]</div><div class="mathline">\[\Delta r=r_i-r_w\approx0.741^\circ\]</div><p class="answer"><strong>ตอบ</strong> ต่างกันประมาณ 0.74°</p></div></div>
+</article>
+<article class="practice-problem" data-problem="27" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>27.</strong> เทคาร์บอนไดซัลไฟด์ซึ่งเป็นของเหลวใสที่มีดรรชนีหักเห 1.63 ลงไปในอ่างแก้วใบใหญ่ที่สูง 10 เซนติเมตร จนเต็มอ่าง โดยที่ก้นอ่างมีหลอดไฟขนาดเล็กดวงหนึ่งเปิดสว่างอยู่ จงหาพื้นที่ผิวที่มากที่สุดของคาร์บอนไดซัลไฟด์ที่แสงลอดผ่านขึ้นมาได้</p></div>
+<div data-sheet-slot="challenge-27" style="--space:55mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 27" data-sheet-label-en="Problem 27">
+<div data-sheet-answer><p>ขอบเขตแสงที่ออกได้เกิดเมื่อมุมตกกระทบถึงมุมวิกฤต ลำแสงเป็นกรวยที่ตัดผิวเป็นวงกลม มีความลึกเป็นด้านประชิดและรัศมีเป็นด้านตรงข้ามมุมวิกฤต</p><div class="mathline">\[\theta_c=\sin^{-1}(1/1.63)\approx37.84^\circ\]</div><div class="mathline">\[r=h\tan\theta_c\approx10(0.7768)~\mathrm{cm}\]</div><div class="mathline">\[A=\pi r^2\approx189.6~\mathrm{cm^2}\]</div><figure style="width:300px" data-print-keep><img src="assets/chapter-challenges/a27.png" alt="ขอบเขตแสงออกจากผิวของเหลว"><figcaption>ใช้บริเวณสีฟ้าแทนคาร์บอนไดซัลไฟด์ตามโจทย์ แม้รูปเดิมระบุว่าน้ำ</figcaption></figure>
+<p class="answer"><strong>ตอบ</strong> ประมาณ 190 ตารางเซนติเมตร</p></div></div>
+</article>
+<article class="practice-problem" data-problem="28"><div data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>28.</strong> แสงทำมุมตกกระทบบนด้านของปริซึมสามเหลี่ยมมุมฉากที่ A แล้วหักเหเข้าไปในปริซึมจากนั้น แสงกระทบผิวปริซึมที่ B แล้วหักเหเป็นมุม 90 องศา ดังรูป จงหา</p><figure style="width:290px" data-print-keep><img src="assets/chapter-challenges/q28.png" alt="รังสีผ่านหน้า A และเลียบหน้า B ของปริซึม"></figure>
+</div>
+<div class="subquestion" data-problem="28-1" data-print-keep><p class="part"><strong>ก. หาดรรชนีหักเหในรูปของ α</strong></p><div data-sheet-slot="challenge-28-1" style="--space:40mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 28 · ก. หาดรรชนีหักเหในรูปของ α" data-sheet-label-en="Problem 28 · a. Express the prism index in terms of α.">
+<div data-sheet-answer><p>ให้ r เป็นมุมหักเหภายในที่ A แนวฉากทั้งสองตั้งฉากกัน มุมที่ B จึงเป็นมุมเติมเต็มของ r ใช้กฎของสเนลล์ทั้งสองผิวแล้วยกกำลังสองบวกกัน</p><div class="mathline">\[\sin\alpha=n\sin r,\quad 1=n\cos r\]</div><div class="mathline">\[n^2(\sin^2r+\cos^2r)=\sin^2\alpha+1\]</div><figure style="width:329px" data-print-keep><img src="assets/chapter-challenges/a28.png" alt="มุมภายในวัดกับแนวฉากทั้งสอง"></figure>
+<p class="answer"><strong>ตอบ</strong> ดรรชนี \(n=\sqrt{1+\sin^2\alpha}\)</p></div></div>
+</div>
+</div>
+<div class="subquestion" data-problem="28-2" data-print-keep><p class="part"><strong>ข. เมื่อ α เพิ่มขึ้นเล็กน้อย จะเกิดอะไรที่ B</strong></p><div data-sheet-slot="challenge-28-2" style="--space:40mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 28 · ข. เมื่อ α เพิ่มขึ้นเล็กน้อย จะเกิดอะไรที่ B" data-sheet-label-en="Problem 28 · b. What happens at B if α increases slightly?">
+<div data-sheet-answer><p>ดรรชนีคงที่ เมื่อ α เพิ่ม มุม r เพิ่ม แต่มุมตกกระทบภายในที่ B ลดลงจากค่าวิกฤต จึงมีรังสีส่งผ่านไปในอากาศได้</p><div class="mathline">\[i_B=90^\circ-r,\quad \theta_c>i_B\]</div><p class="answer"><strong>ตอบ</strong> แสงหักเหออกที่ B ด้วยมุมหักเหน้อยกว่า 90° ไม่เกิดการสะท้อนกลับหมด</p></div></div>
+</div>
+</article>
+<article class="practice-problem" data-problem="29" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>29.</strong> ที่ทับกระดาษรูปทรงกลมรัศมี 4.0 เซนติเมตร ทำด้วยอำพันซึ่งมีดรรชนีหักเห 1.6 โดยมีดอกไม้ขนาดเล็กวางอยู่บนเส้นผ่านศูนย์กลางในแนวดิ่ง และห่างจากผิวด้านบนของทรงกลม 3.0 เซนติเมตร เมื่อมองดูดอกไม้ตามแนวดิ่ง ดังรูป ภาพดอกไม้อยู่ลึกจากผิวทรงกลมด้านที่มองเท่าใด กำหนดดรรชนีหักเหของอากาศเป็น 1.0</p><figure style="width:209px" data-print-keep><img src="assets/chapter-challenges/q29.png" alt="ดอกไม้ในทรงกลมอำพัน"></figure>
+</div>
+<div data-sheet-slot="challenge-29" style="--space:50mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 29" data-sheet-label-en="Problem 29">
+<div data-sheet-answer><p>คู่มือประมาณเป็นผิวราบ จึงได้ความลึกจริงหารด้วยดรรชนี แต่ผิวจริงเป็นทรงกลม สำหรับรังสีใกล้แกนกำหนดทิศแสงขึ้นเป็นบวก ศูนย์กลางอยู่ด้านวัตถุจึงใช้ R = −4.0 ซม. ใช้สมการหักเหที่ผิวทรงกลมโดยวัดระยะวัตถุจริงเป็นบวก</p><div class="mathline">\[h_\mathrm{flat}=3.0/1.6=1.875~\mathrm{cm}\]</div><div class="mathline">\[\frac{n_1}{s}+\frac{n_2}{s'}=\frac{n_2-n_1}{R}\]</div><div class="mathline">\[\frac1{s'}=\frac{1-1.6}{-4}-\frac{1.6}{3}=-\frac{23}{60}~\mathrm{cm^{-1}}\]</div><p class="answer"><strong>ตอบ</strong> ผิวทรงกลมให้ภาพเสมือนลึกประมาณ 2.61 ซม. ถ้าใช้แบบจำลองผิวราบตามคู่มือได้ 1.88 ซม.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="30" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>30.</strong> ชายคนหนึ่งมองลงไปในสระน้ำในแนวดิ่งเพื่อหานาฬิกาที่ตกลงไปในสระน้ำปรากฏว่าเขาเห็นนาฬิกาอยู่ลึกจากผิวน้ำ h ถ้าสระน้ำลึก H และมีดรรชนีหักเห n จงแสดงว่า \(h=H/n\)</p><figure style="width:242px" data-print-keep><img src="assets/chapter-challenges/q30.png" alt="นาฬิกาและแนวมองจากขอบสระ"></figure>
+</div>
+<div data-sheet-slot="challenge-30" style="--space:46mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 30" data-sheet-label-en="Problem 30">
+<div data-sheet-answer><p>เลือกรังสีใกล้แนวตั้งที่ตัดผิวน้ำห่างจากแนวดิ่งผ่านนาฬิกาเป็นระยะ x ให้มุมในน้ำเป็น i และมุมในอากาศเป็น r ใช้มุมเล็กจึงแทนไซน์ด้วยแทนเจนต์ได้โดยประมาณ</p><div class="mathline">\[\tan i=x/H,\quad\tan r=x/h\]</div><div class="mathline">\[n\sin i=\sin r\Rightarrow n\frac{x}{H}\approx\frac{x}{h}\]</div><p class="answer"><strong>ตอบ</strong> ตัด x แล้วได้ \(h=H/n\) ในขีดจำกัดของการมองใกล้แนวฉาก</p></div></div>
+</article>
+<article class="practice-problem" data-problem="31" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>31.</strong> วัตถุตันทำจากวัสดุโปร่งใสทรงลูกบาศก์ยาวด้านละ 20.0 เซนติเมตร ภายในมีเม็ดทรายเล็ก ๆ 1 เม็ด เมื่อมองด้านหนึ่งเห็นเม็ดทรายที่ระยะ 7.5 เซนติเมตร จากผิว แต่เมื่อมองด้านตรงข้ามจะเห็นที่ระยะ 5.0 เซนติเมตร จากผิวด้านตรงข้าม เม็ดทรายอยู่ที่ตำแหน่งใดจากผิวด้านแรกที่มอง และวัสดุโปร่งใสนี้มีดรรชนีหักเหเท่าใด</p></div>
+<div data-sheet-slot="challenge-31" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 31" data-sheet-label-en="Problem 31">
+<div data-sheet-answer><p>ให้ x เป็นระยะจริงจากผิวแรก อีกด้านจึงมีความลึกจริง 20 − x เมื่อมองเกือบตั้งฉากจากอากาศให้คูณความลึกปรากฏแต่ละด้านด้วยดรรชนีตัวเดียวกัน จากนั้นบวกสมการเพื่อตัด x</p><div class="mathline">\[x=7.5n,\quad20-x=5.0n\]</div><div class="mathline">\[n=\frac{20}{7.5+5.0}=1.60\]</div><div class="mathline">\[x=7.5(1.60)=12.0~\mathrm{cm}\]</div><figure style="width:219px" data-print-keep><img src="assets/chapter-challenges/a31.png" alt="ระยะจากผิวสองด้านของลูกบาศก์"></figure>
+<p class="answer"><strong>ตอบ</strong> ห่างผิวแรก 12.0 ซม. ดรรชนี 1.60</p></div></div>
+</article>
+<article class="practice-problem" data-problem="32" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>32.</strong> ภาชนะรูปทรงกระบอกเส้นผ่านศูนย์กลาง 6.0 เซนติเมตร เมื่อผู้สังเกตมองผ่านขอบด้านบนเห็นขอบของก้นภาชนะด้านตรงข้ามพอดี แต่เมื่อเติมน้ำจนเต็มภาชนะผู้สังเกตที่อยู่ที่ตำแหน่งเดิมจะเห็นจุดกึ่งกลางของก้นภาชนะพอดี ภาชนะใบนี้สูงเท่าไร ถ้าดรรชนีหักเหของน้ำเท่ากับ 1.333</p></div>
+<div data-sheet-slot="challenge-32" style="--space:65mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 32" data-sheet-label-en="Problem 32">
+<div data-sheet-answer><p>มุมในอากาศใช้ระยะแนวนอนเต็มเส้นผ่านศูนย์กลาง ส่วนมุมในน้ำใช้เพียงรัศมี ให้ h เป็นความสูงหน่วยเซนติเมตร หาไซน์จากสามเหลี่ยมมุมฉากแล้วใช้กฎของสเนลล์ ยกกำลังสองทั้งสองข้าง</p><div class="mathline">\[\frac{6}{\sqrt{h^2+36}}=n\frac{3}{\sqrt{h^2+9}}\]</div><div class="mathline">\[4(h^2+9)=n^2(h^2+36)\]</div><div class="mathline">\[h=\sqrt{\frac{36(n^2-1)}{4-n^2}}\approx3.55~\mathrm{cm}\]</div><figure style="width:264px" data-print-keep><img src="assets/chapter-challenges/a32.png" alt="แนวสายตาผ่านขอบภาชนะ"></figure>
+<p class="answer"><strong>ตอบ</strong> ภาชนะสูงประมาณ 3.55 ซม.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="33"><div data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>33.</strong> นักเรียนวางวัตถุไว้หน้าเลนส์นูนที่ระยะต่าง ๆ แล้วบันทึกระยะวัตถุและระยะภาพที่สัมพันธ์กันโดยนำมาเขียนกราฟ ได้ดังรูป จงหา</p><figure style="width:342px" data-print-keep><img src="assets/chapter-challenges/q33.png" alt="กราฟระยะภาพกับระยะวัตถุ หน่วยเซนติเมตร"></figure>
+</div>
+<div class="subquestion" data-problem="33-1" data-print-keep><p class="part"><strong>ก. ความยาวโฟกัสของเลนส์นูน</strong></p><div data-sheet-slot="challenge-33-1" style="--space:26mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 33 · ก. ความยาวโฟกัสของเลนส์นูน" data-sheet-label-en="Problem 33 · a. Find the focal length.">
+<div data-sheet-answer><p>เลือกจุดบนแขนภาพจริงที่ระยะวัตถุ 30 ซม. และระยะภาพ 60 ซม. จัดรูปสมการเลนส์หาค่าโฟกัส แล้วตรวจด้วยแนวเส้นกำกับที่กราฟเข้าใกล้เมื่อภาพอยู่ไกลมาก</p><div class="mathline">\[\frac1f=\frac1s+\frac1{s'}\]</div><div class="mathline">\[f=\frac{ss'}{s+s'}=\frac{30(60)}{30+60}=20~\mathrm{cm}\]</div><p class="answer"><strong>ตอบ</strong> โฟกัส 20 ซม.</p></div></div>
+</div>
+</div>
+<div class="subquestion" data-problem="33-2" data-print-keep><p class="part"><strong>ข. ระยะภาพเมื่อวางวัตถุห่างเลนส์ 40 ซม.</strong></p><div data-sheet-slot="challenge-33-2" style="--space:26mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 33 · ข. ระยะภาพเมื่อวางวัตถุห่างเลนส์ 40 ซม." data-sheet-label-en="Problem 33 · b. Find the image distance for an object 40 cm away.">
+<div data-sheet-answer><p>อ่านค่าบนกราฟเมื่อระยะวัตถุเป็นสองเท่าของโฟกัส ตรวจโดยแก้สมการหาระยะภาพ</p><div class="mathline">\[s'=\frac{fs}{s-f}=\frac{20(40)}{40-20}=40~\mathrm{cm}\]</div><p class="answer"><strong>ตอบ</strong> ภาพจริงห่างเลนส์ 40 ซม.</p></div></div>
+</div>
+<div class="subquestion" data-problem="33-3" data-print-keep><p class="part"><strong>ค. ระยะวัตถุและระยะภาพที่จุด A</strong></p><div data-sheet-slot="challenge-33-3" style="--space:26mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 33 · ค. ระยะวัตถุและระยะภาพที่จุด A" data-sheet-label-en="Problem 33 · c. Find both distances at A.">
+<div data-sheet-answer><p>ลากจาก A ลงแกนนอนอ่านได้ 50 ซม. อ่านแกนตั้งได้ราว 33–35 ซม. ใช้สมการเลนส์หาค่าที่ละเอียดขึ้น</p><div class="mathline">\[s'=\frac{fs}{s-f}=\frac{20(50)}{50-20}\approx33.3~\mathrm{cm}\]</div><p class="answer"><strong>ตอบ</strong> ระยะวัตถุ 50 ซม. ระยะภาพประมาณ 33.3 ซม.</p></div></div>
+</div>
+<div class="subquestion" data-problem="33-4" data-print-keep><p class="part"><strong>ง. ภาพที่ A เป็นภาพชนิดใด ขยายหรือย่อ</strong></p><div data-sheet-slot="challenge-33-4" style="--space:26mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 33 · ง. ภาพที่ A เป็นภาพชนิดใด ขยายหรือย่อ" data-sheet-label-en="Problem 33 · d. Classify the image at A and compare its size with the object.">
+<div data-sheet-answer><p>ระยะวัตถุมากกว่าโฟกัสจึงได้ภาพจริง กำลังขยายติดลบแสดงว่ากลับหัวและขนาดของกำลังขยายน้อยกว่าหนึ่ง</p><div class="mathline">\[M=-s'/s=-33.3/50\approx-0.67\]</div><p class="answer"><strong>ตอบ</strong> ภาพจริงกลับหัว ขนาดประมาณสองในสามของวัตถุ</p></div></div>
+</div>
+<div class="subquestion" data-problem="33-5" data-print-keep><p class="part"><strong>จ. จุดบนกราฟที่ได้ภาพจริงขยายเป็น 2 เท่าของวัตถุ</strong></p><div data-sheet-slot="challenge-33-5" style="--space:26mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 33 · จ. จุดบนกราฟที่ได้ภาพจริงขยายเป็น 2 เท่าของวัตถุ" data-sheet-label-en="Problem 33 · e. Locate the point giving a real image twice the object height.">
+<div data-sheet-answer><p>ภาพจริงกลับหัวจึงใช้กำลังขยาย −2 ทำให้ระยะภาพเป็นสองเท่าของระยะวัตถุ แทนกลับในสมการเลนส์</p><div class="mathline">\[s'=2s,\quad\frac1f=\frac1s+\frac1{2s}\]</div><div class="mathline">\[s=\frac{3f}{2}=30~\mathrm{cm},\quad s'=60~\mathrm{cm}\]</div><p class="answer"><strong>ตอบ</strong> จุด (30, 60) ซม. บนแขนภาพจริง</p></div></div>
+</div>
+</article>
+<article class="practice-problem" data-problem="34" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>34.</strong> แมวตัวหนึ่งอยู่ที่ระยะ 10 เมตร หน้าเลนส์นูนที่มีความยาวโฟกัส 15 เซนติเมตร ถ้าแมวเดินออกจากเลนส์ไป 5 เมตร ภาพที่เกิดขึ้นเลื่อนไปจากเดิมเท่าไร และเลื่อนเข้าหาหรือออกจากเลนส์</p></div>
+<div data-sheet-slot="challenge-34" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 34" data-sheet-label-en="Problem 34">
+<div data-sheet-answer><p>เปลี่ยนโฟกัสเป็น 0.15 เมตร ใช้สมการเดียวกันที่ระยะวัตถุ 10 และ 15 เมตร คงทศนิยมไว้ก่อนลบ ผลต่างติดลบแปลว่าระยะภาพสั้นลง</p><div class="mathline">\[s'=\frac{fs}{s-f}\]</div><div class="mathline">\[s'_1=\frac{0.15(10)}{10-0.15}\approx0.152284~\mathrm m\]</div><div class="mathline">\[s'_2=\frac{0.15(15)}{15-0.15}\approx0.151515~\mathrm m\]</div><div class="mathline">\[\Delta s'=s'_2-s'_1\approx-0.000769~\mathrm m\]</div><p class="answer"><strong>ตอบ</strong> ภาพเลื่อนเข้าหาเลนส์ประมาณ 0.77 มม.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="35" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>35.</strong> วางวัตถุอยู่หน้าเลนส์นูนและห่างจากเลนส์นูน 1.00 เมตร ถ้าเลนส์นูนมีความยาวโฟกัส 0.50 เมตร และอยู่หน้ากระจกเงาราบ โดยเลนส์นูนและกระจกเงาราบอยู่ห่างกัน 2.00 เมตร เมื่อมองผ่านเลนส์นูนตรงไปที่กระจกเงาราบ จงหา</p></div>
+<div class="subquestion" data-problem="35-1" data-print-keep><p class="part"><strong>ก. ระยะภาพสุดท้ายเทียบกับเลนส์นูน</strong></p><div data-sheet-slot="challenge-35-1" style="--space:47mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 35 · ก. ระยะภาพสุดท้ายเทียบกับเลนส์นูน" data-sheet-label-en="Problem 35 · a. Locate the final image relative to the lens.">
+<div data-sheet-answer><p>เที่ยวไป วัตถุอยู่ที่สองเท่าของโฟกัส ภาพแรกอยู่หน้ากระจก 1 เมตร กระจกราบจึงสร้างภาพหลังกระจก 1 เมตร หรือทางขวาของเลนส์ 3 เมตร ใช้เป็นวัตถุของเลนส์ในเที่ยวกลับ</p><div class="mathline">\[s'_1=\frac{fs_1}{s_1-f}=\frac{0.50(1)}{1-0.50}=1.00~\mathrm m\]</div><div class="mathline">\[s_2=2+(2-1)=3.00~\mathrm m\]</div><div class="mathline">\[s'_2=\frac{0.50(3)}{3-0.50}=0.60~\mathrm m\]</div><figure style="width:453px" data-print-keep><img src="assets/chapter-challenges/a35.png" alt="แสงผ่านเลนส์แล้วสะท้อนกลับจากกระจกเงาราบ"></figure>
+<p class="answer"><strong>ตอบ</strong> ภาพสุดท้ายห่างเลนส์ 0.60 เมตร ทางด้านวัตถุเดิม</p></div></div>
+</div>
+<div class="subquestion" data-problem="35-2" data-print-keep><p class="part"><strong>ข. ภาพสุดท้ายเป็นภาพจริงหรือภาพเสมือน</strong></p><div data-sheet-slot="challenge-35-2" style="--space:19mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 35 · ข. ภาพสุดท้ายเป็นภาพจริงหรือภาพเสมือน" data-sheet-label-en="Problem 35 · b. Is the final image real or virtual?">
+<div data-sheet-answer><p>เที่ยวกลับแสงเข้าเลนส์จากขวา ระยะภาพเป็นบวกจึงหมายถึงรังสีผ่านเลนส์แล้วตัดกันจริงทางซ้าย วางฉากรับได้</p><p class="answer"><strong>ตอบ</strong> ภาพจริง</p></div></div>
+</div>
+</article>
+<article class="practice-problem" data-problem="36" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>36.</strong> เลนส์นูนมีความยาวโฟกัส 0.20 เมตร และเลนส์เว้ามีความยาวโฟกัส 0.15 เมตร วางอยู่โดยมีเส้นแกนมุขสำคัญร่วมกัน เมื่อให้แสงขนานตกกระทบเลนส์นูน ดังรูป ถ้าต้องการให้แสงที่ผ่านเลนส์เว้าออกมาเป็นแสงขนานอีกครั้ง เลนส์ทั้งสองจะต้องอยู่ห่างกันเท่าใด</p><figure style="width:260px" data-print-keep><img src="assets/chapter-challenges/q36.png" alt="แสงขนานตกกระทบเลนส์นูนหน้าเลนส์เว้า"></figure>
+</div>
+<div data-sheet-slot="challenge-36" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 36" data-sheet-label-en="Problem 36">
+<div data-sheet-answer><p>เลนส์นูนกำลังรวมแสงที่ตำแหน่งห่างออกไป 0.20 เมตร เลนส์เว้าต้องอยู่ก่อนจุดนั้น 0.15 เมตร เพื่อให้จุดรวมเดิมเป็นวัตถุเสมือนที่ระยะโฟกัสของเลนส์เว้า</p><div class="mathline">\[s_2=f_2=-0.15~\mathrm m\]</div><div class="mathline">\[d=f_1+f_2=0.20-0.15=0.05~\mathrm m\]</div><figure style="width:309px" data-print-keep><img src="assets/chapter-challenges/a36.png" alt="ลำแสงออกขนานเมื่อโฟกัสตรงกัน"></figure>
+<p class="answer"><strong>ตอบ</strong> ห่างกัน 5 ซม.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="37" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>37.</strong> เลนส์นูนความยาวโฟกัส 24.0 เซนติเมตร อยู่ทางซ้ายของเลนส์เว้าที่มีความยาวโฟกัส 28.0 เซนติเมตร โดยเลนส์ทั้งสองวางห่างกัน 56.0 เซนติเมตร และมีเส้นแกนมุขสำคัญร่วมกัน ถ้าวางวัตถุทางซ้ายของเลนส์นูนและห่างจากเลนส์นูน 12.0 เซนติเมตร จงหาตำแหน่งของภาพสุดท้ายเทียบกับเลนส์เว้า</p></div>
+<div data-sheet-slot="challenge-37" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 37" data-sheet-label-en="Problem 37">
+<div data-sheet-answer><p>วัตถุอยู่ภายในโฟกัสเลนส์แรก ภาพแรกจึงอยู่ซ้ายของเลนส์แรก เมื่อนับจากเลนส์ที่สองต้องบวกระยะห่างระหว่างเลนส์กับขนาดระยะภาพแรก ใช้หน่วยเซนติเมตรตลอด</p><div class="mathline">\[s'=\frac{fs}{s-f},\quad s'_1=\frac{24(12)}{12-24}=-24\]</div><div class="mathline">\[s_2=56-(-24)=80\]</div><div class="mathline">\[s'_2=\frac{-28(80)}{80+28}\approx-20.74\]</div><figure style="width:406px" data-print-keep><img src="assets/chapter-challenges/a37.png" alt="แนวรังสีผ่านเลนส์นูนและเลนส์เว้า"></figure>
+<p class="answer"><strong>ตอบ</strong> ภาพเสมือนอยู่ซ้ายเลนส์เว้าประมาณ 20.7 ซม.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="38" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>38.</strong> เลนส์เว้าความยาวโฟกัส 9.0 เซนติเมตร ที่มีลักษณะเหมือนกันสองอันวางห่างกัน 16.0 เซนติเมตร และมีเส้นแกนมุขสำคัญร่วมกัน ถ้าวางวัตถุทางซ้ายห่างจากเลนส์ที่อยู่ทางซ้ายเท่ากับ 4.0 เซนติเมตร จงหาระยะภาพสุดท้ายเทียบกับเลนส์ที่อยู่ทางขวา</p></div>
+<div data-sheet-slot="challenge-38" style="--space:53mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 38" data-sheet-label-en="Problem 38">
+<div data-sheet-answer><p>ทั้งสองเลนส์มีโฟกัส −9 ซม. เก็บระยะภาพแรกเป็นเศษส่วนเพื่อป้องกันการปัดค่าก่อนเวลา ระยะวัตถุที่สองต้องมากกว่า 16 ซม. เพราะภาพแรกอยู่ซ้ายเลนส์แรก</p><div class="mathline">\[s'_1=\frac{f_1s_1}{s_1-f_1}=\frac{-9(4)}{4+9}=-\frac{36}{13}~\mathrm{cm}\]</div><div class="mathline">\[s_2=16+\frac{36}{13}=\frac{244}{13}~\mathrm{cm}\]</div><div class="mathline">\[s'_2=\frac{-9(244/13)}{244/13+9}=-\frac{2196}{361}~\mathrm{cm}\]</div><figure style="width:427px" data-print-keep><img src="assets/chapter-challenges/a38.png" alt="แนวรังสีผ่านเลนส์เว้าสองอัน"></figure>
+<p class="answer"><strong>ตอบ</strong> ภาพเสมือนอยู่ซ้ายเลนส์ขวาประมาณ 6.08 ซม.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="39" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>39.</strong> เลนส์เว้าความยาวโฟกัส 10.0 เซนติเมตร อยู่ทางซ้ายของเลนส์นูนความยาวโฟกัส 30.0 เซนติเมตร เป็นระยะ 20.0 เซนติเมตร ถ้าวางวัตถุสูง 3.0 เซนติเมตรอยู่ทางซ้ายของเลนส์เว้าที่โฟกัสพอดี จงหาระยะภาพสุดท้ายเทียบกับเลนส์นูน และความสูงของภาพสุดท้าย</p></div>
+<div data-sheet-slot="challenge-39" style="--space:66mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 39" data-sheet-label-en="Problem 39">
+<div data-sheet-answer><p>ใช้ระยะเป็นเซนติเมตร ภาพแรกอยู่ซ้ายของเลนส์เว้าและทำหน้าที่เป็นวัตถุภายในโฟกัสเลนส์นูน หาระยะภาพทีละเลนส์ จากนั้นคูณกำลังขยายทั้งสองเพื่อหาความสูง</p><div class="mathline">\[s'_1=\frac{f_1s_1}{s_1-f_1}=\frac{-10(10)}{10+10}=-5\]</div><div class="mathline">\[s_2=20-(-5)=25,\quad s'_2=\frac{30(25)}{25-30}=-150\]</div><div class="mathline">\[M_1=-\frac{-5}{10}=0.5,\quad M_2=-\frac{-150}{25}=6\]</div><div class="mathline">\[y'_2=M_1M_2y=0.5(6)(3)=9.0~\mathrm{cm}\]</div><p class="answer"><strong>ตอบ</strong> ภาพเสมือนหัวตั้งอยู่ซ้ายเลนส์นูน 150 ซม. สูง 9.0 ซม.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="40" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>40.</strong> วัตถุหนึ่งอยู่หน้ากระจกโค้งนูน 25 เซนติเมตร เกิดภาพหลังกระจก 20 เซนติเมตร ถ้าวัตถุอยู่ที่ 18 เซนติเมตร จะเกิดภาพที่ใด</p></div>
+<div data-sheet-slot="challenge-40" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 40" data-sheet-label-en="Problem 40">
+<div data-sheet-answer><p>ใช้ระยะภาพแรกติดลบเพราะอยู่หลังกระจก หาความยาวโฟกัสจากการวางครั้งแรก แล้วใช้ค่าเดิมกับระยะวัตถุใหม่</p><div class="mathline">\[\frac1f=\frac1{25}-\frac1{20}=-\frac1{100}~\mathrm{cm^{-1}}\]</div><div class="mathline">\[s'_2=\frac{fs_2}{s_2-f}=\frac{-100(18)}{18+100}\approx-15.25~\mathrm{cm}\]</div><p class="answer"><strong>ตอบ</strong> ภาพอยู่หลังกระจกประมาณ 15.25 ซม.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="41" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>41.</strong> วางวัตถุไว้หน้ากระจกโค้งเว้าที่มีความยาวโฟกัสเท่ากับ 10.0 เซนติเมตร ทำให้เกิดภาพจริงขนาดขยาย 4 เท่า วัตถุนี้อยู่ห่างจากกระจกเป็นระยะเท่าใด</p></div>
+<div data-sheet-slot="challenge-41" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 41" data-sheet-label-en="Problem 41">
+<div data-sheet-answer><p>ภาพจริงกลับหัว กำลังขยายจึงเป็น −4 และระยะภาพเป็นบวก แทนความสัมพันธ์นี้ในสมการกระจก รวมเศษส่วนด้วยเครื่องหมายบวก ตรวจว่าระยะวัตถุอยู่ระหว่างจุดโฟกัสกับศูนย์กลางความโค้ง</p><div class="mathline">\[M=-s'/s=-4\Rightarrow s'=4s\]</div><div class="mathline">\[\frac1f=\frac1s+\frac1{4s}=\frac5{4s}\]</div><div class="mathline">\[s=\frac{5f}{4}=12.5~\mathrm{cm}\]</div><div class="mathline">\[s'=50~\mathrm{cm},\quad\frac1{12.5}+\frac1{50}=\frac1{10}\]</div><p class="answer"><strong>ตอบ</strong> วางวัตถุหน้ากระจก 12.5 ซม.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="42" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>42.</strong> ชายคนหนึ่งยืนริมฝั่งแม่น้ำและฝั่งตรงข้ามมีต้นไม้ต้นหนึ่ง เขาใช้กระจกบานหนึ่งหาความสูงของต้นไม้และระยะทางระหว่างต้นไม้กับตัวเขา พบว่า กระจกเงาทำให้เกิดภาพของดวงอาทิตย์ที่ระยะ 0.80 เมตรจากหน้ากระจก เกิดภาพของต้นไม้ที่มีความสูง 0.10 เมตร และอยู่ที่ 0.81 เมตร จากหน้ากระจก จงหา</p></div>
+<div class="subquestion" data-problem="42-1" data-print-keep><p class="part"><strong>ก. กระจกเป็นกระจกโค้งเว้าหรือโค้งนูน</strong></p><div data-sheet-slot="challenge-42-1" style="--space:22mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 42 · ก. กระจกเป็นกระจกโค้งเว้าหรือโค้งนูน" data-sheet-label-en="Problem 42 · a. Is the mirror concave or convex?">
+<div data-sheet-answer><p>แสงจากดวงอาทิตย์มาเกือบขนานแกน การรวมแสงเป็นภาพจริงหน้ากระจกแสดงว่ากระจกรวมแสง ระยะนี้จึงเป็นความยาวโฟกัส</p><div class="mathline">\[s\to\infty\Rightarrow s'=f=+0.80~\mathrm m\]</div><p class="answer"><strong>ตอบ</strong> กระจกโค้งเว้า</p></div></div>
+</div>
+<div class="subquestion" data-problem="42-2" data-print-keep><p class="part"><strong>ข. ต้นไม้อยู่ห่างจากชายคนนั้นประมาณเท่าใด</strong></p><div data-sheet-slot="challenge-42-2" style="--space:36mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 42 · ข. ต้นไม้อยู่ห่างจากชายคนนั้นประมาณเท่าใด" data-sheet-label-en="Problem 42 · b. Approximately how far away is the tree?">
+<div data-sheet-answer><p>ถือว่าชายและกระจกอยู่ตำแหน่งเดียวกัน ใช้หน่วยเมตรทั้งสมการ จัดรูปหาระยะต้นไม้โดยยังไม่ปัดระยะภาพ</p><div class="mathline">\[\frac1s=\frac1f-\frac1{s'}\]</div><div class="mathline">\[s=\frac{fs'}{s'-f}=\frac{0.80(0.81)}{0.81-0.80}=64.8~\mathrm m\]</div><p class="answer"><strong>ตอบ</strong> ประมาณ 65 เมตร</p></div></div>
+</div>
+<div class="subquestion" data-problem="42-3" data-print-keep><p class="part"><strong>ค. ต้นไม้สูงประมาณเท่าใด</strong></p><div data-sheet-slot="challenge-42-3" style="--space:36mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 42 · ค. ต้นไม้สูงประมาณเท่าใด" data-sheet-label-en="Problem 42 · c. Approximately how tall is the tree?">
+<div data-sheet-answer><p>ใช้ขนาดกำลังขยายเพราะต้องการความสูงจริงของต้นไม้ เครื่องหมายลบของภาพจริงบอกเพียงว่าภาพกลับหัว</p><div class="mathline">\[\frac{\lvert y'\rvert}{y}=\frac{s'}s\]</div><div class="mathline">\[y=\frac{s\lvert y'\rvert}{s'}=\frac{64.8(0.10)}{0.81}=8.0~\mathrm m\]</div><p class="answer"><strong>ตอบ</strong> สูงประมาณ 8 เมตร</p></div></div>
+</div>
+</article>
+</main>
+<main class="practice" data-content-lang="en" lang="en">
+<header class="practice-banner" data-print-keep><h1>Chapter 11 Challenge Problems · Ray Optics (23–42)</h1>
+<p class="student-fields"><span>Name<b>&nbsp;</b></span><span>Class<b>&nbsp;</b></span></p>
+<p class="source">Source · IPST Physics Teacher’s Guide, Book 3, pp. 270–290</p></header>
+<article class="practice-problem" data-problem="23" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>23.</strong> Two facing plane mirrors form a 60° wedge. At what angle to the first mirror surface must a ray arrive so that the second reflection is parallel to the first mirror?</p></div>
+<div data-sheet-slot="challenge-23" style="--space:54mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 23" data-sheet-label-en="Problem 23">
+<div data-sheet-answer><p>Trace backwards. The outgoing ray makes 60° with the second surface, so the incoming ray there does too. The triangle in the wedge gives the angle to the first surface. The incidence angle is measured from its normal.</p><div class="mathline">\[\phi_1=180^\circ-60^\circ-60^\circ=60^\circ\]</div><div class="mathline">\[i_1=90^\circ-\phi_1=30^\circ\]</div><figure style="width:247px" data-print-keep><img src="assets/chapter-challenges/a23.png" alt="Surface and normal angles at both mirrors."></figure>
+<p class="answer"><strong>Answer</strong> 60° to the first mirror surface, equivalently 30° to its normal.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="24" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>24.</strong> A pencil lies between two plane mirrors at 45°. Draw the image construction for rays that reflect first at A and then at B.</p><figure style="width:230px" data-print-keep><img src="assets/chapter-challenges/q24.png" alt="Pencil inside a 45 degree wedge."></figure>
+</div>
+<div data-sheet-slot="challenge-24" style="--space:72mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 24" data-sheet-label-en="Problem 24">
+<div data-sheet-answer><p>Reflect both ends across A at equal perpendicular distances. Treat this first image as the object for B and reflect both ends across B. Draw the physical rays and their dashed backward extensions.</p><div class="mathline">\[\Delta\phi=2(45^\circ)=90^\circ\]</div><figure style="width:233px" data-print-keep><img src="assets/chapter-challenges/a24.png" alt="Pencil reflected in A and then B."></figure>
+<p class="answer"><strong>Answer</strong> The first image lies behind A. The final image is behind B with the sharp tip pointing up.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="25" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>25.</strong> Two parallel plane mirrors are each 1 m high and 1 m apart. A narrow beam enters at the bottom edge as shown, 6° above the horizontal. How many times does it strike each mirror? Use tan 6° = 0.10.</p><figure style="width:284px" data-print-keep><img src="assets/chapter-challenges/q25.png" alt="Beam entering at the lower edge of the parallel mirrors."></figure>
+</div>
+<div data-sheet-slot="challenge-25" style="--space:44mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 25" data-sheet-label-en="Problem 25">
+<div data-sheet-answer><p>The beam rises by the same amount on every crossing. Count the strike at the top edge in the idealised figure and exclude the entrance point. Use the stipulated tangent.</p><div class="mathline">\[d=a\tan\theta=1(0.10)=0.10~\mathrm m\]</div><div class="mathline">\[N=L/d=1/0.10=10,\quad N/2=5\]</div><figure style="width:300px" data-print-keep><img src="assets/chapter-challenges/a25.png" alt="The vertical rise is the same on each crossing."></figure>
+<p class="answer"><strong>Answer</strong> 10 alternating strikes, 5 per mirror with the stated approximation.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="26" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>26.</strong> Light enters ice and water separately from air at 50°. Find the difference in refraction angles if the indices are 1.309 and 1.333 respectively.</p></div>
+<div data-sheet-slot="challenge-26" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 26" data-sheet-label-en="Problem 26">
+<div data-sheet-answer><p>Use Snell’s law twice with the same air index and incident angle. Water has the larger index and hence the smaller angle. Subtract only after finding both angles.</p><div class="mathline">\[r=\sin^{-1}\!\left(\frac{\sin50^\circ}{n}\right)\]</div><div class="mathline">\[r_i\approx35.818^\circ,\quad r_w\approx35.077^\circ\]</div><div class="mathline">\[\Delta r=r_i-r_w\approx0.741^\circ\]</div><p class="answer"><strong>Answer</strong> About 0.74°.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="27" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>27.</strong> A wide 10 cm deep glass tank is filled with carbon disulfide of refractive index 1.63. A point lamp shines from the bottom. Find the maximum area of the top surface through which its direct light can escape into air.</p></div>
+<div data-sheet-slot="challenge-27" style="--space:55mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 27" data-sheet-label-en="Problem 27">
+<div data-sheet-answer><p>The limiting ray reaches the critical angle. The escape cone cuts the level surface in a circle. In axial cross section the depth is adjacent to the critical angle and the radius opposite.</p><div class="mathline">\[\theta_c=\sin^{-1}(1/1.63)\approx37.84^\circ\]</div><div class="mathline">\[r=h\tan\theta_c\approx10(0.7768)~\mathrm{cm}\]</div><div class="mathline">\[A=\pi r^2\approx189.6~\mathrm{cm^2}\]</div><figure style="width:300px" data-print-keep><img src="assets/chapter-challenges/a27.png" alt="A is the lamp, B is directly above it, and C and D bound the escape area in this section."><figcaption>The blue region labelled water in the source represents carbon disulfide in this problem. A is the lamp.</figcaption></figure>
+<p class="answer"><strong>Answer</strong> About 190 cm².</p></div></div>
+</article>
+<article class="practice-problem" data-problem="28"><div data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>28.</strong> Light in air enters one face of a right-angle prism at A with incidence angle α. At B the refracted ray grazes the second face at 90° to its normal.</p><figure style="width:290px" data-print-keep><img src="assets/chapter-challenges/q28.png" alt="A ray enters at A and grazes the prism face at B."></figure>
+</div>
+<div class="subquestion" data-problem="28-1" data-print-keep><p class="part"><strong>a. Express the prism index in terms of α.</strong></p><div data-sheet-slot="challenge-28-1" style="--space:40mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 28 · ก. หาดรรชนีหักเหในรูปของ α" data-sheet-label-en="Problem 28 · a. Express the prism index in terms of α.">
+<div data-sheet-answer><p>Let r be the internal angle at A. The two normals are perpendicular, so the incidence at B is complementary to r. Apply Snell’s law at each surface, square and add.</p><div class="mathline">\[\sin\alpha=n\sin r,\quad 1=n\cos r\]</div><div class="mathline">\[n^2(\sin^2r+\cos^2r)=\sin^2\alpha+1\]</div><figure style="width:329px" data-print-keep><img src="assets/chapter-challenges/a28.png" alt="Interior angles measured from the two normals."></figure>
+<p class="answer"><strong>Answer</strong> The index is \(n=\sqrt{1+\sin^2\alpha}\).</p></div></div>
+</div>
+</div>
+<div class="subquestion" data-problem="28-2" data-print-keep><p class="part"><strong>b. What happens at B if α increases slightly?</strong></p><div data-sheet-slot="challenge-28-2" style="--space:40mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 28 · ข. เมื่อ α เพิ่มขึ้นเล็กน้อย จะเกิดอะไรที่ B" data-sheet-label-en="Problem 28 · b. What happens at B if α increases slightly?">
+<div data-sheet-answer><p>At constant index a larger α increases r. The internal incidence at B decreases from its critical value, allowing a transmitted ray into air.</p><div class="mathline">\[i_B=90^\circ-r,\quad \theta_c>i_B\]</div><p class="answer"><strong>Answer</strong> Light emerges at B below 90° to the normal. There is no total internal reflection.</p></div></div>
+</div>
+</article>
+<article class="practice-problem" data-problem="29" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>29.</strong> A spherical amber paperweight has radius 4.0 cm and index 1.6. A flower lies on the vertical diameter 3.0 cm below the top. Viewed vertically from air (index 1.0), how deep does it appear?</p><figure style="width:209px" data-print-keep><img src="assets/chapter-challenges/q29.png" alt="Air above the amber sphere. The flower lies on the vertical diameter."><figcaption>Air above the amber sphere. The flower lies on the vertical diameter.</figcaption></figure>
+</div>
+<div data-sheet-slot="challenge-29" style="--space:50mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 29" data-sheet-label-en="Problem 29">
+<div data-sheet-answer><p>The guide approximates the surface as flat. For the actual spherical interface use paraxial refraction. Take the light direction as positive, a positive real object distance and R = −4.0 cm because the centre is on the incident side.</p><div class="mathline">\[h_\mathrm{flat}=3.0/1.6=1.875~\mathrm{cm}\]</div><div class="mathline">\[\frac{n_1}{s}+\frac{n_2}{s'}=\frac{n_2-n_1}{R}\]</div><div class="mathline">\[\frac1{s'}=\frac{1-1.6}{-4}-\frac{1.6}{3}=-\frac{23}{60}~\mathrm{cm^{-1}}\]</div><p class="answer"><strong>Answer</strong> The curved surface gives a virtual image about 2.61 cm deep. The guide’s flat-surface approximation gives 1.88 cm.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="30" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>30.</strong> Looking straight down into a pool, a man sees a watch on the bottom at apparent depth h. If the pool depth is H and the water index is n, show that \(h=H/n\).</p><figure style="width:242px" data-print-keep><img src="assets/chapter-challenges/q30.png" alt="H measures depth to the watch and h measures depth to its image."><figcaption>H measures depth to the watch and h measures depth to its image.</figcaption></figure>
+</div>
+<div data-sheet-slot="challenge-30" style="--space:46mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 30" data-sheet-label-en="Problem 30">
+<div data-sheet-answer><p>Choose a near-vertical ray hitting the water surface at horizontal offset x. Let i and r be the angles in water and air. For small angles the sines can be approximated by the tangents.</p><div class="mathline">\[\tan i=x/H,\quad\tan r=x/h\]</div><div class="mathline">\[n\sin i=\sin r\Rightarrow n\frac{x}{H}\approx\frac{x}{h}\]</div><p class="answer"><strong>Answer</strong> Cancel x to obtain \(h=H/n\) in the near-normal limit.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="31" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>31.</strong> A transparent cube has side 20.0 cm. A sand grain appears 7.5 cm below one face and 5.0 cm below the opposite face. Find its true distance from the first face and the refractive index.</p></div>
+<div data-sheet-slot="challenge-31" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 31" data-sheet-label-en="Problem 31">
+<div data-sheet-answer><p>Let x be the true depth from the first face, so the other depth is 20 − x. For normal viewing from air, multiply both apparent depths by the same index. Add the equations to eliminate x.</p><div class="mathline">\[x=7.5n,\quad20-x=5.0n\]</div><div class="mathline">\[n=\frac{20}{7.5+5.0}=1.60\]</div><div class="mathline">\[x=7.5(1.60)=12.0~\mathrm{cm}\]</div><figure style="width:219px" data-print-keep><img src="assets/chapter-challenges/a31.png" alt="The apparent depths are measured from opposite faces."><figcaption>The apparent depths are measured from opposite faces.</figcaption></figure>
+<p class="answer"><strong>Answer</strong> 12.0 cm from the first face, index 1.60.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="32" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>32.</strong> Looking over the rim of an empty 6.0 cm diameter cylinder, an observer just sees the opposite bottom edge. With the cylinder full of water (index 1.333), the same sightline reaches the centre of the bottom. Find the height.</p></div>
+<div data-sheet-slot="challenge-32" style="--space:65mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 32" data-sheet-label-en="Problem 32">
+<div data-sheet-answer><p>The air sightline spans a diameter while the water ray spans one radius. Let h be the height in cm. Obtain each sine from its right triangle, apply Snell’s law and square both sides.</p><div class="mathline">\[\frac{6}{\sqrt{h^2+36}}=n\frac{3}{\sqrt{h^2+9}}\]</div><div class="mathline">\[4(h^2+9)=n^2(h^2+36)\]</div><div class="mathline">\[h=\sqrt{\frac{36(n^2-1)}{4-n^2}}\approx3.55~\mathrm{cm}\]</div><figure style="width:264px" data-print-keep><img src="assets/chapter-challenges/a32.png" alt="Common sightline at the rim of the cylinder."></figure>
+<p class="answer"><strong>Answer</strong> About 3.55 cm high.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="33"><div data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>33.</strong> A student plots image distance against object distance for a convex lens. Use the graph to answer the following questions.</p><figure style="width:342px" data-print-keep><img src="assets/chapter-challenges/q33.png" alt="Horizontal axis, object distance in cm. Vertical axis, image distance magnitude in cm."><figcaption>Horizontal axis, object distance in cm. Vertical axis, image distance magnitude in cm.</figcaption></figure>
+</div>
+<div class="subquestion" data-problem="33-1" data-print-keep><p class="part"><strong>a. Find the focal length.</strong></p><div data-sheet-slot="challenge-33-1" style="--space:26mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 33 · ก. ความยาวโฟกัสของเลนส์นูน" data-sheet-label-en="Problem 33 · a. Find the focal length.">
+<div data-sheet-answer><p>Use the real-image branch at object distance 30 cm and image distance 60 cm. Solve the lens equation and check the vertical asymptote approached at large image distances.</p><div class="mathline">\[\frac1f=\frac1s+\frac1{s'}\]</div><div class="mathline">\[f=\frac{ss'}{s+s'}=\frac{30(60)}{30+60}=20~\mathrm{cm}\]</div><p class="answer"><strong>Answer</strong> Focal length 20 cm.</p></div></div>
+</div>
+</div>
+<div class="subquestion" data-problem="33-2" data-print-keep><p class="part"><strong>b. Find the image distance for an object 40 cm away.</strong></p><div data-sheet-slot="challenge-33-2" style="--space:26mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 33 · ข. ระยะภาพเมื่อวางวัตถุห่างเลนส์ 40 ซม." data-sheet-label-en="Problem 33 · b. Find the image distance for an object 40 cm away.">
+<div data-sheet-answer><p>Read the graph at twice the focal length. Check by solving for the image distance.</p><div class="mathline">\[s'=\frac{fs}{s-f}=\frac{20(40)}{40-20}=40~\mathrm{cm}\]</div><p class="answer"><strong>Answer</strong> A real image 40 cm from the lens.</p></div></div>
+</div>
+<div class="subquestion" data-problem="33-3" data-print-keep><p class="part"><strong>c. Find both distances at A.</strong></p><div data-sheet-slot="challenge-33-3" style="--space:26mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 33 · ค. ระยะวัตถุและระยะภาพที่จุด A" data-sheet-label-en="Problem 33 · c. Find both distances at A.">
+<div data-sheet-answer><p>Project A onto the horizontal axis to read 50 cm. The vertical reading is roughly 33–35 cm. Refine it with the lens equation.</p><div class="mathline">\[s'=\frac{fs}{s-f}=\frac{20(50)}{50-20}\approx33.3~\mathrm{cm}\]</div><p class="answer"><strong>Answer</strong> Object distance 50 cm, image distance about 33.3 cm.</p></div></div>
+</div>
+<div class="subquestion" data-problem="33-4" data-print-keep><p class="part"><strong>d. Classify the image at A and compare its size with the object.</strong></p><div data-sheet-slot="challenge-33-4" style="--space:26mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 33 · ง. ภาพที่ A เป็นภาพชนิดใด ขยายหรือย่อ" data-sheet-label-en="Problem 33 · d. Classify the image at A and compare its size with the object.">
+<div data-sheet-answer><p>The object is beyond the focus, giving a real image. The negative sign indicates inversion and the magnitude is below unity.</p><div class="mathline">\[M=-s'/s=-33.3/50\approx-0.67\]</div><p class="answer"><strong>Answer</strong> Real, inverted and reduced to about two thirds.</p></div></div>
+</div>
+<div class="subquestion" data-problem="33-5" data-print-keep><p class="part"><strong>e. Locate the point giving a real image twice the object height.</strong></p><div data-sheet-slot="challenge-33-5" style="--space:26mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 33 · จ. จุดบนกราฟที่ได้ภาพจริงขยายเป็น 2 เท่าของวัตถุ" data-sheet-label-en="Problem 33 · e. Locate the point giving a real image twice the object height.">
+<div data-sheet-answer><p>Use magnification −2 for the inverted real image. Its distance is twice the object distance. Substitute into the lens equation.</p><div class="mathline">\[s'=2s,\quad\frac1f=\frac1s+\frac1{2s}\]</div><div class="mathline">\[s=\frac{3f}{2}=30~\mathrm{cm},\quad s'=60~\mathrm{cm}\]</div><p class="answer"><strong>Answer</strong> The point (30, 60) cm on the real-image branch.</p></div></div>
+</div>
+</article>
+<article class="practice-problem" data-problem="34" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>34.</strong> A cat is 10 m from a convex lens of focal length 15 cm. It walks 5 m farther away. How far and in which direction does the image move?</p></div>
+<div data-sheet-slot="challenge-34" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 34" data-sheet-label-en="Problem 34">
+<div data-sheet-answer><p>Convert the focal length to 0.15 m. Use the same equation for 10 and 15 m. Keep extra digits before subtraction. A negative change means a shorter image distance.</p><div class="mathline">\[s'=\frac{fs}{s-f}\]</div><div class="mathline">\[s'_1=\frac{0.15(10)}{10-0.15}\approx0.152284~\mathrm m\]</div><div class="mathline">\[s'_2=\frac{0.15(15)}{15-0.15}\approx0.151515~\mathrm m\]</div><div class="mathline">\[\Delta s'=s'_2-s'_1\approx-0.000769~\mathrm m\]</div><p class="answer"><strong>Answer</strong> About 0.77 mm towards the lens.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="35" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>35.</strong> An object is 1.00 m in front of a convex lens of focal length 0.50 m. A plane mirror is 2.00 m behind the lens. Follow the light through the lens, off the mirror and back through the lens.</p></div>
+<div class="subquestion" data-problem="35-1" data-print-keep><p class="part"><strong>a. Locate the final image relative to the lens.</strong></p><div data-sheet-slot="challenge-35-1" style="--space:47mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 35 · ก. ระยะภาพสุดท้ายเทียบกับเลนส์นูน" data-sheet-label-en="Problem 35 · a. Locate the final image relative to the lens.">
+<div data-sheet-answer><p>On the first pass the object is at twice the focal length. The first image is 1 m before the mirror. Its reflection lies 1 m behind the mirror, 3 m to the right of the lens. This is the object for the return pass.</p><div class="mathline">\[s'_1=\frac{fs_1}{s_1-f}=\frac{0.50(1)}{1-0.50}=1.00~\mathrm m\]</div><div class="mathline">\[s_2=2+(2-1)=3.00~\mathrm m\]</div><div class="mathline">\[s'_2=\frac{0.50(3)}{3-0.50}=0.60~\mathrm m\]</div><figure style="width:453px" data-print-keep><img src="assets/chapter-challenges/a35.png" alt="First pass through the lens and reflection. The mirror image acts as an object for the return pass."><figcaption>First pass through the lens and reflection. The mirror image acts as an object for the return pass.</figcaption></figure>
+<p class="answer"><strong>Answer</strong> 0.60 m from the lens on the original object side.</p></div></div>
+</div>
+<div class="subquestion" data-problem="35-2" data-print-keep><p class="part"><strong>b. Is the final image real or virtual?</strong></p><div data-sheet-slot="challenge-35-2" style="--space:19mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 35 · ข. ภาพสุดท้ายเป็นภาพจริงหรือภาพเสมือน" data-sheet-label-en="Problem 35 · b. Is the final image real or virtual?">
+<div data-sheet-answer><p>On the return pass light enters from the right. The positive image distance means rays actually meet to the left after leaving the lens. A screen can catch this image.</p><p class="answer"><strong>Answer</strong> Real.</p></div></div>
+</div>
+</article>
+<article class="practice-problem" data-problem="36" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>36.</strong> A convex lens of focal length 0.20 m and a concave lens of focal length magnitude 0.15 m share an axis. Parallel light enters the convex lens first. How far apart must the lenses be for parallel output?</p><figure style="width:260px" data-print-keep><img src="assets/chapter-challenges/q36.png" alt="Parallel rays entering a convex lens followed by a concave lens."></figure>
+</div>
+<div data-sheet-slot="challenge-36" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 36" data-sheet-label-en="Problem 36">
+<div data-sheet-answer><p>The first lens would focus the beam 0.20 m away. Place the diverging lens 0.15 m before that point so its virtual object is at its focal distance.</p><div class="mathline">\[s_2=f_2=-0.15~\mathrm m\]</div><div class="mathline">\[d=f_1+f_2=0.20-0.15=0.05~\mathrm m\]</div><figure style="width:309px" data-print-keep><img src="assets/chapter-challenges/a36.png" alt="Coincident focal points give a parallel beam."></figure>
+<p class="answer"><strong>Answer</strong> 5 cm apart.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="37" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>37.</strong> A 24.0 cm focal length convex lens is 56.0 cm to the left of a concave lens of focal length magnitude 28.0 cm. Both share an axis. An object is 12.0 cm left of the convex lens. Locate the final image relative to the concave lens.</p></div>
+<div data-sheet-slot="challenge-37" style="--space:52mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 37" data-sheet-label-en="Problem 37">
+<div data-sheet-answer><p>The object is inside the first focus. The first image is to the left of the first lens, so add its distance magnitude to the separation for the second object distance. All distances below are in cm.</p><div class="mathline">\[s'=\frac{fs}{s-f},\quad s'_1=\frac{24(12)}{12-24}=-24\]</div><div class="mathline">\[s_2=56-(-24)=80\]</div><div class="mathline">\[s'_2=\frac{-28(80)}{80+28}\approx-20.74\]</div><figure style="width:406px" data-print-keep><img src="assets/chapter-challenges/a37.png" alt="Rays through the convex then concave lens."></figure>
+<p class="answer"><strong>Answer</strong> A virtual image 20.7 cm left of the concave lens.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="38" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>38.</strong> Two identical concave lenses of focal length magnitude 9.0 cm are coaxial and 16.0 cm apart. An object is 4.0 cm left of the first lens. Locate the final image relative to the right lens.</p></div>
+<div data-sheet-slot="challenge-38" style="--space:53mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 38" data-sheet-label-en="Problem 38">
+<div data-sheet-answer><p>Both focal lengths are −9 cm. Keep the first image distance as a fraction. The second object distance must exceed 16 cm because the first image is left of the first lens.</p><div class="mathline">\[s'_1=\frac{f_1s_1}{s_1-f_1}=\frac{-9(4)}{4+9}=-\frac{36}{13}~\mathrm{cm}\]</div><div class="mathline">\[s_2=16+\frac{36}{13}=\frac{244}{13}~\mathrm{cm}\]</div><div class="mathline">\[s'_2=\frac{-9(244/13)}{244/13+9}=-\frac{2196}{361}~\mathrm{cm}\]</div><figure style="width:427px" data-print-keep><img src="assets/chapter-challenges/a38.png" alt="Rays through two diverging lenses."></figure>
+<p class="answer"><strong>Answer</strong> A virtual image about 6.08 cm left of the right lens.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="39" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>39.</strong> A concave lens of focal length magnitude 10.0 cm is 20.0 cm left of a convex lens of focal length 30.0 cm. An object 3.0 cm tall is placed at the near focal point of the concave lens. Find the final image position relative to the convex lens and its height.</p></div>
+<div data-sheet-slot="challenge-39" style="--space:66mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 39" data-sheet-label-en="Problem 39">
+<div data-sheet-answer><p>Use cm throughout. The first image is left of the diverging lens and inside the convex lens’s focal distance. Solve each lens in turn and multiply the two magnifications to obtain the final height.</p><div class="mathline">\[s'_1=\frac{f_1s_1}{s_1-f_1}=\frac{-10(10)}{10+10}=-5\]</div><div class="mathline">\[s_2=20-(-5)=25,\quad s'_2=\frac{30(25)}{25-30}=-150\]</div><div class="mathline">\[M_1=-\frac{-5}{10}=0.5,\quad M_2=-\frac{-150}{25}=6\]</div><div class="mathline">\[y'_2=M_1M_2y=0.5(6)(3)=9.0~\mathrm{cm}\]</div><p class="answer"><strong>Answer</strong> Virtual and upright, 150 cm left of the convex lens and 9.0 cm tall.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="40" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>40.</strong> A convex mirror forms an image 20 cm behind it for an object 25 cm in front. Where is the image when the object is 18 cm away?</p></div>
+<div data-sheet-slot="challenge-40" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 40" data-sheet-label-en="Problem 40">
+<div data-sheet-answer><p>Use a negative first image distance because the image lies behind the mirror. Determine the focal length from the first placement and reuse it for the second.</p><div class="mathline">\[\frac1f=\frac1{25}-\frac1{20}=-\frac1{100}~\mathrm{cm^{-1}}\]</div><div class="mathline">\[s'_2=\frac{fs_2}{s_2-f}=\frac{-100(18)}{18+100}\approx-15.25~\mathrm{cm}\]</div><p class="answer"><strong>Answer</strong> About 15.25 cm behind the mirror.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="41" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>41.</strong> A concave mirror of focal length 10.0 cm gives a real image four times the object height. How far is the object from the mirror?</p></div>
+<div data-sheet-slot="challenge-41" style="--space:42mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 41" data-sheet-label-en="Problem 41">
+<div data-sheet-answer><p>A real inverted image has magnification −4 and a positive image distance. Substitute into the mirror equation and add the fractions. The object should be between the focus and centre of curvature.</p><div class="mathline">\[M=-s'/s=-4\Rightarrow s'=4s\]</div><div class="mathline">\[\frac1f=\frac1s+\frac1{4s}=\frac5{4s}\]</div><div class="mathline">\[s=\frac{5f}{4}=12.5~\mathrm{cm}\]</div><div class="mathline">\[s'=50~\mathrm{cm},\quad\frac1{12.5}+\frac1{50}=\frac1{10}\]</div><p class="answer"><strong>Answer</strong> 12.5 cm in front of the mirror.</p></div></div>
+</article>
+<article class="practice-problem" data-problem="42" data-print-keep>
+<div class="practice-prompt"><p class="prompt"><strong>42.</strong> A man uses a mirror to measure a tree across a river. The Sun forms an image 0.80 m in front of the mirror. The tree image is 0.10 m tall and 0.81 m in front of the mirror.</p></div>
+<div class="subquestion" data-problem="42-1" data-print-keep><p class="part"><strong>a. Is the mirror concave or convex?</strong></p><div data-sheet-slot="challenge-42-1" style="--space:22mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 42 · ก. กระจกเป็นกระจกโค้งเว้าหรือโค้งนูน" data-sheet-label-en="Problem 42 · a. Is the mirror concave or convex?">
+<div data-sheet-answer><p>Sunlight arrives nearly parallel. A real solar image in front requires a converging mirror and marks its focal length.</p><div class="mathline">\[s\to\infty\Rightarrow s'=f=+0.80~\mathrm m\]</div><p class="answer"><strong>Answer</strong> A concave mirror.</p></div></div>
+</div>
+<div class="subquestion" data-problem="42-2" data-print-keep><p class="part"><strong>b. Approximately how far away is the tree?</strong></p><div data-sheet-slot="challenge-42-2" style="--space:36mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 42 · ข. ต้นไม้อยู่ห่างจากชายคนนั้นประมาณเท่าใด" data-sheet-label-en="Problem 42 · b. Approximately how far away is the tree?">
+<div data-sheet-answer><p>Treat the mirror and the man as being at the same location. Use metres throughout and keep the image distance unrounded.</p><div class="mathline">\[\frac1s=\frac1f-\frac1{s'}\]</div><div class="mathline">\[s=\frac{fs'}{s'-f}=\frac{0.80(0.81)}{0.81-0.80}=64.8~\mathrm m\]</div><p class="answer"><strong>Answer</strong> About 65 m.</p></div></div>
+</div>
+<div class="subquestion" data-problem="42-3" data-print-keep><p class="part"><strong>c. Approximately how tall is the tree?</strong></p><div data-sheet-slot="challenge-42-3" style="--space:36mm" data-sheet-size="large" data-sheet-layout="block" data-sheet-label-th="ข้อ 42 · ค. ต้นไม้สูงประมาณเท่าใด" data-sheet-label-en="Problem 42 · c. Approximately how tall is the tree?">
+<div data-sheet-answer><p>Use the magnitude of the magnification for the physical height. The negative image sign records inversion.</p><div class="mathline">\[\frac{\lvert y'\rvert}{y}=\frac{s'}s\]</div><div class="mathline">\[y=\frac{s\lvert y'\rvert}{s'}=\frac{64.8(0.10)}{0.81}=8.0~\mathrm m\]</div><p class="answer"><strong>Answer</strong> About 8 m.</p></div></div>
+</div>
+</article>
+</main>
+</body></html>

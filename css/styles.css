@@ -2684,19 +2684,16 @@ body.has-split-workspace .workspace-window-layer { z-index: 50; inset: 0 0 76px;
 .workspace-window.is-pdf-window .window-trailing-tools { grid-area: 1 / 3; padding: 0; gap: 4px; flex-wrap: nowrap; }
 .is-pdf-window .window-toolbar-toggle { grid-area: 1 / 4; }
 .is-pdf-window :is(.window-drag-hint, .window-split span, .window-share span) { display: none; }
-.window-pdf-editions { display: flex; gap: 2px; }
-.window-pdf-editions button {
-  min-height: 40px; min-width: 40px; padding: 4px 9px; cursor: pointer;
-  border: 1px solid var(--control-border); border-radius: 6px;
-  color: var(--navy); background: white; font: 700 13px/1.2 var(--font-ui, sans-serif);
-}
-.window-pdf-editions button[aria-pressed="true"] { background: #22385e; color: white; }
+.is-pdf-window .window-language { gap: 2px; padding: 2px; }
+.is-pdf-window .window-language button { min-height: 38px; }
 @container (max-width: 620px) {
   .is-pdf-window :is(.window-icon, .window-clock) { display: none; }
-  .workspace-window.is-pdf-window .workspace-window-bar :is(.window-split, .window-share, .window-toolbar-toggle, .window-pdf-editions button) {
+  .workspace-window.is-pdf-window .workspace-window-bar :is(.window-split, .window-share, .window-toolbar-toggle) {
     min-width: 34px; min-height: 38px; padding: 3px; font-size: 11px;
   }
   .is-pdf-window .window-controls { gap: 3px; }
+  .is-pdf-window .window-language button { min-width: 28px; padding: 2px; font-size: 11px; }
+  .is-pdf-window .window-language { flex-shrink: 0; }
 }
 @container (max-width: 440px) {
   .workspace-window.is-pdf-window .window-trailing-tools { max-width: 55cqw; overflow-x: auto; touch-action: pan-x; }

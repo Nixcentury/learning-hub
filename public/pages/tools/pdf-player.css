@@ -72,3 +72,16 @@ body.tool-pdf { --accent: #7d6abb; --soft: #f0edff; height: 100dvh; min-height: 
   .pdf-controls select { max-width: 68px; }
   .pdf-pane .pdf-toolbar :is(button, a) { min-width: 34px; }
 }
+
+/* Independent edition strip; its width must never enlarge the document. */
+#pdf-editions { flex: none; min-width: 0; padding: 4px 8px; gap: 6px; }
+#pdf-tabs {
+  position: relative; display: flex; flex: 1 1 180px; min-width: 0;
+  gap: 5px; overflow-x: auto; padding: 4px; scrollbar-width: thin;
+  overscroll-behavior-x: contain; touch-action: pan-x;
+}
+#pdf-tabs button { flex: none; white-space: nowrap; min-height: 38px; padding: 6px 12px; }
+#pdf-tabs button[aria-pressed="true"] { background: #22385e; color: white; }
+#pdf-sync-label { font-size: 13px; padding: 3px; }
+#pdf-edition-note:empty { display: none; }
+#pdf-edition-note { font-size: 12px; color: var(--muted); }

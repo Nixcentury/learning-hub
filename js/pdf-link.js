@@ -2,7 +2,7 @@
 export function pdfLinkEntry(node, documentUrl, context = {}) {
   const d = node.dataset;
   const pdfSources = {};
-  for (const key of ['common', 'th', 'en', 'answer-common', 'answer-th', 'answer-en', 'answer-access', 'page-map']) {
+  for (const key of ['common', 'th', 'en', 'answer-common', 'answer-th', 'answer-en', 'answer-access', 'page-map', 'editions']) {
     const value = d[('pdf-' + key).replace(/-([a-z])/g, (_, c) => c.toUpperCase())];
     if (typeof value === 'string') pdfSources[key] = value;
   }

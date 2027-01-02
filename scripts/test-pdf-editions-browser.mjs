@@ -10,6 +10,10 @@ try {
   page.setDefaultTimeout(12000);
   await page.setContent([1,2,3,4].map(n => '<section style="break-after:page">Page ' + n + '</section>').join(''));
   const sample = await page.pdf();
+  await page.setContent('<p>Formula sheet</p>');
+  const short = await page.pdf();
+  await page.setContent([1,2,3,4,5,6,7].map(n => '<section style="break-after:page">Solution ' + n + '</section>').join(''));
+  const long = await page.pdf();
   const errors = [], requests = [];
   page.on('pageerror', err => errors.push(err.message));
   const root = resolve(process.env.QA_BUILT === '1' ? 'dist' : 'public');
@@ -19,7 +23,7 @@ try {
     if (url.origin !== origin) return route.abort();
     if (url.pathname.endsWith('.pdf')) {
       requests.push(url.pathname);
-      return route.fulfill({ contentType: 'application/pdf', body: sample });
+      return route.fulfill({ contentType: 'application/pdf', body: url.pathname.endsWith("/short.pdf") ? short : url.pathname.endsWith("/long.pdf") ? long : sample });
     }
     const path = resolve(root, '.' + url.pathname);
     if (!path.startsWith(root + sep)) return route.abort();
@@ -94,6 +98,62 @@ try {
   await at(1);
   assert.equal(await page.getAttribute('#pdf-drive-frame','src'), null);
   assert.equal(await page.isVisible('#pdf-answer'), false);
+  const custom = [
+    {id:'ink',titleTh:'ลายมือครู',titleEn:'Handwriting',th:'content/ink.pdf',pageMap:'1:1,2:3-4'},
+    {id:'formula',titleTh:'ใบสูตร',titleEn:'Formula sheet',common:'content/formula.pdf',default:true},
+    {id:'extra',titleTh:'วิธีที่สอง',titleEn:'Method 2',en:'content/method.pdf'},
+    ...Array.from({length:9},(_,i)=>({id:'sheet-'+i,titleTh:'ชุด '+i,common:'content/sheet-'+i+'.pdf'})),
+  ];
+  await open({...files,'pdf-editions':JSON.stringify(custom)});
+  const tab = id => page.locator('[data-edition="'+id+'"]');
+  assert.equal(await tab('formula').getAttribute('aria-pressed'),'true');
+  await page.click('#pdf-next'); await at(2);
+  await page.selectOption('#pdf-zoom','1.5');
+  await tab('ink').click(); await at(3);
+  assert.equal(await page.inputValue('#pdf-zoom'),'1.5');
+  await mode('en');
+  await page.waitForSelector('#pdf-language-note');
+  assert.equal(await tab('ink').innerText(),'Handwriting');
+  const downloaded = page.waitForEvent('download');
+  await page.click('#pdf-download');
+  assert.equal((await downloaded).suggestedFilename(),'demo-ink-th.pdf');
+  await page.click('#pdf-print');
+  assert.match(await page.innerText('#pdf-print-title'),/Handwriting/);
+  await page.keyboard.press('Escape');
+  await tab('sheet-8').click(); await at(2);
+  await mode('both');
+  await tab('student').click(); await at(2,'en-');
+  await tab('formula').click(); await at(2);
+  assert.equal(await page.locator('#pdf-secondary').count(),0);
+  await open({'pdf-editions':JSON.stringify([custom[0]])});
+  assert.equal(await page.isVisible('#pdf-editions'),false);
+  await open({'pdf-editions':JSON.stringify(custom),edition:'extra',mode:'en'});
+  assert.equal(await tab('extra').getAttribute('aria-pressed'),'true');
+  assert.match(await page.getAttribute('#pdf-original','href'),/method.pdf$/);
+  await open({'pdf-editions':JSON.stringify(custom),edition:'missing'});
+  assert.equal(await tab('formula').getAttribute('aria-pressed'),'true');
+  console.log('PASS V3 editions, defaults, fallback, export, long strip and shared selections');
+  await open({'pdf-common':'content/questions.pdf','pdf-editions':JSON.stringify([
+    {id:'long',titleEn:'Seven pages',common:'content/long.pdf',pageMap:'1:1-2,2:3-5,3:6,4:7'},
+    {id:'short',titleEn:'One page',common:'content/short.pdf'}
+  ])});
+  await page.click('#pdf-next'); await at(2);
+  await tab('long').click(); await at(3);
+  assert.equal(await page.innerText('#pdf-total'),'7');
+  await page.click('#pdf-next'); await at(4);
+  await page.click('#pdf-next'); await at(5);
+  await tab('student').click(); await at(2);
+  await page.click('#pdf-next'); await at(3);
+  await page.click('#pdf-next'); await at(4);
+  await tab('short').click(); await at(1);
+  assert.equal(await page.innerText('#pdf-total'),'1');
+  await page.selectOption('#pdf-zoom','1.5');
+  await tab('student').click(); await at(4);
+  assert.equal(await page.inputValue('#pdf-zoom'),'1.5');
+  await tab('long').click(); await at(7);
+  await tab('short').click(); await at(1);
+  await tab('long').click(); await at(7);
+  console.log('PASS 4-page questions, 7-page solutions and 1-page formula sheet');
   assert.deepEqual(errors, []);
   console.log('PASS PDF editions, page map, bilingual sync, portrait, print ranges and role changes');
 } finally { await browser.close(); }

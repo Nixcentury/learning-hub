@@ -2,11 +2,59 @@
 export const pdfContentIdPattern = /^[a-z][a-z0-9-]{0,127}$/;
 
 export const pdfFiles = ['common', 'th', 'en', 'answer-common', 'answer-th', 'answer-en'];
-export const pdfFields = [...pdfFiles, 'answer-access', 'page-map'];
+export const pdfFields = [...pdfFiles, 'answer-access', 'page-map', 'editions'];
+
+// Only the URL fields change between authored HTML, the portable route catalog
+// and the player. Never interpret a caption as a URL or as executable markup.
+const languages = ['common', 'th', 'en'];
+export function mapPdfEditionUrls(json, map) {
+  const rows = JSON.parse(json);
+  if (!Array.isArray(rows)) throw Error('PDF editions must be a JSON array.');
+  for (const row of rows) {
+    for (const key of languages) if (row[key]?.trim()) row[key] = map(row[key]);
+  }
+  return JSON.stringify(rows);
+}
+
+function readEditions(json, base, hub) {
+  if (!json?.trim()) return [];
+  const rows = JSON.parse(json);
+  if (!Array.isArray(rows)) throw Error('PDF editions must be a JSON array.');
+  const ids = new Set(['student', 'answer']);
+  const fields = new Set(['id', 'titleTh', 'titleEn', 'default', 'access', 'pageMap', ...languages]);
+  let hasDefault = false;
+  return rows.map(row => {
+    if (!row || typeof row.id !== 'string' || !pdfContentIdPattern.test(row.id) || ids.has(row.id) ||
+        Object.keys(row).some(k => !fields.has(k))) throw Error('Invalid or duplicate PDF edition ID or unknown field.');
+    ids.add(row.id);
+    const { id, access = 'public', pageMap = '' } = row;
+    if (!['teacher', 'public'].includes(access) || typeof pageMap !== 'string' ||
+        (row.default !== undefined && typeof row.default !== 'boolean') ||
+        (row.default && (hasDefault || access !== 'public'))) throw Error('Use at most one public default PDF edition.');
+    if (row.default) hasDefault = true;
+    const th = row.titleTh?.trim(), en = row.titleEn?.trim();
+    if (!(th || en) || th?.length > 120 || en?.length > 120) throw Error('Give each PDF edition a short title.');
+    const sources = {};
+    for (const key of languages) {
+      if (row[key] !== undefined && typeof row[key] !== 'string') throw Error('PDF links must be strings.');
+      if (!row[key]?.trim()) continue;
+      const source = resolvePdfSource(row[key], base, hub);
+      if (access === 'teacher' && source.kind !== 'drive') throw Error('Teacher editions require restricted Drive files.');
+      sources[key] = source;
+    }
+    return { id, titleTh: th || en, titleEn: en || th, access, default: !!row.default,
+      sources, defaultLanguage: languages.find(k => sources[k]), pageMap: parsePageMap(pageMap) };
+  }).filter(row => row.defaultLanguage);
+}
+
 
 export function resolveAuthoredPdfLinks(root, baseUrl) {
   root?.querySelectorAll('a[data-hub-pdf]').forEach(link => {
-    const inline = pdfFiles.map(key => 'data-pdf-' + key).some(name => link.hasAttribute(name));
+    const editions = link.getAttribute('data-pdf-editions');
+    if (editions?.trim()) {
+      link.setAttribute('data-pdf-editions', mapPdfEditionUrls(editions, value => new URL(value, baseUrl).href));
+    }
+    const inline = !!editions || pdfFiles.map(key => 'data-pdf-' + key).some(name => link.hasAttribute(name));
     if (inline) {
       for (const name of pdfFiles.map(key => 'data-pdf-' + key)) {
         const value = link.getAttribute(name);
@@ -95,7 +143,15 @@ export function createPdfManifest(attributes, links, descriptorUrl, hubUrl) {
   const mapText = attributes['data-pdf-page-map']?.trim();
   const pageMap = parsePageMap(mapText);
   if (pageMap.length && !answers.length) throw Error('Page mapping requires answer files.');
+  const editions = readEditions(attributes['data-pdf-editions'], descriptorUrl, hubUrl);
+  const first = editions.find(row => row.default) || editions.find(row => row.access === 'public');
+  if (!defaultLanguage && editions.length && !first) throw Error('Include a public PDF edition.');
   const options = {};
+  if (editions.length) options.editions = JSON.stringify(editions.map(row => ({
+    id: row.id, titleTh: row.titleTh, titleEn: row.titleEn, access: row.access, default: row.default,
+    pageMap: row.pageMap.map(r => r.page + ':' + r.first + '-' + r.end).join(','),
+    ...Object.fromEntries(Object.entries(row.sources).map(([key, source]) => [key, source.originalUrl])),
+  })));
   if (access !== 'public') options['answer-access'] = access;
   if (mapText) options['page-map'] = mapText;
   const resources = links.map(link => {
@@ -106,7 +162,7 @@ export function createPdfManifest(attributes, links, descriptorUrl, hubUrl) {
   });
   if (resources.length > 20) throw Error('PDF descriptor supports at most 20 resource links.');
   return { contentId: attributes['data-activity-id'], sources, defaultLanguage, options, access, pageMap,
-    source: sources[defaultLanguage] || null, ready: defaultLanguage !== null, resources };
+    editions, source: sources[defaultLanguage] || first?.sources[first.defaultLanguage] || null, ready: !!(defaultLanguage || first), resources };
 }
 
 export function selectPdfVariant(manifest, language) {
@@ -154,6 +210,25 @@ export function pdfEditions(manifest, mode, teacher) {
     const answer = source && allowed ? { key, source, fallback: student.fallback } : null;
     return { student, answer };
   });
+  return choices;
+}
+
+// V1/V2 keep their existing language and answer visibility rules.
+export function pdfChoices(manifest, mode, teacher) {
+  const choices = [];
+  if (manifest.defaultLanguage || !manifest.ready) {
+    const legacy = pdfEditions(manifest, mode, teacher);
+    choices.push({ id: 'student', titleTh: 'โจทย์', titleEn: 'Questions', pageMap: [],
+      files: legacy.map(c => c.student) });
+    const files = legacy.map(c => c.answer).filter(Boolean);
+    if (files.length) choices.push({ id: 'answer', titleTh: 'เฉลย', titleEn: 'Answers',
+      pageMap: manifest.pageMap, files, access: manifest.access });
+  }
+  for (const row of manifest.editions) {
+    if (row.access === 'teacher' && !teacher) continue;
+    const files = (mode === 'both' ? ['th', 'en'] : [mode]).map(lang => selectPdfVariant(row, lang));
+    choices.push({ ...row, files });
+  }
   return choices;
 }
 

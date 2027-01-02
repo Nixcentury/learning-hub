@@ -224,7 +224,8 @@ function pdfWebUrl(file) {
 }
 async function validatePdfSources(file, manifest) {
   if (!manifest.ready) addWarning(file, 'PDF ยังไม่มีลิงก์: กำลังเตรียมเอกสาร ใส่ไฟล์ร่วม/TH/EN เมื่อพร้อม');
-  for (const [language, source] of Object.entries(manifest.sources)) {
+  const extra = manifest.editions.flatMap(row => Object.entries(row.sources).map(([key, value]) => [row.id + '/' + key, value]));
+  for (const [language, source] of [...Object.entries(manifest.sources), ...extra]) {
     const url = new URL(source.url), hub = new URL(pdfHubUrl);
     if (source.kind !== 'pdf' || url.origin !== hub.origin) continue;
     const path = join(root, 'public', decodeURIComponent(url.pathname.slice(hub.pathname.length)));

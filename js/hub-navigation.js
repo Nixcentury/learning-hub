@@ -210,7 +210,15 @@ export function createHubNavigation({ pageFrame, navButtons, showSection, notice
       try {
         const value = await loadCatalog();
         const route = tool ? routeForTool(value, tool, current, location.href) : resolveHubRoute(value, location.hash).route;
-        const url = route && createHubShareUrl(value, route.hash, location.href);
+        let url = route && createHubShareUrl(value, route.hash, location.href);
+        if (url && tool?.context?.toolKind === 'pdf' && ['th', 'en', 'both'].includes(tool.pdfMode)) {
+          const target = new URL(url);
+          target.searchParams.set('pdfDoc', tool.context.contentId);
+          target.searchParams.set('pdfMode', tool.pdfMode);
+          if (tool.pdfEdition && /^[a-z][a-z0-9-]{0,127}$/.test(tool.pdfEdition))
+            target.searchParams.set('pdfEdition', tool.pdfEdition);
+          url = target.href;
+        }
         return url ? { url, titleTh: route.titleTh || 'Learning Hub', titleEn: route.titleEn || 'Learning Hub' } : null;
       } catch { return null; }
     },

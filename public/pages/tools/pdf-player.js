@@ -1,4 +1,4 @@
-import { pdfFields, pdfEditions, mappedPage, printPages, createPdfManifest, createInlinePdfManifest, safePdfLink, pdfDownloadAction } from '../../shared/pdf-content-model.js';
+import { pdfFields, pdfChoices, mappedPage, printPages, createPdfManifest, createInlinePdfManifest, safePdfLink, pdfDownloadAction } from '../../shared/pdf-content-model.js';
 
 const byId = id => document.getElementById(id);
 const hub = new URL('../../', location.href);
@@ -10,7 +10,7 @@ function translate() {
   const lang = document.documentElement.lang === 'en' ? 'en' : 'th';
   document.querySelectorAll('[data-th][data-en]').forEach(node => {
     const { th, en } = node.dataset;
-    const paired = both && (node.id === 'pdf-student' || node.id === 'pdf-answer' || node.parentElement?.id === 'pdf-sync-label');
+    const paired = both && (node.dataset.edition !== undefined || node.parentElement?.id === 'pdf-sync-label');
     node.textContent = paired ? th + ' / ' + en : node.dataset[lang];
     if (node.matches?.(".pdf-pane .pdf-toolbar :is(button, a)")) {
       node.title = node.textContent;
@@ -32,6 +32,9 @@ function createPane(prefix) {
   const download = byId('pdf-download'), original = byId('pdf-original');
   let pdf, loadingTask, renderTask, currentPage = 1, revision = 0, closed = false;
   let variant, documentRevision = 0, pdfTimer, downloadAction, downloadBusy = false;
+  // A one-page formula sheet should not erase the page in a longer workbook.
+  // Keep the requested page until the reader actually navigates in this pane.
+  let requestedPage = 1;
   const downloadUrls = new Map();
   function message(th, en, error = false) {
     if (!error) delete status.dataset.errorDetail;
@@ -113,6 +116,7 @@ function createPane(prefix) {
     if (!pdf) return;
     const page = Number(value);
     if (!Number.isInteger(page) || page < 1 || page > pdf.numPages) { syncControls(); return; }
+    if (!linked) requestedPage = page;
     currentPage = page; if (!linked) notify(); viewport.scrollTop = 0; viewport.scrollLeft = 0; void renderPage();
   }
   previous.addEventListener('click', () => goToPage(currentPage - 1));
@@ -136,7 +140,7 @@ function createPane(prefix) {
   resizeObserver.observe(viewport);
 
   function updateDownload() {
-    const filename = `${manifest.contentId}${variant.key === 'common' ? '' : '-' + variant.key}.pdf`;
+    const filename = `${manifest.contentId}${variant.customId ? '-' + variant.customId : ''}${variant.key === 'common' ? '' : '-' + variant.key}.pdf`;
     downloadAction = pdfDownloadAction(variant.source, hub.href, filename);
     const print = byId('pdf-print');
     if (print) print.hidden = !pdf || variant.source.kind === 'drive';
@@ -212,7 +216,7 @@ function createPane(prefix) {
     pendingScroll = position?.scroll;
     variant = selected; downloadBusy = false;
     position ??= { page: 1, zoom: 'page' };
-    currentPage = position.page; zoom.value = position.zoom;
+    requestedPage = currentPage = position.page; zoom.value = position.zoom;
     controls.hidden = true; stage.replaceChildren(); delete stage.dataset.pageNumber;
     viewport.scrollTop = 0; viewport.scrollLeft = 0;
     const drive = variant.source.kind === 'drive', frame = byId('pdf-drive-frame');
@@ -277,7 +281,7 @@ function createPane(prefix) {
   function position() {
     const ratio = axis => axis === 'x' ? viewport.scrollLeft / Math.max(1, viewport.scrollWidth - viewport.clientWidth)
       : viewport.scrollTop / Math.max(1, viewport.scrollHeight - viewport.clientHeight);
-    return { page: currentPage, zoom: zoom.value, scroll: [ratio('x'), ratio('y')] };
+    return { page: requestedPage, zoom: zoom.value, scroll: [ratio('x'), ratio('y')] };
   }
   function scrollToRatio([x, y]) {
     if (!pdf || pendingScroll && !stage.dataset.pageNumber) return;
@@ -287,6 +291,7 @@ function createPane(prefix) {
     if (Math.abs(viewport.scrollTop - top) > 1) viewport.scrollTop = top;
   }
   function follow(state) {
+    requestedPage = state.page;
     zoom.value = state.zoom;
     pendingScroll = state.scroll;
     if (!pdf) { currentPage = state.page; return; }
@@ -307,6 +312,11 @@ function createPane(prefix) {
 
 async function start() {
   const params = new URLSearchParams(location.search);
+  const sharedMode = params.get('mode');
+  if (['th', 'en', 'both'].includes(sharedMode) && !document.documentElement.dataset?.hubLanguageMode) {
+    document.documentElement.lang = sharedMode === 'en' ? 'en' : 'th';
+    document.documentElement.dataset.hubLanguageMode = sharedMode;
+  }
   if (params.get('inline') === '1') {
     if (params.has('content')) throw Error('Inline PDF cannot also use a descriptor.');
     const sources = Object.fromEntries(pdfFields.filter(key => params.has(`pdf-${key}`))
@@ -348,38 +358,41 @@ async function start() {
 const primary = createPane('');
 const paneTemplate = byId('pdf-primary')?.cloneNode(true);
 const sync = byId('pdf-sync');
-let secondary, answers = false, priorMode, canSync = false;
+let secondary, active, priorMode, canSync = false;
 const syncEnabled = () => canSync && sync?.checked;
 const label = (th, en) => document.documentElement.lang === 'en' ? en : th;
 
-// Keep the player controls as the source of truth, including in standalone mode.
-const dock = window.frameElement?.closest('.workspace-window')?.querySelector('.window-pdf-editions');
-function dockButton(id, action) {
-  const button = dock.ownerDocument.createElement('button');
-  button.type = 'button';
-  button.dataset.pdfAction = id;
-  button.addEventListener('click', action);
-  dock.append(button);
-  return button;
-}
-let dockStudent, dockAnswer, dockSync;
-if (dock) {
-  dock.replaceChildren();
-  dockStudent = dockButton('student', () => byId('pdf-student').click());
-  dockAnswer = dockButton('answer', () => byId('pdf-answer').click());
-  dockSync = dockButton('sync', () => sync.click());
-  dockSync.textContent = '⇅';
-}
-function updateDock(available, next) {
-  dockStudent.hidden = dockAnswer.hidden = !available;
-  dockStudent.textContent = label('โจทย์', 'Questions');
-  dockAnswer.textContent = label('เฉลย', 'Answers');
-  dockStudent.setAttribute('aria-pressed', String(!next));
-  dockAnswer.setAttribute('aria-pressed', String(next));
-  dockSync.hidden = !canSync;
-  dockSync.title = label('เลื่อนพร้อมกัน', 'Sync views');
-  dockSync.setAttribute('aria-label', dockSync.title);
-  dockSync.setAttribute('aria-pressed', String(sync.checked));
+// Keep stable buttons so switching editions preserves focus and touch scrolling.
+function renderEditions(choices, mode, notice) {
+  const toolbar = byId('pdf-editions');
+  if (!toolbar) return;
+  const strip = byId('pdf-tabs');
+  const multi = choices.length > 1;
+  const visible = new Set(choices.map(row => row.id));
+  for (const button of strip.children) button.hidden = !multi || !visible.has(button.dataset.edition);
+  strip.hidden = !multi;
+  for (const row of choices) {
+    let button = strip.querySelector('[data-edition="' + row.id + '"]');
+    if (!button) {
+      button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.edition = row.id;
+      strip.append(button);
+    }
+    button.hidden = !multi;
+    button.textContent = mode === 'both' && row.titleTh !== row.titleEn
+      ? row.titleTh + ' / ' + row.titleEn : label(row.titleTh, row.titleEn);
+    button.setAttribute('aria-pressed', String(row === active));
+  }
+  byId('pdf-sync-label').hidden = !canSync;
+  byId('pdf-edition-note').textContent = notice;
+  toolbar.hidden = !multi && !canSync && !notice;
+  if (multi) {
+    const current = strip.querySelector('[aria-pressed="true"]:not([hidden])');
+    if (current && (current.offsetLeft < strip.scrollLeft ||
+        current.offsetLeft + current.offsetWidth > strip.scrollLeft + strip.clientWidth))
+      strip.scrollLeft = current.offsetLeft;
+  }
 }
 
 function split(active) {
@@ -396,58 +409,46 @@ function split(active) {
   }
 }
 
-async function refresh(request = answers) {
+async function refresh(request = active?.id ?? new URLSearchParams(location.search).get('edition')) {
   if (disposed || !manifest) return;
   cancelPrint();
   const root = document.documentElement;
   const mode = root.dataset?.hubLanguageMode === 'both' ? 'both' : root.lang;
-  const choices = pdfEditions(manifest, mode, root.dataset?.pdfTeacher === 'true');
-  const available = choices.filter(c => c.answer);
-  const next = request && available.length > 0;
-  const edition = next ? 'answer' : 'student';
-  const selected = (next ? available : choices).map(c => c[edition]);
+  const choices = pdfChoices(manifest, mode, root.dataset?.pdfTeacher === 'true');
+  const requested = choices.find(row => row.id === request);
+  const next = requested || choices.find(row => row.default) || choices[0];
+  const selected = next.files.map(file => next.sources ? { ...file, customId: next.id } : file);
   const dual = selected.length === 2 && selected[0].source?.url !== selected[1].source?.url;
-  const changed = answers !== next;
-  const carry = changed || (priorMode && priorMode !== mode);
+  const changed = active && active.id !== next.id;
   function target(pane) {
-    if (!carry) return undefined;
+    if (!changed && (!priorMode || priorMode === mode)) return undefined;
     const state = pane.position();
-    if (changed) state.page = mappedPage(manifest.pageMap, state.page, next);
+    if (changed) {
+      const reference = mappedPage(active.pageMap, state.page, false);
+      state.page = mappedPage(next.pageMap, reference, true);
+    }
     return state;
   }
-  const useRight = priorMode === 'both' && secondary && (mode === 'en' || (next && available.length === 1 && available[0] === choices[1]));
+  const useRight = secondary && (mode === 'en' || (!dual && selected[0].key.endsWith('en')));
   const left = target(useRight ? secondary : primary);
   const right = secondary && !sync?.checked ? target(secondary) : left;
   priorMode = mode;
-  answers = next;
+  active = next;
+  if (root.dataset) root.dataset.pdfEdition = next.access === 'teacher' ? '' : next.id;
   split(dual);
   canSync = dual && selected.every(item => item.source.kind === 'pdf');
-  const toolbar = byId('pdf-editions');
-  if (toolbar) {
-    const partial = mode === 'both' && available.length === 1;
-    toolbar.hidden = !available.length && !dual && !request;
-    byId('pdf-sync-label').hidden = !canSync;
-    for (const id of ['student', 'answer']) {
-      const button = byId('pdf-' + id);
-      button.hidden = !available.length;
-      button.setAttribute('aria-pressed', String(edition === id));
-    }
-    byId('pdf-edition-note').textContent = partial
-      ? 'เฉลย / Answers · ' + (available[0] === choices[0] ? 'TH' : 'EN')
-      : request && !next ? label('ไม่มีเฉลยที่เปิดได้ แสดงโจทย์', 'Answers unavailable. Showing questions.')
-      : dual && !canSync ? 'Drive · เลื่อนแยกกัน / Independent scrolling' : '';
-    if (dock) {
-      updateDock(available.length, next);
-      byId('pdf-student').hidden = byId('pdf-answer').hidden = byId('pdf-sync-label').hidden = true;
-      toolbar.hidden = !byId('pdf-edition-note').textContent;
-    }
-  }
+  const only = selected[0].key?.replace('answer-', '');
+  const notice = request && !requested ? label('ฉบับนี้ไม่พร้อมใช้งาน แสดงฉบับเริ่มต้น', 'Edition unavailable. Showing default.')
+    : mode === 'both' && !dual && only && only !== 'common' ? label('มีเฉพาะ ', 'Only available in ') + only.toUpperCase()
+    : dual && !canSync ? 'Drive · เลื่อนแยกกัน / Independent scrolling' : '';
+  renderEditions(choices, mode, notice);
   await Promise.all([primary.selectDocument(selected[0], left), secondary?.selectDocument(selected[1], right)]);
 }
-byId('pdf-student')?.addEventListener('click', () => void refresh(false));
-byId('pdf-answer')?.addEventListener('click', () => void refresh(true));
+byId('pdf-tabs')?.addEventListener('click', event => {
+  const button = event.target.closest('button[data-edition]');
+  if (button && !button.hidden && button.dataset.edition !== active?.id) void refresh(button.dataset.edition);
+});
 sync?.addEventListener('change', () => {
-  dockSync?.setAttribute('aria-pressed', String(sync.checked));
   if (syncEnabled()) secondary.follow(primary.position());
 });
 
@@ -464,7 +465,7 @@ function cancelPrint() {
 function openPrint(pdf, key, page) {
   cancelPrint();
   printJob = { pdf, key };
-  byId('pdf-print-title').textContent = (answers ? label('เฉลย', 'Answers') : label('โจทย์', 'Questions'))
+  byId('pdf-print-title').textContent = label(active.titleTh, active.titleEn)
     + ' · ' + key.replace('answer-', '').toUpperCase() + ' · ' + pdf.numPages + label(' หน้า', ' pages');
   byId('pdf-range').value = pdf.numPages > 20 ? page : '1-' + pdf.numPages;
   byId('pdf-print-status').textContent = '';

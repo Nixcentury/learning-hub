@@ -3,7 +3,7 @@ import { toolCatalog } from '../js/legacy-tool-catalog.js';
 import { readMetadata, metadataNodes, metadataText } from './route-html-metadata.mjs';
 import { bankSubjects, bankKeyPattern } from '../public/shared/question-bank-model.js';
 import { questionBankTools } from '../public/shared/question-bank-config.js';
-import { inlinePdfSources, createInlinePdfManifest, createPdfManifest } from '../public/shared/pdf-content-model.js';
+import { mapPdfEditionUrls, inlinePdfSources, createInlinePdfManifest, createPdfManifest } from '../public/shared/pdf-content-model.js';
 
 import { createVideoManifest } from '../public/shared/video-content-model.js';
 
@@ -107,6 +107,8 @@ export async function buildRouteCatalog({ read, legacyCatalog = toolCatalog, ban
         return [key, url.origin === site.origin ? url.pathname.slice(site.pathname.length) : url.href];
       }));
       Object.assign(pdfSources, manifest.options);
+      if (pdfSources.editions) pdfSources.editions = mapPdfEditionUrls(pdfSources.editions, href =>
+        href.startsWith(site.href) ? href.slice(site.href.length) : href);
     } else {
       doc = await load(source);
       const marker = toolKind === 'pdf' ? 'data-learning-pdf' : toolKind === 'html' ? 'data-learning-html' : toolKind === 'quiz' ? 'data-learning-activity-content' : 'data-learning-simulation';

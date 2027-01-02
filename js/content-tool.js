@@ -28,7 +28,14 @@ export function createContentTool(entry, hubUrl) {
     if (hasPlayer && !inline) page.searchParams.set("content", source.href);
     if (entry.toolKind === "pdf") {
       page.searchParams.set("id", entry.contentId);
-      page.searchParams.set("v", "2");
+      page.searchParams.set("v", "3");
+      // Share links carry identifiers only. File selection stays in the validated manifest.
+      if (hub.searchParams.get('pdfDoc') === entry.contentId) {
+        const edition = hub.searchParams.get('pdfEdition');
+        const mode = hub.searchParams.get('pdfMode');
+        if (edition && stableId.test(edition)) page.searchParams.set('edition', edition);
+        if (['th', 'en', 'both'].includes(mode)) page.searchParams.set('mode', mode);
+      }
     }
     const title = (value, fallback) => typeof value === "string" && value.trim()
       ? value.trim().slice(0, 180) : fallback;
@@ -48,6 +55,7 @@ export function createContentTool(entry, hubUrl) {
       id: `content-${entry.toolKind}-${entry.contentId}`,
       page: page.href, source: isVideo ? `video:${video.source?.url || ""}` : inline ? `pdf-inline:${JSON.stringify([manifest.sources, manifest.options])}` : source.href,
       ...(inline ? { preparing: isVideo ? !video.ready : !manifest.ready } : {}),
+      ...(entry.toolKind === 'pdf' && page.searchParams.has('mode') ? { pdfMode: page.searchParams.get('mode') } : {}),
       icon: isVideo ? "▶" : entry.toolKind === "quiz" ? "✓" : ["html", "pdf"].includes(entry.toolKind) ? "▤" : "◉",
       accent: isVideo ? "blue" : entry.toolKind === "quiz" ? "blue" : ["html", "pdf"].includes(entry.toolKind) ? "violet" : "mint",
       titleTh: title(entry.titleTh, entry.contentId),

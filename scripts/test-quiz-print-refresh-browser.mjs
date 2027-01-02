@@ -106,15 +106,22 @@ try {
   assert.equal(await page.locator('[data-quiz-print-source] .quiz-paper-letter').count(), 0);
   console.log('PASS print settings, teacher key, and original content remains intact');
   await page.locator('.quiz-option').first().click();
+  const toggle = page.locator('[data-working-toggle]');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  await toggle.click();
+  await page.locator('[data-working-mode="text"]').click();
   await page.locator('[data-reasoning-input]').fill('Keep my reasoning');
   await page.evaluate(() => localStorage.setItem('unrelated-quiz-sentinel', 'keep'));
-  await page.locator('[data-notebook-panel] summary').click();
+  await page.locator('[data-working-mode="ink"]').click();
   await page.waitForFunction(() => document.querySelector('[data-notebook-core]')?.inert === false);
   const canvas = page.locator('[data-notebook-canvas]');
   await canvas.scrollIntoViewIfNeeded();
   const bounds = await canvas.boundingBox();
   await page.mouse.move(bounds.x + 60, bounds.y + 60); await page.mouse.down();
   await page.mouse.move(bounds.x + 120, bounds.y + 95, { steps: 8 }); await page.mouse.up();
+  await page.locator('[data-notebook-core].has-ink').waitFor();
+  await page.locator('[data-working-close]').click();
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
   await page.evaluate(() => LearningHubQuiz.flushLocal());
   consent = false;
   await page.locator('[data-restart-latest]').click();
@@ -152,7 +159,7 @@ try {
   const history = await page.evaluate(() => JSON.parse(localStorage.getItem('learning-hub-quiz-restarts:v1:guest:physics-ipst-equilibrium-4-1-quiz')));
   assert.equal(history.length, 1); assert.ok(Object.keys(history[0].answers).length);
   assert.equal(await page.evaluate(() => localStorage.getItem('unrelated-quiz-sentinel')), 'keep');
-  await page.locator('[data-notebook-panel] summary').click();
+  await toggle.click();
   await page.waitForFunction(() => document.querySelector('[data-notebook-core]')?.inert === false);
   const ink = await page.evaluate(async () => {
     const db = await new Promise((resolve, reject) => { const request = indexedDB.open('learning-hub-quiz-evidence', 1); request.onsuccess = () => resolve(request.result); request.onerror = reject; });
@@ -160,6 +167,8 @@ try {
     db.close(); return record?.strokes.length || 0;
   });
   assert.ok(ink > 0, 'Handwriting survives a fresh engine navigation');
+  await page.locator('[data-notebook-core].has-ink').waitFor();
+  await page.locator('[data-working-close]').click();
   assert.ok(assetRequests.filter(path => path === '/shared/quiz-evidence.js').length >= 2);
   assert.ok(assetRequests.filter(path => path === '/pages/tools/notebook-core.js').length >= 2);
   assert.ok(assetRequests.filter(path => path === '/shared/hub-ui.css').length >= 2, 'Restart revalidates the shared Hub tokens');

@@ -166,7 +166,13 @@ try {
   const quizWindow = page.locator('.workspace-window').filter({ has: page.locator('iframe[src*="bankSubject=chemistry"]') });
   const quiz = quizWindow.frameLocator('iframe');
   await quiz.locator('.quiz-option').first().click();
-  await quiz.locator('[data-reasoning-input]').fill('Keep this quiz reasoning');
+  const notebook = page.frameLocator('.quiz-working-window iframe');
+  await quiz.locator('[data-working-toggle]').click();
+  await notebook.locator('[data-working-mode="text"]').click();
+  await notebook.locator('[data-reasoning-input]').fill('Keep this quiz reasoning');
+  await notebook.locator('[data-working-close]').click();
+  assert.equal(await page.locator('.quiz-working-window').count(), 0);
+  await quizWindow.locator('.is-maximize').click(); // Restore the subject menu.
   const quizChild = await quizWindow.locator('iframe').elementHandle().then(handle => handle.contentFrame());
   await quizChild.evaluate(() => { LearningHubQuiz.flushLocal(); window.__frameSentinel = 'kept'; });
   // Returning to a bank with a remembered chapter used to let its automatic
@@ -221,19 +227,25 @@ try {
   console.log('PASS Review opens one reused reader beside the original Quiz, with its answer and reasoning intact');
 
   const dock = quiz.locator('[data-action-dock-panel]'), dockSummary = dock.locator('summary');
-  const dockHeight = (await quiz.locator('.quiz-action-dock').boundingBox()).height;
+  const dockHeight = (await dock.boundingBox()).height;
   await dockSummary.click();
   assert.equal(await dock.evaluate(node => node.open), false);
-  assert.equal(await quiz.locator('[data-submit-all]').isVisible(), false);
-  assert.ok((await quiz.locator('.quiz-action-dock').boundingBox()).height < dockHeight - 100);
+  assert.equal(await dock.locator('[data-topic-review-open]').isVisible(), false);
+  const foldedHeight = (await dock.boundingBox()).height;
+  assert.ok(foldedHeight < dockHeight && Math.abs(foldedHeight - (await dockSummary.boundingBox()).height) <= 2,
+    'Folded tools occupy just their summary');
+  for (const key of ['previous-button', 'skip-button', 'next-button', 'submit-all']) {
+    assert.equal(await quiz.locator('[data-' + key + ']').isVisible(), true, key + ' stays accessible');
+  }
   await quizWindow.locator('[data-window-language="th"]').click();
   assert.equal(await dock.evaluate(node => node.open), false, 'Language rerenders keep the chosen fold state');
   assert.equal(await quiz.locator('[data-reasoning-input]').inputValue(), 'Keep this quiz reasoning');
   assert.equal(await quizChild.evaluate(() => window.__frameSentinel), 'kept');
   await dockSummary.press('Enter');
+  assert.equal(await dock.locator('[data-topic-review-open]').isVisible(), true);
   assert.equal(await quiz.locator('[data-submit-all]').isVisible(), true);
   await quizWindow.locator('[data-window-language="en"]').click();
-  console.log('PASS the Quiz action dock folds to a small strip, survives language rerender and restores its original controls');
+  console.log('PASS secondary tools fold independently of navigation and keep their state across language changes');
 
   const fresh = await newContext(), direct = await fresh.newPage();
   direct.on('pageerror', error => errors.push(error.message));

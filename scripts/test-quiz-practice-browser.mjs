@@ -524,11 +524,14 @@ try {
       JSON.stringify({version:2, answers:{'ruler-cm-distance':'32.5','horizontal-component-value':'\\frac{65}{2}'}}));
   });
   await page.goto(url('templates/quiz-template.html'));
-  await page.waitForSelector('[data-reasoning-input]');
+  await page.waitForSelector('[data-working-toggle]');
+  assert.equal(await page.isVisible('[data-reasoning-input]'), false);
   await mode('both');
   await page.locator('.quiz-option').first().click();
+  await page.click('[data-working-toggle]');
+  await page.click('[data-working-mode="text"]');
   await page.fill('[data-reasoning-input]', 'วิธีของฉัน <b>student</b> 12 N');
-  await page.click('[data-notebook-panel] summary');
+  await page.click('[data-working-mode="ink"]');
   const canvas = page.locator('[data-notebook-panel] canvas[data-notebook-canvas]');
   await canvas.waitFor();
   await page.waitForFunction(() => !document.querySelector('[data-notebook-panel] canvas').closest('[inert]'));

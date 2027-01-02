@@ -253,12 +253,24 @@ try {
   assert.equal(await good('EMULATOR_ADMIN','GET','quizProgress'),null,'Opening homework does not touch ordinary practice');
   const homeworkWindow=student.page.locator('.workspace-window').filter({has:student.page.locator('iframe[src*="homework=1"]')});
   const homeworkSrc=await homeworkWindow.locator('iframe').getAttribute('src');
+  async function fillWorking(page, quiz, value) {
+    const notebook = page.frameLocator('.quiz-working-window iframe');
+    await quiz.locator('[data-working-toggle]').click();
+    await notebook.locator('[data-working-mode="text"]').click();
+    await notebook.locator('[data-reasoning-input]').fill(value);
+    assert.equal(await notebook.locator('[data-reasoning-input]').inputValue(), value);
+    return notebook;
+  }
   // On iPad, switching between retained work windows must not lose the private
   // Classroom return route when the assignment's X button is used.
   for (const [width,height] of [[1024,768],[768,1024],[674,810]]) {
     await student.page.setViewportSize({width,height});
     const draft='Keep my homework draft at '+width;
-    await homeworkFrame.locator('[data-reasoning-input]').fill(draft);
+    const notebook = await fillWorking(student.page, homeworkFrame, draft);
+    await notebook.locator('[data-working-close]').click();
+    assert.equal(await homeworkWindow.evaluate(el => el.classList.contains('is-maximized')), true);
+    // Restore the floating window to make the taskbar available again.
+    await homeworkWindow.locator('.is-maximize').click();
     await student.page.evaluate(()=>{location.hash='#content/qa-homework-review';});
     const retainedReading=student.page.locator('[data-tool-id="content-html-qa-homework-review"]');
     await retainedReading.waitFor({state:'visible'});
@@ -281,13 +293,16 @@ try {
   await homeworkWindow.locator('.window-toolbar-toggle').click();
   assert.equal(await homeworkWindow.locator('.window-trailing-tools').isVisible(),false);
   await homeworkFrame.locator('[data-action-dock-panel] > summary').click();
-  assert.equal(await homeworkFrame.locator('[data-next-button]').isVisible(),false);
+  assert.equal(await homeworkFrame.locator('[data-topic-review-open]').isVisible(), false);
+  assert.equal(await homeworkFrame.locator('[data-next-button]').isVisible(), true, 'Folding tools keeps navigation available');
   await homeworkFrame.locator('[data-action-dock-panel] > summary').click();
-  await homeworkFrame.locator('[data-reasoning-input]').fill('Keep this homework working');
+  await fillWorking(student.page, homeworkFrame, 'Keep this homework working');
+  // Switching partners must retire the notebook without losing its draft.
   await homeworkFrame.locator('[data-topic-review-open]').click();
   const reviewWindow=student.page.locator('[data-tool-id="topic-review-library"]');
   const reviewFrame=reviewWindow.frameLocator('iframe');
   await reviewFrame.locator('[data-review-return-question="1"]').waitFor();
+  assert.equal(await student.page.locator('.quiz-working-window').count(), 0);
   assert.equal(await homeworkWindow.getAttribute('data-window-snap'),'left');
   assert.equal(await reviewWindow.getAttribute('data-window-snap'),'right');
   assert.match(new URL(student.page.url()).hash,/^#classroom\//,'Reading must retain the selected classroom/assignment route');
@@ -301,7 +316,8 @@ try {
   assert.equal(await student.page.locator('#workspace-window-layer iframe[src*="quiz-player"]').count(),1,'Return must not open free bank practice');
   await student.page.screenshot({path:resolve(root,'qa-output/classroom-monitor-homework-review.png'),fullPage:true});
   await reviewWindow.locator('.is-close').click();
-  await homeworkFrame.locator('[data-reasoning-input]').fill('');
+  const reopened = await fillWorking(student.page, homeworkFrame, '');
+  await reopened.locator('[data-working-close]').click();
   await homeworkWindow.locator('.window-toolbar-toggle').click();
   assert.equal(await good('EMULATOR_ADMIN','GET','quizProgress'),null,'Reading never writes normal practice');
   const correctIndex=await homeworkFrame.locator('[data-quiz-print-source] [data-question]').first().evaluate(question=>[...question.querySelectorAll('[data-choice-id]')].findIndex(choice=>choice.dataset.choiceId===question.dataset.answer));
@@ -400,17 +416,11 @@ try {
   const helperDock=helper.locator('[data-action-dock-panel]');if(await helperDock.evaluate(node=>node.open))await helperDock.locator('summary').click();
   await helper.locator('.quiz-option').nth(emergencyQuestion.correct).evaluate(node=>{node.scrollIntoView({block:'center',behavior:'instant'});const r=node.getBoundingClientRect(),top=document.querySelector('.quiz-topbar').getBoundingClientRect().bottom;if(r.top<top+10)window.scrollBy({top:r.top-top-20,behavior:'instant'});});
   await helper.locator('.quiz-option').nth(emergencyQuestion.correct).click();
-  await helper.locator('[data-reasoning-input]').fill('Emergency device: work and notes belong to the student.');
-  await helper.locator('[data-notebook-panel] summary').click();
-  const ink = helper.locator('[data-notebook-canvas]');
+  const working = await fillWorking(teacher.page, helper, 'Emergency device: work and notes belong to the student.');
+  await working.locator('[data-working-mode="ink"]').click();
+  const ink = working.locator('[data-notebook-core]:not([inert]) [data-notebook-canvas]');
   await ink.waitFor();
-  // A non-sticky Quiz toolbar may already be above the viewport. Its negative
-  // bottom would scroll the first stroke offscreen in the teacher's iframe.
-  await ink.evaluate(canvas => {
-    const toolbar = document.querySelector('.quiz-topbar').getBoundingClientRect();
-    const inset = Math.max(0, toolbar.bottom);
-    window.scrollBy({ top: canvas.getBoundingClientRect().top - inset - 24, behavior: 'instant' });
-  });
+  await ink.scrollIntoViewIfNeeded();
   assert.ok(await ink.evaluate(canvas => {
     const rect = canvas.getBoundingClientRect();
     return document.elementFromPoint(rect.left + rect.width / 2, rect.top + 30) === canvas;
@@ -421,7 +431,8 @@ try {
   await teacher.page.mouse.down();
   await teacher.page.mouse.move(startX + 120, bounds.y + 90, { steps: 8 });
   await teacher.page.mouse.up();
-  await helper.locator('[data-notebook-evidence-status]').filter({hasText:'เส้น'}).waitFor();
+  await working.locator('[data-notebook-evidence-status]').filter({hasText:'เส้น'}).waitFor();
+  await working.locator('[data-working-close]').click();
   await helper.locator('[data-quiz-storage-status]').filter({hasText:'บันทึกบน Cloud แล้ว'}).waitFor();
   // A paper copy of the assisted student's work must leave submission and
   // evidence download to their separate, explicit actions below.

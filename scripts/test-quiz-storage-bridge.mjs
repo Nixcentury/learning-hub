@@ -356,3 +356,47 @@ test('ordinary practice bridge never reads or writes for an assignment-bound qui
   await h.send();await h.send({type:'learning-hub-quiz-load'});
   assert.equal(h.writes.length,0);assert.equal(h.replies.length,0);
 });
+
+test("working split belongs to one live quiz and closes with its owner", () => {
+  const h = workspaceHarness();
+  const create = h.context.document.createElement;
+  let dialog;
+  h.context.document.createElement = tag => {
+    const element = create(tag);
+    if (tag === 'iframe') element.contentDocument = new FakeElement();
+    if (tag === 'dialog') {
+      dialog = element;
+      dialog.showModal = dialog.close = () => {};
+      dialog.querySelector('[data-layout-choices]').replaceChildren = () => {};
+    }
+    return element;
+  };
+  h.workspace.open('physics-c1-quiz');
+  const owner = h.windowLayer.children[0];
+  const frame = owner.querySelector('.workspace-tool-frame');
+  let ended = 0;
+  const pair = frame.openQuizWorking(() => ended++);
+  assert.equal(owner.dataset.windowSnap, 'left');
+  assert.equal(h.windowLayer.children[1].dataset.windowSnap, 'right');
+  assert.equal(h.context.isWorkspaceQuizSource(frame.contentWindow), true);
+  owner.querySelector('.window-split').listeners.click();
+  dialog.listeners.click({target:{closest:()=>({dataset:{layoutAction:'swap'}})}});
+  assert.equal(owner.dataset.windowSnap, 'right');
+  assert.equal(h.windowLayer.children[1].dataset.windowSnap, 'left');
+  assert.equal(ended, 0);
+  pair.close();
+  assert.equal(ended, 1);
+  assert.equal(owner.dataset.windowSnap, undefined);
+  assert.ok(owner.classList.contains('is-maximized'));
+  const second = frame.openQuizWorking(() => ended++);
+  pair.close();
+  assert.equal(ended, 1, 'old close handles cannot affect a new pair');
+  h.workspace.showMenu();
+  assert.equal(ended, 2);
+  second.close();
+  h.workspace.open('physics-c1-quiz');
+  frame.openQuizWorking(() => ended++);
+  h.workspace.clear();
+  assert.equal(ended, 3);
+  assert.equal(frame.openQuizWorking(() => ended++), null);
+});

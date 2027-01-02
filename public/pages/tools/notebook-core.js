@@ -105,6 +105,7 @@ function snapshotStrokes(strokes) {
 export class NotebookCore {
   constructor(root, options = {}) {
     this.root = root;
+    this.minZoom = options.minZoom ?? MIN_ZOOM;
     this.canvas = root.querySelector('[data-notebook-canvas]');
     this.viewport = root.querySelector('[data-notebook-viewport]');
     this.page = root.querySelector('[data-notebook-page]');
@@ -238,7 +239,7 @@ export class NotebookCore {
   }
 
   refreshLocalizedControls() {
-    document
+    this.root
       .querySelectorAll('[data-label-th][data-label-en]')
       .forEach((element) => {
         const label =
@@ -499,7 +500,7 @@ export class NotebookCore {
 
   setZoom(value) {
     const previousZoom = this.state.zoom;
-    const nextZoom = clamp(Math.round(value * 100) / 100, MIN_ZOOM, MAX_ZOOM);
+    const nextZoom = clamp(Math.round(value * 100) / 100, this.minZoom, MAX_ZOOM);
     if (nextZoom === previousZoom) return;
 
     const centerX =
@@ -528,7 +529,7 @@ export class NotebookCore {
       availableHeight / PAGE_HEIGHT,
       1,
     );
-    this.setZoom(clamp(fit, MIN_ZOOM, MAX_ZOOM));
+    this.setZoom(clamp(fit, this.minZoom, MAX_ZOOM));
     requestAnimationFrame(() => {
       this.viewport.scrollLeft = Math.max(
         0,

@@ -4,7 +4,8 @@ import { configureQuizReviewLink } from './quiz-review-link.js?v=sheet-review-20
 import { gradeHomework, homeworkStorageKey } from './classroom-submission-model.js?v=emergency-work-20261102';
 import { readHomeworkQuiz } from './classroom-submission-quiz.js';
 import { captureVariantSource, receiveTemporaryQuiz } from './quiz-variant-model.js?v=practice-20261028';
-import { QuizEvidenceManager } from "./quiz-evidence.js?v=grid-1";
+import { QuizEvidenceManager } from "./quiz-evidence.js?v=working-pair1";
+import { createWorkingPane } from "./quiz-working.js?v=working-pair1";
 import { createNotebookBackupUi } from "./notebook-backup-ui.js?v=6c-backup-2";
 import { readQuizContent } from "./quiz-content-adapter.js?v=lenses1";
 import { hasAnswer, isCorrectAnswer, isStoredAnswer, parseNumericAnswer, requiresReasoning } from "./quiz-question-model.js?v=lenses1";
@@ -89,6 +90,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   let localSaveHandle = null;
   let cloudSaveHandle = null;
   let evidenceManager = null;
+  let workingPane = null;
   let submissionBusy = false;
   let contentReady = false;
   let latestHubContext = null;
@@ -639,6 +641,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   }
 
   function lockHomeworkControls() {
+    workingPane?.setLocked(submissionBusy || (homeworkMode && (homeworkClosed || homeworkLocked)));
     if (!homeworkMode || !(homeworkClosed || homeworkLocked)) return;
     app.querySelectorAll('input,textarea,.quiz-option,[data-submit-all],[data-edit-results],[data-retry],[data-restart],[data-giveup-button],[data-hint-button],[data-try-again],[data-generate-variant],[data-retry-giveup],[data-skip-button]').forEach(node => { node.disabled = true; });
   }
@@ -884,10 +887,10 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     document.querySelector("[data-question-lock]").hidden = !isMastered;
     mountPractice(question, readOnly, confirmed);
     typeset(document.querySelector("[data-question-card]"));
-    evidenceManager?.mount(
-      document.querySelector("[data-evidence-panel]"),
-      question,
-    );
+    if (evidenceManager) {
+      workingPane ??= createWorkingPane(app, evidenceManager, label, hideMathKeyboard);
+      workingPane.mount(question, requiresReasoning(question));
+    }
     lockHomeworkControls();
   }
 
@@ -1039,6 +1042,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
   }
 
   function renderResults() {
+    workingPane?.close();
     hideMathKeyboard();
     dragAnswerUi?.destroy(); dragAnswerUi = null;
     evidenceManager?.unmount();
@@ -1186,21 +1190,34 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
           <div class="quiz-question-context" data-current-context hidden></div>
           <div class="quiz-options" data-current-options></div>
 
+          <button type="button" class="quiz-working-toggle" data-working-toggle aria-expanded="false" hidden>
+            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16M5 9h4m-4 4h4"/>
+            </svg>
+            <span data-working-label></span><small data-working-status></small>
+          </button>
           <div data-practice-actions hidden>
             <span role="status"></span>
             <button type="button" class="quiz-quiet-button" data-clear-answer>${label('ล้างคำตอบข้อนี้', 'Clear this answer')}</button>
             <button type="button" class="quiz-primary-button" data-confirm-answer></button>
           </div>
           <div class="quiz-hints" data-current-hints></div>
-          <div class="quiz-evidence-panel" data-evidence-panel></div>
           <section class="quiz-solution" data-current-solution hidden></section>
         </article>
 
         <footer class="quiz-action-dock">
-          <details class="quiz-action-panel" data-action-dock-panel ${actionsExpanded ? 'open' : ''}>
+          <div class="quiz-action-grid quiz-main-controls">
+            <button type="button" class="quiz-secondary-button" data-previous-button>‹ ${actionLabel("ก่อนหน้า", "Previous")}</button>
+            <button type="button" class="quiz-skip-button" data-skip-button>↷ ${actionLabel("ข้ามไว้ก่อน", "Skip for now")}</button>
+            <button type="button" class="quiz-next-button" data-next-button>${actionLabel("ถัดไป", "Next")} ›</button>
+          </div>
+          <button type="button" class="quiz-submit-button" data-submit-all>${label("ตรวจคำตอบทั้งหมด", "Submit all answers")}</button>
+          <div class="quiz-ai-batch-status" data-ai-batch-status hidden></div>
+        </footer>
+        <details class="quiz-action-panel" data-action-dock-panel ${actionsExpanded ? 'open' : ''}>
           <summary class="quiz-action-toggle" aria-controls="quiz-action-dock-body">
-            <span class="quiz-action-show">${label('แสดงปุ่มทำข้อสอบ', 'Show quiz controls')}</span>
-            <span class="quiz-action-hide">${label('ซ่อนปุ่มทำข้อสอบ', 'Hide quiz controls')}</span>
+            <span class="quiz-action-show">${label('เครื่องมือและสถิติ', 'Tools and stats')}</span>
+            <span class="quiz-action-hide">${label('ซ่อนเครื่องมือและสถิติ', 'Hide tools and stats')}</span>
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
           <div id="quiz-action-dock-body">
@@ -1215,15 +1232,9 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
             <button type="button" class="quiz-review-button" data-topic-review-open aria-haspopup="dialog" aria-controls="quiz-topic-review">📖 ${actionLabel("ทวนเนื้อหา", "Review topic")}</button>
             <button type="button" class="quiz-hint-button" data-hint-button>💡 ${actionLabel("คำใบ้", "Hint")} #<span data-hint-count>1</span></button>
             <button type="button" class="quiz-giveup-button" data-giveup-button>⚑ ${actionLabel("ยอมแพ้", "Give up")}</button>
-            <button type="button" class="quiz-secondary-button" data-previous-button>‹ ${actionLabel("ก่อนหน้า", "Previous")}</button>
-            <button type="button" class="quiz-skip-button" data-skip-button>↷ ${actionLabel("ข้ามไว้ก่อน", "Skip for now")}</button>
-            <button type="button" class="quiz-next-button" data-next-button>${actionLabel("ถัดไป", "Next")} ›</button>
           </div>
-          <button type="button" class="quiz-submit-button" data-submit-all>${label("ตรวจคำตอบทั้งหมด", "Submit all answers")}</button>
-          <div class="quiz-ai-batch-status" data-ai-batch-status hidden></div>
           </div>
-          </details>
-        </footer>
+        </details>
       </section>`;
 
     const intro = contentRoot.querySelector('[data-activity-description]');
@@ -1283,7 +1294,9 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     renderNavigation();
     renderQuestion();
     renderStats();
-    app.querySelector("[data-question-card]")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const target = app.querySelector('[data-working-toggle][aria-expanded="true"]')
+      ? ".quiz-question-heading" : "[data-question-card]";
+    app.querySelector(target)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function needsDragReview(question = currentQuestion()) {
@@ -1542,6 +1555,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       return;
     }
     const epoch = identityEpoch;
+    workingPane?.setLocked(true);
     const skippedConfirmation = confirmSkippedBeforeSubmit();
     submissionBusy = true;
     if (homeworkMode) app.inert = true;
@@ -1550,6 +1564,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     if (!skippedAccepted) {
       submissionBusy = false;
       if (homeworkMode) app.inert = false;
+      lockHomeworkControls();
       return;
     }
     const results = state.questions.map(resultFor);
@@ -1560,6 +1575,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     if (!accepted) {
       submissionBusy = false;
       if (homeworkMode) app.inert = false;
+      lockHomeworkControls();
       if (missing[0]) goTo(missing[0].index);
       return;
     }
@@ -1821,9 +1837,16 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     if (printPanel && !printPanel.hidden && contentRoot) showExportOptions();
   }
 
+  function disposeEvidence() {
+    workingPane?.close();
+    workingPane = null;
+    evidenceManager?.dispose();
+    evidenceManager = null;
+  }
+
   function initializeEvidenceManager() {
     if (temporary) return;
-    evidenceManager?.dispose();
+    disposeEvidence();
     const epoch = identityEpoch;
     evidenceManager = new QuizEvidenceManager({
       contentId: homeworkMode ? `homework-${homework.id}-r${homework.quizRevision}${homework.assistId ? "-"+homework.assistId : ""}` : state.bankRevision ? `${state.contentId}-r${state.bankRevision}` : state.contentId,
@@ -1838,6 +1861,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
           renderStorageStatus();
           return;
         }
+        workingPane?.refresh();
         state.evidenceSnapshot = evidenceManager.serializeLocal();
         if (detail?.type === "evidence" || (submissionBusy && detail?.type === "review")) {
           persistLocalOnly();
@@ -1949,7 +1973,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
         archive.push({ archivedAt: Date.now(), ...snapshot({ includeLocalEvidence: true }) });
         localStorage.setItem(archiveKey, JSON.stringify(archive));
         const evidence = bankSelection ? null : evidenceManager?.serializeLocal();
-        evidenceManager?.dispose(); evidenceManager = null;
+        disposeEvidence();
         Object.assign(state, { answers: {}, giveUps: {}, hintLevels: {}, masteredIds: [], skippedIds: [], currentIndex: 0,
           attempt: 1, view: 'exam', startedAt: Date.now(), elapsedBeforeMs: 0, latestScore: null, savedAt: 0, evidenceSnapshot: evidence });
         practice = practiceTools.emptyPractice();
@@ -2041,6 +2065,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
       closeNavigationDialog();
       identityEpoch++; clearTimeout(cloudSaveHandle); cloudReady = false;
       pendingStorageRequests.forEach(request => request.resolve({ ok: false, code: "homework/session-changed" })); pendingStorageRequests.clear();
+      workingPane?.close();
       app.inert = true; homeworkFeedback = "homework/session-changed";
       renderHomeworkBanner(); return;
     }
@@ -2069,8 +2094,7 @@ import { createTopicReviewBrowser } from "./topic-review.js?v=exam-review-202610
     submissionBusy = false;
     // No automatic guest/account transfer. Every identity loads only its own
     // attempt, including when its browser/cloud record does not exist yet.
-    evidenceManager?.dispose();
-    evidenceManager = null;
+    disposeEvidence();
     Object.assign(state, {
       answers: {}, giveUps: {}, hintLevels: {}, masteredIds: [], skippedIds: [],
       currentIndex: 0, attempt: 1, view: "exam", startedAt: Date.now(),

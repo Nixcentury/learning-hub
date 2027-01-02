@@ -1,5 +1,5 @@
 import './print-names.js';
-import { NotebookCore } from "../pages/tools/notebook-core.js";
+import { NotebookCore } from "../pages/tools/notebook-core.js?v=working-pair1";
 import { validateNotebookBackup, restoreNotebookRecords } from "./notebook-backup.js";
 import { requiresReasoning } from "./quiz-question-model.js?v=grid-1";
 import { dragAnswerText, dragQuestionText, createDragEvidenceBody } from "./quiz-drag-view.js?v=grid-1";
@@ -640,40 +640,43 @@ export class QuizEvidenceManager {
   unmount() {
     this.loadToken += 1;
     this.flushCurrent();
+    this.current?.resize?.disconnect();
     this.current?.notebook?.destroy?.();
     this.current = null;
   }
 
   mount(container, question) {
     if (!container || !question) return;
+    // Selecting an option or revealing a hint repaints the question. Keep the
+    // active canvas, zoom, undo history and cursor when its owner is unchanged.
+    if (this.current?.container === container && this.current.questionId === question.id) {
+      this.updateCurrentUi();
+      return;
+    }
     this.unmount();
     container.hidden = !requiresReasoning(question);
     if (container.hidden) { container.replaceChildren(); return; }
     const entry = this.entry(question.id);
     container.innerHTML = `
       <section class="quiz-reasoning-card">
-        <header class="quiz-evidence-heading">
-          <div>
-            <strong>${this.label("พื้นที่วิธีทำ · ให้ AI ตรวจ", "Your working · AI review")}</strong>
-            <small>${this.label("ใช้ข้อความหรือสมุดทดอธิบายวิธีคิด ไม่จำเป็นต้องใช้ครบทุกเครื่องมือ", "Explain with text or handwriting. You do not need to use every tool.")}</small>
-          </div>
-          <span class="quiz-evidence-badge" data-evidence-badge></span>
-        </header>
-        <label class="quiz-reasoning-field">
+        <div class="quiz-working-tools">
+          <button type="button" data-working-mode="ink">✎ ${this.label("สมุดทด", "Write")}</button>
+          <button type="button" data-working-mode="text">${this.label("พิมพ์", "Type")}</button>
+          <button type="button" data-working-mode="review">${this.label("ให้ AI ตรวจ", "AI review")}</button>
+        </div>
+        <label class="quiz-reasoning-field" data-working-view="text" hidden>
           <span>${this.label("อธิบายเหตุผลหรือวิธีคิด", "Explain your reasoning")}</span>
           <textarea data-reasoning-input rows="4" maxlength="6000" placeholder="${this.label("เขียนขั้นสำคัญ หรืออธิบายว่าทำไมจึงเลือกคำตอบนี้…", "Write the important steps or explain why you chose this answer…")}"></textarea>
           <small><span data-reasoning-count>0</span>/6000</small>
         </label>
-        <details class="quiz-notebook-panel" data-notebook-panel>
-          <summary>
-            <span><b>✎ ${this.label("สมุดทด", "Working notebook")}</b><small>${this.label("ลายมือเก็บในเครื่องนี้และแยกตามข้อ", "Writing is kept on this device and separated by question.")}</small></span>
-            <span data-notebook-evidence-status></span>
-          </summary>
-          <div data-notebook-mount><p class="quiz-notebook-loading">${this.label("เปิดสมุดเพื่อเริ่มเขียน", "Open the notebook to start writing.")}</p></div>
-        </details>
+        <section class="quiz-notebook-panel" data-notebook-panel data-working-view="ink">
+          <div data-notebook-mount></div>
+          <small class="quiz-ink-caption">${this.label("ลายมือเก็บแยกตามข้อในเครื่องนี้", "Writing is stored per question on this device")} · <span data-notebook-evidence-status></span></small>
+        </section>
         <div class="quiz-evidence-milestone" data-evidence-milestone hidden></div>
-        <div class="quiz-ai-review-card" data-ai-review-card>
+        <div class="quiz-ai-review-card" data-ai-review-card data-working-view="review" hidden>
           <div class="quiz-ai-review-main">
+            <span class="quiz-evidence-badge" data-evidence-badge></span>
             <span class="quiz-ai-status" data-ai-status></span>
             <p data-ai-feedback></p>
           </div>
@@ -694,15 +697,28 @@ export class QuizEvidenceManager {
       this.markChanged(question.id, "reasoning");
     });
 
-    const panel = container.querySelector("[data-notebook-panel]");
-    panel.addEventListener("toggle", () => {
-      if (panel.open) void this.mountNotebook(container, question);
-    });
+    for (const button of container.querySelectorAll("[data-working-mode]")) {
+      button.onclick = () => this.showWorking(button.dataset.workingMode);
+    }
     container.querySelector("[data-ai-check]").addEventListener("click", () => {
       void this.checkQuestion(question, { notifyMissing: true });
     });
-    this.current = { container, questionId: question.id, notebook: null };
+    this.current = { container, question, questionId: question.id, notebook: null };
     this.updateCurrentUi();
+  }
+
+  showWorking(mode) {
+    const current = this.current;
+    if (!current) return;
+    const { container, question } = current;
+    current.mode = mode;
+    for (const button of container.querySelectorAll("[data-working-mode]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.workingMode === mode));
+    }
+    for (const view of container.querySelectorAll("[data-working-view]")) {
+      view.hidden = view.dataset.workingView !== mode;
+    }
+    if (mode === "ink" && !current.notebook) void this.mountNotebook(container, question);
   }
 
   async mountNotebook(container, question) {
@@ -717,7 +733,7 @@ export class QuizEvidenceManager {
       pageId: "page-001",
       toolKind: "notebook",
     };
-    const notebook = new NotebookCore(root, { context });
+    const notebook = new NotebookCore(root, { context, minZoom: 0.18 });
     this.current.notebook = notebook;
     this.current.notebookReady = false;
     root.inert = true;
@@ -745,10 +761,22 @@ export class QuizEvidenceManager {
     this.storageFailed = this.storageFailures.size > 0;
     root.inert = false;
     notebook.setContext(context);
+    notebook.refreshLocalizedControls();
+    for (const caption of root.querySelectorAll("[data-th][data-en]")) {
+      caption.textContent = caption.dataset[this.language()];
+    }
     root.addEventListener("notebook-core-change", () => {
       this.saveNotebookSnapshot(question.id, notebook.exportSnapshot(), { changed: true });
     });
-    requestAnimationFrame(() => notebook.fitToViewport());
+    // Width changes when rotating the device or loading the split view styles.
+    const viewport = root.querySelector("[data-notebook-viewport]");
+    let width = 0;
+    this.current.resize = new ResizeObserver(() => {
+      if (!viewport.clientWidth || width === viewport.clientWidth) return;
+      width = viewport.clientWidth;
+      notebook.fitToViewport();
+    });
+    this.current.resize.observe(viewport);
     this.updateCurrentUi();
   }
 

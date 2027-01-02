@@ -308,3 +308,72 @@ test('assisted PDF uses a human classroom label without changing student noteboo
  const before=h.manager.notebookKey('q1');const cover=await h.manager.buildCoverPage({title:'Student · Homework',results:[],part:1,partCount:1});
  assert.ok(cover.textContent.includes('Classroom assignment'));assert.equal(cover.textContent.includes('quiz-one'),false);assert.equal(h.manager.notebookKey('q1'),before);
 });
+
+test("paired working follows a mixed quiz, keeping ink and text with the right question", async () => {
+  const { context, manager, setRecord } = harness();
+  const { document } = context;
+  const { document: right } = parseHTML('<html><head></head><body></body></html>');
+  const app = document.createElement("div");
+  document.body.append(app);
+  app.innerHTML = '<button data-working-toggle><span data-working-label></span><small data-working-status></small></button>';
+  const toggle = app.firstElementChild;
+  const saved = new Map();
+  setRecord(async (action, key, value) => {
+    if (action === 'get') return saved.get(key);
+    if (action === 'put') saved.set(key, value);
+    else saved.delete(key);
+  });
+  context.requestAnimationFrame = callback => callback();
+  context.ResizeObserver = context.MutationObserver = class { observe() {} disconnect() {} };
+  context.NotebookCore = class {
+    constructor() { this.strokes = []; }
+    setContext() {}
+    refreshLocalizedControls() {}
+    loadSnapshot(snapshot) { this.strokes = snapshot.strokes; }
+    exportSnapshot() { return { strokes: this.strokes, revision: 1 }; }
+  };
+  context.window.frameElement = { openQuizWorking: onEnd => ({ document: right, close: onEnd }) };
+  const code = readFileSync(new URL('../public/shared/quiz-working.js', import.meta.url), 'utf8');
+  vm.runInContext(code.replace('export function', 'function'), context);
+  const pane = context.createWorkingPane(app, manager, (_, en) => en, () => {});
+  manager.onChange = () => pane.refresh();
+  const q = { id: 'q17', index: 16, type: 'number' };
+  pane.mount(q, true);
+  assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(manager.current.notebook, null);
+  toggle.click();
+  await settle();
+  const notebook = manager.current.notebook;
+  assert.ok(manager.current.notebookReady);
+  notebook.strokes.push({ points: [{ x: 2, y: 3 }] });
+  right.querySelector('[data-notebook-core]').dispatchEvent(new document.defaultView.Event('notebook-core-change'));
+  assert.equal(toggle.querySelector('small').dataset.ready, 'true');
+  right.querySelector('[data-working-mode="text"]').click();
+  const input = right.querySelector('textarea');
+  input.value = 'n = CV';
+  input.dispatchEvent(new document.defaultView.Event('input'));
+  pane.mount(q, true);
+  assert.equal(manager.current.notebook, notebook, "same-question repaint must preserve undo history");
+  pane.mount({ id: 'q18', index: 17, type: 'number' }, true);
+  await settle();
+  assert.equal(right.querySelector('textarea').value, '');
+  assert.equal(manager.current.notebook.strokes.length, 0);
+  pane.mount({ id: 'q16', index: 15, type: 'drag-drop' }, false);
+  assert.equal(right.querySelector('textarea'), null);
+  assert.equal(right.querySelector('[data-working-unavailable]').hidden, false);
+  pane.mount(q, true);
+  await settle();
+  assert.equal(manager.current.notebook.strokes.length, 1);
+  assert.equal(right.querySelector('textarea').value, 'n = CV');
+  right.querySelector('[data-working-close]').click();
+  assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(right.querySelector('textarea'), null);
+  assert.ok(await manager.flushAll());
+  assert.equal(saved.get(manager.notebookKey('q17')).strokes.length, 1);
+  context.window.frameElement = null;
+  toggle.click();
+  assert.ok(app.classList.contains('quiz-local-split'));
+  assert.equal(app.querySelector('textarea').value, 'n = CV');
+  toggle.click();
+  assert.equal(app.classList.contains('quiz-local-split'), false);
+});

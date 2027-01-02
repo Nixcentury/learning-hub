@@ -68,7 +68,7 @@ try {
   await page.waitForFunction(()=>window.qaReady);
   async function open() {
     await page.locator("#open").click();
-    const frame = page.frameLocator(".workspace-tool-frame");
+    const frame = page.frameLocator(".workspace-window[data-tool-id] .workspace-tool-frame");
     await frame.locator("[data-current-options] .quiz-option").first().waitFor();
     return frame;
   }
@@ -87,10 +87,16 @@ try {
   console.log("PASS delayed cloud + navigation preserves saved answers");
 
   await frame.locator('[data-question-jump="0"]').click();
-  await frame.locator('[data-reasoning-input]').fill("QA reasoning for account A");
-  await frame.locator('[data-notebook-panel] summary').click();
-  await child.waitForFunction(()=>document.querySelector('[data-notebook-core]')?.inert === false);
-  const canvas = frame.locator('[data-notebook-canvas]');
+  const right = page.frameLocator('.quiz-working-window iframe');
+  const notebookReady = async () => right.locator('[data-notebook-core]:not([inert]) canvas').waitFor();
+  assert.equal(await frame.locator('[data-working-toggle]').getAttribute('aria-expanded'), 'false');
+  await frame.locator('[data-working-toggle]').click();
+  await notebookReady();
+  assert.equal(await page.locator('[data-window-snap]').count(), 2);
+  await right.locator('[data-working-mode="text"]').click();
+  await right.locator('[data-reasoning-input]').fill("QA reasoning for account A");
+  await right.locator('[data-working-mode="ink"]').click();
+  const canvas = right.locator('[data-notebook-canvas]');
   await canvas.scrollIntoViewIfNeeded();
   const box = await canvas.boundingBox();
   await page.mouse.move(box.x+80,box.y+80);await page.mouse.down();
@@ -100,8 +106,22 @@ try {
   frame=await open();child=await frameObject();
   await frame.locator('[data-quiz-storage-status][data-tone="cloud"]').waitFor();
   assert.equal(await frame.locator('[data-reasoning-input]').inputValue(),"QA reasoning for account A");
-  await frame.locator('[data-notebook-panel] summary').click();
-  await child.waitForFunction(()=>document.querySelector('[data-notebook-core]')?.inert === false);
+  await frame.locator('[data-working-toggle]').click();
+  await notebookReady();
+  assert.equal(await right.locator('[data-notebook-core]').evaluate(el => el.classList.contains('has-ink')), true);
+  await page.locator('.window-split').click();
+  await page.locator('[data-layout-action="swap"]').click();
+  assert.equal(await page.locator('.quiz-working-window').getAttribute('data-window-snap'), 'left');
+  await frame.locator('[data-next-button]').click();
+  await right.locator('[data-notebook-page-key]').filter({hasText:'q2'}).waitFor({state:'attached'});
+  assert.equal(await right.locator('[data-reasoning-input]').inputValue(), '');
+  await frame.locator('[data-previous-button]').click();
+  await right.locator('[data-notebook-page-key]').filter({hasText:'q1'}).waitFor({state:'attached'});
+  await notebookReady();
+  assert.equal(await right.locator('[data-reasoning-input]').inputValue(), "QA reasoning for account A");
+  await right.locator('[data-working-close]').click();
+  assert.equal(await page.locator('[data-window-snap]').count(), 0);
+  assert.equal(await page.locator('.workspace-window.is-maximized').count(), 1);
   const strokes = await child.evaluate(async()=>{
     const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('learning-hub-quiz-evidence',1);r.onsuccess=()=>resolve(r.result);r.onerror=reject;});
     const record=await new Promise(resolve=>{const r=db.transaction('notebookPages').objectStore('notebookPages').get('v1:qa-a:quiz-template-test-v1:q1');r.onsuccess=()=>resolve(r.result);});db.close();return record?.strokes.length||0;
@@ -130,7 +150,10 @@ try {
   assert.equal(await page.evaluate(()=>db.records['quizProgress/quiz-template-test-v1/qa-c'].answers.q1),'b');
   console.log("PASS failed load + visible retry syncs without a stuck saving state");
   await child.evaluate(()=>window.LearningHubQuiz.flushLocal());
-  await frame.locator('[data-reasoning-input]').fill('Local draft to preserve');
+  await frame.locator('[data-working-toggle]').click();
+  await right.locator('[data-working-mode="text"]').click();
+  await right.locator('[data-reasoning-input]').fill('Local draft to preserve');
+  await frame.locator('[data-working-toggle]').click();
   // Browser-level reload of the child must preserve the local answer and reason.
   await child.evaluate(()=>LearningHubQuiz.flushLocal());
   await child.goto(child.url());

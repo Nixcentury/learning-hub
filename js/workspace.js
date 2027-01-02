@@ -268,26 +268,70 @@ export function createWorkspace({
     if (!splitPair) return;
     const previous = splitPair;
     splitPair = null;
-    previous.forEach(record => {
+    const windows = previous.filter(record => !record.workingOwner);
+    for (const record of windows) {
       delete record.element.dataset.windowSnap;
       updateRecordText(record);
-    });
+    }
+    const working = previous.find(record => record.workingOwner);
+    if (working) {
+      try { working.onEnd(); }
+      finally { working.element.remove(); }
+    }
     syncMaximizedState();
-    previous.forEach(constrainWindow);
+    windows.forEach(constrainWindow);
+  }
+
+  // A notebook is a second view owned by a live quiz, never a second quiz
+  // session, catalog entry or task. The quiz owns its DOM and all persistence.
+  function openQuizWorking(owner, onEnd) {
+    if (!canOpen() || records.get(owner.tool.id) !== owner || owner.minimized ||
+        owner.closing || typeof onEnd !== "function") return null;
+    const element = document.createElement("aside");
+    element.className = "workspace-window quiz-working-window";
+    element.style.gridTemplateRows = "minmax(0, 1fr)";
+    const frame = document.createElement("iframe");
+    frame.className = "workspace-tool-frame";
+    frame.title = label("สมุดทดและวิธีทำ", "Working notebook");
+    element.append(frame);
+    windowLayer.append(element);
+    const working = { element, workingOwner: owner, ownerDocument: owner.frame.contentDocument, onEnd };
+    if (!pairWindows(owner, working)) {
+      element.remove();
+      return null;
+    }
+    const doc = frame.contentDocument;
+    doc.addEventListener("pointerdown", () => {
+      if (!owner.element.classList.contains("is-active")) focus(owner);
+    }, true);
+    return {
+      document: doc,
+      close() {
+        if (!splitPair?.includes(working)) return;
+        endSplit();
+        owner.element.classList.add("is-maximized");
+        syncMaximizedState();
+        updateRecordText(owner);
+        focus(owner);
+      },
+    };
   }
 
   function pairWindows(first, second, active = first) {
-    if (first === second || !records.has(first.tool.id) || !records.has(second.tool.id)) return false;
+    const validPartner = second.workingOwner
+      ? second.workingOwner === first : records.get(second.tool.id) === second;
+    if (first === second || records.get(first.tool.id) !== first || !validPartner) return false;
     endSplit();
     cancelPendingSplit(false);
     records.forEach(record => record.element.classList.remove("is-maximized"));
     splitPair = [first, second];
     for (const [index, record] of splitPair.entries()) {
+      record.element.dataset.windowSnap = index ? "right" : "left";
+      record.element.style.zIndex = String(++highestZIndex);
+      if (record.workingOwner) continue;
       record.minimized = false;
       record.element.hidden = false;
       record.taskButton.classList.remove("is-minimized");
-      record.element.dataset.windowSnap = index ? "right" : "left";
-      record.element.style.zIndex = String(++highestZIndex);
       postVideoVisibility(record, true);
     }
     syncMaximizedState();
@@ -356,7 +400,13 @@ export function createWorkspace({
           focus(owner);
           layoutDialog.close();
         } else if (button.dataset.layoutAction === "swap" && splitPair?.includes(owner)) {
-          pairWindows(splitPair[1], splitPair[0], owner);
+          if (splitPair.some(pane => pane.workingOwner)) {
+            // Reposition the live panes without tearing down the notebook.
+            splitPair.reverse().forEach((pane, index) => {
+              pane.element.dataset.windowSnap = index ? "right" : "left";
+            });
+            focus(owner);
+          } else pairWindows(splitPair[1], splitPair[0], owner);
           layoutDialog.close();
         } else if (button.dataset.layoutAction === "close") layoutDialog.close();
       });
@@ -1129,7 +1179,12 @@ export function createWorkspace({
     );
     record.timerReset.addEventListener("click", () => resetTimer(record));
     record.element.addEventListener("pointerdown", () => focus(record));
+    if (tool.context.toolKind === "quiz") {
+      record.frame.openQuizWorking = onEnd => openQuizWorking(record, onEnd);
+    }
     record.frame.addEventListener("load", () => {
+      // A player refresh replaces the owner document and its evidence manager.
+      if (splitPair?.some(pane => pane.workingOwner === record && pane.ownerDocument !== record.frame.contentDocument)) endSplit();
       delete record.reviewRequestId;
       record.sheet?.dispose();
       record.sheet = null;

@@ -1,6 +1,7 @@
 import { mount, tick } from 'svelte';
 import { writable } from 'svelte/store';
 import { openDB } from 'idb';
+import { finishContacts } from './hub-touch';
 import Editor from './hub-editor.svelte';
 import { readPdf } from '$lib/pdf/pdf';
 import { Doc } from '$lib/engine/doc';
@@ -23,10 +24,12 @@ let mounted = false;
 let switching = false;
 const backup = () => {
   if (!session) return;
+  finishContacts();
   keepRescue(session.saver.unsaved());
   void session.saver.flush();
 };
 window.addEventListener('pagehide', backup);
+document.addEventListener('freeze', backup);
 document.addEventListener('visibilitychange', () => { if (document.hidden) backup(); });
 
 async function save() {

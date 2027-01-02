@@ -1,4 +1,4 @@
-# PDF notebook · V4 P2–P6
+# PDF notebook · V4 P2–P7
 
 Open a PDF in the Hub player. Choose **สมุดโน้ต / Notebook** to write on the active page, then **PDF ต้นฉบับ / Original PDF** to return. In a narrow pane the pen icon opens the notebook. The original download stays available. Each language pane can host one editor. V3 scrolling sync pauses while either editor is active. Changing language or edition returns to the reader. Google Drive preview and unavailable files stay in the reader.
 
@@ -8,6 +8,20 @@ Open a PDF in the Hub player. Choose **สมุดโน้ต / Notebook** to 
 - Tap the page counter to enter a page number or jump to a page with ink in the current book. In continuous view, the counter follows the centre of the viewport. Ink always belongs to the page touched.
 - Tap the active pen, highlighter or eraser again, or use the options button. Choose a size, colour or eraser mode. Turn off finger drawing for stylus writing with finger scrolling. Laser marks are temporary.
 - Clear ink requests confirmation for the numbered page and keeps the underlying PDF. Undo before switching books or closing the editor. There is no delete-book action.
+
+## Tablet controls and recovery
+
+Finger drawing is off by default. One finger moves the paper and two fingers zoom around their midpoint. While a pen is on the paper, new finger contacts on the paper are ignored. The lock in the footer or drawing options blocks **all** finger input on the paper until unlocked. The toolbar stays active. The lock resets when the notebook frame closes.
+
+When the page is hidden, frozen or closed, finish active strokes before capturing pending changes. Recovery depends on the browser allowing local storage and having space. A red save indicator needs attention. Keep the notebook open, free space and tap retry. There is no guarantee of recovery after a crash or clearing site data.
+
+Touch devices use a lower preview cache target (20 million pixels with a minimum of three retained shots) and keep fewer parsed pages. These are cache targets per editor, not limits on overall browser memory.
+
+### Physical iPad checks
+
+1. Open a long PDF in Safari. Write near a known point, rest a palm, then zoom between two fingers and rotate the screen. Check alignment and pressure with Apple Pencil.
+2. Try locking and unlocking with a resting hand. Check both panes in TH+EN and verify the original still downloads.
+3. Switch apps while writing, reopen the same book and check the last stroke. Export pages with ink, cancel Share, then try Save to Files and reopen the copy.
 
 ## Export and share
 

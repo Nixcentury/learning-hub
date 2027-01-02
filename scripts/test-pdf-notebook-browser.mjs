@@ -278,6 +278,92 @@ try {
   await frame.locator('[role=alert]').filter({hasText:'ยังไม่มีลายมือ'}).waitFor();
   await press('[data-close]');
   console.log('PASS scoped PDF export, original text, rendered ink, filenames, empty book, mock share cancellation');
+  // Simulate a tablet without relying on a real stylus, share target or account.
+  await page.setViewportSize({width:1024,height:780});
+  await press('[aria-label="ปากกา"]');
+  if (await frame.locator('dialog').isVisible()) await press('[data-close]');
+  await press('[data-pages]');
+  await frame.locator('input[type=number]').fill('2');
+  await press('form .primary');
+  await count('2 / 3');
+  const zone = await frame.locator('main').boundingBox();
+  const x = Math.round(zone.x+zone.width/2), y = Math.round(zone.y+zone.height/2);
+  const driver = await page.context().newCDPSession(page);
+  const touch = (type,points) => driver.send('Input.dispatchTouchEvent',{
+    type,touchPoints:points.map(([x,y],id)=>({x,y,id:id+1}))
+  });
+  const zoom = async()=>parseInt(await frame.locator('button[title="พอดีความกว้าง"]').innerText());
+  async function pinch() {
+    await touch('touchStart',[[x-80,y],[x+80,y]]);
+    for(let s=90;s<=140;s+=10) await touch('touchMove',[[x-s,y],[x+s,y]]);
+    await touch('touchEnd',[]);
+    await frame.locator('main').evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
+  }
+  const pen = (type,dx=0)=>driver.send('Input.dispatchMouseEvent',{type,pointerType:'pen',
+    x:x+dx,y,button:'left',buttons:type==='mouseReleased'?0:1,force:type==='mouseReleased'?0:.65});
+  async function write(palm=false) {
+    await pen('mousePressed');
+    for(let i=1;i<=12;i++){
+      await pen('mouseMoved',i*5);
+      if (i===5 && palm) await pinch();
+    }
+    await pen('mouseReleased',65);
+    await frame.locator('[data-save=saved]').waitFor();
+  }
+  const initial = await zoom();
+  await write(true);
+  assert.equal(await zoom(),initial);
+  await press('[data-lock]');
+  await pinch();
+  assert.equal(await zoom(),initial);
+  await write();
+  await press('[data-lock]');
+  await pinch();
+  assert(await zoom()>initial*1.5);
+  await write();
+  const positions=await frame.locator('main').evaluate(async()=>{
+    const db=await new Promise((resolve,reject)=>{
+      const req=indexedDB.open('learning-hub-pdf-notes-v1');
+      req.onsuccess=()=>resolve(req.result);req.onerror=reject;
+    });
+    const rows=await new Promise((resolve,reject)=>{
+      const req=db.transaction('pages').objectStore('pages').getAll();
+      req.onsuccess=()=>resolve(req.result);req.onerror=reject;
+    });
+    db.close();
+    for(const row of rows){
+      const items=JSON.parse(await row.items.text());
+      if(items.length!==3) continue;
+      let i=0;
+      const pts=new Float32Array(await row.pts.arrayBuffer());
+      return items.map(item=>{const point=[pts[i],pts[i+1]];i+=item.n*3;return point});
+    }
+  });
+  assert.equal(positions?.length,3);
+  for (const [px,py] of positions) assert(Math.hypot(px-positions[0][0],py-positions[0][1])<2,JSON.stringify(positions));
+  // Interrupt a pen stroke and fail the final IndexedDB write. Opening the
+  // iframe again must recover the pending ink from the synchronous rescue.
+  await frame.locator('main').evaluate(()=>{
+    const put=IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put=function(...args) {
+      if(this.name==='pages') throw new DOMException('Full','QuotaExceededError');
+      return put.apply(this,args);
+    };
+  });
+  await pen('mousePressed');
+  for(let i=1;i<=10;i++) await pen('mouseMoved',-i*4);
+  await frame.locator('main').evaluate(()=>window.dispatchEvent(new Event('pagehide')));
+  await pen('mouseReleased',-40);
+  await driver.detach();
+  await frame.locator('[data-save=failed]').waitFor();
+  await page.reload();
+  await page.waitForSelector('#pdf-page-stage canvas');
+  await page.evaluate(()=>{document.documentElement.pdfNotebookScope=()=>Promise.resolve('second-profile')});
+  await open();
+  await shownBook('empty');
+  assert((await ink()).some(([id,n])=>id==='-2'&&n===4));
+  assert(await page.evaluate(()=>!Object.keys(localStorage).some(k=>k.startsWith('hub-pdf-notes-rescue-'))));
+  console.log('PASS pen, palm, lock, pinch anchor, interrupted pen, failed write and recovery');
   await back();
   console.log('PASS legacy IDs, failed catalog write, named books, duplicate prevention, page jumps, ink-only clear and undo, restore, eraser');
   await page.goto(url.replace('q.pdf','default-fill.pdf'));

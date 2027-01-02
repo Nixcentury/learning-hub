@@ -1,3 +1,4 @@
+import { mapPdfEditionUrls } from '../public/shared/pdf-content-model.js';
 import { resolveHubRoute } from './hub-routes.js';
 import { createContentTool } from './content-tool.js';
 import { toolCatalog } from './legacy-tool-catalog.js';
@@ -32,7 +33,9 @@ export function activityForRoute(catalog, route, hubUrl) {
     contentId: content.id, source: content.source, toolKind: content.toolKind,
     ...(content.toolKind === "video" ? { videoSource: content.videoSource } : {}),
     ...(content.pdfSources ? { pdfSources: Object.fromEntries(Object.entries(content.pdfSources)
-      .map(([key, value]) => [key, ['answer-access', 'page-map'].includes(key) ? value : new URL(value, hubUrl).href])) } : {}),
+      .map(([key, value]) => [key, key === 'editions'
+        ? mapPdfEditionUrls(value, file => new URL(file, hubUrl).href)
+        : ['answer-access', 'page-map'].includes(key) ? value : new URL(value, hubUrl).href])) } : {}),
     titleTh: route.titleTh || content.titleTh, titleEn: route.titleEn || content.titleEn,
   };
   const tool = createContentTool(entry, hubUrl);

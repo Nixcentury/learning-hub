@@ -274,3 +274,50 @@ test('PDF answer links and metadata survive nested buttons and shared routes', a
   assert.equal(params.get('pdf-answer-common'), new URL('content/p/a.pdf', hub).href);
   assert.equal(params.get('pdf-page-map'), '1:1-2');
 });
+
+test('V3 custom editions keep order, validate access, omit drafts and map pages', async () => {
+  const { pdfChoices, mappedPage } = await import('../public/shared/pdf-content-model.js');
+  const rows = [
+    {id:'exam',titleTh:'ข้อสอบ',th:'q.pdf',en:'q-en.pdf'},
+    {id:'notes',titleTh:'ลายมือ',titleEn:'Handwriting',th:'notes.pdf',pageMap:'1:1-2,2:3',default:true},
+    {id:'formula',titleEn:'Formula sheet',common:'shared.pdf'},
+    {id:'later',titleTh:'ร่าง',th:''},
+    {id:'staff',titleTh:'ครู',access:'teacher',common:'https://drive.google.com/file/d/abcdefghijk1234/view'},
+  ];
+  const make = data => createInlinePdfManifest({editions:JSON.stringify(data)},'sound-slides',descriptor,hub);
+  const manifest = make(rows);
+  const choices = pdfChoices(manifest,'both',false);
+  assert.deepEqual(choices.map(c=>c.id), ['exam','notes','formula']);
+  assert.equal(choices[1].default,true);
+  assert.equal(mappedPage(choices[1].pageMap,2,true),3);
+  assert.equal(choices[1].files[1].fallback,true);
+  assert.equal(choices[2].files[0].key,'common');
+  assert.equal(pdfChoices(manifest,'en',true).at(-1).id,'staff');
+  assert.equal(make([rows[3]]).ready,false);
+  for (const bad of [rows[0],{...rows[1],id:'answer'}, {...rows[2],common:'javascript:alert(1)'},
+    {...rows[2],access:'teacher'}, {...rows[2],access:'typo'}, {...rows[2],id:'" x'},
+    {...rows[2],pageMap:'3:1,1:2'}, {...rows[2],titleEn:''}]) assert.throws(()=>make([rows[0],bad]));
+  assert.throws(()=>make([rows[1],{...rows[2],default:true}]));
+  assert.throws(()=>make([rows[4]]));
+});
+
+test('V3 shared catalog resolves authored links only and keeps edition and language scoped to document', async () => {
+  const editions = JSON.stringify([{id:'ink',titleTh:'ลายมือ',th:'ink.pdf'}, {id:'work',titleTh:'โจทย์',common:'q.pdf'}]);
+  const files = new Map([
+    ['index.html', '<button data-section="physics" data-page-src="pages/physics.html"></button>'],
+    ['pages/physics.html', '<main data-subject-page data-subject-id="physics"></main><template id="subject-chapters"><article data-chapter="12" data-chapter-src="../content/p/menu.html"><h2 data-chapter-title>Sound</h2></article></template>'],
+    ['content/p/menu.html', `<nav data-learning-menu data-menu-kind="topics" data-subject-id="physics" data-chapter-id="12"><a data-tool-kind="pdf" data-content-id="sound-slides" data-pdf-editions='${editions}'>Slides</a></nav>`],
+  ]);
+  const catalog = await buildRouteCatalog({read:async path=>files.get(path)});
+  assert.ok(!JSON.stringify(catalog).includes('catalog.invalid'));
+  const route = resolveHubRoute(catalog, '#content/sound-slides').route;
+  const make = id => activityForRoute(catalog,route,hub+'?pdfDoc='+id+'&pdfMode=en&pdfEdition=ink&url=hostile').tool;
+  const params = new URL(make('sound-slides').page).searchParams;
+  assert.equal(params.get('edition'),'ink');
+  assert.equal(params.get('mode'),'en');
+  assert.equal(params.has('url'),false);
+  assert.equal(new URL(make('different').page).searchParams.has('edition'),false);
+  assert.equal(JSON.parse(params.get('pdf-editions'))[0].th,hub+'content/p/ink.pdf');
+  const entry = pdfLinkEntry({dataset:{contentId:'sound-slides',pdfEditions:editions},getAttribute:()=>null,textContent:'Sound'},hub+'content/p/menu.html');
+  assert.equal(createContentTool(entry,hub).source,make('sound-slides').source);
+});

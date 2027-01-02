@@ -391,7 +391,8 @@ export function createWorkspace({
   }
 
   function updateRecordText(record) {
-    const mode = record.isLearningSheet ? getLanguageMode() : language();
+    const mode = record.tool.context.toolKind === 'pdf' ? record.pdfMode || getLanguageMode()
+      : record.isLearningSheet ? getLanguageMode() : language();
     const windowLabel = (thai, english) => languageLabel(mode, thai, english);
     const title = windowLabel(record.tool.titleTh, record.tool.titleEn);
     const isMaximized = record.element.classList.contains("is-maximized");
@@ -425,7 +426,7 @@ export function createWorkspace({
     record.resizeHandle.setAttribute("aria-label", record.resizeHandle.title);
     for (const [code, button] of [["th", record.languageTh], ["en", record.languageEn], ["both", record.languageBoth]]) {
       if (!button) continue;
-      button.setAttribute("aria-pressed", String(getLanguageMode() === code));
+      button.setAttribute("aria-pressed", String((record.pdfMode || getLanguageMode()) === code));
       button.title = code === "both" ? "ไทยและอังกฤษ / Thai and English" : code === "th" ? "ภาษาไทย" : "English";
     }
     record.shareButton.title = windowLabel("แชร์ลิงก์งานนี้", "Share this activity");
@@ -543,7 +544,9 @@ export function createWorkspace({
       if (root?.dataset) {
         root.toggleAttribute("data-pdf-collapsed", record.toolbarCollapsed);
         const teacher = String(['teacher', 'admin'].includes(getRole()));
-        const mode = getLanguageMode();
+        const mode = record.pdfMode || getLanguageMode();
+        const lang = mode === 'en' ? 'en' : 'th';
+        if (root.lang !== lang) root.lang = lang;
         if (root.dataset.pdfTeacher !== teacher) root.dataset.pdfTeacher = teacher;
         if (root.dataset.hubLanguageMode !== mode) root.dataset.hubLanguageMode = mode;
       }
@@ -639,7 +642,7 @@ export function createWorkspace({
 
   function applyFrameLanguage(record) {
     // Quiz owns its translated questions and answer DOM through its context bridge.
-    if (["quiz", "review", "simulation-guide"].includes(record.tool.context.toolKind)) return;
+    if (["quiz", "review", "simulation-guide", "pdf"].includes(record.tool.context.toolKind)) return;
     try {
       const doc = record.frame.contentDocument;
       // On first load the frame is ready before record.isLearningSheet is set.
@@ -952,8 +955,7 @@ export function createWorkspace({
           <button class="window-toolbar-toggle" type="button" aria-controls="window-tools-${tool.id}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg></button>
         </div>
         <div class="window-trailing-tools" id="window-tools-${tool.id}">
-          ${isPdf ? '<div class="window-pdf-editions"></div>' :
-            '<div class="window-language" role="group" aria-label="ภาษา / Language"><button type="button" data-window-language="th" lang="th">TH</button><button type="button" data-window-language="en" lang="en">EN</button><button type="button" data-window-language="both">TH+EN</button></div>'}
+          <div class="window-language" role="group" aria-label="ภาษา / Language"><button type="button" data-window-language="th" lang="th">TH</button><button type="button" data-window-language="en" lang="en">EN</button><button type="button" data-window-language="both">TH+EN</button></div>
           ${tool.context.toolKind === "simulation" ? '<button class="window-simulation-guide" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zm16 0h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3z"/></svg><span></span></button>' : ''}
           <button class="window-split" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg><span></span></button>
           ${tool.context.toolKind === "html" ? '<button class="window-sheet-guide" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zm16 0h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3z"/></svg><span></span></button>' : ''}
@@ -1060,6 +1062,7 @@ export function createWorkspace({
         contentId: tool.context.contentId, language: language(),
       });
     }
+    if (isPdf) record.pdfMode = tool.pdfMode;
     record.closeButton.addEventListener("click", () => close(record));
     record.minimizeButton.addEventListener("click", () => minimize(record));
     record.maximizeButton.addEventListener("click", () => toggleMaximize(record));
@@ -1072,11 +1075,18 @@ export function createWorkspace({
     record.simulationGuideButton?.addEventListener('click', () => openSimulationGuide(record));
     record.shareButton.addEventListener("click", () => {
       const owner = records.get(record.tool.simulationGuideOwnerId);
-      onShare(owner?.tool || record.tool, record.shareButton);
+      const shareTool = isPdf ? { ...record.tool, pdfMode: record.pdfMode || getLanguageMode(),
+        pdfEdition: record.frame.contentDocument?.documentElement.dataset.pdfEdition } : owner?.tool || record.tool;
+      onShare(shareTool, record.shareButton);
     });
-    record.languageTh?.addEventListener("click", () => onLanguageChange("th"));
-    record.languageBoth?.addEventListener("click", () => onLanguageChange("both"));
-    record.languageEn?.addEventListener("click", () => onLanguageChange("en"));
+    for (const [mode, button] of [['th', record.languageTh], ['en', record.languageEn], ['both', record.languageBoth]]) {
+      button.addEventListener('click', () => {
+        if (!isPdf) return onLanguageChange(mode);
+        record.pdfMode = mode;
+        updateRecordText(record);
+        postContext(record);
+      });
+    }
     record.revisionAnswers?.addEventListener('click', () => {
       if (record.sheetAnswersInWindow) {
         record.sheet?.toggleAllAnswers();

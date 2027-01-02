@@ -7,6 +7,15 @@
 อ่าน HTML/Menu เป้าหมายจริงก่อนแก้ รักษา CSS ระบบตัวแปรและ ID เดิม
 ใช้ public/content/templates/pdf-button-template.html เป็นแม่แบบ
 
+V3 รองรับหลายฉบับ อ่านหัวข้อเพิ่มปุ่มเวอร์ชันในคู่มือก่อน
+ตัวอย่าง attribute ที่เพิ่มบนปุ่มเดิมได้
+data-pdf-editions='[{"id":"ink","titleTh":"เฉลยลายมือ","titleEn":"Handwritten solutions","th":"","en":""},{"id":"formula","titleTh":"วิธีใช้สูตร","titleEn":"Formula method","common":""}]'
+ตั้ง ID คงที่ไม่ซ้ำและไม่ใช้ student หรือ answer แถวที่ไม่มีไฟล์ยังไม่แสดง
+เรียงตามลำดับที่ผู้ใช้ขอ ระบุ default เป็น true ได้หนึ่งฉบับสาธารณะเท่านั้น
+access เริ่มต้น public ส่วน teacher ใช้ได้เฉพาะ Drive ที่ตั้งสิทธิ์จริง
+ถ้าต้องการตั้งชื่อทุกปุ่มให้ใส่ทุกฉบับในรายการนี้แล้วเว้นช่อง V2 ว่าง
+ทดสอบเปลี่ยนภาษาเฉพาะจอ รวมทั้งดาวน์โหลดและแชร์จากปุ่มขอบหน้าต่าง PDF
+
 ปุ่มใน HTML ที่แสดงจริงใน Hub:
 <button type="button" data-hub-pdf data-content-id="new-stable-content-id"
   data-pdf-common=""

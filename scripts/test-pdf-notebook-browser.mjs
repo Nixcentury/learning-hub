@@ -17,6 +17,23 @@ try {
     return page.pdf();
   };
   const short = await pdf(1), quiz = await pdf(3), long = await pdf(7);
+  // A black rectangle with no explicit fill colour, on a cropped PDF page.
+  // Inheriting the white backing of the editor would make it invisible.
+  const defaultFill = () => {
+    const ops='120 220 96 72 re f';
+    const objects=[
+      '<< /Type /Catalog /Pages 2 0 R >>',
+      '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /CropBox [12 12 600 780] /Resources <<>> /Contents 4 0 R >>',
+      '<< /Length '+ops.length+' >>\nstream\n'+ops+'\nendstream'
+    ];
+    let body='%PDF-1.4\n', entries='0000000000 65535 f \n';
+    objects.forEach((value,i)=>{
+      entries+=String(body.length).padStart(10,'0')+' 00000 n \n';
+      body+=(i+1)+' 0 obj\n'+value+'\nendobj\n';
+    });
+    return Buffer.from(body+'xref\n0 5\n'+entries+'trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n'+body.length+'\n%%EOF');
+  };
   let deny = false;
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
@@ -26,7 +43,7 @@ try {
     if (!file.startsWith(root+sep)) return route.abort();
     if (deny && url.pathname.endsWith('notebook/editor.js')) return route.abort();
     if (file.endsWith('.pdf')) return route.fulfill({contentType:'application/pdf',
-      body: file.endsWith('key.pdf') ? long : file.endsWith('one.pdf') ? short : quiz});
+      body: file.endsWith('default-fill.pdf') ? defaultFill() : file.endsWith('key.pdf') ? long : file.endsWith('one.pdf') ? short : quiz});
     const contentType = {'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.css':'text/css'}[extname(file)];
     try { await route.fulfill({contentType,body:await readFile(file)}); } catch { await route.abort(); }
   });
@@ -200,8 +217,8 @@ try {
   await press('[data-marked]');
   await count('2 / 3');
   assert.deepEqual(await ink(),[['-2',1],['-2',1],['-2',2],['-3',1]]);
-  const original = await page.getAttribute('#pdf-download','href');
   const exportCopy = async (range, expected, name) => {
+    const original = await page.getAttribute('#pdf-download','href');
     await press('[data-export]');
     await press('[data-range="'+range+'"]');
     await press('[data-prepare]');
@@ -222,7 +239,7 @@ try {
         canvas.width=viewport.width; canvas.height=viewport.height;
         const ctx=canvas.getContext('2d');
         await p.render({canvasContext:ctx,viewport}).promise;
-        // The generated fixture has text only at the top. Look for the pen below it.
+        // The generated fixture has text only at the top. Count visible pixels below it, including the default-fill fixture.
         const data = ctx.getImageData(0,100,canvas.width,canvas.height-100).data;
         let ink=0;
         for(let i=0;i<data.length;i+=4) if(data[i]<160) ink++;
@@ -263,6 +280,13 @@ try {
   console.log('PASS scoped PDF export, original text, rendered ink, filenames, empty book, mock share cancellation');
   await back();
   console.log('PASS legacy IDs, failed catalog write, named books, duplicate prevention, page jumps, ink-only clear and undo, restore, eraser');
+  await page.goto(url.replace('q.pdf','default-fill.pdf'));
+  await page.waitForSelector('#pdf-page-stage canvas');
+  await open();
+  await exportCopy('all',[['',true]],'สมุดของฉัน');
+  await press('[data-close]');
+  await back();
+  console.log('PASS visible default black fill on cropped source page');
   deny = true;
   await page.click('#pdf-notebook');
   await page.waitForSelector('#pdf-notebook:enabled');

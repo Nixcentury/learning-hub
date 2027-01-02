@@ -1,6 +1,13 @@
-# PDF notebook · V4 P2–P3
+# PDF notebook · V4 P2–P5
 
 Open a PDF in the Hub player. Choose **สมุดโน้ต / Notebook** to write on the active page, then **PDF ต้นฉบับ / Original PDF** to return. In a narrow pane the pen icon opens the notebook. The original download stays available. Each language pane can host one editor. V3 scrolling sync pauses while either editor is active. Changing language or edition returns to the reader. Google Drive preview and unavailable files stay in the reader.
+
+## Using notebooks
+
+- Tap the notebook name (book icon on phones) to create, rename or switch books for this edition. Names are unique within the edition. The last active book reopens automatically. Switching keeps the physical page and starts a fresh undo history. The editor saves first and stays in the current book if the write fails.
+- Tap the page counter to enter a page number or jump to a page with ink in the current book. In continuous view, the counter follows the centre of the viewport. Ink always belongs to the page touched.
+- Tap the active pen, highlighter or eraser again, or use the options button. Choose a size, colour or eraser mode. Turn off finger drawing for stylus writing with finger scrolling. Laser marks are temporary.
+- Clear ink requests confirmation for the numbered page and keeps the underlying PDF. Undo before switching books or closing the editor. There is no delete-book action.
 
 ## Rollback and data
 
@@ -8,7 +15,7 @@ Set `data-pdf-notebook="off"` in public/pages/tools/pdf-player.html to disable t
 
 A same-origin iframe receives a Blob from the active PDF.js proxy. No second PDF fetch. The original stays in memory. A SHA-256 key scopes local ink by account or guest, content ID, active edition, actual language variant and PDF bytes. The physical page number is appended to the key. Changing file bytes starts a different notebook. Guest notes are shared by guests using that browser profile. This is local separation, not access control. The PDF provider still controls access.
 
-Ink uses IndexedDB learning-hub-pdf-notes-v1. The editor keeps a pending-save rescue copy in local storage on a quick close. No Quiz DB migration, cloud sync, annotated PDF export, or native sharing in this revision. Clearing site storage can remove ink.
+Ink uses IndexedDB learning-hub-pdf-notes-v1. The original book keeps the Round 2 key. Additional books append a UUID before the page suffix. A separate IndexedDB learning-hub-pdf-catalog-v1 stores book IDs, names and the active ID by edition key. It contains no PDF bytes. Rolling back to Round 2 shows the original book only. Keep both databases to restore extra books when re-enabling this version. The editor keeps a pending-save rescue copy in local storage on a quick close. No Quiz DB migration, cloud sync, annotated PDF export, or native sharing in this revision. Clearing site storage can remove ink.
 
 ## Rebuilding
 

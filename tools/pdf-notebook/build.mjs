@@ -30,7 +30,11 @@ await build({
       // A page must never silently lose the source when both export paths fail.
       if (id.endsWith('/export/pdf.ts')) {
         if (!code.includes('if (picture) parts.push')) throw Error('Recheck PDF background fallback');
-        return code.replace('if (picture) parts.push', "if (!picture) throw Error('Missing PDF background'); parts.push");
+        // The white backing fill must not leak into the embedded PDF form.
+        // A source may depend on PDF's initial black without specifying a colour.
+        if (!code.includes('1 g ${box} f')) throw Error('Check PDF fill reset');
+        return code.replace('1 g ${box} f', '1 g ${box} f 0 g 0 G')
+          .replace('if (picture) parts.push', "if (!picture) throw Error('Missing PDF background'); parts.push");
       }
       if (id.endsWith('/engine/view.ts')) return code.replace("const BG_DEEP = '#111113'", "const BG_DEEP = '#e7ebf2'");
       if (id.endsWith('/storage/db.ts')) return code.replace("'brainotes'", "'learning-hub-pdf-notes-v1'");

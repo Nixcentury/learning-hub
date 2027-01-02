@@ -51,7 +51,7 @@ try {
     const cdp = await page.context().newCDPSession(page);
     for(let n=0;n<=25;n++) await cdp.send('Input.dispatchMouseEvent',{
       type:n===0?'mousePressed':n===25?'mouseReleased':'mouseMoved',pointerType:'pen',
-      x:r.x+r.width/2-60+5*n, y:r.y+130+Math.sin(n/4)*25,button:'left',buttons:n===25?0:1,force:n===25?0:.65});
+      x:r.x+r.width/2-60+5*n, y:r.y+r.height/2+Math.sin(n/4)*25,button:'left',buttons:n===25?0:1,force:n===25?0:.65});
     await cdp.detach();
     await frame.locator('button[title="ย้อนกลับ"]:enabled').waitFor();
   };
@@ -107,6 +107,7 @@ try {
   await page.waitForSelector('#pdf-page-stage[data-page-number="1"]');
   await open(); await count('1 / 1');
   assert.equal(await page.innerText('#pdf-notebook'),'Original PDF');
+  assert.equal(await frame.locator('[data-books]').getAttribute('aria-label'),'Notebooks');
   await page.setViewportSize({width:390,height:820});
   assert(await frame.locator('main').isVisible());
   await page.evaluate(()=>{
@@ -126,6 +127,81 @@ try {
   await back();
   assert.deepEqual(await ink(),[['-2',1],['-2',1],['-2',2]]);
   console.log('PASS same PDF, separate profile');
+  const press = selector=>frame.locator(selector).click();
+  const shownBook = async name=>{
+    await frame.locator('dialog').waitFor({state:'hidden'});
+    assert.equal(await frame.locator('[data-books]').getAttribute('title'),name);
+  };
+  const nameBook = async (action,name)=>{
+    await press('[data-books]');
+    await press('[data-'+action+']');
+    await frame.locator('#book-name').fill(name);
+    await press('form .primary');
+  };
+  await open(); await count('2 / 3');
+  await press('[data-pages]');
+  await press('[data-marked]');
+  await nameBook('rename','ม.5 ห้อง 1');
+  await shownBook('ม.5 ห้อง 1');
+  // A rejected catalog write must leave the current book and its ink accessible.
+  await frame.locator('body').evaluate(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function(...args) {
+      if (this.name==='shelves') {
+        IDBObjectStore.prototype.put = put;
+        throw new DOMException('Storage full','QuotaExceededError');
+      }
+      return put.apply(this,args);
+    };
+  });
+  await nameBook('new','ทดสอบพื้นที่เต็ม');
+  await frame.locator('[role=alert]').filter({hasText:'ยังอยู่ในเล่มเดิม'}).waitFor();
+  await press('[data-close]');
+  await shownBook('ม.5 ห้อง 1');
+  await nameBook('new','ห้องติว');
+  await shownBook('ห้องติว');
+  await count('2 / 3');
+  assert(await frame.locator('button[title="ย้อนกลับ"]').isDisabled());
+  await press('[data-pages]');
+  await frame.locator('.marks p').filter({hasText:'ยังไม่มีลายมือ'}).waitFor();
+  await frame.locator('input[type=number]').fill('3');
+  await press('form .primary');
+  await count('3 / 3');
+  await press('[data-options]');
+  await press('[data-size="4"]');
+  await press('[data-close]');
+  await draw();
+  await press('[data-options]');
+  await press('[data-clear]');
+  await press('[data-confirm-clear]');
+  await press('[data-pages]');
+  await frame.locator('.marks p').filter({hasText:'ยังไม่มีลายมือ'}).waitFor();
+  await press('[data-close]');
+  await press('button[title="ย้อนกลับ"]');
+  await press('[data-pages]');
+  await frame.locator('[data-marked]').filter({hasText:'3'}).waitFor();
+  await press('[data-close]');
+  await press('[aria-label="ยางลบ"]');
+  await press('[data-options]');
+  await press('[data-eraser="area"]');
+  assert.equal(await frame.locator('[data-eraser="area"]').getAttribute('aria-pressed'),'true');
+  await press('[data-close]');
+  await back();
+  await open(); await shownBook('ห้องติว');
+  await nameBook('new','ม.5 ห้อง 1');
+  await frame.locator('[role=alert]').waitFor();
+  await press('[data-close]');
+  await press('[data-books]');
+  await frame.locator('[data-book]').filter({hasText:'ม.5 ห้อง 1'}).click();
+  await shownBook('ม.5 ห้อง 1');
+  await press('[data-pages]');
+  await frame.locator('[data-marked]').first().waitFor();
+  assert.deepEqual(await frame.locator('[data-marked]').allTextContents(), ['2']);
+  await press('[data-marked]');
+  await count('2 / 3');
+  assert.deepEqual(await ink(),[['-2',1],['-2',1],['-2',2],['-3',1]]);
+  await back();
+  console.log('PASS legacy IDs, failed catalog write, named books, duplicate prevention, page jumps, ink-only clear and undo, restore, eraser');
   deny = true;
   await page.click('#pdf-notebook');
   await page.waitForSelector('#pdf-notebook:enabled');

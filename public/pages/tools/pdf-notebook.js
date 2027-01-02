@@ -15,7 +15,7 @@ export async function prepareBook(pdf, keys, valid) {
   const frame = document.createElement('iframe');
   frame.className = 'pdf-book loading';
   frame.referrerPolicy = 'no-referrer';
-  const url = new URL('./notebook/index.html', import.meta.url);
+  const url = new URL('./notebook/index.html?v=3', import.meta.url);
   const ready = new Promise((resolve, reject) => {
     frame.addEventListener('load', () => {
       try {
@@ -27,11 +27,11 @@ export async function prepareBook(pdf, keys, valid) {
     frame.addEventListener('error', () => reject(Error('editor')), {once:true});
   });
   frame.src = url.href;
-  return { frame, async open(page) {
+  return { frame, async open(page, edition) {
     let timer;
     try {
       await Promise.race([
-        ready.then(api => valid() && api.open({file, id, page, english:root.lang === 'en'})),
+        ready.then(api => valid() && api.open({file, id, page, edition, english:root.lang === 'en'})),
         new Promise((_, reject) => { timer = setTimeout(() => reject(Error('timeout')), 45000); })
       ]);
     } finally { clearTimeout(timer); }

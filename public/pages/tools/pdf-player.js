@@ -79,7 +79,7 @@ function createPane(prefix) {
         return;
       }
       tell('กำลังเปิดสมุดโน้ต…', 'Opening notebook…');
-      const { prepareBook } = await import('./pdf-notebook.js');
+      const { prepareBook } = await import('./pdf-notebook.js?v=3');
       if (!valid()) return;
       const prepared = await prepareBook(source, [manifest.contentId, active.id, variant.key], valid);
       if (!valid()) return;
@@ -87,7 +87,10 @@ function createPane(prefix) {
       frame.title = label('สมุดโน้ต PDF', 'PDF notebook');
       viewport.after(frame);
       controls.inert = true;
-      await prepared.open(currentPage);
+      const lang = variant.key.replace('answer-', '');
+      const edition = label(active.titleTh, active.titleEn) +
+        (['th','en'].includes(lang) ? ' · '+lang.toUpperCase() : '');
+      await prepared.open(currentPage, edition);
       if (!valid()) return;
       viewport.hidden = controls.hidden = byId('pdf-print').hidden = true;
       frame.classList.remove('loading');

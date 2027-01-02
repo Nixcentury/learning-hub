@@ -36,6 +36,81 @@ function createPane(prefix) {
   // Keep the requested page until the reader actually navigates in this pane.
   let requestedPage = 1;
   const downloadUrls = new Map();
+  const bookButton = byId('pdf-notebook'), bookNotice = byId('pdf-book-notice');
+  const root = document.documentElement;
+  const enabled = () => root.dataset?.pdfNotebook === 'on' &&
+    new URLSearchParams(location.search).get('notebook') !== '0';
+  let book, bookRun = 0;
+  function resetBook() {
+    ++bookRun;
+    if (!bookButton) return;
+    if (book) {
+      try { book.contentWindow?.hubBook?.backup(); } catch { /* Frame may already be gone. */ }
+      book.remove();
+      book = null;
+      updateSyncAvailability();
+      viewport.hidden = false;
+      controls.hidden = !pdf;
+      byId('pdf-print').hidden = !pdf;
+    }
+    controls.inert = false;
+    bookNotice.hidden = true;
+    bookButton.disabled = false;
+    bookButton.setAttribute('aria-pressed', 'false');
+    bookButton.dataset.th = 'สมุดโน้ต';
+    bookButton.dataset.en = 'Notebook';
+    translate();
+  }
+  function tell(th, en) {
+    bookNotice.textContent = label(th, en);
+    bookNotice.hidden = false;
+  }
+  bookButton?.addEventListener('click', async () => {
+    const source = pdf, token = ++bookRun;
+    if (!source || closed || !enabled()) return;
+    const valid = () => token === bookRun && source === pdf && !closed && enabled();
+    bookButton.disabled = true;
+    try {
+      if (book) {
+        const page = await book.contentWindow.hubBook.flush();
+        if (!valid()) return;
+        resetBook();
+        if (page !== currentPage) goToPage(page);
+        return;
+      }
+      tell('กำลังเปิดสมุดโน้ต…', 'Opening notebook…');
+      const { prepareBook } = await import('./pdf-notebook.js');
+      if (!valid()) return;
+      const prepared = await prepareBook(source, [manifest.contentId, active.id, variant.key], valid);
+      if (!valid()) return;
+      const frame = book = prepared.frame;
+      frame.title = label('สมุดโน้ต PDF', 'PDF notebook');
+      viewport.after(frame);
+      controls.inert = true;
+      await prepared.open(currentPage);
+      if (!valid()) return;
+      viewport.hidden = controls.hidden = byId('pdf-print').hidden = true;
+      frame.classList.remove('loading');
+      updateSyncAvailability();
+      bookNotice.hidden = true;
+      bookButton.dataset.th = 'PDF ต้นฉบับ';
+      bookButton.dataset.en = 'Original PDF';
+      bookButton.setAttribute('aria-pressed','true');
+      translate();
+    } catch (error) {
+      if (!valid()) return;
+      if (bookButton.getAttribute('aria-pressed') === 'true') {
+        tell('ยังบันทึกไม่สำเร็จ ตรวจพื้นที่ว่างแล้วลองอีกครั้ง', 'Could not save. Check free space and retry.');
+      } else {
+        resetBook();
+        if (error.message === 'busy') tell('สมุดนี้เปิดอยู่ในอีกหน้าต่าง', 'This notebook is open in another window.');
+        else tell('เปิดสมุดไม่ได้ ลองอีกครั้งหรืออ่าน PDF ต้นฉบับต่อได้', 'Cannot open the notebook. Retry or keep reading the original PDF.');
+      }
+    } finally {
+      if (valid()) bookButton.disabled = false;
+    }
+  });
+  if (bookButton) root.addEventListener('pdf-owner-change', resetBook);
   function message(th, en, error = false) {
     if (!error) delete status.dataset.errorDetail;
     status.dataset.th = th; status.dataset.en = en;
@@ -189,6 +264,8 @@ function createPane(prefix) {
   });
 
   async function selectDocument(selected, position) {
+    resetBook();
+    if (bookButton) bookButton.hidden = true;
     const badge = byId('pdf-badge');
     if (badge) {
       badge.hidden = !secondary;
@@ -206,6 +283,7 @@ function createPane(prefix) {
     }
     if (variant?.source.url === selected.source.url) {
       variant = selected; updateDownload();
+      if (bookButton) bookButton.hidden = !enabled() || !pdf;
       if (position && (position.page !== currentPage || position.zoom !== zoom.value)) follow(position);
       return;
     }
@@ -256,6 +334,7 @@ function createPane(prefix) {
       finally { clearTimeout(timeout); }
       if (token !== documentRevision || closed) return;
       pdf = loaded;
+      if (bookButton) bookButton.hidden = !enabled();
       currentPage = Math.max(1, Math.min(currentPage, pdf.numPages));
       pageInput.max = pdf.numPages; byId('pdf-total').textContent = pdf.numPages; controls.hidden = false;
       updateDownload(); await renderPage();
@@ -271,6 +350,8 @@ function createPane(prefix) {
   }
 
   function close() {
+    if (bookButton) root.removeEventListener('pdf-owner-change', resetBook);
+    resetBook();
     closed = true; ++revision; ++documentRevision;  clearTimeout(resizeTimer); clearTimeout(pdfTimer);
     resizeObserver.disconnect();  renderTask?.cancel(); void loadingTask?.destroy().catch(() => {});
     for (const [url, timer] of downloadUrls) { clearTimeout(timer); URL.revokeObjectURL(url); }
@@ -281,7 +362,8 @@ function createPane(prefix) {
   function position() {
     const ratio = axis => axis === 'x' ? viewport.scrollLeft / Math.max(1, viewport.scrollWidth - viewport.clientWidth)
       : viewport.scrollTop / Math.max(1, viewport.scrollHeight - viewport.clientHeight);
-    return { page: requestedPage, zoom: zoom.value, scroll: [ratio('x'), ratio('y')] };
+    const writingPage = book?.contentWindow?.hubBook?.page();
+    return { page: writingPage || requestedPage, zoom: zoom.value, scroll: [ratio('x'), ratio('y')] };
   }
   function scrollToRatio([x, y]) {
     if (!pdf || pendingScroll && !stage.dataset.pageNumber) return;
@@ -307,7 +389,7 @@ function createPane(prefix) {
   byId('pdf-print')?.addEventListener('click', () => {
     if (pdf) openPrint(pdf, variant.key, currentPage);
   });
-  return { selectDocument, close, position, follow, scroll: scrollToRatio, error: showOpenError };
+  return { writing: () => Boolean(book), selectDocument, close, position, follow, scroll: scrollToRatio, error: showOpenError };
 }
 
 async function start() {
@@ -359,7 +441,10 @@ const primary = createPane('');
 const paneTemplate = byId('pdf-primary')?.cloneNode(true);
 const sync = byId('pdf-sync');
 let secondary, active, priorMode, canSync = false;
-const syncEnabled = () => canSync && sync?.checked;
+const syncEnabled = () => canSync && sync?.checked && !primary.writing() && !secondary?.writing();
+function updateSyncAvailability() {
+  if (sync) sync.disabled = Boolean(primary.writing() || secondary?.writing());
+}
 const label = (th, en) => document.documentElement.lang === 'en' ? en : th;
 
 // Keep stable buttons so switching editions preserves focus and touch scrolling.

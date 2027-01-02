@@ -547,6 +547,17 @@ export function createWorkspace({
         const mode = record.pdfMode || getLanguageMode();
         const lang = mode === 'en' ? 'en' : 'th';
         if (root.lang !== lang) root.lang = lang;
+        // A page-local storage namespace only. Never put the identity in a URL or attribute.
+        const identity = getIdentity?.();
+        const owner = identity?.status === 'signed-in' && identity.uid ? 'account:' + identity.uid : 'guest';
+        if (record.pdfOwner !== owner || !root.pdfNotebookScope) {
+          record.pdfOwner = owner;
+          let scope;
+          root.pdfNotebookScope = () => scope ??= crypto.subtle.digest('SHA-256',
+            new TextEncoder().encode('hub-pdf-v1/' + owner)).then(bytes =>
+              Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join(''));
+          root.dispatchEvent(new Event('pdf-owner-change'));
+        }
         if (root.dataset.pdfTeacher !== teacher) root.dataset.pdfTeacher = teacher;
         if (root.dataset.hubLanguageMode !== mode) root.dataset.hubLanguageMode = mode;
       }

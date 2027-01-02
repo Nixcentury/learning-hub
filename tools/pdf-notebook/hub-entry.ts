@@ -8,6 +8,7 @@ import { showNotebook, currentPage, editor, type Session } from '$lib/editor/can
 import { actions } from '$lib/editor/actions';
 import { PageLoader } from '$lib/storage/loader';
 import { Saver } from '$lib/storage/saver';
+import { unpackItems } from '$lib/storage/pack';
 import { database } from '$lib/storage/db';
 import { keepRescue, recover, dropRescue } from '$lib/storage/rescue';
 import { lockNotebook } from '$lib/editor/locks';
@@ -133,6 +134,42 @@ async function open({ file, id, page, english, edition }) {
     return marked.sort((a,b)=>a-b);
   }
 
+  // The modal keeps the document still. Read saved strokes one page at a time
+  // so a full export doesn't force every page into the interactive editor.
+  async function makePdf(mode:'all'|'page'|'marked', signal:AbortSignal, progress:(done:number,total:number)=>void) {
+    const current = session;
+    if (!current || switching) throw Error('busy');
+    const {notebook} = current.doc;
+    const book = value.books.find(b => b.id===notebook.id)!;
+    const here = currentPage();
+    const indices = mode==='marked' ? (await markedPages()).map(n=>n-1) :
+      mode==='page' ? [here] : notebook.pages.map((_,i)=>i);
+    if (!indices.length) throw Error('empty');
+    if (mode!=='marked') await save();
+    const stopped = () => signal.aborted || session!==current || switching;
+    if (stopped()) throw new DOMException('Stopped','AbortError');
+    const { exportPdf } = await import('$lib/export/pdf');
+    const blob = await exportPdf({...notebook, name:book.name}, indices, {
+      // Wrap the parent Blob here so pdf-lib receives an ArrayBuffer in its own realm.
+      asset: async key => key===id ? new Blob([file],{type:'application/pdf'}) : undefined,
+      page: async i => {
+        const meta = notebook.pages[i];
+        const record = await db.get('pages',meta.id);
+        if (stopped() || (record && record.notebookId!==book.id)) throw Error('session');
+        return {meta, items:record ? await unpackItems(record) : []};
+      }
+    }, {stopped,progress});
+    if (stopped()) throw new DOMException('Stopped','AbortError');
+    const suffix = mode==='page' ? '-p'+(here+1) : mode==='marked' ? '-ink' : '-all';
+    const stem = [book.name,edition].join(' - ').replace(/[\\/:*?"<>|\p{Cc}\p{Cf}]/gu,'_').trim();
+    let name = '';
+    for (const char of stem) {
+      if (new TextEncoder().encode(name+char).length>200) break;
+      name += char;
+    }
+    return new File([blob], name+suffix+'.pdf', {type:'application/pdf'});
+  }
+
   function clearInk() {
     const ed = editor();
     if (!ed || switching || penIsDown()) return;
@@ -148,7 +185,7 @@ async function open({ file, id, page, english, edition }) {
   session = await load(value.books.find(b=>b.id===value.active)!,index);
   showNotebook(session);
   notebookOpen.set(true);
-  mount(Editor,{target:document.body,props:{english,edition,shelf,update,save,markedPages,clearInk}});
+  mount(Editor,{target:document.body,props:{english,edition,shelf,update,save,markedPages,makePdf,clearInk}});
   await tick();
   actions.goToPage(index);
   mounted = true;

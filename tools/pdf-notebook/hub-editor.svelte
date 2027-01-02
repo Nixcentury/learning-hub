@@ -6,7 +6,7 @@
   import { preferences } from '$lib/stores/preferences';
   import Icon from '$lib/ui/Icon.svelte';
   import Toast from '$lib/ui/Toast.svelte';
-  let { english, edition, shelf, update, save, markedPages, clearInk } = $props();
+  let { english, edition, shelf, update, save, markedPages, makePdf, clearInk } = $props();
   const tr = (th,en) => english ? en : th;
   let host, dialog;
   let field = $state();
@@ -17,6 +17,56 @@
   let marked = $state([]);
   let jump = $state(1);
   let attempt = 0;
+  let range = $state('all');
+  let job = $state(null);
+  let progress = $state('');
+  let outputFile = $state(null);
+  let shareable = $state(false);
+  const ranges = [['all','ทุกหน้า','All pages'],['page','หน้าปัจจุบัน','Current page'],['marked','เฉพาะหน้าที่เขียน','Pages with ink']];
+
+  async function prepare() {
+    if (busy) return;
+    error = '';
+    busy = true;
+    progress = '';
+    const request = new AbortController();
+    job = request;
+    try {
+      const result = await makePdf(range,request.signal,(n,total)=>{progress = n+' / '+total});
+      if (request.signal.aborted) return;
+      outputFile = result;
+      shareable = false;
+      try { shareable = !!navigator.share && !!navigator.canShare?.({files:[result]}); } catch {}
+    } catch (e) {
+      if (request.signal.aborted) return;
+      error = e.message==='empty' ? tr('ยังไม่มีลายมือในเล่มนี้','No ink in this notebook yet.') :
+        tr('สร้าง PDF ไม่สำเร็จ ลองบันทึกแล้วส่งออกทีละหน้า','Could not create PDF. Retry saving or export one page at a time.');
+    } finally {
+      busy = false;
+      job = null;
+    }
+  }
+  function downloadPdf() {
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(outputFile);
+    link.href = url;
+    link.download = outputFile.name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 60000);
+  }
+  // Keep a fresh user gesture for the system share sheet, even on long jobs.
+  async function sharePdf() {
+    if (busy) return;
+    busy = true;
+    error = '';
+    try { await navigator.share({files:[outputFile]}); }
+    catch(e) {
+      if (e.name!=='AbortError') error=tr('แชร์ไม่ได้ กรุณาดาวน์โหลดไฟล์แทน','Unable to share. Download the file instead.');
+    } finally { busy = false; }
+  }
+
   const book = $derived($shelf.books.find(b => b.id === $shelf.active));
   const tools = [['pen','ปากกา','Pen'],['highlighter','ไฮไลต์','Highlighter'],['eraser','ยางลบ','Eraser'],
     ['hand','เลื่อน','Pan'],['laser','เลเซอร์ชั่วคราว','Laser pointer']];
@@ -29,6 +79,7 @@
   const palette = $derived(marker ? ['#ffd43b','#6ee7b7','#fb9abc','#8acafa','#c3a0ff'] :
     ['#172944','#245aca','#cb313d','#098264','#8451c6']);
   const titles = {
+    export:['ส่งออก PDF พร้อมลายมือ','Export PDF with notes'],
     books:['สมุดของฉบับนี้','Notebooks for this edition'], rename:['เปลี่ยนชื่อสมุด','Rename notebook'],
     new:['สร้างสมุดใหม่','New notebook'], pages:['เลือกหน้า','Go to page'],
     options:['เครื่องมือเขียน','Drawing options'], clear:['ล้างลายมือหน้านี้','Clear ink on this page']
@@ -43,6 +94,7 @@
     const token = ++attempt;
     error = '';
     panel = key;
+    if (key==='export') { range = 'all'; outputFile = null; }
     draft = key==='rename' ? book.name : '';
     jump = $pageIndex+1;
     marked = [];
@@ -122,14 +174,42 @@
     aria-live="polite" onclick={()=>save().catch(()=>{})}>
     <Icon name={$saveState==='failed'?'warning':$saveState==='saving'?'save':'check'}/><span>{status}</span>
   </button>
+  <button class="export" data-export title={tr(...titles.export)} aria-label={tr(...titles.export)} onclick={()=>show('export')}>
+    <Icon name="export" size={18}/><span>{tr('ส่งออก','Export')}</span>
+  </button>
 </footer>
-<dialog bind:this={dialog} aria-labelledby="heading" oncancel={e=>{if(busy)e.preventDefault()}}>
+<dialog bind:this={dialog} aria-labelledby="heading" onclose={()=>{outputFile=null}} oncancel={e=>{if(busy)e.preventDefault()}}>
   <header>
     <div><small>{edition}</small><h2 id="heading">{panel ? tr(...titles[panel]) : ''}</h2></div>
     <button aria-label={tr('ปิด','Close')} data-close disabled={busy} onclick={()=>dialog.close()}><Icon name="close" size={20}/></button>
   </header>
   <section>
-    {#if panel==='books'}
+    {#if panel==='export'}
+      <b>{book.name}</b>
+      {#if job}
+        <p role="status">{tr('กำลังสร้าง PDF…','Preparing PDF…')} {progress}</p>
+        <button class="secondary" onclick={()=>job.abort()}>{tr('ยกเลิก','Cancel')}</button>
+      {:else if outputFile}
+        <p role="status">{outputFile.name} · {Math.ceil(outputFile.size/1024)} KB</p>
+        <div class="line">
+          <button data-download class="primary" disabled={busy} onclick={downloadPdf}>{tr('ดาวน์โหลด PDF','Download PDF')}</button>
+          {#if shareable}
+            <button data-share class="secondary" disabled={busy} onclick={sharePdf}>{tr('แชร์','Share')}</button>
+          {/if}
+        </div>
+        {#if !shareable}<p>{tr('อุปกรณ์นี้แชร์ไฟล์ผ่านเว็บไม่ได้ ดาวน์โหลดแล้วแชร์จากเครื่องได้','Download and share from your device.')}</p>{/if}
+        <button class="secondary" data-change-range disabled={busy} onclick={()=>{outputFile=null;error=''}}>{tr('เลือกหน้าใหม่','Change pages')}</button>
+      {:else}
+        {#each ranges as [id,th,en]}
+          <button class="row" data-range={id} aria-pressed={range===id} onclick={()=>{range=id;error=''}}>
+            <b>{tr(th,en)} {id==='page' ? '('+($pageIndex+1)+')' : id==='all' ? '('+$pageCount+')' : ''}</b>
+            {#if range===id}<Icon name="check"/>{/if}
+          </button>
+        {/each}
+        <p>{tr('สร้างสำเนาจากสมุดเล่มนี้ในเครื่อง เก็บ PDF ต้นฉบับไว้เหมือนเดิม','Create a local copy from this notebook. The original stays unchanged.')}</p>
+        <button class="primary" data-prepare onclick={prepare}>{tr('สร้าง PDF','Create PDF')}</button>
+      {/if}
+    {:else if panel==='books'}
       {#each $shelf.books as row}
         <button class="row" data-book aria-pressed={row.id===book.id} disabled={busy}
           onclick={()=>row.id===book.id ? dialog.close() : commit('switch',row.id)}>
@@ -232,6 +312,8 @@
   .sample{width:19px;background:currentColor;border-radius:12px}
   .compact-name{display:none}
   .edition{margin-inline:auto;color:#546787;font-weight:600}
+  .export{background:#e9edff;color:#253f79;font-weight:600;padding-inline:10px}
+  @media(max-width:680px){.export span{display:none}.export{padding-inline:5px}}
   .status{margin-left:auto;font-size:12px;color:#087058;padding-right:14px}
   .failed,.danger{color:#a1243b;background:#fff0f2}
   dialog{padding:0;border:1px solid #cdd8ea;border-radius:16px;width:min(370px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;color:inherit;box-shadow:0 14px 40px #142e5740}

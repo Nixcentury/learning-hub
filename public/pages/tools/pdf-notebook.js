@@ -15,7 +15,7 @@ export async function prepareBook(pdf, keys, valid) {
   const frame = document.createElement('iframe');
   frame.className = 'pdf-book loading';
   frame.referrerPolicy = 'no-referrer';
-  const url = new URL('./notebook/index.html?v=3', import.meta.url);
+  const url = new URL('./notebook/index.html?v=6', import.meta.url);
   const ready = new Promise((resolve, reject) => {
     frame.addEventListener('load', () => {
       try {

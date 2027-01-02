@@ -18,6 +18,15 @@ await build({
           .replace("import('pdfjs-dist')\n    .then", "import(/* @vite-ignore */new URL('legacy/build/pdf.min.mjs', vendor).href)\n    .then")
           .replace('new URL(`pdfjs/${dir}/`, document.baseURI)',"new URL(dir + '/', vendor)");
       }
+      // A page must never silently lose the source when both export paths fail.
+      if (id.endsWith('/export/pdf.ts')) {
+        if (!code.includes('if (picture) parts.push')) throw Error('Recheck PDF background fallback');
+        // The white backing fill must not leak into the embedded PDF form.
+        // A source may depend on PDF's initial black without specifying a colour.
+        if (!code.includes('1 g ${box} f')) throw Error('Check PDF fill reset');
+        return code.replace('1 g ${box} f', '1 g ${box} f 0 g 0 G')
+          .replace('if (picture) parts.push', "if (!picture) throw Error('Missing PDF background'); parts.push");
+      }
       if (id.endsWith('/engine/view.ts')) return code.replace("const BG_DEEP = '#111113'", "const BG_DEEP = '#e7ebf2'");
       if (id.endsWith('/storage/db.ts')) return code.replace("'brainotes'", "'learning-hub-pdf-notes-v1'");
       if (id.includes('/src/lib/')) return code.replaceAll("'brainotes-", "'hub-pdf-notes-");
@@ -38,8 +47,8 @@ await build({
       }
     }
   }],
-  build: {target:'es2022',outDir,emptyOutDir:false,cssCodeSplit:false,
-    rollupOptions: {input:resolve('hub-entry.ts'), output:{entryFileNames:'editor.js',inlineDynamicImports:true,
+  build: {modulePreload:false,target:'es2022',outDir,emptyOutDir:false,cssCodeSplit:false,
+    rollupOptions: {input:resolve('hub-entry.ts'), output:{entryFileNames:'editor.js',chunkFileNames:'export-pdf.js',
       banner:'/*! Adapted from braiNOTES. MIT © 2026 Braian PLAKU. See LICENSES.txt. */',
       assetFileNames:'editor.[ext]'}}}
 });
@@ -49,3 +58,14 @@ writeFileSync(outDir+'/LICENSES.txt', [...notices].map(([name,text])=>name+'\n\n
 // strips trailing whitespace from the generated template literal.
 const script = outDir + '/editor.js';
 writeFileSync(script, readFileSync(script,'utf8').replace('[...` \t\n\\r\\f', '[...` \\t\\n\\r\\f'));
+
+// Both sides of the lazy import must refer to the same editor module. Loading
+// a second copy would reset the iframe session and PDF.js document registry.
+const version = readFileSync(outDir+'/index.html','utf8').match(/editor\.js\?v=(\d+)"/)[1];
+for (const [from,to] of [['editor','export-pdf'],['export-pdf','editor']]) {
+  const path = outDir+'/'+from+'.js';
+  const code = readFileSync(path,'utf8');
+  const specifier = '"./'+to+'.js"';
+  if (!code.includes(specifier)) throw Error('Check notebook chunk paths');
+  writeFileSync(path, code.replaceAll(specifier, '"./'+to+'.js?v='+version+'"'));
+}

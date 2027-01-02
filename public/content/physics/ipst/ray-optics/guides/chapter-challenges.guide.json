@@ -1,0 +1,576 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "contentId": "physics-ipst-11-chapter-challenges",
+    "revision": "2027-01-02-4",
+    "sha256": "66bf866da0ce6c639d0eef643bcb4daff5c6071bf881a0beec1eeaf89f5b182d"
+  },
+  "title": {
+    "th": "ปัญหาท้าทายท้ายบทที่ 11 · แสงเชิงรังสี",
+    "en": "Chapter 11 Challenge Problems · Ray Optics"
+  },
+  "prerequisites": {
+    "th": "ทบทวนกฎการสะท้อน กฎของสเนลล์ และเครื่องหมายระยะภาพ",
+    "en": "Review reflection, Snell’s law and the signs of image distances."
+  },
+  "goal": {
+    "th": "ใช้ภาพรังสีและสมการตรวจตำแหน่งและขนาดของภาพ",
+    "en": "Check image positions and sizes using rays and equations."
+  },
+  "steps": [
+    {
+      "id": "part-23",
+      "title": {
+        "th": "รังสีสะท้อนหลายครั้ง",
+        "en": "Multiple reflections"
+      },
+      "summary": {
+        "th": "ไล่จากจุดสะท้อนหนึ่งไปยังจุดถัดไป",
+        "en": "Trace successive reflections."
+      },
+      "story": {
+        "th": "กระจกคู่ทำให้แนวแสงเปลี่ยนหลายครั้ง",
+        "en": "Two mirrors can redirect light repeatedly."
+      },
+      "action": {
+        "th": "เขียนชื่อกระจกและทิศลูกศรให้ชัด",
+        "en": "Label mirrors and ray directions."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-23"
+          },
+          "label": {
+            "th": "ข้อ 23",
+            "en": "Problem 23"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-24"
+          },
+          "label": {
+            "th": "ข้อ 24",
+            "en": "Problem 24"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-25"
+          },
+          "label": {
+            "th": "ข้อ 25",
+            "en": "Problem 25"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ถ้ารู้แนวรังสีออกจะไล่ย้อนกลับได้ไหม",
+          "en": "Can a known outgoing ray be traced backwards?"
+        },
+        "answer": {
+          "th": "ได้ เพราะเส้นทางแสงย้อนกลับได้",
+          "en": "Yes, the optical path is reversible."
+        }
+      },
+      "after": {
+        "th": "ทวนมุมที่วัดจากผิวและแนวฉาก",
+        "en": "Recheck surface and normal angles."
+      }
+    },
+    {
+      "id": "part-26",
+      "title": {
+        "th": "มุมวิกฤตและรูปทรงของผิว",
+        "en": "Critical angles and interface shape"
+      },
+      "summary": {
+        "th": "ตรวจดรรชนีและแนวฉากเฉพาะจุด",
+        "en": "Check indices and local normals."
+      },
+      "story": {
+        "th": "รังสีที่ออกได้พอดีจะเลียบผิว",
+        "en": "A limiting emergent ray grazes the boundary."
+      },
+      "action": {
+        "th": "วาดแนวฉากของแต่ละผิวที่แสงเดินทางผ่าน",
+        "en": "Draw the normal at every crossing."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-26"
+          },
+          "label": {
+            "th": "ข้อ 26",
+            "en": "Problem 26"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-27"
+          },
+          "label": {
+            "th": "ข้อ 27",
+            "en": "Problem 27"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-28-1"
+          },
+          "label": {
+            "th": "ข้อ 28 · ก. ดรรชนีหักเหของปริซึมในเทอมของ α มีค่าเท่าใด",
+            "en": "Problem 28 · a. Express the prism index in terms of α."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-28-2"
+          },
+          "label": {
+            "th": "ข้อ 28 · ข. ถ้ามุมตกกระทบ α มีขนาดเพิ่มขึ้นเล็กน้อย จะเกิดอะไรขึ้นหลังจากแสงกระทบผิวปริซึมที่ B",
+            "en": "Problem 28 · b. If the angle of incidence α increases slightly, what happens when the light strikes the prism face at B?"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-29"
+          },
+          "label": {
+            "th": "ข้อ 29",
+            "en": "Problem 29"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "แนวฉากบนทรงกลมผ่านจุดใด",
+          "en": "Where does the normal to a sphere pass?"
+        },
+        "answer": {
+          "th": "ผ่านศูนย์กลางทรงกลม",
+          "en": "Through the centre of the sphere."
+        }
+      },
+      "after": {
+        "th": "ระบุข้อสมมติของแบบจำลอง",
+        "en": "State the assumptions of your model."
+      }
+    },
+    {
+      "id": "part-30",
+      "title": {
+        "th": "ความลึกปรากฏ",
+        "en": "Apparent depth"
+      },
+      "summary": {
+        "th": "เชื่อมแนวมองกับสามเหลี่ยม",
+        "en": "Connect sightlines to triangles."
+      },
+      "story": {
+        "th": "เมื่อเติมน้ำ แนวแสงในภาชนะเปลี่ยนไป",
+        "en": "Adding water changes the ray path inside a vessel."
+      },
+      "action": {
+        "th": "แยกตำแหน่งจริงกับภาพที่สังเกตเห็น",
+        "en": "Mark the true and apparent positions."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-30"
+          },
+          "label": {
+            "th": "ข้อ 30",
+            "en": "Problem 30"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-31"
+          },
+          "label": {
+            "th": "ข้อ 31 · ตำแหน่งเม็ดทรายจากผิวแรก",
+            "en": "Problem 31 · Depth below the first face"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-31-index"
+          },
+          "label": {
+            "th": "ข้อ 31 · ดรรชนีหักเหของวัสดุ",
+            "en": "Problem 31 · Refractive index of the material"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-32"
+          },
+          "label": {
+            "th": "ข้อ 32",
+            "en": "Problem 32"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "เมื่อใดใช้การประมาณมุมเล็กได้",
+          "en": "When is a small-angle approximation justified?"
+        },
+        "answer": {
+          "th": "เมื่อรังสีใกล้แนวฉากของผิวราบ",
+          "en": "For rays close to the normal of a flat surface."
+        }
+      },
+      "after": {
+        "th": "ตรวจว่าควรใช้กฎของสเนลล์เต็มรูปหรือไม่",
+        "en": "Check whether the full Snell equation is needed."
+      }
+    },
+    {
+      "id": "part-33",
+      "title": {
+        "th": "กราฟระยะภาพ",
+        "en": "Image-distance graph"
+      },
+      "summary": {
+        "th": "เทียบค่าที่อ่านกับค่าจากสมการ",
+        "en": "Compare readings and calculations."
+      },
+      "story": {
+        "th": "การเลื่อนวัตถุอาจทำให้ภาพเลื่อนไม่เท่ากัน",
+        "en": "An image need not move as far as its object."
+      },
+      "action": {
+        "th": "จดชื่อแกน หน่วย และตำแหน่งโฟกัส",
+        "en": "Record axes, units and focus."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-33-1"
+          },
+          "label": {
+            "th": "ข้อ 33 · ก. ความยาวโฟกัสของเลนส์นูน",
+            "en": "Problem 33 · a. Find the focal length."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-33-2"
+          },
+          "label": {
+            "th": "ข้อ 33 · ข. ระยะภาพเมื่อวางวัตถุที่ระยะ 40 เซนติเมตร จากเลนส์",
+            "en": "Problem 33 · b. Find the image distance for an object 40 cm away."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-33-3"
+          },
+          "label": {
+            "th": "ข้อ 33 · ค. ระยะวัตถุ",
+            "en": "Problem 33 · c. Object distance"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-33-3-image"
+          },
+          "label": {
+            "th": "ข้อ 33 · ค. ระยะภาพ",
+            "en": "Problem 33 · c. Image distance"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-33-4"
+          },
+          "label": {
+            "th": "ข้อ 33 · ง. ชนิดของภาพ",
+            "en": "Problem 33 · d. Image type"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-33-4-size"
+          },
+          "label": {
+            "th": "ข้อ 33 · ง. ขนาดเทียบกับวัตถุ",
+            "en": "Problem 33 · d. Size relative to the object"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-33-5"
+          },
+          "label": {
+            "th": "ข้อ 33 · จ. จุดบนกราฟที่จะทำให้เกิดภาพจริงและมีขนาดขยายเป็น 2 เท่าของวัตถุ",
+            "en": "Problem 33 · e. Where on the graph is a real image formed with twice the height of the object?"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-34"
+          },
+          "label": {
+            "th": "ข้อ 34 · ระยะที่ภาพเลื่อน",
+            "en": "Problem 34 · Distance moved by the image"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-34-direction"
+          },
+          "label": {
+            "th": "ข้อ 34 · ทิศที่ภาพเลื่อน",
+            "en": "Problem 34 · Direction of motion"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "กราฟระยะที่เป็นขนาดบอกเครื่องหมายได้เองไหม",
+          "en": "Does a graph of magnitudes specify signs?"
+        },
+        "answer": {
+          "th": "ต้องตรวจชนิดภาพและตำแหน่งวัตถุด้วย",
+          "en": "Check the image type and object position too."
+        }
+      },
+      "after": {
+        "th": "เก็บทศนิยมก่อนหาผลต่าง",
+        "en": "Avoid early rounding before subtraction."
+      }
+    },
+    {
+      "id": "part-35",
+      "title": {
+        "th": "เลนส์และกระจกหลายชิ้น",
+        "en": "Optical systems"
+      },
+      "summary": {
+        "th": "กำหนดวัตถุใหม่ทุกครั้งที่แสงผ่านอุปกรณ์",
+        "en": "Locate the object for each optical element."
+      },
+      "story": {
+        "th": "ภาพจากอุปกรณ์แรกเป็นวัตถุสำหรับตัวถัดไป",
+        "en": "One image serves as the next object."
+      },
+      "action": {
+        "th": "ทำตารางระยะวัตถุ ระยะภาพ และกำลังขยาย",
+        "en": "Tabulate object distance, image distance and magnification."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-35-1"
+          },
+          "label": {
+            "th": "ข้อ 35 · ก. ระยะภาพสุดท้ายเทียบกับเลนส์นูน",
+            "en": "Problem 35 · a. Locate the final image relative to the lens."
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-35-2"
+          },
+          "label": {
+            "th": "ข้อ 35 · ข. ภาพสุดท้ายเป็นภาพจริงหรือภาพเสมือน",
+            "en": "Problem 35 · b. Is the final image real or virtual?"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-36"
+          },
+          "label": {
+            "th": "ข้อ 36",
+            "en": "Problem 36"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-37"
+          },
+          "label": {
+            "th": "ข้อ 37",
+            "en": "Problem 37"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-38"
+          },
+          "label": {
+            "th": "ข้อ 38",
+            "en": "Problem 38"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-39"
+          },
+          "label": {
+            "th": "ข้อ 39 · ระยะภาพสุดท้ายเทียบกับเลนส์นูน",
+            "en": "Problem 39 · Final image position relative to the convex lens"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-39-height"
+          },
+          "label": {
+            "th": "ข้อ 39 · ความสูงของภาพสุดท้าย",
+            "en": "Problem 39 · Final image height"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ระยะวัตถุครั้งที่สองวัดจากที่ใด",
+          "en": "Where is the second object distance measured from?"
+        },
+        "answer": {
+          "th": "วัดจากอุปกรณ์ที่รับแสงครั้งนั้น",
+          "en": "From the element receiving that light."
+        }
+      },
+      "after": {
+        "th": "ทวนทิศแสงในเที่ยวกลับ",
+        "en": "Recheck the direction on the return pass."
+      }
+    },
+    {
+      "id": "part-40",
+      "title": {
+        "th": "กระจกและการวัดระยะ",
+        "en": "Mirror measurements"
+      },
+      "summary": {
+        "th": "ใช้ข้อมูลภาพย้อนหาวัตถุ",
+        "en": "Infer object properties from images."
+      },
+      "story": {
+        "th": "ภาพของวัตถุไกลมากช่วยระบุตำแหน่งโฟกัส",
+        "en": "A very distant object helps locate a focus."
+      },
+      "action": {
+        "th": "เขียนสมการทั่วไปก่อนแทนตัวเลข",
+        "en": "Rearrange each equation before substitution."
+      },
+      "links": [
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-40"
+          },
+          "label": {
+            "th": "ข้อ 40",
+            "en": "Problem 40"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-41"
+          },
+          "label": {
+            "th": "ข้อ 41",
+            "en": "Problem 41"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-42-1"
+          },
+          "label": {
+            "th": "ข้อ 42 · ก. กระจกเงาที่ใช้เป็นกระจกโค้งเว้าหรือกระจกโค้งนูน",
+            "en": "Problem 42 · a. Is the mirror concave or convex?"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-42-2"
+          },
+          "label": {
+            "th": "ข้อ 42 · ข. ต้นไม้อยู่ห่างจากชายคนนั้นประมาณเท่าใด",
+            "en": "Problem 42 · b. Approximately how far is the tree from the man?"
+          }
+        },
+        {
+          "target": {
+            "kind": "slot",
+            "key": "challenge-42-3"
+          },
+          "label": {
+            "th": "ข้อ 42 · ค. ต้นไม้สูงประมาณเท่าใด",
+            "en": "Problem 42 · c. Approximately how tall is the tree?"
+          }
+        }
+      ],
+      "check": {
+        "question": {
+          "th": "ภาพจริงของวัตถุจริงจากกระจกเว้าหัวตั้งหรือกลับหัว",
+          "en": "How is a real object’s real image oriented in a concave mirror?"
+        },
+        "answer": {
+          "th": "กลับหัว",
+          "en": "Inverted."
+        }
+      },
+      "after": {
+        "th": "ตรวจกลับทั้งสมการกระจกและกำลังขยาย",
+        "en": "Verify the mirror equation and magnification."
+      }
+    }
+  ],
+  "finish": {
+    "th": "ทวนหน่วยและด้านที่เกิดภาพ ระบุภาพจริงหรือเสมือนพร้อมเหตุผล",
+    "en": "Check units and image side. Explain whether the image is real or virtual."
+  },
+  "exitCheck": {
+    "question": {
+      "th": "ถ้ารังสีออกขนานกัน จะวางฉากรับภาพชัดที่ใด",
+      "en": "Where can a screen catch a sharp image if the emerging rays are parallel?"
+    },
+    "answer": {
+      "th": "ไม่มีตำแหน่งที่ระยะจำกัด ภาพอยู่ที่อนันต์",
+      "en": "At no finite distance. The image is at infinity."
+    }
+  }
+}

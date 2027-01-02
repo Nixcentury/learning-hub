@@ -13,7 +13,16 @@ await build({
     transform(code, id) {
       // Share the Hub's existing copy of PDF.js and its data files. No app shell or SW.
       if (id.endsWith('/lib/pdf/pdf.ts')) {
-        return code.replace(/^import workerUrl .*;$/m,
+        // Keep fewer decoded PDF previews in each touch pane, including
+        // iPads that request a desktop website. Ink and page units stay intact.
+        for (const part of ['const CACHE_PIXELS = 64_000_000;', 'ShotCache(CACHE_PIXELS, 8, 4)', 'const PARSED = 12;']) {
+          if (!code.includes(part)) throw Error('Check upstream PDF cache settings');
+        }
+        return code.replace('const CACHE_PIXELS = 64_000_000;',
+            'const tablet = navigator.maxTouchPoints > 1; const CACHE_PIXELS = tablet ? 20_000_000 : 64_000_000;')
+          .replace('ShotCache(CACHE_PIXELS, 8, 4)', 'ShotCache(CACHE_PIXELS, tablet ? 3 : 8, tablet ? 2 : 4)')
+          .replace('const PARSED = 12;', 'const PARSED = tablet ? 5 : 12;')
+          .replace(/^import workerUrl .*;$/m,
           "const vendor = new URL('../../../vendor/pdfjs-6.4.299/', document.baseURI); const workerUrl = new URL('legacy/build/pdf.worker.min.mjs', vendor).href;")
           .replace("import('pdfjs-dist')\n    .then", "import(/* @vite-ignore */new URL('legacy/build/pdf.min.mjs', vendor).href)\n    .then")
           .replace('new URL(`pdfjs/${dir}/`, document.baseURI)',"new URL(dir + '/', vendor)");

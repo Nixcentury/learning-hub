@@ -4,6 +4,7 @@
   import { actions } from '$lib/editor/actions';
   import { activeTool, setToolOption, toolOptions, pageIndex, pageCount, zoomPercent, saveState, history, itemCount } from '$lib/stores/app';
   import { preferences } from '$lib/stores/preferences';
+  import { attachSurface, finishContacts } from './hub-touch';
   import Icon from '$lib/ui/Icon.svelte';
   import Toast from '$lib/ui/Toast.svelte';
   let { english, edition, shelf, update, save, markedPages, makePdf, clearInk } = $props();
@@ -87,7 +88,17 @@
   const status = $derived($saveState==='failed' ? tr('บันทึกไม่สำเร็จ · ลองอีกครั้ง','Save failed · Retry') :
     $saveState==='saving' ? tr('กำลังบันทึก…','Saving…') : tr('บันทึกในเครื่องแล้ว','Saved locally'));
 
-  onMount(() => mountCanvas(host, () => {}));
+  let locked = $state(false);
+  const lockLabel = $derived(locked ? tr('ปลดล็อกการสัมผัส','Unlock touch') : tr('ล็อกการสัมผัสบนกระดาษ','Lock touch on paper'));
+  function toggleLock() {
+    finishContacts(true);
+    locked = !locked;
+  }
+  onMount(() => {
+    const unmount = mountCanvas(host, () => {});
+    const detach = attachSurface(host,()=>locked);
+    return ()=>{detach();unmount()};
+  });
 
   async function show(key) {
     if (busy) return;
@@ -170,6 +181,8 @@
   <button title={tr('ขยาย','Zoom in')} onclick={()=>actions.zoomIn()}><Icon name="zoomIn"/></button>
   <span class="edition">{edition}</span>
   <b class="compact-name">{book.name}</b>
+  <button class="lock" class:engaged={locked} data-lock title={lockLabel} aria-label={lockLabel}
+    aria-pressed={locked} onclick={toggleLock}><Icon name={locked?'lock':'unlock'} size={17}/></button>
   <button class="status" class:failed={$saveState==='failed'} title={status} data-save={$saveState}
     aria-live="polite" onclick={()=>save().catch(()=>{})}>
     <Icon name={$saveState==='failed'?'warning':$saveState==='saving'?'save':'check'}/><span>{status}</span>
@@ -272,8 +285,12 @@
           {/each}
         </div>
       {/if}
-      <label class="finger"><input type="checkbox" bind:checked={$preferences.fingerDraws}/> {tr('ใช้นิ้วเขียน','Finger drawing')}</label>
-      <p>{tr('ปิดไว้เพื่อใช้ปากกาเขียนและใช้นิ้วเลื่อน','Leave off to write with a stylus and scroll with a finger.')}</p>
+      <button class="row" data-touch-lock aria-pressed={locked} onclick={toggleLock}>
+        <Icon name={locked?'lock':'unlock'}/>{lockLabel}
+      </button>
+      <label class="finger"><input type="checkbox" disabled={locked} bind:checked={$preferences.fingerDraws}/> {tr('ใช้นิ้วเขียน','Finger drawing')}</label>
+      <p>{locked ? tr('ล็อกแล้ว วางมือบนกระดาษได้ ใช้ปากกาเขียนและปุ่มด้านล่างเพื่อเลื่อนหน้าหรือซูม','Touch locked. Use the pen to write and the footer to change pages or zoom.') :
+        tr('ปิดการใช้นิ้วเขียนเพื่อใช้ปากกาเขียน นิ้วเดียวเลื่อน สองนิ้วซูม','Leave finger drawing off to write with a pen, scroll with one finger and pinch with two.')}</p>
       <button class="danger" data-clear disabled={!$itemCount} onclick={()=>show('clear')}><Icon name="trash"/>{tr('ล้างลายมือหน้า','Clear ink on page')} {$pageIndex+1}</button>
     {:else if panel==='clear'}
       <p>{book.name} · {tr('หน้า','Page')} {$pageIndex+1}</p>
@@ -290,7 +307,7 @@
 <style>
   :global(body){margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#203457;font:14px/1.45 system-ui,sans-serif;--bg-elevated:white;--text-primary:#21375e;--error:#ac2440;--border:#c8d5e9}
   *,*::before,*::after{box-sizing:border-box}
-  main{position:relative;overflow:hidden;flex:1;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
+  main{position:relative;overflow:hidden;flex:1;min-height:0;touch-action:none;-webkit-touch-callout:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
   nav,footer,header,.line,.quick,.marks,.finger{display:flex;align-items:center;gap:4px}
   nav,footer{padding:4px 8px;white-space:nowrap;flex:none;background:#f8faff;overflow:auto;scrollbar-width:thin}
   nav{border-bottom:1px solid #c6d3e6}
@@ -314,7 +331,10 @@
   .edition{margin-inline:auto;color:#546787;font-weight:600}
   .export{background:#e9edff;color:#253f79;font-weight:600;padding-inline:10px}
   @media(max-width:680px){.export span{display:none}.export{padding-inline:5px}}
-  .status{margin-left:auto;font-size:12px;color:#087058;padding-right:14px}
+  .lock{margin-left:auto}
+  @media(max-width:690px){.lock:not(.engaged){display:none}.lock.engaged + .status span{display:none}.status{margin-left:auto}}
+  @media(max-width:365px){.compact-name:has(+ .lock.engaged){display:none}}
+  .status{font-size:12px;color:#087058;padding-right:14px}
   .failed,.danger{color:#a1243b;background:#fff0f2}
   dialog{padding:0;border:1px solid #cdd8ea;border-radius:16px;width:min(370px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;color:inherit;box-shadow:0 14px 40px #142e5740}
   dialog::backdrop{background:#13284855}

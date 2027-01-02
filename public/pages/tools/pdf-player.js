@@ -79,7 +79,7 @@ function createPane(prefix) {
         return;
       }
       tell('กำลังเปิดสมุดโน้ต…', 'Opening notebook…');
-      const { prepareBook } = await import('./pdf-notebook.js?v=3');
+      const { prepareBook } = await import('./pdf-notebook.js?v=6');
       if (!valid()) return;
       const prepared = await prepareBook(source, [manifest.contentId, active.id, variant.key], valid);
       if (!valid()) return;

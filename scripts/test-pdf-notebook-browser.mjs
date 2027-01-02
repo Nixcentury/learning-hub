@@ -200,6 +200,67 @@ try {
   await press('[data-marked]');
   await count('2 / 3');
   assert.deepEqual(await ink(),[['-2',1],['-2',1],['-2',2],['-3',1]]);
+  const original = await page.getAttribute('#pdf-download','href');
+  const exportCopy = async (range, expected, name) => {
+    await press('[data-export]');
+    await press('[data-range="'+range+'"]');
+    await press('[data-prepare]');
+    const [download] = await Promise.all([page.waitForEvent('download',{timeout:24000}),press('[data-download]')]);
+    assert(download.suggestedFilename().includes(name));
+    assert(download.suggestedFilename().endsWith('.pdf'));
+    const bytes = await readFile(await download.path());
+    const report = await page.evaluate(async encoded=>{
+      const pdfjs = await import('../../vendor/pdfjs-6.4.299/legacy/build/pdf.min.mjs');
+      const task = pdfjs.getDocument({data:Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))});
+      const doc = await task.promise;
+      const pages = [];
+      for(let n=1;n<=doc.numPages;n++) {
+        const p = await doc.getPage(n);
+        const text = (await p.getTextContent()).items.map(i=>i.str).join('');
+        const canvas = document.createElement('canvas');
+        const viewport = p.getViewport({scale:1});
+        canvas.width=viewport.width; canvas.height=viewport.height;
+        const ctx=canvas.getContext('2d');
+        await p.render({canvasContext:ctx,viewport}).promise;
+        // The generated fixture has text only at the top. Look for the pen below it.
+        const data = ctx.getImageData(0,100,canvas.width,canvas.height-100).data;
+        let ink=0;
+        for(let i=0;i<data.length;i+=4) if(data[i]<160) ink++;
+        pages.push([text.trim(),ink>40]);
+      }
+      await task.destroy();
+      return pages;
+    },bytes.toString('base64'));
+    assert.deepEqual(report,expected);
+    assert.equal(await page.getAttribute('#pdf-download','href'),original);
+  };
+  assert(!requests.some(s=>s.endsWith('/export-pdf.js')));
+  await exportCopy('all',[['Page 1',false],['Page 2',true],['Page 3',false]],'ม.5 ห้อง 1');
+  assert.equal(await frame.locator('[data-share]').count(),0);
+  await press('[data-close]');
+  await press('button[title="ถัดไป"]');
+  await count('3 / 3');
+  await exportCopy('page',[['Page 3',false]],'ม.5 ห้อง 1');
+  await press('[data-close]');
+  await frame.locator('body').evaluate(()=>{
+    Object.defineProperties(navigator,{
+      canShare:{value:({files})=>files.length===1 && files[0].type==='application/pdf'},
+      share:{value:async ({files})=>{window.sharedName=files[0].name;throw new DOMException('Cancelled','AbortError')}}
+    });
+  });
+  await exportCopy('marked',[['Page 2',true]],'ม.5 ห้อง 1');
+  await press('[data-share]');
+  assert((await frame.locator('body').evaluate(()=>window.sharedName)).endsWith('-ink.pdf'));
+  assert.equal(await frame.locator('[role=alert]').count(),0);
+  await press('[data-close]');
+  await nameBook('new','empty');
+  await shownBook('empty');
+  await press('[data-export]');
+  await press('[data-range=marked]');
+  await press('[data-prepare]');
+  await frame.locator('[role=alert]').filter({hasText:'ยังไม่มีลายมือ'}).waitFor();
+  await press('[data-close]');
+  console.log('PASS scoped PDF export, original text, rendered ink, filenames, empty book, mock share cancellation');
   await back();
   console.log('PASS legacy IDs, failed catalog write, named books, duplicate prevention, page jumps, ink-only clear and undo, restore, eraser');
   deny = true;
